@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seismograph of the forces</title>
+<meta name="claude:search" content="An interactive explainer that treats each fundamental force as its own channel on a seismograph, like P, S and surface waves in an earthquake record. Its centerpiece images the inside of the proton like Earth's seismic layers: charge cloud, gluon core, pressure profile, spin and a boosted pancake view. Sliders run the coupling strengths with energy, show phase versus group velocity, Weinberg mixing, neutrino oscillation, quark confinement and the GW150914 chirp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbf8,#111316);--ink:light-dark(#14161a,#ecebe6);--mut:light-dark(#5a5f68,#a3a7ae);
+--line:light-dark(#d9d8d2,#2c3036);--panel:light-dark(#ffffff,#181b20);--band:light-dark(#14161a,#0a0b0d);
+--red:#d7261e;--em:light-dark(#1f5fbf,#6ea3ff);--qcd:light-dark(#d7261e,#ff6a5c);--wk:light-dark(#7b3fb5,#bb8cf0);
+--hg:light-dark(#a86f00,#e8b23a);--gr:light-dark(#14161a,#ecebe6);--cold:light-dark(#2a6f9e,#6fb0dc);--warm:light-dark(#e8562a,#ff8a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+h3{font-size:19px;font-weight:700;margin-top:1.2em}
+p{margin:.5em 0 .9em;max-width:70ch}
+a{color:var(--em)}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.dark{background:var(--band);color:#ecebe6}
+.dark p{color:#cfd0cc}
+.dark a{color:#9cc0ff}
+.lead{font-size:18.5px;color:var(--mut);max-width:62ch}
+.dark .lead{color:#c9cac5}
+.plain{border-left:4px solid var(--red);padding:.4em 0 .4em 1em;margin:1em 0;max-width:72ch}
+.plain b:first-child{display:block;font-size:14px;color:var(--red)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-weight:500;font-size:14.5px;padding:8px 12px;border:1px solid var(--line);border-radius:999px}
+nav.scroll a:hover{border-color:var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:999px;vertical-align:2px;margin-left:4px;white-space:nowrap}
+.m{background:light-dark(#dcefe0,#173a22);color:light-dark(#145a2a,#8fe0a8)}
+.d{background:light-dark(#dde7f7,#182a47);color:light-dark(#1d4f9c,#9cc0ff)}
+.s{background:light-dark(#fbe3d6,#4a2416);color:light-dark(#9a3a10,#ffb08a)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(18px,3vw,40px);align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.dark .card{background:#181b20;border-color:#2c3036;color:#ecebe6}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:Archivo,system-ui,sans-serif}
+.g{stroke:var(--line);stroke-width:1}
+.tk{font-size:12.5px;fill:var(--mut)}
+.ax{font-size:13px;fill:var(--mut)}
+.lb{font-size:13.5px;font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin:12px 0}
+.ctl label{display:flex;flex-direction:column;font-size:14px;font-weight:600;gap:2px;flex:1 1 220px}
+.ctl output{font-weight:500;color:var(--mut);font-size:14px}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+button{font:600 15px Archivo,system-ui,sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.read div{border-top:2px solid var(--ink);padding-top:6px;font-size:13.5px;color:var(--mut)}
+.read b{display:block;font-size:22px;color:var(--ink);font-weight:700}
+.dark .read div{border-color:#ecebe6;color:#bdbeb9}.dark .read b{color:#fff}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:7px 0;font-size:14.5px}
+.bar i{display:block;height:18px;border-radius:3px}
+.bar span:last-child{text-align:right;font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;font-size:13.5px;color:var(--mut)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.note{font-size:13.5px;color:var(--mut)}
+.dark .note{color:#a9aaa5}
+ol.src{font-size:14px;padding-left:1.3em}ol.src li{margin:.3em 0}
+.big{font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1}
+#seis text{fill:currentColor}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.bar{grid-template-columns:7.5em minmax(0,1fr) 3em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band dark">
+<div class="wrap grid2">
+<div>
+<h1>Seismograph of the forces</h1>
+<p class="lead">Seismologists never see Earth's core. They read how different kinds of waves (squeeze waves, shear waves, surface waves) arrive, bend, slow down or vanish, and from that they map the layers inside. Here each fundamental force gets its own channel on the same seismograph, and we use them the same way: to look inside the "ball", the proton.</p>
+<p>Tags: <span class="tag m">measured</span> is an experimental result. <span class="tag d">derived</span> follows from accepted theory or from our own worked math. <span class="tag s">speculative</span> is the single-medium reading, or a guess, and is not established.</p>
+<p class="note">Context: this page sits under the project hypothesis "space is a physical medium, described by Lorentz ether theory extended with modern quantum-field and gravitational additions". Part of the combined page <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">How objects interact with space</a>; the tensor-medium math is in <a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">Deriving the medium</a>, Step 7.</p>
+</div>
+<figure style="margin:0">
+<svg id="hero" viewBox="0 0 640 380" role="img" aria-label="Earth's seismic layers beside the proton's measured layers"></svg>
+<figcaption class="note">Left: Earth, with the S-wave shadow zone (shear waves cannot cross the liquid outer core). Right: the proton drawn the same way from measured radii (1 fm = 10⁻¹⁵ m). Neither is to scale with the other: Earth is 10²¹ times larger.</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#inside">Inside the proton</a><a href="#seismogram">The seismogram</a><a href="#modes">Modes of the medium</a><a href="#dispersion">Phase and group</a><a href="#running">Couplings running</a><a href="#phase">Real phase relationships</a><a href="#fit">Fit with the hypothesis</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="inside">
+<div class="wrap">
+<h2>Tomography of the proton, channel by channel</h2>
+<div class="plain"><b>In plain words</b>Each probe "hears" a different part of the proton. Electrons bounce off electric charge, so they map the charge cloud. A J/ψ particle made in a photon–proton collision is produced by gluons, so it maps where the mass (gluon energy) sits. A rarer process (DVCS) reads the internal pressure. Put the channels together and you get layers, just like Earth's core, mantle and crust.</div>
+
+<div class="grid2">
+<div>
+<h3>Layers, from the inside out</h3>
+<table class="stack">
+<thead><tr><th>Layer</th><th>Radius</th><th>Earth analogue</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Gluon (mass) core</td><td>0.55 to 0.76 fm, method-dependent</td><td>Inner core: dense, holds most of the mass</td><td><span class="tag m">measured</span> model-dependent extraction</td></tr>
+<tr><td>Repulsive core: pressure outward, about 10³⁵ Pa at the centre</td><td>r &lt; about 0.6 fm</td><td>Outer core under compression</td><td><span class="tag m">measured</span> 2018, large errors</td></tr>
+<tr><td>Confining shell: pressure inward, holds the quarks in</td><td>about 0.6 to 1.5 fm</td><td>Mantle: holds the structure together</td><td><span class="tag m">measured</span> 2018, large errors</td></tr>
+<tr><td>Charge cloud (rms)</td><td>0.8408 fm</td><td>Where the "surface" reflections come from</td><td><span class="tag m">measured</span> CODATA 2022</td></tr>
+<tr><td>Pion cloud ("crust")</td><td>out to about 1.4 fm</td><td>Crust: the thin outer layer neighbours interact with</td><td><span class="tag d">derived</span> λ = ħ/m<sub>π</sub>c = 1.414 fm</td></tr>
+</tbody></table>
+<p class="note">The proton has no hard edge. Every radius here is a root-mean-square (rms) average of a smooth profile, and different channels give different averages because they weigh different things.</p>
+</div>
+<div>
+<h3>Radial profiles: one trace per channel</h3>
+<div class="btns" role="group" aria-label="Mass radius source">
+<button id="mr1" aria-pressed="true">Mass radius 0.55 fm (Kharzeev 2021)</button>
+<button id="mr2" aria-pressed="false">0.755 fm (GlueX-based 2023)</button>
+</div>
+<svg id="prof1" aria-label="Charge and mass distributions versus radius"></svg>
+<svg id="prof2" aria-label="Pressure versus radius"></svg>
+<svg id="prof3" aria-label="r squared times pressure versus radius"></svg>
+<p class="note">Top: how much charge (blue) and mass (red) sits at each radius, 4πr²ρ(r), both using the dipole shape that fits the data. Middle and bottom: pressure. The pressure curve is an <b>illustrative</b> shape tuned to the two published features (about 10³⁵ Pa at the centre, sign change near 0.6 fm) and to the stability rule below; it is not the fitted curve from the paper.</p>
+</div>
+</div>
+
+<div class="grid3" style="margin-top:22px">
+<div class="card">
+<h3 style="margin-top:0">The stability rule <span class="tag d">derived</span></h3>
+<p>Any stable object must have total internal pressure that balances to zero: ∫ r² p(r) dr = 0 (the von Laue condition). So the outward push in the core must be cancelled exactly by the inward pull of the shell. On the bottom trace, the shaded area above the line equals the area below. For our curve p = p₀(1 − r²/r₀²)e<sup>−r²/a²</sup> with r₀ = 0.6 fm, this forces a² = ⅔r₀², so a = 0.49 fm.</p>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Shadow zones <span class="tag m">measured</span></h3>
+<p>Earth: S-waves (shear) cannot cross the liquid outer core, so there is a band on the far side where no S-waves arrive. That shadow proved the outer core is liquid.</p>
+<p>Proton: gluons carry no electric charge, so the EM channel is <b>blind</b> to the gluon core; it took J/ψ production (which needs two gluons) to see it. And no colour wave ever leaves the proton: outside about 1 fm the gluon channel is completely dark. That is confinement, the proton's own shadow zone.</p>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Pressure in numbers <span class="tag d">derived</span></h3>
+<p>10³⁵ Pa is about 10 times the pressure estimated at the centre of a neutron star, and 10³⁰ times atmospheric pressure. In particle units, 1 GeV/fm³ = 1.602 × 10³⁵ Pa, so 10³⁵ Pa ≈ 0.62 GeV/fm³.</p>
+<p class="note">The neutron-star comparison is the one used by Jefferson Lab; neutron-star core pressure is itself uncertain by a factor of a few.</p>
+</div>
+</div>
+
+<div class="grid2" style="margin-top:26px">
+<div>
+<h3>Where the spin comes from</h3>
+<p>The proton's spin is ½ħ. Polarized scattering splits it like this (Jaffe–Manohar split, ½ = ½ΔΣ + ΔG + L):</p>
+<div id="spin"></div>
+<p class="note">Quark spin: ΔΣ ≈ 0.30 (CERN COMPASS, DESY HERMES). Gluon spin: ΔG ≈ 0.2 for momentum fractions x &gt; 0.05 (Brookhaven RHIC), uncertain below that. Orbital motion is whatever is left; it has not been measured directly. Mapping it is a main goal of the EIC.</p>
+<h3>Where the mass comes from</h3>
+<div id="mass"></div>
+<p class="note">Lattice QCD split, Yang et al. 2018 <span class="tag d">derived</span>. The quarks' own Higgs-given masses give only about 9%; the rest is field energy. This is the same split used on the combined page.</p>
+</div>
+<div>
+<h3>The boosted proton: a pancake with a frozen interior</h3>
+<p>Speed the proton up and it contracts along its motion by γ, and its internal clocks slow by γ. Gluon fluctuations that would flicker in and out now last γ times longer, so a fast probe sees them "frozen", and it sees many more of them (soft gluons pile up). At the highest densities they overlap and saturate, which is the "colour glass condensate" picture.</p>
+<div class="ctl">
+<label for="gam">Lorentz factor γ <output id="gamo"></output><input type="range" id="gam" min="0" max="4" step="0.01" value="2.47"></label>
+</div>
+<div class="btns" id="gpre"></div>
+<svg id="boost" aria-label="Proton contracted into a pancake at the chosen gamma"></svg>
+<div class="read" id="boostr"></div>
+<p class="note">Contraction and time dilation of the proton: <span class="tag m">measured</span> (collider rates, lifetimes, the pancake geometry is built into every heavy-ion analysis). The number of gluons shown grows as γ<sup>0.25</sup>, an <b>illustration</b> of the measured rise of the gluon density at small momentum fraction (HERA), not a calculation. Saturation in the proton is <span class="tag s">expected, not yet firmly established</span>; the EIC is built partly to settle it.</p>
+</div>
+</div>
+
+<h3>The next imager: GPDs and the Electron-Ion Collider</h3>
+<p>Generalized parton distributions (GPDs) are 3D maps: where a quark or gluon sits across the proton <i>and</i> how much momentum it carries. Two famous results come straight from them. Ji's sum rule gives each parton's total angular momentum (fixing the orbital part above), and the "D-term" gives the pressure profile. The Brookhaven Electron-Ion Collider (polarized electrons on polarized protons and ions, √s = 20 to 140 GeV) is planned to begin operating in the 2030s and is designed to make these maps with real precision, including the gluon core. <span class="tag m">facility approved</span></p>
+</div>
+</section>
+
+<section class="band dark" id="seismogram">
+<div class="wrap">
+<h2>The seismogram: one collision, five channels</h2>
+<p class="lead">A collision at energy Q sends a disturbance out through every channel at once. A detector at distance r records each channel's trace. Strength is shown on a log scale, like separate gain settings on a seismograph, because the channels differ by 10⁴⁰.</p>
+<div class="ctl">
+<label for="qsl">Collision energy Q <output id="qo"></output><input type="range" id="qsl" min="-0.3" max="19.08" step="0.01" value="2.3"></label>
+<label for="rsl">Detector distance r <output id="ro"></output><input type="range" id="rsl" min="-4" max="1" step="0.01" value="-2.8"></label>
+</div>
+<div class="btns" id="qpre"></div>
+<svg id="seis" style="color:#ecebe6;margin-top:10px" aria-label="Stacked traces, one per force channel"></svg>
+<p class="note">Time axis: time after the collision in units of r/c. A massless channel arrives at exactly 1. A massive one arrives late, at r/v<sub>g</sub>, and only if Q is above its mass; below that it is evanescent (it dies off as e<sup>−r/λ</sup> and never arrives as a wave, like a waveguide below its cutoff). Wave shapes are drawn, not computed: the arrival times, ranges and strengths are the physics.</p>
+<div class="grid3" id="seisr" style="margin-top:14px"></div>
+<p class="note">Strength used for each channel: EM α(Q); strong (4/3)α<sub>s</sub>(Q) + σr²/ħc while r &lt; 1.2 fm, then the residual pion force ≈ e<sup>−r/1.41 fm</sup> (order-1 coupling, rough); weak α<sub>W</sub>e<sup>−r/λ_W</sup>; Higgs y<sub>t</sub>²/4π e<sup>−r/λ_H</sup> (shown for the top quark, the strongest Higgs coupling; for a proton it would be about 10⁻¹¹ smaller); gravity G·Q²/ħc⁵ = (Q/E<sub>Planck</sub>)². Running is one-loop above m<sub>Z</sub>, two-loop for α<sub>s</sub> below it. All tagged <span class="tag d">derived</span> from measured inputs.</p>
+<p>Two things worth noticing. Push r below about 10⁻³ fm and the weak channel becomes as strong as EM: the weak force is only "weak" because its range is short, which is the heart of electroweak unification <span class="tag m">measured</span> (at HERA the charged-current and neutral-current rates meet above Q² ≈ 10⁴ GeV²). And gravity stays 10³⁰ or more below everything until Q nears 10¹⁹ GeV.</p>
+</div>
+</section>
+
+<section class="band" id="modes">
+<div class="wrap">
+<h2>Each force is a mode of the medium</h2>
+<div class="plain"><b>In plain words</b>An earthquake makes P-waves (the ground squeezes back and forth along the travel direction, fastest), S-waves (the ground shakes side to side, slower, cannot cross liquid), and surface waves (slowest, largest). Waves of different frequency can also travel at different speeds, called dispersion. Each force carrier is like one of these wave types, with its own number of ways to wiggle (polarizations).</div>
+<div class="scroll">
+<table>
+<thead><tr><th>Channel</th><th>Carrier, spin</th><th>Polarizations</th><th>Seismic analogue</th><th>Dispersion ω(k)</th><th>Range λ = ħ/mc</th><th>Coupling at m<sub>Z</sub></th></tr></thead>
+<tbody id="modet"></tbody>
+</table>
+</div>
+<p class="note">Masses: W 80.37 GeV, Z 91.19 GeV, Higgs 125.25 GeV (PDG). ħc = 0.19733 GeV·fm. Photon mass bound &lt; 10⁻¹⁸ eV (PDG) gives λ &gt; 2 × 10¹¹ m ≈ 1.3 AU. Graviton bound &lt; 1.27 × 10⁻²³ eV (LIGO–Virgo–KAGRA, GWTC-3) gives λ &gt; 1.6 × 10¹⁶ m ≈ 1.6 light-years.</p>
+<div class="grid2" style="margin-top:16px">
+<div>
+<h3>Why the polarization counts differ <span class="tag d">derived</span></h3>
+<p>This is group theory, not a free choice. A massless particle of spin s has exactly two helicities (±s): 2 for the photon and gluon, 2 for the graviton (+ and ×). A massive spin-1 particle has three (2 transverse + 1 longitudinal). Spin 0 has one. In elastic-solid language, a solid has 1 P-wave plus 2 S-waves; light behaves like a solid with only the S-waves, which is exactly what MacCullagh's 1839 rotationally elastic ether did (worked in <a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">Deriving the medium</a>, Step 7).</p>
+</div>
+<div>
+<h3>Where the W and Z get their third wiggle <span class="tag d">derived</span></h3>
+<p>The Higgs field fills space. The W and Z absorb one component of it, which becomes their longitudinal (P-wave-like) polarization and gives them a mass gap. A plasma does the same to light: in the ionosphere photons below the plasma frequency (about 9 MHz) cannot propagate, so they behave like massive particles. Anderson took the idea from superconductors in 1963. In medium language, the Higgs "stiffens" the medium for the weak channel only.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="dispersion">
+<div class="wrap">
+<h2>Phase speed and group speed</h2>
+<div class="plain"><b>In plain words</b>A wave packet has ripples inside a moving bump. The bump (the energy) travels at the group speed; the ripples travel at the phase speed. For light, both are c. For a massive carrier the bump is slower than c and the ripples are faster than c, with v<sub>phase</sub> × v<sub>group</sub> = c² exactly. Nothing carrying energy or a signal beats c.</div>
+<div class="grid2">
+<div>
+<svg id="disp" aria-label="Energy versus momentum for massless and massive carriers"></svg>
+<p class="note">Massless: E = pc (straight line). Massive: E² = (pc)² + (mc²)², the Klein–Gordon relation, the same equation as a string on an elastic bed or a waveguide; ω² = c²k² + (mc²/ħ)². The gap at zero momentum is the mass. <span class="tag m">measured</span></p>
+</div>
+<div>
+<div class="btns" id="pgch"></div>
+<div class="ctl"><label for="pge">Carrier energy E <output id="pgeo"></output><input type="range" id="pge" min="0" max="1" step="0.001" value="0.35"></label></div>
+<svg id="pg" aria-label="Animated wave packet showing phase and group speeds"></svg>
+<div class="read" id="pgr"></div>
+<p class="note">Red dot rides a ripple (phase speed). Black dot rides the bump (group speed). Display speeds are capped at 4c so the ripple stays visible near threshold.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="running">
+<div class="wrap">
+<h2>Coupling strengths change with energy</h2>
+<div class="plain"><b>In plain words</b>The vacuum is not empty: it screens or anti-screens charges, like a medium with a dielectric constant that depends on how closely you look. Probe EM harder and its strength rises (1/137 at low energy to about 1/128 at the Z mass). Probe the strong force harder and it weakens (about 1 at 1 GeV to 0.118 at the Z mass). Extend the lines far enough and they nearly meet.</div>
+<div class="btns"><button id="susy" aria-pressed="false">Add supersymmetry above 1 TeV</button></div>
+<svg id="run" aria-label="Inverse couplings versus energy"></svg>
+<div class="read" id="runr"></div>
+<p class="note">Plotted: inverse couplings 1/α₁ (hypercharge, GUT-normalized ×5/3), 1/α₂ (weak, α<sub>W</sub>), 1/α₃ (strong), one-loop, starting from α⁻¹(m<sub>Z</sub>) = 127.95, sin²θ<sub>W</sub> = 0.2312, α<sub>s</sub> = 0.1180. Values at m<sub>Z</sub> and the low-energy running: <span class="tag m">measured</span>. The extrapolation to 10¹⁶ GeV: <span class="tag d">derived</span>. Unification itself: <span class="tag s">speculative</span>. In the Standard Model alone the three lines miss each other (pairwise crossings spread from 10¹³ to 10¹⁷ GeV). With supersymmetry switched on above 1 TeV they meet within a narrow band, 1 to 2.5 × 10¹⁶ GeV, but the LHC has found no superpartners so far. Gravity's dimensionless strength (E/E<sub>Planck</sub>)² only joins near 10¹⁸ to 10¹⁹ GeV.</p>
+</div>
+</section>
+
+<section class="band" id="phase">
+<div class="wrap">
+<h2>Phase relationships that are real physics</h2>
+<div class="grid2">
+<div class="card">
+<h3 style="margin-top:0">Electroweak mixing: the photon and Z are two blends of the same pair <span class="tag m">measured</span></h3>
+<p>Before the Higgs acts, there are two neutral fields, B and W³. The photon and Z are rotations of them by the Weinberg angle θ<sub>W</sub>, like two seismometer axes turned relative to the quake direction: γ = cosθ B + sinθ W³, Z = −sinθ B + cosθ W³.</p>
+<div class="ctl"><label for="thw"><span>Mixing angle θ<sub>W</sub></span> <output id="thwo"></output><input type="range" id="thw" min="0" max="90" step="0.01" value="28.74"></label></div>
+<svg id="wein" aria-label="Rotation of B and W3 into photon and Z"></svg>
+<div class="read" id="weinr"></div>
+<p class="note">Measured: sin²θ<sub>W</sub> = 0.2312 (MS-bar scheme at m<sub>Z</sub>), θ = 28.74°. The tree-level rule m<sub>W</sub>/m<sub>Z</sub> = cosθ gives sin²θ = 1 − (80.37/91.19)² = 0.2232: the gap from 0.2312 is a real, calculated quantum correction (scheme difference), not an error.</p>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Neutrino oscillation: two waves beating <span class="tag m">measured</span></h3>
+<p>A muon neutrino is a blend of mass states. They travel with very slightly different phase, so the blend drifts, beats, and the neutrino turns into a tau neutrino and back. Two seismic modes with slightly different speeds beat in exactly the same way. Survival probability: P = 1 − sin²2θ sin²(1.267 Δm² L / E), with Δm² in eV², L in km, E in GeV.</p>
+<div class="btns" id="nupre"></div>
+<svg id="nu" aria-label="Muon neutrino survival probability versus energy"></svg>
+<div class="read" id="nur"></div>
+<p class="note">Δm²₃₂ ≈ 2.5 × 10⁻³ eV², sin²2θ₂₃ ≈ 0.99 (PDG, rounded). The beams are tuned to the first dip: T2K 0.6 GeV, NOvA about 2 GeV, DUNE about 2.5 GeV. The phase difference is Δφ = Δm²c⁴L/(2ħcE): a pure interference effect that would be zero if neutrinos had no mass.</p>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Confinement versus freedom</h3>
+<p>The photon field spreads out (energy falls as 1/r). Gluons interact with each other, so the field between two quarks squeezes into a tube with constant tension σ: energy rises linearly with distance. Pull hard enough (about 1.2 fm) and the tube snaps, making a new quark–antiquark pair instead of a free quark.</p>
+<svg id="conf" aria-label="Potential energy versus separation for EM and strong forces"></svg>
+<p class="note">Cornell potential V = −(4/3)α<sub>s</sub>ħc/r + σr with α<sub>s</sub> ≈ 0.3, σ ≈ 0.18 GeV² = 0.91 GeV/fm <span class="tag m">measured</span> (heavy-quark spectra). Cross-check: hadron spin vs mass² lines (Regge slope α′ ≈ 0.9 GeV⁻²) give σ = 1/(2πα′) = 0.177 GeV² <span class="tag d">derived</span>. Flux tubes and string breaking near 1.2 fm come from lattice QCD <span class="tag d">derived</span>. The "dual superconductor" picture (the vacuum expels colour flux the way a superconductor expels magnetic flux) is a leading model <span class="tag s">not proven</span>.</p>
+</div>
+<div class="card">
+<h3 style="margin-top:0">GW150914: gravity's own seismogram <span class="tag m">measured</span></h3>
+<p>Two black holes (36 and 29 solar masses) spiralled together 1.3 billion light-years away. The wave climbed from 35 to about 250 Hz in 0.2 s (the chirp), peaked at strain 10⁻²¹, then rang down. About 3 solar masses became gravitational waves, peak power 3.6 × 10⁴⁹ W. These frequencies are audible.</p>
+<svg id="gw" aria-label="GW150914 chirp waveform"></svg>
+<div class="btns"><button id="gwplay">Play the chirp</button></div>
+<p class="note">Curve: leading-order chirp f(τ) = (1/π)(5/256τ)<sup>3/8</sup>(GM<sub>c</sub>/c³)<sup>−5/8</sup> with chirp mass M<sub>c</sub> ≈ 30 M☉ as seen at the detector, giving 0.17 s from 35 Hz, close to the measured 0.2 s <span class="tag d">derived</span>. Ringdown drawn as a 250 Hz damped wave; the real merger needs numerical relativity.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band dark" id="fit">
+<div class="wrap">
+<h2>What this means for a single-medium model</h2>
+<div class="grid2">
+<div>
+<p class="big">|c<sub>g</sub> − c|/c &lt; 10⁻¹⁵</p>
+<p>GW170817 and its gamma-ray burst arrived 1.7 s apart after 130 million light-years, so gravity and light share one speed to within −3 × 10⁻¹⁵ to +7 × 10⁻¹⁶ <span class="tag m">measured</span>. Clocks running on EM (atomic), weak (muon decay), strong (proton structure at the LHC) and gravity (GPS) all slow by the same γ <span class="tag m">measured</span>. Observed: one c, one γ for every channel. A single medium predicts this naturally if all channels are waves in it with one stiffness-to-inertia ratio; special relativity predicts it as a symmetry of spacetime. Both readings fit the data.</p>
+</div>
+<div>
+<h3>What a single medium still has to explain</h3>
+<div class="read" style="grid-template-columns:1fr">
+<div><b>Different polarization counts</b>Fixed by spin and mass (above). A medium must carry spin-1 transverse modes with no free P-wave for light, and a spin-2 strain for gravity. Step 7 of the workbook shows a tensor medium does this <span class="tag d">derived</span>.</div>
+<div><b>Internal directions</b>Gluons come in 8 colours and the weak carriers in 3. No elastic solid has these. The medium must be multi-component, with SU(3) × SU(2) × U(1) as its internal symmetry <span class="tag s">speculative mapping</span>.</div>
+<div><b>Why the couplings differ</b>The Standard Model takes them as measured inputs. Unification would make three of them one; nothing explains why gravity is 10³⁸ weaker at proton energies (the hierarchy problem) <span class="tag s">open</span>.</div>
+<div><b>Why c is the same to 10⁻¹⁵</b>If channels were separate media, their speeds would have no reason to match. A preferred frame must hide in every channel at once; the tightest bounds on a frame-dependent coupling are near 10⁻³⁰ (see the simulator's aether test) <span class="tag m">measured bound</span>.</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="sources">
+<div class="wrap">
+<h2>Sources</h2>
+<ol class="src">
+<li>Particle Data Group, Review of Particle Physics (2024): couplings, masses, sin²θ<sub>W</sub>, neutrino mixing. <a href="https://pdg.lbl.gov/">pdg.lbl.gov</a>; electroweak review <a href="https://ccwww.kek.jp/pdg/2024/reviews/rpp2024-rev-standard-model.pdf">PDF</a>; W mass <a href="https://pdglive.lbl.gov/DataBlock.action?node=S043M">listing</a>.</li>
+<li>V. Burkert, L. Elouadrhiri, F. Girod, "The pressure distribution inside the proton", Nature 557, 396 (2018). <a href="https://www.nature.com/articles/s41586-018-0060-z">nature.com</a>; DOE summary <a href="https://www.energy.gov/science/henp/articles/quarks-under-pressure-proton">energy.gov</a>.</li>
+<li>D. Kharzeev, "The mass radius of the proton", Phys. Rev. D 104, 054015 (2021). <a href="https://arxiv.org/abs/2102.00110">arXiv:2102.00110</a>.</li>
+<li>B. Duran et al., "Determining the gluonic gravitational form factors of the proton", Nature 615, 813 (2023). <a href="https://arxiv.org/abs/2207.05212">arXiv:2207.05212</a>.</li>
+<li>CODATA 2022 proton charge radius 0.84075(64) fm. <a href="https://physics.nist.gov/cgi-bin/cuu/Value?rp">NIST</a>.</li>
+<li>Y.-B. Yang et al., "Proton mass decomposition from the QCD energy momentum tensor", Phys. Rev. Lett. 121, 212001 (2018).</li>
+<li>LIGO/Virgo, GW150914, Phys. Rev. Lett. 116, 061102 (2016); GW170817 and GRB 170817A, ApJL 848, L13 (2017), <a href="https://arxiv.org/abs/1710.05834">arXiv:1710.05834</a>; GWTC-3 tests of GR (graviton mass), <a href="https://arxiv.org/abs/2112.06861">arXiv:2112.06861</a>.</li>
+<li>Brookhaven Electron-Ion Collider. <a href="https://www.bnl.gov/eic/">bnl.gov/eic</a>.</li>
+</ol>
+<p class="note">Built December 2026. One-loop running and the illustrative pressure shape are simplifications, flagged where used.</p>
+</div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const hc=0.1973269804, mZ=91.1876, EP=1.22089e19, PI=Math.PI;
+const sup=n=>String(n).replace(/-/g,'⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(v,p=2)=>{if(v===0)return '0';const e=Math.floor(Math.log10(Math.abs(v)));if(e>=-2&&e<4)return v.toPrecision(p+1).replace(/\.?0+$/,'');return (v/10**e).toFixed(p-1)+'×10'+sup(e)};
+const fm=v=>v>=1e15?sci(v/1e15)+' m':v>=1e3?sci(v)+' fm':v.toPrecision(3)+' fm';
+const gev=q=>q>=1e3?sci(q)+' GeV':q.toPrecision(3)+' GeV';
+
+/* generic chart */
+function chart(svg,o){
+ const W=svg.clientWidth||600,H=o.h||250;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+ const m={l:o.ml||54,r:14,t:14,b:o.xl?40:22};
+ const X=x=>m.l+(x-o.x[0])/(o.x[1]-o.x[0])*(W-m.l-m.r);
+ const Y=y=>H-m.b-(y-o.y[0])/(o.y[1]-o.y[0])*(H-m.t-m.b);
+ const id='c'+svg.id;let s=`<defs><clipPath id="${id}"><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}"/></clipPath></defs>`;
+ for(const t of o.xt)s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${m.t}" y2="${H-m.b}" class="g"/><text x="${X(t)}" y="${H-m.b+16}" class="tk" text-anchor="middle">${o.xf?o.xf(t):t}</text>`;
+ for(const t of o.yt)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}" class="g"/><text x="${m.l-6}" y="${Y(t)+4}" class="tk" text-anchor="end">${o.yf?o.yf(t):t}</text>`;
+ if(o.xl)s+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" class="ax" text-anchor="middle">${o.xl}</text>`;
+ if(o.yl)s+=`<text x="${m.l+4}" y="${m.t+12}" class="ax">${o.yl}</text>`;
+ s+=`<g clip-path="url(#${id})">`;
+ if(o.pre)s+=o.pre(X,Y,W,H,m);
+ for(const se of o.s){const d=se.p.filter(p=>isFinite(p[1])).map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');
+  s+=se.f?`<path d="${d}" fill="${se.c}" opacity=".22" stroke="none"/>`:`<path d="${d}" fill="none" stroke="${se.c}" stroke-width="${se.w||2.2}" ${se.d?`stroke-dasharray="${se.d}"`:''}/>`}
+ s+='</g>';
+ for(const se of o.s)if(se.lab)s+=`<text x="${X(se.lab[0])}" y="${Y(se.lab[1])}" fill="${se.c}" class="lb" text-anchor="${se.lab[2]||'start'}">${se.n}</text>`;
+ if(o.post)s+=o.post(X,Y,W,H,m);
+ svg.innerHTML=s;
+}
+const rng=(a,b,n)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+
+/* ---------- hero: Earth vs proton ---------- */
+function hero(){
+ const s=$('#hero');let h='';
+ const E={x:160,y:200,R:136};
+ h+=`<circle cx="${E.x}" cy="${E.y}" r="${E.R}" fill="#8a5a3c"/>`;
+ h+=`<circle cx="${E.x}" cy="${E.y}" r="${E.R*0.995}" fill="#b5653a"/>`;
+ h+=`<circle cx="${E.x}" cy="${E.y}" r="${E.R*0.546}" fill="#e8a33a"/>`;
+ h+=`<circle cx="${E.x}" cy="${E.y}" r="${E.R*0.192}" fill="#fbe08a"/>`;
+ // shadow zone 104-140 deg from quake at top on both sides (S-wave shadow 104-180 on far side)
+ const arc=(a1,a2,r,col,w)=>{const p=a=>[E.x+r*Math.sin(a*PI/180),E.y-r*Math.cos(a*PI/180)];const [x1,y1]=p(a1),[x2,y2]=p(a2);return `<path d="M${x1} ${y1}A${r} ${r} 0 0 1 ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="${w}"/>`};
+ h+=arc(104,256,E.R+7,'#6fb0dc',6);
+ // rays from quake at top
+ const q=[E.x,E.y-E.R];
+ for(const a of [30,60,90]){const t=a*PI/180;const x=E.x+E.R*Math.sin(t),y=E.y-E.R*Math.cos(t);const cx=E.x+E.R*0.35*Math.sin(t/2),cy=E.y-E.R*0.35*Math.cos(t/2);h+=`<path d="M${q[0]} ${q[1]}Q${cx} ${cy} ${x} ${y}" fill="none" stroke="#fff" stroke-width="1.6" opacity=".85"/><path d="M${q[0]} ${q[1]}Q${2*E.x-cx} ${cy} ${2*E.x-x} ${y}" fill="none" stroke="#fff" stroke-width="1.6" opacity=".85"/>`}
+ h+=`<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="#d7261e"/>`;
+ const T=(x,y,t,a='middle',c='#ecebe6',sz=13)=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-size="${sz}" font-weight="600">${t}</text>`;
+ h+=T(E.x,E.y+5,'inner core','middle','#3a2a00',12)+T(E.x,E.y+48,'liquid outer core','middle','#3a2a00',12)+T(E.x,E.y-92,'mantle','middle','#fff',12);
+ h+=T(E.x+10,E.y-E.R-6,'quake','start')+T(E.x,E.y+E.R+26,'S-wave shadow zone','middle','#6fb0dc');
+ h+=T(E.x,22,'Earth, 6371 km','middle','#ecebe6',15);
+ // proton
+ const P={x:480,y:200},sc=140/1.5; // 1.5 fm = 140px
+ h+=`<defs><radialGradient id="pion"><stop offset=".6" stop-color="#6fb0dc" stop-opacity=".35"/><stop offset="1" stop-color="#6fb0dc" stop-opacity="0"/></radialGradient></defs>`;
+ h+=`<circle cx="${P.x}" cy="${P.y}" r="${1.45*sc}" fill="url(#pion)"/>`;
+ h+=`<circle cx="${P.x}" cy="${P.y}" r="${1.0*sc}" fill="#2a6f9e" opacity=".75"/>`;
+ h+=`<circle cx="${P.x}" cy="${P.y}" r="${0.6*sc}" fill="#e8562a"/>`;
+ h+=`<circle cx="${P.x}" cy="${P.y}" r="${0.55*sc}" fill="none" stroke="#fbe08a" stroke-width="2" stroke-dasharray="5 4"/>`;
+ h+=`<circle cx="${P.x}" cy="${P.y}" r="${0.8408*sc}" fill="none" stroke="#fff" stroke-width="1.6"/>`;
+ // quarks + Y flux tube
+ const qs=[[0,-0.32],[0.28,0.18],[-0.28,0.18]].map(([a,b])=>[P.x+a*sc,P.y+b*sc]);
+ for(const [x,y] of qs)h+=`<line x1="${P.x}" y1="${P.y}" x2="${x}" y2="${y}" stroke="#fbe08a" stroke-width="5" opacity=".7"/>`;
+ qs.forEach(([x,y],i)=>h+=`<circle cx="${x}" cy="${y}" r="7" fill="${['#d7261e','#3fae5a','#2f6fe0'][i]}" stroke="#fff" stroke-width="1.5"/>`);
+ // labels with leader lines
+ const L=(r,ang,txt,dx)=>{const a=ang*PI/180;const x1=P.x+r*sc*Math.cos(a),y1=P.y-r*sc*Math.sin(a);const x2=x1+dx,y2=y1;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ecebe6" stroke-width="1"/>`+T(x2+(dx>0?4:-4),y2+4,txt,dx>0?'start':'end','#ecebe6',12)};
+ h+=`<text x="${P.x}" y="${P.y+0.42*sc}" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">pushes out</text>`;
+ h+=`<text x="${P.x}" y="${P.y+0.8*sc}" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">pulls in</text>`;
+ h+=`<text x="${P.x}" y="${P.y-0.86*sc}" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">charge rms 0.84 fm</text>`;
+ h+=`<text x="${P.x}" y="${P.y-0.47*sc}" text-anchor="middle" fill="#3a2a00" font-size="11.5" font-weight="700">gluon core</text>`;
+ h+=`<text x="${P.x}" y="${P.y+1.25*sc}" text-anchor="middle" fill="#9fd0f0" font-size="12" font-weight="600">pion cloud ≈ 1.4 fm</text>`;
+ h+=T(P.x,24,'Proton, about 1 fm','middle','#ecebe6',15);
+ // probe rays: electron (EM) from left wavy, J/psi gluon probe
+ let w='';for(let i=0;i<=40;i++){const x=P.x-1.65*sc+i*(0.9*sc/40);w+=(i?'L':'M')+x.toFixed(1)+' '+(P.y-0.95*sc+4*Math.sin(i*1.2)).toFixed(1)}
+ h+=`<path d="${w}" fill="none" stroke="#6ea3ff" stroke-width="2"/>`+T(P.x-1.6*sc,P.y-1.05*sc-4,'γ* probe (EM)','start','#6ea3ff',12);
+ h+=`<path d="M${P.x-1.65*sc} ${P.y+0.95*sc}C${P.x-1.1*sc} ${P.y+0.9*sc} ${P.x-0.7*sc} ${P.y+0.5*sc} ${P.x-0.45*sc} ${P.y+0.25*sc}" fill="none" stroke="#ff6a5c" stroke-width="2.4" stroke-dasharray="2 4"/>`+T(P.x-1.62*sc,P.y+1.1*sc,'J/ψ probe (gluons)','start','#ff6a5c',12);
+ s.innerHTML=h;
+}
+
+/* ---------- proton profiles ---------- */
+let Rm=0.55;const Rc=0.8408;
+const dip=(r,R)=>{const b=R/Math.sqrt(12);return r*r*Math.exp(-r/b)/(2*b**3)}; // 4πr²ρ, normalized
+const P0=0.624; // GeV/fm^3 = 1e35 Pa
+const pr=r=>P0*(1-r*r/0.36)*Math.exp(-r*r/0.24);
+function profiles(){
+ const rs=rng(0,2,200);
+ chart($('#prof1'),{h:180,x:[0,2],y:[0,3.4],xt:[0,0.5,1,1.5,2],yt:[0,1,2,3],yl:'4πr²ρ(r)  per fm',
+  s:[{p:rs.map(r=>[r,dip(r,Rc)]),c:'var(--em)',n:'charge (EM channel)',lab:[0.95,1.35]},{p:rs.map(r=>[r,dip(r,Rm)]),c:'var(--qcd)',n:'mass (gluon channel)',lab:[0.5,2.9]}],
+  post:(X,Y)=>`<line x1="${X(Rc)}" x2="${X(Rc)}" y1="${Y(0)}" y2="${Y(0.9)}" stroke="var(--em)" stroke-dasharray="3 3"/><line x1="${X(Rm)}" x2="${X(Rm)}" y1="${Y(0)}" y2="${Y(0.9)}" stroke="var(--qcd)" stroke-dasharray="3 3"/>`});
+ chart($('#prof2'),{h:160,x:[0,2],y:[-0.15,0.7],xt:[0,0.5,1,1.5,2],yt:[0,0.5*P0,P0],yf:t=>(t/P0).toFixed(1),yl:'pressure p(r), ×10³⁵ Pa',
+  s:[{p:rs.map(r=>[r,pr(r)]),c:'var(--warm)',n:'pushes out',lab:[0.36,0.42]}],
+  post:(X,Y)=>`<line x1="${X(0)}" x2="${X(2)}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mut)"/><circle cx="${X(0.6)}" cy="${Y(0)}" r="4" fill="var(--red)"/><text x="${X(0.64)}" y="${Y(0)-8}" class="tk">zero at 0.6 fm</text>`});
+ const r2=rs.map(r=>[r,r*r*pr(r)]);
+ chart($('#prof3'),{h:180,x:[0,2],y:[-0.03,0.035],xt:[0,0.5,1,1.5,2],yt:[-0.02,0,0.02],yf:t=>t.toFixed(2),xl:'radius r (fm)',yl:'r²p(r), GeV/fm',
+  pre:(X,Y)=>{const pos=r2.filter(p=>p[0]<=0.6),neg=r2.filter(p=>p[0]>=0.6);const a=(pts,c)=>`<path d="M${X(pts[0][0])} ${Y(0)}`+pts.map(p=>`L${X(p[0])} ${Y(p[1])}`).join('')+`L${X(pts[pts.length-1][0])} ${Y(0)}Z" fill="${c}" opacity=".3"/>`;return a(pos,'var(--warm)')+a(neg,'var(--cold)')},
+  s:[{p:r2,c:'var(--ink)',n:''}],
+  post:(X,Y)=>`<line x1="${X(0)}" x2="${X(2)}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mut)"/><text x="${X(0.1)}" y="${Y(0.006)}" fill="var(--warm)" class="lb">core: repulsive</text><text x="${X(1.05)}" y="${Y(-0.02)}" fill="var(--cold)" class="lb">shell: confining</text><text x="${X(1.05)}" y="${Y(0.012)}" class="tk">equal areas: ∫r²p dr = 0</text>`});
+}
+$('#mr1').onclick=()=>{Rm=0.55;$('#mr1').setAttribute('aria-pressed','true');$('#mr2').setAttribute('aria-pressed','false');profiles()};
+$('#mr2').onclick=()=>{Rm=0.755;$('#mr2').setAttribute('aria-pressed','true');$('#mr1').setAttribute('aria-pressed','false');profiles()};
+
+/* spin and mass bars */
+const bars=(el,rows)=>{el.innerHTML=rows.map(r=>`<div class="bar"><span>${r[0]} ${r[3]||''}</span><i style="width:${r[1]}%;background:${r[2]}"></i><span>${r[1]}%</span></div>`).join('')};
+bars($('#spin'),[['Quark spin',30,'var(--em)','<span class="tag m">measured</span>'],['Gluon spin',40,'var(--qcd)','<span class="tag m">partial</span>'],['Orbital motion',30,'var(--mut)','<span class="tag s">inferred</span>']]);
+bars($('#mass'),[['Quark masses (Higgs)',9,'var(--hg)'],['Quark motion energy',32,'var(--em)'],['Gluon field energy',36,'var(--qcd)'],['Quantum anomaly',23,'var(--wk)']]);
+
+/* ---------- boost ---------- */
+const gpre=[['At rest',1],['EIC 275 GeV',275/0.93827],['RHIC 255 GeV',255/0.93827],['LHC 6.8 TeV',6800/0.93827]];
+$('#gpre').innerHTML=gpre.map((g,i)=>`<button data-g="${i}">${g[0]}</button>`).join('');
+$('#gpre').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#gam').value=Math.log10(gpre[+b.dataset.g][1]);boostUpd()};
+let G=10**2.47,dots=[];
+function seedDots(){const n=Math.min(260,Math.round(14*G**0.25));dots=Array.from({length:n},(_,i)=>{const a=Math.random()*2*PI,r=Math.sqrt(Math.random())*0.85;return{a,r,ph:Math.random()*6.3,f:0.6+Math.random(),q:i<3}})}
+function boostUpd(){G=10**+$('#gam').value;$('#gamo').textContent='γ = '+(G<10?G.toFixed(2):Math.round(G).toLocaleString());seedDots();
+ const th=2*Rc/G;
+ $('#boostr').innerHTML=[['Energy',gev(G*0.93827)],['Thickness (2 × 0.84 fm / γ)',th>=0.01?th.toFixed(3)+' fm':sci(th)+' fm'],['Internal clocks slowed by',G<10?G.toFixed(2)+'×':Math.round(G).toLocaleString()+'×'],['1 fm/c flicker now lasts',(G<10?G.toFixed(2):Math.round(G).toLocaleString())+' fm/c']].map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join('');}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function boostDraw(t){const s=$('#boost'),W=s.clientWidth||500,H=200;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('height',H);
+ const cx=W/2,cy=H/2,R=80,rx=Math.max(R/G,1.4);
+ let h=`<line x1="20" y1="${cy}" x2="${W-20}" y2="${cy}" stroke="var(--line)" stroke-dasharray="4 4"/><path d="M${W-60} ${cy-60}l40 0m-10 -6l10 6l-10 6" stroke="var(--mut)" fill="none" stroke-width="2"/><text x="${W-62}" y="${cy-68}" class="tk" text-anchor="start">motion</text>`;
+ h+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx*1.2}" ry="${R*1.2}" fill="var(--cold)" opacity=".18"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${R}" fill="var(--warm)" opacity=".28" stroke="var(--warm)"/>`;
+ const sp=reduce?0:t/1000/G;
+ for(const d of dots){const j=d.q?0:0.06*Math.sin(d.ph+sp*6*d.f);const x=cx+(d.r+j)*Math.cos(d.a)*rx,y=cy+(d.r+j)*Math.sin(d.a)*R;h+=d.q?'':`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.2" fill="var(--qcd)"/>`}
+ dots.slice(0,3).forEach((d,i)=>{const x=cx+d.r*Math.cos(d.a)*rx,y=cy+d.r*Math.sin(d.a)*R;h+=`<circle cx="${x}" cy="${y}" r="5" fill="${['#d7261e','#3fae5a','#2f6fe0'][i]}"/>`});
+ h+=`<text x="${cx+Math.max(rx,10)+14}" y="${cy+R-6}" class="tk">${dots.length-3} gluons visible (illustrative)</text>`;
+ s.innerHTML=h;}
+$('#gam').oninput=boostUpd;
+
+/* ---------- couplings ---------- */
+const A0=[0.6*(1-0.2312)*127.95,0.2312*127.95,1/0.118];
+const bSM=[41/10,-19/6,-7],bMS=[33/5,1,-3],MS=1000;let susy=false;
+function inv(Q){const L=Math.log(Q/mZ)/(2*PI);if(!susy||Q<=MS)return A0.map((a,i)=>a-bSM[i]*L);const L1=Math.log(MS/mZ)/(2*PI),L2=Math.log(Q/MS)/(2*PI);return A0.map((a,i)=>a-bSM[i]*L1-bMS[i]*L2)}
+function asLow(Q){let a=0.118,mu=mZ;const th=[[4.18,5],[1.27,4],[0,3]];for(const[m,nf]of th){const lo=Math.max(Q,m),b0=11-2*nf/3,b1=102-38*nf/3,n=200,h=Math.log(lo/mu)/n;
+  const f=x=>-(b0/(2*PI))*x*x-(b1/(8*PI*PI))*x**3;for(let i=0;i<n;i++){const k1=f(a),k2=f(a+h*k1/2),k3=f(a+h*k2/2),k4=f(a+h*k3);a+=h*(k1+2*k2+2*k3+k4)/6;if(!(a<1)){return 1}}mu=lo;if(Q>=m)break}return a}
+const ferm=[[0.000511,1],[0.1057,1],[1.777,1],[0.2,4/3],[0.2,1/3],[0.2,1/3],[1.5,4/3],[4.5,1/3]];
+function aemLow(Q){const sh=Q0=>ferm.reduce((s,[m,w])=>s+(Q0>m?w*Math.log(Q0/m):0),0)*2/(3*PI);const k=(137.036-127.95)/sh(mZ);return 1/(137.036-k*sh(Q))}
+const alpha=Q=>{if(Q>=mZ){const v=inv(Q);return{em:1/((5/3)*v[0]+v[1]),w:1/v[1],s:1/v[2]}}return{em:aemLow(Q),w:1/A0[1],s:asLow(Q)}};
+function cross(){const res=[];const f=(i,j)=>{let lo=2,hi=19.5;const d=x=>{const v=inv(10**x);return v[i]-v[j]};if(d(lo)*d(hi)>0)return null;for(let k=0;k<60;k++){const m=(lo+hi)/2;d(lo)*d(m)<=0?hi=m:lo=m}return 10**lo};return[f(0,1),f(1,2),f(0,2)]}
+function runDraw(){const xs=rng(2,19.3,300);const Qc=10**+$('#qsl').value;
+ chart($('#run'),{h:300,x:[2,19.3],y:[0,64],xt:[2,4,6,8,10,12,14,16,18],xf:t=>'10'+sup(t),yt:[0,10,20,30,40,50,60],xl:'energy scale Q (GeV)',yl:'1/α  (smaller = stronger)',
+  s:[{p:xs.map(x=>[x,inv(10**x)[0]]),c:'var(--em)',n:'1/α₁ hypercharge (EM part)',lab:[2.3,57]},{p:xs.map(x=>[x,inv(10**x)[1]]),c:'var(--wk)',n:'1/α₂ weak',lab:[2.3,34]},{p:xs.map(x=>[x,inv(10**x)[2]]),c:'var(--qcd)',n:'1/α₃ strong',lab:[2.3,13]},{p:xs.map(x=>[x,(EP/10**x)**2]),c:'var(--gr)',d:'5 4',n:'gravity (E_P/Q)²',lab:[17.6,8,'end']}],
+  post:(X,Y,W,H,m)=>Qc>=mZ?`<line x1="${X(Math.log10(Qc))}" x2="${X(Math.log10(Qc))}" y1="${m.t}" y2="${H-m.b}" stroke="var(--red)" stroke-width="2"/>`:''});
+ const c=cross();const a=alpha(Math.max(Qc,0.5));
+ $('#runr').innerHTML=[['α₁ meets α₂ at',c[0]?sci(c[0])+' GeV':'no crossing'],['α₂ meets α₃ at',c[1]?sci(c[1])+' GeV':'no crossing'],['α₁ meets α₃ at',c[2]?sci(c[2])+' GeV':'no crossing'],['At the red line, α_EM',(Qc<mZ?'1/':'1/')+(1/a.em).toFixed(1)],['α_s there',a.s>=1?'≈1 (no longer perturbative)':a.s.toFixed(3)]].map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join('');}
+$('#susy').onclick=()=>{susy=!susy;$('#susy').setAttribute('aria-pressed',susy);runDraw();seisDraw()};
+
+/* ---------- seismogram ---------- */
+const CH=[
+ {k:'em',n:'Electromagnetic',sub:'photon · transverse, 2 pol.',m:0,c:'#6ea3ff'},
+ {k:'s',n:'Strong',sub:'gluons · 8 colours × 2 pol.',m:0,c:'#ff6a5c'},
+ {k:'w',n:'Weak',sub:'W±, Z · massive, 3 pol.',m:80.37,c:'#bb8cf0'},
+ {k:'h',n:'Higgs',sub:'scalar · compression-like, 1 pol.',m:125.25,c:'#e8b23a'},
+ {k:'g',n:'Gravity',sub:'graviton · tensor shear, + and ×',m:0,c:'#ecebe6'}];
+const qpre=[['Proton at rest 1 GeV',0],['Z mass 91 GeV',Math.log10(91.19)],['LHC 13.6 TeV',Math.log10(13600)],['GUT 10¹⁶ GeV',16],['Planck 1.2×10¹⁹',19.08]];
+$('#qpre').innerHTML=qpre.map((g,i)=>`<button data-q="${i}" style="background:#181b20;color:#ecebe6;border-color:#2c3036">${g[0]}</button>`).join('');
+$('#qpre').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#qsl').value=qpre[+b.dataset.q][1];allQ()};
+function channels(Q,r){const a=alpha(Q);const lw=hc/80.37,lh=hc/125.25;
+ const out=CH.map(c=>({...c}));
+ out[0].S=a.em;out[0].tg=1;out[0].real=true;out[0].note='massless: arrives at exactly r/c';
+ if(r<1.2){out[1].S=(4/3)*Math.min(a.s,1)+0.912*r*r/hc;out[1].tg=1;out[1].real=true;out[1].note=r<0.3?'short distance: nearly free (asymptotic freedom)':'flux tube forming: strength grows with r'}
+ else{out[1].S=Math.exp(-r/1.414);const E=Math.max(Q,0.2),v=Math.sqrt(Math.max(0,1-(0.1396/E)**2));out[1].tg=v>0?1/v:Infinity;out[1].real=Q>0.1396;out[1].pion=true;out[1].note='confined: no gluon arrives. Tube snapped into hadrons; residual pion force, λ = 1.41 fm'}
+ out[2].S=a.w*Math.exp(-r/lw);out[2].real=Q>80.37;out[2].tg=out[2].real?1/Math.sqrt(1-(80.37/Q)**2):Infinity;out[2].note=out[2].real?`real W: v_g = ${(1/out[2].tg).toPrecision(4)}c, arrives late`:`evanescent: Q below 80 GeV, decays as e^(−r/${lw.toExponential(2)} fm)`;
+ out[3].S=(0.99**2/(4*PI))*Math.exp(-r/lh);out[3].real=Q>125.25;out[3].tg=out[3].real?1/Math.sqrt(1-(125.25/Q)**2):Infinity;out[3].note=out[3].real?`real Higgs: v_g = ${(1/out[3].tg).toPrecision(4)}c`:'evanescent: Q below 125 GeV';
+ out[4].S=(Q/EP)**2;out[4].tg=1;out[4].real=true;out[4].note='massless spin-2: same c as light (GW170817)';
+ return out}
+function seisDraw(){const s=$('#seis'),W=s.clientWidth||900,nar=W<600,rowH=nar?118:96,lab=nar?-10:Math.min(190,W*0.32),H=CH.length*rowH+36;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('height',H);
+ const Q=10**+$('#qsl').value,r=10**+$('#rsl').value,ch=channels(Q,r);const x0=lab+10,x1=W-8,T=3;const X=t=>x0+(t/T)*(x1-x0);
+ let h='';
+ for(let t=0;t<=T;t+=0.5)h+=`<line x1="${X(t)}" x2="${X(t)}" y1="6" y2="${H-30}" stroke="#2c3036"/><text x="${X(t)}" y="${H-12}" text-anchor="middle" font-size="12.5" fill="#a3a7ae">${t}</text>`;
+ h+=`<line x1="${X(1)}" x2="${X(1)}" y1="6" y2="${H-30}" stroke="#d7261e" stroke-dasharray="4 4"/><text x="${X(1)+4}" y="${H-36}" font-size="12" fill="#ff8a7a">light arrives</text>`;
+ ch.forEach((c,i)=>{const y0=i*rowH+rowH/2+6;const lg=Math.log10(c.S);const amp=(nar?30:rowH*0.42)*Math.max(0.03,Math.min(1,(lg+42)/42));
+  h+=nar?`<text x="0" y="${y0-40}" font-size="14" font-weight="700" fill="${c.c}">${c.n} <tspan font-weight="400" fill="#ecebe6">strength ${sci(c.S)}</tspan></text><text x="0" y="${y0+46}" font-size="12" fill="#a3a7ae">${c.sub}</text>`:`<text x="0" y="${y0-10}" font-size="14.5" font-weight="700" fill="${c.c}">${c.n}</text><text x="0" y="${y0+7}" font-size="12.5" fill="#a3a7ae">${c.sub}</text><text x="0" y="${y0+24}" font-size="12.5" fill="#ecebe6">strength ${sci(c.S)}</text>`;
+  h+=`<line x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}" stroke="#3a3f47"/>`;
+  let d='';const N=Math.max(300,Math.round((x1-x0)));const w=0.09*(c.m&&c.real?1+2.5*(1-1/c.tg):1);const fr=c.m&&c.real?14*(1+0.5*(c.tg-1)):14;
+  for(let j=0;j<=N;j++){const t=T*j/N;let v=0;
+   if(c.real&&isFinite(c.tg)){const u=(t-c.tg)/w;v=Math.exp(-u*u)*Math.sin(2*PI*fr*(t-c.tg))}
+   if(c.k==='s'&&!c.pion&&r>0.3){v+=t>1?0.25*Math.min(1,(t-1)*3)*(r/1.2):0}
+   d+=(j?'L':'M')+X(t).toFixed(1)+' '+(y0-amp*v).toFixed(1)}
+  h+=`<path d="${d}" fill="none" stroke="${c.c}" stroke-width="1.8"/>`;
+  if(!c.real||!isFinite(c.tg))h+=`<text x="${X(1.15)}" y="${y0-8}" font-size="12.5" fill="#a3a7ae">${c.note}</text>`;
+  else if(c.tg>T)h+=`<text x="${X(1.15)}" y="${y0-8}" font-size="12.5" fill="#a3a7ae">arrives at ${c.tg.toFixed(1)} r/c, off the chart</text>`;
+ });
+ h+=`<text x="${x0}" y="${H-12}" font-size="12.5" fill="#a3a7ae" text-anchor="start"></text><text x="${x1}" y="${H}" font-size="12.5" fill="#a3a7ae" text-anchor="end">time after collision (units of r/c)</text>`;
+ s.innerHTML=h;
+ $('#seisr').innerHTML=ch.map(c=>`<div class="card"><b style="color:${c.c}">${c.n}</b><br><span class="note">${c.note}</span></div>`).join('');
+ $('#qo').textContent=gev(Q);$('#ro').textContent=fm(r)+' (r/c = '+sci(r*1e-15/2.998e8)+' s)';}
+function allQ(){seisDraw();runDraw()}
+$('#qsl').oninput=allQ;$('#rsl').oninput=seisDraw;
+
+/* ---------- modes table ---------- */
+const mt=[['Electromagnetic','<span class="sw" style="background:var(--em)"></span>photon, spin 1','2 transverse','S-wave (shear) with no P-wave','ω = ck','infinite (λ &gt; 1.3 AU)','α = 1/128 (1/137 at low energy)'],
+['Strong','<span class="sw" style="background:var(--qcd)"></span>8 gluons, spin 1','2 × 8 colours','S-wave in a medium that stiffens with distance: confined','ω = ck (inside hadrons)','≈ 1 fm (confinement), pions 1.41 fm','α_s = 0.118 (≈1 at 1 GeV)'],
+['Weak','<span class="sw" style="background:var(--wk)"></span>W±, Z, spin 1','3 (2 transverse + 1 longitudinal)','Dispersive wave above a cutoff, like a waveguide','ω² = c²k² + (mc²/ħ)²','W 2.46 × 10⁻³ fm, Z 2.16 × 10⁻³ fm','α_W = α/sin²θ_W = 1/29.6'],
+['Higgs','<span class="sw" style="background:var(--hg)"></span>Higgs, spin 0','1','Compression-like (P-wave-like), but massive','ω² = c²k² + (mc²/ħ)²','1.58 × 10⁻³ fm','∝ particle mass (top quark y ≈ 1)'],
+['Gravity','<span class="sw" style="background:var(--gr)"></span>graviton, spin 2','2 (+ and ×)','Quadrupole shear of the medium itself','ω = ck (measured to 10⁻¹⁵)','infinite (λ &gt; 1.6 light-years)','G·E²/ħc⁵ = 5.9 × 10⁻³⁹ for a proton']];
+$('#modet').innerHTML=mt.map(r=>'<tr>'+r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')+'</tr>').join('');
+
+/* ---------- dispersion ---------- */
+function dispDraw(){const ps=rng(0,300,150);
+ chart($('#disp'),{h:290,x:[0,300],y:[0,320],xt:[0,100,200,300],yt:[0,100,200,300],xl:'momentum × c (GeV)',yl:'energy (GeV)',
+ s:[{p:ps.map(p=>[p,p]),c:'var(--em)',n:'photon, gluon, graviton: E = pc',lab:[170,150]},{p:ps.map(p=>[p,Math.hypot(p,80.37)]),c:'var(--wk)',n:'W 80.4',lab:[6,66]},{p:ps.map(p=>[p,Math.hypot(p,91.19)]),c:'var(--wk)',d:'4 3',n:'Z 91.2',lab:[60,128]},{p:ps.map(p=>[p,Math.hypot(p,125.25)]),c:'var(--hg)',n:'Higgs 125',lab:[6,140]}]})}
+const PG=[['Photon / gluon / graviton',0,'var(--em)'],['W',80.37,'var(--wk)'],['Z',91.19,'var(--wk)'],['Higgs',125.25,'var(--hg)']];let pgi=1;
+$('#pgch').innerHTML=PG.map((p,i)=>`<button data-i="${i}" aria-pressed="${i===pgi}">${p[0]}</button>`).join('');
+$('#pgch').onclick=e=>{const b=e.target.closest('button');if(!b)return;pgi=+b.dataset.i;[...$('#pgch').children].forEach((x,i)=>x.setAttribute('aria-pressed',i===pgi));pgUpd()};
+let pgE=0,vg=1,vp=1;
+function pgUpd(){const m=PG[pgi][1];pgE=Math.max(m*1.0005,m+ (+$('#pge').value)*(400-m*0.5)) ;if(m===0)pgE=50+(+$('#pge').value)*400;vg=m?Math.sqrt(1-(m/pgE)**2):1;vp=1/vg;
+ $('#pgeo').textContent=gev(pgE);
+ $('#pgr').innerHTML=[['Group speed (energy)',vg.toPrecision(4)+' c'],['Phase speed (ripples)',vp.toPrecision(4)+' c'],['Product',(vg*vp).toFixed(4)+' c²'],['Range ħ/mc',m?sci(hc/m)+' fm':'infinite']].map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join('')}
+$('#pge').oninput=pgUpd;
+function pgDraw(t){const s=$('#pg'),W=s.clientWidth||500,H=150;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('height',H);
+ const sec=reduce?1.2:t/1000,base=W*0.18,span=W+200,xc=((sec*base*vg)%span)-100,k=2*PI/26,shift=sec*base*Math.min(vp,4);
+ let d='';for(let x=0;x<=W;x+=2){const u=(x-xc)/70;const y=75-50*Math.exp(-u*u)*Math.cos(k*(x-shift));d+=(x?'L':'M')+x+' '+y.toFixed(1)}
+ let xr=shift+Math.round((xc-shift)/(2*PI/k))*(2*PI/k);
+ s.innerHTML=`<line x1="0" x2="${W}" y1="75" y2="75" stroke="var(--line)"/><path d="${d}" fill="none" stroke="${PG[pgi][2]}" stroke-width="2.4"/><circle cx="${xc}" cy="20" r="6" fill="var(--ink)"/><circle cx="${xr}" cy="25" r="5" fill="var(--red)"/><line x1="${xr}" x2="${xr}" y1="25" y2="130" stroke="var(--red)" stroke-dasharray="2 3"/>`}
+
+/* ---------- Weinberg ---------- */
+function weinDraw(){const th=+$('#thw').value,s=$('#wein'),W=s.clientWidth||420,H=230;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('height',H);
+ const cx=W/2,cy=H/2+6,R=Math.min(95,W/2-40),t=th*PI/180;
+ const v=(a,len,col,lab,dash)=>{const x=cx+len*Math.cos(a),y=cy-len*Math.sin(a);return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${col}" stroke-width="3" ${dash?'stroke-dasharray="5 4"':''}/><circle cx="${x}" cy="${y}" r="4" fill="${col}"/><text x="${x+(Math.cos(a)>=0?8:-8)}" y="${y-6}" text-anchor="${Math.cos(a)>=0?'start':'end'}" fill="${col}" class="lb">${lab}</text>`};
+ let h=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--line)"/>`;
+ h+=v(0,R,'var(--mut)','B','d')+v(PI/2,R,'var(--mut)','W³','d');
+ h+=v(t,R,'var(--em)','photon γ')+v(PI/2+t,R,'var(--wk)','Z');
+ h+=`<path d="M${cx+30} ${cy}A30 30 0 0 0 ${cx+30*Math.cos(t)} ${cy-30*Math.sin(t)}" fill="none" stroke="var(--red)" stroke-width="2"/><text x="${cx+36}" y="${cy-8}" fill="var(--red)" class="tk">θ</text>`;
+ s.innerHTML=h;
+ const c2=Math.cos(t)**2,s2=Math.sin(t)**2;$('#thwo').textContent=th.toFixed(1)+'°  (sin²θ = '+s2.toFixed(4)+')';
+ $('#weinr').innerHTML=[['Photon is B',(c2*100).toFixed(0)+'%'],['Photon is W³',(s2*100).toFixed(0)+'%'],['m_W / m_Z = cosθ',Math.cos(t).toFixed(4)],['Measured m_W/m_Z','0.8814']].map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join('')}
+$('#thw').oninput=weinDraw;
+
+/* ---------- neutrinos ---------- */
+const NU=[['T2K 295 km',295],['NOvA 810 km',810],['DUNE 1300 km',1300]];let nuL=295;
+$('#nupre').innerHTML=NU.map((n,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${n[0]}</button>`).join('');
+$('#nupre').onclick=e=>{const b=e.target.closest('button');if(!b)return;nuL=NU[+b.dataset.i][1];[...$('#nupre').children].forEach(x=>x.setAttribute('aria-pressed',x===b));nuDraw()};
+function nuDraw(){const dm=2.5e-3,s2=0.99,P=E=>1-s2*Math.sin(1.267*dm*nuL/E)**2;const xs=rng(-1,1,400);const Emax=2*1.267*dm*nuL/PI;
+ chart($('#nu'),{h:230,x:[-1,1],y:[0,1.22],xt:[-1,-0.5,0,0.5,1],xf:t=>(10**t).toPrecision(2),yt:[0,0.5,1],xl:'neutrino energy (GeV, log)',yl:'chance it is still a muon neutrino',
+ s:[{p:xs.map(x=>[x,P(10**x)]),c:'var(--em)',n:''}],post:(X,Y)=>`<line x1="${X(Math.log10(Emax))}" x2="${X(Math.log10(Emax))}" y1="${Y(0)}" y2="${Y(1.0)}" stroke="var(--red)" stroke-dasharray="4 3"/><text x="${X(Math.log10(Emax))+5}" y="${Y(0.15)}" fill="var(--red)" class="lb">first dip ${Emax.toFixed(2)} GeV</text>`});
+ $('#nur').innerHTML=[['Baseline',nuL+' km'],['Phase 1.267Δm²L/E at the dip','π/2 = 1.571'],['Full beat length at 1 GeV',(PI/(1.267*dm)).toFixed(0)+' km']].map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join('')}
+
+/* ---------- confinement ---------- */
+function confDraw(){const rs=rng(0.05,2,200),as=0.3,sg=0.912;
+ chart($('#conf'),{h:240,x:[0,2],y:[-2.5,2.2],xt:[0,0.5,1,1.5,2],yt:[-2,-1,0,1,2],xl:'separation r (fm)',yl:'potential energy (GeV)',
+ s:[{p:rs.map(r=>[r,-(4/3)*as*hc/r+sg*r]),c:'var(--qcd)',n:'quarks: −(4/3)α_s ħc/r + σr',lab:[0.75,1.4]},{p:rs.map(r=>[r,-(1/137)*hc/r*40]),c:'var(--em)',n:'EM shape, ×40 to be visible',lab:[0.85,-0.55]}],
+ post:(X,Y)=>`<line x1="${X(1.2)}" x2="${X(1.2)}" y1="${Y(-2.5)}" y2="${Y(2.2)}" stroke="var(--mut)" stroke-dasharray="4 3"/><text x="${X(1.23)}" y="${Y(-1.6)}" class="tk">tube snaps ≈ 1.2 fm</text>`})}
+
+/* ---------- GW150914 ---------- */
+const tM=30*4.925e-6;const fOf=tau=>(1/PI)*(5/(256*tau))**0.375*tM**-0.625;
+function gwWave(tp){ // tp: seconds relative to the 250 Hz peak
+ if(tp<0){const tau=tPeak-tp;const f=fOf(tau);return[(f/250)**(2/3)*Math.cos(-2*(tau/(5*tM))**0.625),f]}
+ return[Math.exp(-tp/0.004)*Math.cos(2*PI*250*tp),250]}
+let tPeak=0;{let lo=1e-6,hi=1;for(let i=0;i<60;i++){const m=(lo+hi)/2;fOf(m)>250?lo=m:hi=m}tPeak=hi}
+function gwDraw(){const ts=rng(-0.2,0.03,1600);
+ chart($('#gw'),{h:220,x:[-0.2,0.03],y:[-1.2,1.2],xt:[-0.2,-0.15,-0.1,-0.05,0],xf:t=>t.toFixed(2),yt:[-1,0,1],xl:'time to peak (s)',yl:'strain (peak ≈ 10⁻²¹, normalized)',ml:44,
+ s:[{p:ts.map(t=>[t,gwWave(t)[0]]),c:'var(--gr)',w:1.3,n:''}],post:(X,Y)=>`<text x="${X(-0.195)}" y="${Y(-1.08)}" class="tk">${gwWave(-0.2)[1].toFixed(0)} Hz</text><text x="${X(-0.004)}" y="${Y(-1.08)}" class="tk" text-anchor="end">≈250 Hz</text>`})}
+$('#gwplay').onclick=()=>{try{const ac=new (window.AudioContext||window.webkitAudioContext)();const sr=ac.sampleRate,n=Math.round(sr*0.8),buf=ac.createBuffer(1,n,sr),d=buf.getChannelData(0);
+ let ph=0;for(let i=0;i<n;i++){const tp=i/sr-0.7;let f,a;if(tp<0){f=fOf(tPeak-tp);a=(f/250)**(2/3)}else{f=250;a=Math.exp(-tp/0.004)}
+  ph+=2*PI*f/sr;d[i]=0.6*a*Math.sin(ph)*Math.min(1,i/(sr*0.02))}
+ const src=ac.createBufferSource();src.buffer=buf;src.connect(ac.destination);src.start()}catch(e){$('#gwplay').textContent='Sound not available here'}};
+
+/* init */
+hero();profiles();boostUpd();runDraw();seisDraw();weinDraw();nuDraw();confDraw();gwDraw();dispDraw();pgUpd();
+let lastW=0;const ro=new ResizeObserver(()=>{const w=document.body.clientWidth;if(w===lastW)return;lastW=w;profiles();runDraw();seisDraw();weinDraw();nuDraw();confDraw();gwDraw();dispDraw()});
+ro.observe(document.body);
+function loop(t){boostDraw(t);pgDraw(t);if(!reduce)requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
