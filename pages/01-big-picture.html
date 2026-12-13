@@ -100,7 +100,7 @@ footer{padding:36px 0 60px;color:var(--mut);font-size:14px;border-top:1px solid 
 </header>
 
 <nav class="scroll" aria-label="Sections">
-  <a href="#s0">Statement</a><a href="#s1">1 Two maps</a><a href="#maxwell">2 Maxwell</a><a href="#s2">3 Building blocks</a><a href="#s3">4 Moving objects</a><a href="#s4">5 What space is</a><a href="#s5">6 Space pushes back</a><a href="#s6">7 Gravity</a><a href="#s7">8 Telling maps apart</a><a href="#s8">9 Energy and craft</a><a href="#diy">10 Try it yourself</a><a href="#s9">11 Concept map</a>
+  <a href="#s0">Statement</a><a href="#s1">1 Two maps</a><a href="#maxwell">2 Maxwell</a><a href="#s2">3 Building blocks</a><a href="#s3">4 Moving objects</a><a href="#s4">5 What space is</a><a href="#mass">6 Mass</a><a href="#s5">7 Space pushes back</a><a href="#s6">8 Gravity</a><a href="#s7">9 Telling maps apart</a><a href="#s8">10 Energy and craft</a><a href="#diy">11 Try it yourself</a><a href="#s9">12 Concept map</a>
 </nav>
 
 <section class="band" id="s0">
@@ -144,6 +144,21 @@ footer{padding:36px 0 60px;color:var(--mut);font-size:14px;border-top:1px solid 
     </ol>
    </div>
   </div>
+
+  <div id="kill" style="margin-top:26px;border:1px solid var(--spe);border-radius:14px;padding:22px">
+   <h3 style="margin-top:0">Kill criteria: what would prove each part wrong</h3>
+   <p class="mut">A good hypothesis says in advance what result would sink it. Each part of the model has its own test, so one failure removes that part, not the whole idea.</p>
+   <ol>
+    <li><b>K1 Scalar gravity medium.</b> If the Sgr A* or M87* shadow matches general relativity and excludes the medium's +4.6% at 3σ, the static scalar medium is out. Needs about 1.5% total precision; today's errors are about 10%. <span class="tag pr">open</span></li>
+    <li><b>K2 Frame dragging and waves.</b> Any version that can't reproduce Gravity Probe B's 37.2 mas/yr frame dragging and the tensor-only gravitational-wave polarization LIGO sees is out. The static scalar version already fails this; only a flowing, shearing medium survives. <span class="tag m">static version failed</span></li>
+    <li><b>K3 A frame that does something.</b> Once the model's equations fix the coupling ε, the model is out if experiments push the bound below its prediction. If ε has to be below about 10⁻³⁰ for no reason, this part shrinks back to hidden Lorentz ether theory: consistent, but untestable. <span class="tag pr">open, needs the equations</span></li>
+    <li><b>K4 Grainy medium.</b> Any first-order speed change with photon energy (scaling as E/E_Planck) is already excluded by GRB 090510. Every version must meet this. <span class="tag m">constraint met only by a smooth medium</span></li>
+    <li><b>K5 Preferred "now" in quantum mechanics.</b> This part is out if bounds on the speed of the entanglement influence exceed what the model allows, or if "before-before" experiments (each detector moving so it measures first in its own frame) rule out its frame. Current bound: more than 10⁴ c in the frames tested. <span class="tag pr">open</span></li>
+    <li><b>K6 CMB frame.</b> If any preferred-frame signal is found pointing away from the CMB dipole (the Sun's 369.82 km/s motion), drop this part and keep the rest. <span class="tag pr">open</span></li>
+   </ol>
+   <p><b>Overall rule:</b> if the finished theory reproduces general relativity and the Standard Model exactly, with no free parameter left to measure, it gets relabelled an interpretation, not a competing theory. <span class="tag sp">honesty rule</span></p>
+   <p><b>Building the equations:</b> the <a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">Deriving the medium workbook</a> derives contraction, slower clocks, E = m/(μ₀ε₀), an effective geometry and gravity from one wave field, step by step with exercises and a live kink/breather simulation, and maps each step onto K1–K6.</p>
+  </div>
  </div>
 </section>
 
@@ -154,12 +169,17 @@ footer{padding:36px 0 60px;color:var(--mut);font-size:14px;border-top:1px solid 
    <p class="lead">Two topographic maps of the same mountain can use different symbols and still agree on every height. Einstein's and Lorentz's pictures are like that for motion.</p>
    <p><b>Einstein's map:</b> there is no medium and no preferred rest frame. Lengths and clock rates differ between observers because space and time are one geometry, and every inertial frame is equally valid.</p>
    <p><b>Lorentz's map:</b> there is one real rest frame, the medium. Moving rulers really shrink and moving clocks really slow, because the forces holding matter together change with motion through the medium. The "local time" each moving observer reads is a useful fiction that hides the true frame.</p>
-   <p>For speed effects the two maps give identical numbers. <span class="tag m">every test agrees with both</span> They differ in what they say is real, and the neo-Lorentzian version adds pieces (gravity, a frame with effects) that can differ in testable ways. Sections 7 and 8 are where the maps could split.</p>
+   <p>For speed effects the two maps give identical numbers. <span class="tag m">every test agrees with both</span> They differ in what they say is real, and the neo-Lorentzian version adds pieces (gravity, a frame with effects) that can differ in testable ways. Sections 8 and 9 are where the maps could split.</p>
   </div>
   <div>
    <div class="eq"><div class="f">Same equations, two readings</div><div class="w">x′ = γ(x − vt),  t′ = γ(t − vx/c²),  γ = 1/√(1 − v²/c²)<br>Einstein: a rotation of spacetime between equal frames.<br>Lorentz: how a moving ruler and clock physically read, measured against the medium.</div></div>
    <p class="mut">Wording rule used on this page: we never say relativity "causes" an effect. We say what was observed, then what each model predicts.</p>
    <p class="more">Detail: <a href="https://claude.ai/artifact/K3FcJqkR3CiWQg8a4ceXPW">Aether hypothesis notes</a> · <a href="https://claude.ai/artifact/PbUyPzmX28LwtbJ9CNJcoF">Modern Lorentzian aether</a></p>
+   <h3>Where the maps really differ: reciprocity</h3>
+   <p>Two ships pass each other. Each measures the other's clock as running slow. How can both be right?</p>
+   <p><b>Einstein:</b> both are right, because "at the same moment" means different things for each ship (relativity of simultaneity). Neither clock is "really" slower.</p>
+   <p><b>Lorentz:</b> only the ship that truly moves through the medium has a slow clock. The other ship's measurement is fooled: its own shrunken rulers, slowed clocks and light-signal clock setting make the medium-frame clock look slow too.</p>
+   <p>Every reading comes out the same, including the twin paradox. The difference is what each map says is real. <span class="tag m">readings agree</span> <span class="tag sp">which is real: interpretation</span></p>
   </div>
  </div>
 </section>
@@ -189,12 +209,12 @@ footer{padding:36px 0 60px;color:var(--mut);font-size:14px;border-top:1px solid 
     <div class="eq"><div class="f">E⊥ = γ E₀,  E∥ = E₀/γ²</div><div class="w">At 0.9c: field to the side <b>×2.29</b>, field straight ahead <b>×0.19</b>. Accelerators see this "pancake" field in their beam monitors.</div></div>
     <span class="tag m">flattened field measured</span> <span class="tag pr">that all of matter flattens the same way</span>
     <h3>The vacuum as an optical medium</h3>
-    <p>In glass, light slows because ε and μ are larger than in vacuum. The refractive index is n = √(ε_r μ_r), so the vacuum is the n = 1 medium. A gravitational field acts on light exactly like a medium with ε_r = μ_r = n(r) (Plebanski 1960). That is the same n(r) used in section 7, read as Maxwell's vacuum made slightly denser near mass.</p>
+    <p>In glass, light slows because ε and μ are larger than in vacuum. The refractive index is n = √(ε_r μ_r), so the vacuum is the n = 1 medium. A gravitational field acts on light exactly like a medium with ε_r = μ_r = n(r) (Plebanski 1960). That is the same n(r) used in section 8, read as Maxwell's vacuum made slightly denser near mass.</p>
     <div class="eq"><div class="f">n = √(ε_r μ_r);  gravity: ε_r = μ_r ≈ 1 + 2GM/rc²</div><div class="w">Ordinary glass: n ≈ 1.5. At the Sun's surface gravity gives <b>n − 1 = 4.25×10⁻⁶</b>. Cassini's radar delay past the Sun matched this to <b>2×10⁻⁵</b>.</div></div>
     <span class="tag m">measured</span> <span class="tag sp">medium reading</span>
     <h3>Links to the rest of the page</h3>
     <p><b>Aharonov–Bohm (section 5):</b> Maxwell's fields can be written from potentials φ and A (E = −∇φ − ∂A/∂t, B = ∇×A). For a century the potentials looked like bookkeeping. Aharonov–Bohm shows electrons respond to A where B = 0, so the potentials describe something real in "empty" space. <span class="tag m">measured</span></p>
-    <p><b>Schwinger (section 6):</b> Maxwell's equations are linear, so two light beams pass through each other untouched. Quantum theory says the vacuum briefly makes electron–positron pairs, so very strong fields make it act nonlinear (Euler–Heisenberg). Light scattering off light was seen at the LHC (ATLAS, 2017). At 1.32×10¹⁸ V/m, linear Maxwell theory breaks down completely.</p>
+    <p><b>Schwinger (section 7):</b> Maxwell's equations are linear, so two light beams pass through each other untouched. Quantum theory says the vacuum briefly makes electron–positron pairs, so very strong fields make it act nonlinear (Euler–Heisenberg). Light scattering off light was seen at the LHC (ATLAS, 2017). At 1.32×10¹⁸ V/m, linear Maxwell theory breaks down completely.</p>
     <div class="eq"><div class="f">Δn ≈ 4.0×10⁻²⁴ × B²  (B in tesla)</div><div class="w">A 10 T lab magnet makes the vacuum birefringent by only <b>Δn ≈ 4×10⁻²²</b>, still below what experiments like PVLAS can detect.</div></div>
     <span class="tag m">light-by-light seen</span> <span class="tag pr">vacuum birefringence</span>
    </div>
@@ -274,6 +294,13 @@ footer{padding:36px 0 60px;color:var(--mut);font-size:14px;border-top:1px solid 
     <p class="mut">Ground reading: the muon's clock runs 10 times slow. Muon's reading: the atmosphere is contracted to 1.5 km. Same answer. Frisch–Smith (1963) counted 408 per hour at sea level against 394 to 424 predicted with slow clocks and 31 without. CERN's 1977 muon ring at γ = 29.3 matched the stretched lifetime to 0.1%. <span class="tag m">measured</span></p>
    </div>
   </div>
+  <h3>Why every clock slows: the light-clock inside a proton</h3>
+  <div class="grid2">
+   <div>
+    <p>Picture a gluon bouncing back and forth across a proton, sideways to the motion. When the proton moves at v, the gluon must keep up with it, so part of its speed goes forward. Its total speed is still c, so less is left for the sideways trip, and each round trip takes γ times longer. The same is true of every internal process, including electrons in atoms, which is why all clocks slow by the same factor. Bell (1976) showed the same thing by solving Maxwell's equations for an atom in motion: its orbit flattens (Heaviside) and slows. <span class="tag pr">mechanism</span> <span class="tag m">slowing measured</span></p>
+   </div>
+   <div class="eq"><div class="f">v∥ = v,  v⊥ = √(c² − v²) = c/γ,  total = c</div><div class="w">Crossing a proton (1.7 fm) at rest takes <b>5.7×10⁻²⁴ s</b>. At the LHC (γ ≈ 7,250) it takes <b>4.1×10⁻²⁰ s</b> in the lab, so the inside looks frozen during a collision (section 6).</div></div>
+  </div>
   <p class="more">Detail: <a href="https://claude.ai/artifact/HxEbqhKbtRmZW5GnVhWNib">Near-light bodies and space</a> · simulator <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m#muon">muon tab</a>, <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m#disk-spin">spinning disk</a>, <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m#interferometers">interferometers</a></p>
  </div>
 </section>
@@ -310,9 +337,70 @@ footer{padding:36px 0 60px;color:var(--mut);font-size:14px;border-top:1px solid 
  </div>
 </section>
 
+<section class="band" id="mass">
+ <div class="wrap">
+  <h2>6. Where mass comes from, and protons at relativistic speed</h2>
+  <p class="lead">Almost none of a proton's mass is "stuff". About 99% is the energy of the fields inside it. Mass, in other words, is mostly the medium's own field energy, held in a small region.</p>
+  <div class="grid2">
+   <div>
+    <h3>The proton is mostly field energy</h3>
+    <p>A proton is two up quarks and one down quark (uud). Their own masses add up to only about 9 MeV. The proton weighs 938.3 MeV. The rest is the motion of the quarks and the energy of the gluon field that binds them.</p>
+    <div class="eq"><div class="f">m_p c² = 938.3 MeV;  quark masses ≈ 9 MeV</div><div class="w">Lattice calculation (Yang et al. 2018): quark motion <b>~32%</b>, gluon field <b>~36%</b>, trace anomaly (a quantum effect of the field) <b>~23%</b>, quark-mass terms <b>~9%</b>.</div></div>
+    <div class="bars">
+     <div class="bar"><span>Gluon field energy</span><span><i style="width:100%"></i></span><span>~36%</span></div>
+     <div class="bar"><span>Quark motion</span><span><i style="width:89%"></i></span><span>~32%</span></div>
+     <div class="bar"><span>Trace anomaly</span><span><i style="width:64%;background:var(--pre)"></i></span><span>~23%</span></div>
+     <div class="bar"><span>Quark masses</span><span><i class="a" style="width:25%"></i></span><span>~9%</span></div>
+    </div>
+    <span class="tag m">proton mass measured</span> <span class="tag pr">split from lattice calculation</span>
+    <h3>Field energy falls just like rest mass</h3>
+    <p>If mass is field energy, does that energy also feel gravity? Yes. Earth's own gravitational binding energy is about 4.6×10⁻¹⁰ of its mass, and lunar laser ranging shows Earth and Moon fall toward the Sun equally (Nordtvedt η below about 10⁻⁴). So self-interaction explains where mass comes from, but the model still needs a coupling to the medium to explain the pull. <span class="tag m">measured</span></p>
+    <h3>Mass as energy times vacuum stiffness</h3>
+    <p>Since c² = 1/(μ₀ε₀) from Maxwell (section 2), m = E/c² can be read as "inertia = energy × the vacuum's stiffness". This is a reading: c² is really a unit conversion, so it can't be tested alone.</p>
+    <div class="eq"><div class="f">m = E/c² = E · μ₀ε₀</div><div class="w">Only unitless numbers can be tested: the fine-structure constant <b>α ≈ 1/137.036</b> and <b>m_p/m_e = 1836.15</b>. Atomic clocks show α drifts by less than about <b>10⁻¹⁸ per year</b>. A medium where μ₀ε₀ varies (near mass, say) must keep α fixed, as the Puthoff-style scaling on the <a href="https://claude.ai/artifact/WQyHzycXzAYnuDoAKF82zB">Gravity as a medium</a> page does (masses scale as K^(3/2) so α stays put).</div></div>
+    <span class="tag m">α drift bound measured</span> <span class="tag sp">stiffness reading</span>
+   </div>
+   <div>
+    <h3>A proton at the LHC</h3>
+    <p>At 6.8 TeV the proton is squashed into a thin disk, and its internal clocks are slowed so much that the quarks and gluons look frozen during a collision. That is why the simple "parton" picture, measured at HERA, works: you see a snapshot of still constituents. At these energies gluons pile up until they saturate, a dense state called the colour glass condensate.</p>
+    <div class="eq"><div class="f">γ = E/(m_p c²)</div><div class="w">6.8 TeV ÷ 0.938 GeV gives <b>γ ≈ 7,250</b>. The proton's 0.84 fm radius shrinks along the beam to <b>~1.2×10⁻⁴ fm</b>.</div></div>
+    <span class="tag m">parton picture measured</span> <span class="tag pr">saturation, partly seen</span>
+    <h3>The force gets weaker up close</h3>
+    <p>The strong force is strong at the proton's size and weak at short distances (asymptotic freedom, Nobel Prize 2004). That is why quarks act almost free inside a high-energy collision but can never be pulled out alone.</p>
+    <div class="eq"><div class="f">α_s: about 1 at 1 fm → 0.118 at 91 GeV</div><div class="w">The coupling at the Z-boson mass is <b>α_s = 0.118</b>, measured in many experiments.</div></div>
+    <span class="tag m">measured</span>
+    <h3>Quark-gluon plasma: melting the fields of mass</h3>
+    <p>Brookhaven's RHIC smashes gold nuclei at γ ≈ 107. For an instant the protons and neutrons melt into a quark-gluon plasma at about 4 trillion K. It flows like a nearly perfect liquid, with the lowest viscosity of any known fluid. It is a real, measured medium made of the very fields that give matter its mass.</p>
+    <div class="eq"><div class="f">η/s ≈ 1/(4π) ≈ 0.08</div><div class="w">Temperature <b>~4×10¹² K</b>, about 250,000 times the Sun's core. Brookhaven's next machine, the Electron-Ion Collider (EIC), will map how the proton's mass and spin are built from quarks and gluons.</div></div>
+    <span class="tag m">measured</span> <span class="tag pr">EIC results to come</span>
+   </div>
+  </div>
+  <div class="grid3">
+   <div>
+    <h3>Noether: where energy and momentum come from</h3>
+    <p>Emmy Noether proved (1918) that every symmetry gives a conserved quantity. Laws that are the same at every moment conserve energy; the same at every place, momentum; the same in every direction, angular momentum. A medium whose laws have these symmetries automatically produces these conservation laws.</p>
+    <div class="eq"><div class="f">m²c⁴ = E² − (pc)²</div><div class="w">Same in every frame. LHC proton: E = 6,800 GeV, pc = 6,799.99994 GeV, and E² − (pc)² gives back <b>m c² = 0.938 GeV</b>.</div></div>
+    <span class="tag m">theorem; conservation measured</span>
+   </div>
+   <div>
+    <h3>Matter and light: knotted vs free energy</h3>
+    <p>Matter and light turn into each other. One reading: matter is the medium's field energy tied into a stable knot, and light is the same energy travelling free.</p>
+    <div class="eq"><div class="f">e⁺ + e⁻ → 2γ,  each 511 keV</div><div class="w">Used every day in PET scans. Fusion releases <b>0.7%</b> of the mass. The reverse, light → matter (Breit–Wheeler, γγ → e⁺e⁻), was seen by STAR at RHIC in 2021.</div></div>
+    <span class="tag m">conversions measured</span> <span class="tag sp">"knot" picture</span>
+   </div>
+   <div>
+    <h3>Could spacetime itself be emergent?</h3>
+    <p>Some ideas build space out of something deeper: Wheeler's geons (1955, lumps of light held by their own gravity; unstable), Sakharov's induced gravity (1967, gravity as the vacuum's elastic response to fields), and entanglement building geometry (Ryu–Takayanagi 2006, Van Raamsdonk 2010).</p>
+    <p class="mut">Caveat: most of these still assume a background or work only in special model universes, and the "pregeometry" they need is not defined. None makes a testable prediction yet.</p>
+    <span class="tag sp">speculative</span>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section class="band alt" id="s5">
  <div class="wrap">
-  <h2>6. What space does back</h2>
+  <h2>7. What space does back</h2>
   <p class="lead">At near-light speed, the thin gas and light that fill space hit like a particle beam. The vacuum itself does not slow you down.</p>
   <div class="grid2">
    <div>
@@ -330,6 +418,7 @@ footer{padding:36px 0 60px;color:var(--mut);font-size:14px;border-top:1px solid 
    <div>
     <h3>No drag from the vacuum itself</h3>
     <p>The vacuum's quantum jitter has a spectrum (energy rising as ω³) that looks the same at any steady speed. A body coasting through it feels no headwind. <span class="tag pr">predicted</span></p>
+    <p>Compare a material medium: the Tesla disc pump moves fluid by viscosity alone, and its grip scales with the fluid's viscosity ν. The vacuum's equivalent viscosity for steady motion is zero within every test so far. Superfluid helium shows a real medium can also be drag-free below a critical speed. <span class="tag m">measured</span> Full study: <a href="https://claude.ai/artifact/HmPK5D7r4q2UKHcAM8oosJ">Tesla disc pump</a>.</p>
     <h3>Unruh effect: acceleration feels warm</h3>
     <div class="eq"><div class="f">T = ħa / (2π c k_B)</div><div class="w">At 1 g: <b>T = 4.0×10⁻²⁰ K</b>. Far too small to measure directly.</div></div>
     <span class="tag pr">predicted, not yet seen directly</span>
@@ -385,7 +474,7 @@ footer{padding:36px 0 60px;color:var(--mut);font-size:14px;border-top:1px solid 
 
 <section class="band" id="s6">
  <div class="wrap">
-  <h2>7. Gravity as a medium</h2>
+  <h2>8. Gravity as a medium</h2>
   <p class="lead">Near a mass, clocks tick slower. If you treat that as the medium getting "thicker", like glass slowing light, you can rebuild much of gravity from one function: the refractive index n(r).</p>
   <div class="grid2">
    <div>
@@ -411,15 +500,16 @@ footer{padding:36px 0 60px;color:var(--mut);font-size:14px;border-top:1px solid 
      </tbody>
     </table>
     <p><b>Where it fails, and the fix:</b> a still medium can't drag frames or carry the right waves. Letting the medium flow and shear like a spin-2 field fixes this, but that is the Feynman–Deser construction, which reproduces general relativity on a flat background. So the medium reading survives, as GR's equations on a fixed stage. <span class="tag sp">open</span></p>
+    <p><b>The tensor upgrade (fix for kill criterion K2):</b> replace the single number n(r) with a tensor field that can stretch differently in different directions and flow. That gives frame dragging (Gravity Probe B's 37.2 mas/yr) and the two tensor wave polarizations LIGO sees. The derivation is in progress in the <a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">Deriving the medium workbook</a>. <span class="tag pr">in progress</span></p>
    </div>
   </div>
-  <p class="more">Detail: <a href="https://claude.ai/artifact/WQyHzycXzAYnuDoAKF82zB">Gravity as a medium</a> · <a href="https://claude.ai/artifact/SZyMptZWhSUHi8K6nAxCRH">Tesla, frequency and gravity</a> · simulator <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m#gravity">gravity tab</a></p>
+  <p class="more">Detail: <a href="https://claude.ai/artifact/WQyHzycXzAYnuDoAKF82zB">Gravity as a medium</a> · <a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">Deriving the medium (workbook)</a> · <a href="https://claude.ai/artifact/SZyMptZWhSUHi8K6nAxCRH">Tesla, frequency and gravity</a> · simulator <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m#gravity">gravity tab</a></p>
  </div>
 </section>
 
 <section class="band alt" id="s7">
  <div class="wrap">
-  <h2>8. Can we tell the maps apart?</h2>
+  <h2>9. Can we tell the maps apart?</h2>
   <p class="lead">Only where the medium does something extra. Three places to look, and an honest score.</p>
   <div class="grid3">
    <div>
@@ -453,13 +543,21 @@ footer{padding:36px 0 60px;color:var(--mut);font-size:14px;border-top:1px solid 
     <tr><td>Strong gravity shadow</td><td>50.4 µas</td><td>52.7 µas</td><td><span class="tag pr">open</span></td></tr>
    </tbody>
   </table>
+  <h3>Real contradictions in today's physics</h3>
+  <p>These are the places where the standard picture is known to be incomplete, and where any new model, a medium included, could add something. <span class="tag sp">open</span></p>
+  <ul>
+   <li><b>Gravity vs quantum theory.</b> General relativity is a smooth classical geometry; everything else is quantum. Treating gravity the usual quantum way gives infinities that can't be removed, and no unified theory is confirmed.</li>
+   <li><b>Vacuum energy.</b> Adding up quantum vacuum energy to the Planck scale gives about 10¹¹³ J/m³. Measured dark energy is 5×10⁻¹⁰ J/m³. The mismatch is about <b>10¹²⁰</b>, the worst prediction in physics.</li>
+   <li><b>Singularities.</b> GR predicts infinite density inside black holes and at the Big Bang (Penrose–Hawking theorems). That signals the theory breaking down there.</li>
+   <li><b>The dark sector.</b> About 95% of the universe's energy is dark matter (~27%) and dark energy (~68%), neither identified. The expansion rate also disagrees between methods: about 67 vs 73 km/s/Mpc.</li>
+  </ul>
   <p class="more">Detail: simulator <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m#aether-test">aether test tab</a> and <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m#strong-gravity">strong gravity tab</a> · <a href="https://claude.ai/artifact/PbUyPzmX28LwtbJ9CNJcoF">Modern Lorentzian aether</a></p>
  </div>
 </section>
 
 <section class="band" id="s8">
  <div class="wrap">
-  <h2>9. Energy and future craft</h2>
+  <h2>10. Energy and future craft</h2>
   <div class="grid2">
    <div>
     <p class="lead">Energy can be pulled from matter falling or spinning near black holes. None can be pulled from the vacuum, because it is already the lowest energy state.</p>
@@ -482,7 +580,7 @@ footer{padding:36px 0 60px;color:var(--mut);font-size:14px;border-top:1px solid 
      <div><span class="big">1.2×10²⁰ J</span><small>to bring 1 tonne to 0.9c</small></div>
      <div><span class="big">2.1 yr</span><small>ship time to Alpha Centauri at 0.9c (4.9 yr on Earth)</small></div>
     </div>
-    <p>And at those speeds the craft must survive the gas and CMB from section 6: megawatts per square metre and a lethal dose in seconds. <span class="tag pr">predicted</span></p>
+    <p>And at those speeds the craft must survive the gas and CMB from section 7: megawatts per square metre and a lethal dose in seconds. <span class="tag pr">predicted</span></p>
    </div>
   </div>
  </div>
@@ -490,8 +588,8 @@ footer{padding:36px 0 60px;color:var(--mut);font-size:14px;border-top:1px solid 
 
 <section class="band alt" id="diy">
  <div class="wrap">
-  <h2>10. Try it yourself</h2>
-  <p class="lead">Several of these effects can be checked at home with a phone, film or a cloud chamber. Here is what each can and can't show. Ten more home builds (interferometer, muon counters, Cavendish balance, radio sounding and more) and the Stony Brook and Brookhaven lab options are on the <a href="https://claude.ai/artifact/NwjPx6nEzG5hLiziP89WsV">experiments page</a>.</p>
+  <h2>11. Try it yourself</h2>
+  <p class="lead">Several of these effects can be checked at home with a phone, film or a cloud chamber. Here is what each can and can't show. Eleven more home builds (interferometer, muon counters, Cavendish balance, radio sounding, a <a href="https://claude.ai/artifact/HmPK5D7r4q2UKHcAM8oosJ">Tesla disc pump</a> and more) and the Stony Brook and Brookhaven lab options are on the <a href="https://claude.ai/artifact/NwjPx6nEzG5hLiziP89WsV">experiments page</a>.</p>
   <div class="grid3">
    <div>
     <h3>Phone sensors (phyphox app)</h3>
@@ -515,21 +613,21 @@ footer{padding:36px 0 60px;color:var(--mut);font-size:14px;border-top:1px solid 
     <p>A chamber of supersaturated alcohol vapour shows muon tracks as thin white lines, live, with no electronics. Build steps, safety and what to expect are on the <a href="https://claude.ai/artifact/Sg48myVX1iA1VsqNRXHRBC">cloud chamber page</a>. <span class="tag m">classic demonstration</span></p>
    </div>
   </div>
-  <p class="more">Detail: <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m#muon">simulator muon tab</a> · <a href="https://claude.ai/artifact/5HPPm7QZP9XSSmjjPNtUT1">Alaska Geophysical Institute experiments</a> · <a href="https://claude.ai/artifact/Sg48myVX1iA1VsqNRXHRBC">Cloud chamber page</a> · <a href="https://claude.ai/artifact/NwjPx6nEzG5hLiziP89WsV">Experiments: home and Stony Brook</a></p>
+  <p class="more">Detail: <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m#muon">simulator muon tab</a> · <a href="https://claude.ai/artifact/5HPPm7QZP9XSSmjjPNtUT1">Alaska Geophysical Institute experiments</a> · <a href="https://claude.ai/artifact/Sg48myVX1iA1VsqNRXHRBC">Cloud chamber page</a> · <a href="https://claude.ai/artifact/NwjPx6nEzG5hLiziP89WsV">Experiments: home and Stony Brook</a> · <a href="https://claude.ai/artifact/HmPK5D7r4q2UKHcAM8oosJ">Tesla disc pump study</a></p>
  </div>
 </section>
 
 <section class="band" id="s9">
  <div class="wrap">
-  <h2>11. One concept map</h2>
+  <h2>12. One concept map</h2>
   <p class="lead">Every idea in the project and how it connects. Click any box to open its detailed page or simulator tab.</p>
-  <div class="scroll"><svg class="map" id="map" viewBox="0 0 1000 740" role="img" aria-label="Concept map linking the research question to four main branches and their detail pages"></svg></div>
+  <div class="scroll"><svg class="map" id="map" viewBox="0 0 1000 830" role="img" aria-label="Concept map linking the research question to four main branches and their detail pages"></svg></div>
   <p class="mut">Solid lines: one idea builds on another. Orange boxes and dashed lines: the tests where the two maps could be told apart.</p>
  </div>
 </section>
 
 <footer class="wrap">
-  Values match the audit-corrected pages (Dec 13, 2026): CMB motion from Planck 2018, constants from CODATA 2022. Built from the project's pages and chat work (Maxwell, muons, path integral, energy, craft limits): flow chart, aether notes, modern Lorentzian aether, near-light study, gravity as a medium, Tesla and frequency, high-voltage experiments, chat work on media as frequency filters and phone experiments, <a href="https://claude.ai/artifact/5HPPm7QZP9XSSmjjPNtUT1">Alaska Geophysical Institute experiments</a>, and the physics simulator.
+  Values match the audit-corrected pages (Dec 13, 2026): CMB motion from Planck 2018, constants from CODATA 2022. Built from the project's pages and chat work (Maxwell, muons, path integral, energy, craft limits): flow chart, aether notes, modern Lorentzian aether, near-light study, gravity as a medium, Tesla and frequency, high-voltage experiments, chat work on media as frequency filters and phone experiments, <a href="https://claude.ai/artifact/5HPPm7QZP9XSSmjjPNtUT1">Alaska Geophysical Institute experiments</a>, <a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">Deriving the medium workbook</a>, <a href="https://claude.ai/artifact/NwjPx6nEzG5hLiziP89WsV">Experiments</a>, <a href="https://claude.ai/artifact/HmPK5D7r4q2UKHcAM8oosJ">Tesla disc pump study</a>, and the physics simulator.
 </footer>
 
 <script>
@@ -565,10 +663,14 @@ const N=[
  {t:'Shadow test',x:cols[3],y:430,u:S+'strong-gravity',id:'SH',c:'q'},
  {t:'Direction test',x:500,y:610,u:S+'aether-test',id:'DT',c:'q'},
  {t:'Energy and craft',x:cols[0],y:610,u:'#s8',id:'EC'},
+ {t:'Mass from fields',x:cols[0],y:510,u:'#mass'},
  {t:'Ionosphere, HAARP',x:cols[3],y:510,u:'https://claude.ai/artifact/5HPPm7QZP9XSSmjjPNtUT1'},
  {t:'Media as filters',x:cols[3],y:610,u:'#filters',c:'q'},
  {t:'Try it yourself',x:500,y:700,u:'#diy'},
- {t:'Cloud chamber',x:760,y:700,u:'https://claude.ai/artifact/Sg48myVX1iA1VsqNRXHRBC'}
+ {t:'Cloud chamber',x:760,y:700,u:'https://claude.ai/artifact/Sg48myVX1iA1VsqNRXHRBC'},
+ {t:'Experiments page',x:500,y:790,u:'https://claude.ai/artifact/NwjPx6nEzG5hLiziP89WsV'},
+ {t:'Tesla disc pump',x:760,y:790,u:'https://claude.ai/artifact/HmPK5D7r4q2UKHcAM8oosJ'},
+ {t:'Deriving the medium',x:cols[3],y:50,u:'https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF',c:'p'}
 ];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 let L='';
@@ -579,6 +681,7 @@ L+=`<path class="x" d="M${cols[2]} 532 C ${cols[2]} 570, 580 570, 560 588"/><pat
 L+=`<path class="ln" d="M${cols[0]} 452 V588 M${cols[1]-95} 510 C 240 510, ${cols[0]} 540, ${cols[0]} 588"/>`;
 L+=`<path class="ln" d="M${cols[2]+95} 510 H${cols[3]-95} M${cols[3]} 532 V588 M500 632 V678 M${cols[1]} 270 H${cols[1]-130} V700 H405"/>`;
 L+=`<path class="x" d="M${cols[3]-95} 610 H595"/><path class="ln" d="M595 700 H665"/>`;
+L+=`<path class="ln" d="M500 722 V768 M595 790 H665 M630 50 H${cols[3]-95}"/>`;
 let B='';
 for(const n of N){const w=n.w||190,h=44;B+=`<a href="${n.u}" class="${n.c||''}"><rect x="${n.x-w/2}" y="${n.y-h/2}" width="${w}" height="${h}" rx="9"/><text x="${n.x}" y="${n.y+1}">${esc(n.t)}</text></a>`}
 document.getElementById('map').innerHTML=L+B;

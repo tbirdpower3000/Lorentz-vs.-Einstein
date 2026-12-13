@@ -67,7 +67,7 @@ footer{padding:30px 0 60px;font-size:14px;color:var(--mute)}
 <div class="wrap hero">
 <div>
 <h1>Experiments you can run: at home and at Stony Brook</h1>
-<p class="lead">Most of these ten home builds can see their signal. Two Earth-scale tests fall about 17 and 80 times short, and that is the most useful lesson here: tests of the medium need big, quiet instruments.</p>
+<p class="lead">Most of these eleven home builds can see their signal. Two Earth-scale tests fall about 17 and 80 times short, and that is the most useful lesson here: tests of the medium need big, quiet instruments.</p>
 <p>The home tier costs from about $0 to $150 per build. The lab tier uses real equipment that Stony Brook's advanced lab course already runs (muon lifetime, Compton scattering, Zeeman-type optical pumping, Mössbauer), plus Brookhaven's public days and internships.</p>
 <p class="small mute">Part of the project's <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">combined page</a>. Hypothesis being tested: “Space is a physical medium, described by Lorentz ether theory extended with modern quantum-field and gravitational additions.”</p>
 </div>
@@ -242,6 +242,14 @@ Moving listener instead: f = f₀(1 + v/c_s) = 2,078.1 Hz. The difference from t
 Without phase modulation and a lock-in amplifier, a home build reads about 10⁻³ rad at best, and temperature changes in the fiber (the Shupe effect) wander more. Earth's signal is about <b>80 times too small</b>. Commercial gyros fix this with 1 km or more of fiber and modulation electronics.</div>
 <p class="tie"><b>Connection.</b> The Sagnac effect is first-order in speed and is predicted identically by relativity and by Lorentz ether theory (the simulator's interferometer tab has the large Michelson–Gale version: 0.236 fringe). Use the turntable result as a working gyro, and the Earth number as an honest lesson in sensitivity.</p>
 </article>
+
+<article class="card" id="teslapump">
+<h3>11. Tesla disc pump: drag from a medium</h3>
+<p class="meta"><span class="tag e">Expected</span>$40 to $80 · a weekend · medium difficulty</p>
+<p><b>Plain idea.</b> Stack flat discs a millimetre apart and spin them in a liquid. Viscosity drags the liquid around, and it spirals out at the rim. The drag reaches only a thin boundary layer δ = √(ν/ω), so the best gap should scale with it. Thin the liquid or thicken it with glycerin and see if the best gap moves.</p>
+<div class="math">Water at 3,000 rpm: δ = <b>56 µm</b> (too small to build). 85% glycerin at 1,500 rpm: δ ≈ <b>0.74 mm</b>, best gap about 1.5 mm. Shutoff head for 80 mm discs at 1,500 rpm: about <b>2.8 m</b>.</div>
+<p class="tie"><b>Connection.</b> A material medium passes force by viscosity; uniform motion through vacuum shows no such drag. Full build, theory, comparison with other pumps and a live calculator: <a href="https://claude.ai/artifact/HmPK5D7r4q2UKHcAM8oosJ">Tesla disc pump study</a>.</p>
+</article>
 </div>
 </section>
 
@@ -347,7 +355,7 @@ Without phase modulation and a lock-in amplifier, a home build reads about 10⁻
 <li>DOE <a href="https://science.osti.gov/wdts/suli/Eligibility">SULI eligibility</a>, <a href="https://science.osti.gov/wdts/cci/eligibility">CCI eligibility</a>, <a href="https://science.osti.gov/wdts/suli/Key-Dates">SULI key dates</a>, <a href="https://www.energy.gov/science/articles/discover-science-applications-open-summer-2027-undergraduate-internships">summer 2027 applications open</a></li>
 <li>Brookhaven <a href="https://www.bnl.gov/newsroom/news.php?a=121314">Summer Sundays (2023 program)</a> and <a href="https://www.bnl.gov/newsroom/tags/tags.php?tag=summer+sundays">later announcements</a></li>
 <li>CosmicWatch: <a href="https://arxiv.org/abs/1801.03029v1">Axani et al., desktop muon detector</a>, <a href="https://arxiv.org/pdf/1908.00146">the physics behind it</a>, <a href="https://arxiv.org/html/2508.12111v2">v3X</a></li>
-<li>Project pages: <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">combined page</a>, <a href="https://claude.ai/artifact/Sg48myVX1iA1VsqNRXHRBC">cloud chamber</a>, <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m">simulator</a></li>
+<li>Project pages: <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">combined page</a>, <a href="https://claude.ai/artifact/Sg48myVX1iA1VsqNRXHRBC">cloud chamber</a>, <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m">simulator</a>, <a href="https://claude.ai/artifact/HmPK5D7r4q2UKHcAM8oosJ">Tesla disc pump study</a></li>
 </ul>
 <p class="small mute">Standard values used: c = 299,792,458 m/s; G = 6.674×10⁻¹¹; μ_B/h = 1.400 MHz/G; Earth's rotation 7.292×10⁻⁵ rad/s; latitude 40.9° N. Noise levels in the top chart and the teaching-lab cavity figure are my estimates, not measurements.</p>
 </section>
