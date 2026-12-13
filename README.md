@@ -43,6 +43,21 @@ Motion effects (shorter rulers, slower clocks) and gravity effects (clocks runni
 | **Strong gravity (black-hole shadow)** | The exponential medium predicts Sgr A*'s shadow at **52.7 µas** versus **50.4 µas** in general relativity (+4.6%), and no event horizon. | *Open.* Today's errors are about 10%; about 1.5% precision would decide it, if mass and distance are known to 0.5%. |
 | **Energy-dependent light speed** | A grainy medium would make high-energy photons arrive late. | *Linear version ruled out* by gamma-ray burst GRB 090510 up to the Planck energy. A quadratic effect is still allowed. |
 
+### Kill criteria
+
+A kill criterion is a result, decided in advance, that would make us drop a part of the model. Writing them down now keeps the hypothesis honest: if one is met, that part goes, and we say so.
+
+| # | Part at risk | It is out if... | Status now |
+|---|--------------|-----------------|------------|
+| K1 | Static scalar gravity medium (part 2) | The Sgr A* or M87* shadow matches general relativity and rules out the medium's +4.6% larger size at 3σ. | *Open.* Needs about 1.5% precision, with mass and distance known independently to about 0.5%. |
+| K2 | Any gravity version of the medium (part 2) | It cannot reproduce the frame dragging measured by Gravity Probe B (37.2 ± 7.2 mas/yr, GR predicts 39.2) or the tensor-type gravitational-wave polarization that LIGO/Virgo data favor. | *The still (static scalar) medium already fails.* A flowing medium with shear has to pass this to stay in. |
+| K3 | A frame that does something (part 3) | Once the theory's equations (its Lagrangian) fix the size of the direction signal ε, experiments push the bound below that value. If ε must be below about 10⁻³⁰ with no reason why, this part shrinks to hidden Lorentz ether theory, which cannot be tested. | *Null so far*, bound about 10⁻³⁰. No Lagrangian yet fixes ε. |
+| K4 | A grainy medium (light speed depends on energy) | Any first-order effect, scaling as E/E_Planck, is already out. | *Excluded* by GRB 090510. Only a second-order (E/E_Planck)² effect is still allowed. |
+| K5 | A preferred "now" for quantum mechanics (part 4) | Bounds on the speed of the entanglement "influence" exceed what the model allows, or "before-before" experiments rule out its frame. | *Open.* Current bound: faster than about 10⁴ c (Yin et al. 2013). |
+| K6 | The CMB frame as the rest frame (part 5) | A preferred-frame signal is found but points away from the CMB dipole. Then we drop only the CMB part, not the medium. | *No signal found yet.* |
+
+**Overall rule.** If the finished theory reproduces general relativity plus the Standard Model exactly, with no free parameter that experiments could measure, we label it an *interpretation* of physics, not a competing theory.
+
 ### Scope and limits
 
 - Pure Lorentz ether theory gives exactly the same predictions as special relativity, so no experiment can separate them. This project tests only the versions of the medium that have physical effects (parts 2 and 3).
@@ -109,6 +124,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 
 | Date | Change |
 |------|--------|
+| 2026-12-13 | Added kill criteria (K1 to K6 and the overall rule) after the testable predictions. |
 | 2026-12-13 | Repository created. Added this index, snapshot copies of all 12 pages, the audit report and notes, and the worked calculations. |
 | 2026-12-13 | Hypothesis locked: "Space is a physical medium, described by Lorentz ether theory extended with modern quantum-field and gravitational additions." Experiments page (home and Stony Brook) and cloud chamber page finished. |
 | 2026-12-13 | Audit of the first seven pages completed; fixes applied to every page. |
