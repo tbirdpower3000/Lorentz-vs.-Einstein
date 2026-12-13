@@ -68,6 +68,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 | 10 | Space physics simulator | [open](https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m) | [pages/10-simulator.html](pages/10-simulator.html) | Interactive calculator: relativistic motion, thin-sheet limits, light clock and Sagnac, spinning disk, gravity index, muons, aether direction test, black-hole shadow. |
 | 11 | Home cloud chamber | [open](https://claude.ai/artifact/Sg48myVX1iA1VsqNRXHRBC) | [experiments/cloud-chamber.html](experiments/cloud-chamber.html) | Build a $70 to $130 chamber, read particle tracks, and count muons as a home-made time-dilation measurement. Includes safety and a data sheet. |
 | 12 | Experiments: home and Stony Brook | [open](https://claude.ai/artifact/NwjPx6nEzG5hLiziP89WsV) | [experiments/home-and-stony-brook.html](experiments/home-and-stony-brook.html) | Ten home builds (Michelson, cosmic-ray counter, Foucault, Cavendish, fiber Sagnac and more) plus the Stony Brook PHY 445/515 lab and Brookhaven programs. |
+| 13 | Deriving the medium (workbook) | [open](https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF) | [pages/13-medium-workbook.html](pages/13-medium-workbook.html) | Guided derivation from one wave field (sine-Gordon medium): kinks contract by γ, breather clocks slow by γ, E = m/(μ₀ε₀), an effective metric emerges, and gravity as energy coupled to n(r); exercises, live simulation, mapping to K1–K6. |
 
 ---
 
@@ -77,7 +78,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 |--------|---------------|
 | [reports/space-physics-audit.md](reports/space-physics-audit.md) | Full math and physics audit of the first seven pages (December 13). The math held up; about 26 wrong statements were found and fixed on the pages. |
 | [reports/audit-notes/](reports/audit-notes/) | The audit's detailed notes, one file per page. |
-| [calculations/](calculations/) | Per-page fix logs and worked-calculation checks, plus [worked-calculations-summary.md](calculations/worked-calculations-summary.md) and the Python script used for the gravity-medium numbers. |
+| [calculations/](calculations/) | Per-page fix logs and worked-calculation checks, plus [worked-calculations-summary.md](calculations/worked-calculations-summary.md) and the Python script used for the gravity-medium numbers, and [medium_workbook_verify.py](calculations/medium_workbook_verify.py), the sympy checks for the derivation workbook. |
 | [experiments/](experiments/) | Experiment plans and build guides (pages 11 and 12 above). |
 | [pages/](pages/) | Snapshot copies of the theory pages and the simulator. |
 
@@ -112,3 +113,4 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 | 2026-12-13 | Repository created. Added this index, snapshot copies of all 12 pages, the audit report and notes, and the worked calculations. |
 | 2026-12-13 | Hypothesis locked: "Space is a physical medium, described by Lorentz ether theory extended with modern quantum-field and gravitational additions." Experiments page (home and Stony Brook) and cloud chamber page finished. |
 | 2026-12-13 | Audit of the first seven pages completed; fixes applied to every page. |
+| 2026-12-13 | Added page 13, the "Deriving the medium" workbook, and its sympy verification script. |

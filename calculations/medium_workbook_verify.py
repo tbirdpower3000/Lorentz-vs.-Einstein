@@ -1,0 +1,131 @@
+import sympy as sp
+x,t,v,c,rho,T,V,w,X,Tt=sp.symbols('x t v c rho T V omega X Tt',real=True)
+g=1/sp.sqrt(1-v**2/c**2)
+phi=sp.Function('phi')
+# Step 1: Euler-Lagrange
+L=sp.Rational(1,2)*rho*sp.diff(phi(x,t),t)**2-sp.Rational(1,2)*T*sp.diff(phi(x,t),x)**2
+from sympy.calculus.euler import euler_equations
+print('S1 EL:',euler_equations(L,phi(x,t),[x,t]))
+f=sp.Function('f');G=sp.Function('G')
+cs=sp.sqrt(T/rho)
+sol=f(x-cs*t)+G(x+cs*t)
+print('S1 dAlembert residual:',sp.simplify(rho*sp.diff(sol,t,2)-T*sp.diff(sol,x,2)))
+# Step 2: SG with dimensional constants
+Lsg=L-V*(1-sp.cos(phi(x,t)))
+print('S2 EL:',euler_equations(Lsg,phi(x,t),[x,t]))
+l=sp.sqrt(T/V)
+pos=sp.symbols('v',positive=True)
+kink=4*sp.atan(sp.exp(g*(x-v*t)/l))
+res=rho*sp.diff(kink,t,2)-T*sp.diff(kink,x,2)+V*sp.sin(kink)
+import random
+for _ in range(3):
+    vals={rho:random.uniform(.5,2),T:random.uniform(.5,2),V:random.uniform(.5,2),x:random.uniform(-2,2),t:random.uniform(-2,2)}
+    vals[c]=sp.sqrt(vals[T]/vals[rho]); vals[v]=0.7*vals[c]
+    print('S2 moving kink residual:',sp.N(res.subs(vals)))
+# energy of moving kink numerically: E = int 1/2 rho phi_t^2 + 1/2 T phi_x^2 + V(1-cos)
+import mpmath as mp
+for vv in [0,0.6,0.9]:
+    r_,T_,V_=1.3,0.8,1.7; c_=mp.sqrt(T_/r_); vel=vv*c_; gm=1/mp.sqrt(1-vv**2); l_=mp.sqrt(T_/V_)
+    th=lambda x: gm*x/l_
+    # phi = 4 atan(e^th); phi_x = 2 gm/l sech(th); phi_t = -vel phi_x ; 1-cos = 2 sech^2(th)
+    dens=lambda x: 0.5*r_*(vel*2*gm/l_*mp.sech(th(x)))**2+0.5*T_*(2*gm/l_*mp.sech(th(x)))**2+V_*2*mp.sech(th(x))**2
+    E=mp.quad(dens,[-mp.inf,mp.inf]); E0=8*mp.sqrt(T_*V_)
+    M0=E0/c_**2; P=mp.quad(lambda x: -r_*(-vel*2*gm/l_*mp.sech(th(x)))*(2*gm/l_*mp.sech(th(x))),[-mp.inf,mp.inf])
+    print(f'S2 v={vv}c E={E} gamma*E0={gm*E0} P={P} gamma*M0*v={gm*M0*vel} E^2-P^2c^2-E0^2={E**2-(P*c_)**2-E0**2}')
+# Lorentz invariance of SG (dimensionless c=1): phi(x,t)=F(gamma(x-vt),gamma(t-vx)) 
+F=sp.Function('F'); gg=1/sp.sqrt(1-v**2)
+xp=gg*(x-v*t); tp=gg*(t-v*x)
+expr=F(xp,tp)
+box=sp.diff(expr,t,2)-sp.diff(expr,x,2)
+a,b=sp.symbols('a b')
+boxp=(sp.Derivative(F(a,b),b,2)-sp.Derivative(F(a,b),a,2))
+# compare: substitute
+lhs=sp.simplify(box)
+print('S2 Lorentz invariance of wave operator: residual =',sp.simplify(lhs - (sp.diff(F(xp,tp),tp,2) if False else lhs*0)) )
+# simpler: test with concrete function
+Fc=sp.sin(3*x)*sp.exp(-t**2)  # arbitrary
+sub=lambda e: e.subs({x:xp,t:tp},simultaneous=True)
+lhs=sp.diff(sub(Fc),t,2)-sp.diff(sub(Fc),x,2)
+rhs=sub(sp.diff(Fc,t,2)-sp.diff(Fc,x,2))
+print('S2 box invariant (test fn):',sp.simplify(lhs-rhs))
+# Step 3 breather (dimensionless)
+breather=lambda X,Tt: 4*sp.atan(sp.sqrt(1-w**2)/w*sp.sin(w*Tt)/sp.cosh(sp.sqrt(1-w**2)*X))
+B=breather(x,t)
+resB=sp.diff(B,t,2)-sp.diff(B,x,2)+sp.sin(B)
+for ww in [0.3,0.7]:
+    print('S3 breather residual:',[sp.N(resB.subs({w:ww,x:xx,t:tt})) for xx,tt in [(0.3,0.4),(-1.1,2.2)]])
+Bm=breather(gg*(x-v*t),gg*(t-v*x))
+resBm=sp.diff(Bm,t,2)-sp.diff(Bm,x,2)+sp.sin(Bm)
+print('S3 moving breather residual:',sp.N(resBm.subs({w:0.5,v:0.6,x:0.2,t:0.9})))
+# along center x=vt, internal phase w*t' with t'=t/gamma
+print('S3 t prime at x=vt:',sp.simplify(gg*(t-v*v*t)*sp.sqrt(1-v**2)/t))
+# breather energy 16 sqrt(1-w^2) (dimensionless E0=8)
+ww=0.5
+E=sp.N(sp.Integral(0,(x,0,1)))
+import numpy as np
+def Ebr(ww,tt=0.37):
+    s=np.sqrt(1-ww**2)
+    def ph(xx,t_): return 4*np.arctan(s/ww*np.sin(ww*t_)/np.cosh(s*xx))
+    xs=np.linspace(-40,40,400001); h=1e-5;dx=xs[1]-xs[0]
+    p=ph(xs,tt); pt=(ph(xs,tt+h)-ph(xs,tt-h))/(2*h); px=np.gradient(p,dx)
+    return np.sum(0.5*pt**2+0.5*px**2+(1-np.cos(p)))*dx
+print('S3 breather energy num vs 16sqrt(1-w^2):',Ebr(0.5),16*np.sqrt(0.75))
+# Step 4: 3+1 effective metric: sqrt(-g) g^{mu nu} for g=Omega^2 diag(-c^2,1,1,1)
+Om,cc=sp.symbols('Omega c',positive=True)
+gm=sp.diag(-Om**2*cc**2,Om**2,Om**2,Om**2); gi=gm.inv(); sg=sp.sqrt(-gm.det())
+print('S4 sqrt(-g)g^tt, g^xx:',sp.simplify(sg*gi[0,0]),sp.simplify(sg*gi[1,1]))
+r_,T_=sp.symbols('rho T',positive=True)
+print('S4 solve rho=Om^2/c, T=Om^2 c ->',sp.solve([sp.Eq(r_,Om**2/cc),sp.Eq(T_,Om**2*cc)],[Om,cc],dict=True))
+# Impedance-matched rule: rho->n rho, T->T/n, V fixed
+n=sp.symbols('n',positive=True)
+rho0,T0,V0=sp.symbols('rho0 T0 V0',positive=True)
+c_new=sp.sqrt((T0/n)/(n*rho0)); l_new=sp.sqrt((T0/n)/V0); tau_new=sp.sqrt(n*rho0/V0); E_new=8*sp.sqrt(T0/n*V0); Z=sp.sqrt(n*rho0*T0/n)
+print('S4 c/c0, rod/rod0, tick/tick0, E/E0, Z:',sp.simplify(c_new/sp.sqrt(T0/rho0)),sp.simplify(l_new/sp.sqrt(T0/V0)),sp.simplify(tau_new/sp.sqrt(rho0/V0)),sp.simplify(E_new/(8*sp.sqrt(T0*V0))),sp.simplify(Z))
+u=sp.symbols('u',positive=True)
+print('S4 E_far with n=e^{2u}:',sp.series(sp.exp(-u),u,0,2))
+# numbers
+G_=6.674e-11;Ms=1.989e30;Rs=6.957e8;C=2.99792458e8
+print('S4 Pound-Rebka gh/c^2 h=22.5:',9.81*22.5/C**2)
+print('S4 sun deflection arcsec 4GM/bc^2:',4*G_*Ms/(Rs*C**2)*206264.806,' half:',2*G_*Ms/(Rs*C**2)*206264.806)
+Me=5.972e24;Re=6.371e6
+print('S4 GPS: grav ',G_*Me/C**2*(1/Re-1/26.56e6)*86400e6,'us/day')
+# deflection from n = exp(2GM/rc^2) by integral of grad n
+b,z=sp.symbols('b z',positive=True); k=sp.symbols('k',positive=True)
+nn=1+2*k/sp.sqrt(b**2+z**2)
+print('S4 deflection int d n/db dz:',sp.simplify(-sp.integrate(sp.diff(nn,b),(z,-sp.oo,sp.oo))))
+# PG river metric Ricci flat
+tt,r,th,ph,M=sp.symbols('t r theta phi M',positive=True)
+vr=sp.sqrt(2*M/r)
+coords=[tt,r,th,ph]
+gpg=sp.zeros(4); gpg[0,0]=-(1-vr**2); gpg[0,1]=gpg[1,0]=vr; gpg[1,1]=1; gpg[2,2]=r**2; gpg[3,3]=r**2*sp.sin(th)**2
+ginv=sp.simplify(gpg.inv())
+Gam=[[[sp.simplify(sum(ginv[a_,d]*(sp.diff(gpg[d,b_],coords[c_])+sp.diff(gpg[d,c_],coords[b_])-sp.diff(gpg[b_,c_],coords[d])) for d in range(4))/2) for c_ in range(4)] for b_ in range(4)] for a_ in range(4)]
+def Ric(b_,c_):
+    return sp.simplify(sum(sp.diff(Gam[a_][b_][c_],coords[a_])-sp.diff(Gam[a_][b_][a_],coords[c_])+sum(Gam[a_][a_][d]*Gam[d][b_][c_]-Gam[a_][c_][d]*Gam[d][b_][a_] for d in range(4)) for a_ in range(4)))
+print('S4 PG Ricci:',[Ric(i,j) for i in range(4) for j in range(i,4)])
+# Step 5 dispersion
+kk,a_,xi=sp.symbols('k a xi',positive=True)
+om=2*c/a_*sp.sin(kk*a_/2)
+print('S5 lattice v_g:',sp.simplify(sp.diff(om,kk)),' series:',sp.series(om,kk,0,4))
+omB=c*kk*sp.sqrt(1+xi**2*kk**2)
+print('S5 Bogoliubov v_g series:',sp.series(sp.diff(omB,kk),kk,0,3))
+hbarc=1.97327e-7 # eV m
+E=31e9; kv=E/hbarc
+print('S5 k for 31 GeV:',kv,' xi bound (3/2 xi^2k^2<4e-18):',(4e-18/1.5)**0.5/kv)
+print('S5 Planck length',1.616e-35)
+# mass-spring chain equation -> wave equation check
+# Step 6
+E0,cc2,Phi=sp.symbols('E0 c Phi')
+xx=sp.symbols('x'); P=sp.Function('Phi')(xx)
+E=E0*sp.exp(P/cc2**2)  # E0/sqrt(n), n=exp(-2Phi/c^2)
+print('S6 force:',sp.simplify(-sp.diff(E,xx)), ' weak-field:', sp.series(sp.exp(Phi/cc2**2),Phi,0,2))
+G_=6.674e-11;C=2.99792458e8
+print('S6 Earth self-energy uniform 3/5 GM/Rc^2:',0.6*G_*5.972e24/(6.371e6*C**2))
+print('S6 proton quark fraction:',(2*2.16+4.67)/938.272)
+for bet,gam in [(1,1),(2,1)]: print('S6 Nordtvedt eta',bet,gam,4*bet-gam-3)
+Mns=1.4*1.989e30;u=G_*Mns/(12e3*C**2);import math
+print('S6 NS u',u,'exp(-u)',math.exp(-u),'sqrt(1-2u)',math.sqrt(1-2*u))
+mu0=1.25663706127e-6;eps0=8.8541878188e-12
+print('mu0eps0 c:',1/math.sqrt(mu0*eps0),' Z0',math.sqrt(mu0/eps0),' 1kg E',1/(mu0*eps0))
+print('Earth u',G_*5.972e24/(6.371e6*C**2),' Sun u',G_*1.989e30/(6.957e8*C**2))
+print('Sun horizon r',2*G_*1.989e30/C**2)
