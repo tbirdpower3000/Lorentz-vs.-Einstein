@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alaska Geophysical Institute experiments</title>
+<meta name="claude:search" content="A study page on the University of Alaska Fairbanks Geophysical Institute's experiments on fields and the space environment: the HAARP ionospheric heater, Poker Flat sounding rockets, auroral physics, magnetometers and space weather, and volcano infrasound. Worked numbers for HAARP's power at altitude, auroral electron energies, Alfvén waves and electrojet currents, with each claim tagged measured, claimed or estimate. A night-sky altitude diagram opens the page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07131f;--ink:#e6eef5;--mute:#9fb1c2;--band:#0c2236;--acc:#49e3a0;--red:#ff7a66;--line:#1d3550;--card:#0e2032;--eq:#0b1c2c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+h3{font-size:20px;font-weight:600;margin-top:1.3em}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+p,li{max-width:72ch}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(#030a12,#07131f);padding:36px 0 24px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:center}
+header p{font-size:19px;opacity:.95}
+svg.sky{width:100%;height:auto;display:block}
+svg text{font:13px "Source Sans 3",sans-serif;fill:#cfe0ee}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:22px}
+.fig{border-top:2px solid var(--acc);padding-top:8px}
+.fig b{display:block;font:800 28px/1.1 Archivo,sans-serif}
+.fig span{font-size:15px;color:var(--mute)}
+nav{background:var(--bg);border-bottom:1px solid var(--line)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+nav .scroll{display:flex;gap:18px;padding:12px 20px;max-width:1240px;margin:0 auto;white-space:nowrap}
+nav a{font-size:15px;text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+.plain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.plain div{background:var(--card);padding:16px 18px;border-radius:6px}
+.plain b{font-family:Archivo,sans-serif}
+.eq{background:var(--eq);border-left:3px solid var(--acc);border-radius:4px;padding:12px 16px;margin:12px 0;font-size:16px}
+.eq .f{font:600 18px/1.5 "Cambria Math","Times New Roman",serif;display:block;margin-bottom:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:12px}
+.box{border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.box h4{margin:0 0 6px;font:600 16px/1.2 Archivo,sans-serif;color:var(--acc)}
+.box.r h4{color:var(--red)}
+.box ul{margin:0;padding-left:18px}.box li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Archivo,sans-serif;font-weight:600}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;white-space:nowrap}
+.tm{background:var(--acc);color:#04201a}.tc{border:1px solid var(--red);color:var(--red)}.tp{border:1px solid var(--mute);color:var(--mute)}.te{border:1px solid #7fb8ff;color:#7fb8ff}
+.lad{display:grid;gap:8px;margin:14px 0}
+.row .t{display:flex;justify-content:space-between;gap:12px;font-size:15px;flex-wrap:wrap}
+.row .t i{font-style:normal;color:var(--mute)}
+.bar{height:14px;background:var(--card);border-radius:3px;overflow:hidden}
+.bar div{height:100%;background:var(--acc);border-radius:3px}
+.bar.h div{background:var(--red)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;padding:0;list-style:none}
+.links a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:6px;text-decoration:none;min-height:44px}
+.links a:hover{border-color:var(--acc)}
+.src li{font-size:15px;margin:4px 0}
+small,.note{color:var(--mute);font-size:14px}
+footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hero">
+<div>
+<h1>Alaska's Geophysical Institute: where fields meet the space medium</h1>
+<p>The University of Alaska Fairbanks Geophysical Institute runs a radio heater (HAARP), a rocket range (Poker Flat), a state-wide magnetometer chain and volcano sound sensors. Together they make one of the best-instrumented places on Earth to watch fields push on a real medium: the ionized gas, or plasma, above our heads.</p>
+<p class="note">Tags: <span class="tag tm">Measured</span> <span class="tag tc">Claimed</span> <span class="tag te">My estimate</span> <span class="tag tp">Speculative</span></p>
+</div>
+<svg class="sky" viewBox="0 0 600 420" role="img" aria-label="Altitude diagram: HAARP beam rising from Gakona to the ionosphere, aurora at 100 to 300 km, rocket arcs to 320 and 360 km">
+<defs><linearGradient id="au" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#49e3a0" stop-opacity=".9"/><stop offset=".55" stop-color="#49e3a0" stop-opacity=".35"/><stop offset="1" stop-color="#ff7a66" stop-opacity=".5"/></linearGradient>
+<linearGradient id="bm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7fb8ff" stop-opacity=".55"/><stop offset="1" stop-color="#7fb8ff" stop-opacity=".08"/></linearGradient></defs>
+<rect width="600" height="420" fill="#030a12"/>
+<g stroke="#1d3550"><line x1="60" y1="370" x2="600" y2="370"/><line x1="60" y1="310" x2="600" y2="310" stroke-dasharray="3 5"/><line x1="60" y1="250" x2="600" y2="250" stroke-dasharray="3 5"/><line x1="60" y1="190" x2="600" y2="190" stroke-dasharray="3 5"/><line x1="60" y1="130" x2="600" y2="130" stroke-dasharray="3 5"/><line x1="60" y1="70" x2="600" y2="70" stroke-dasharray="3 5"/></g>
+<text x="8" y="374">0 km</text><text x="8" y="314">100</text><text x="8" y="254">200</text><text x="8" y="194">300</text><text x="8" y="134">400</text><text x="8" y="74">500</text>
+<rect x="60" y="130" width="540" height="190" fill="#0f2a40" opacity=".35"/>
+<text x="470" y="148" fill="#9fb1c2">ionosphere (plasma)</text>
+<path d="M330 310 C340 250 320 200 345 140 L375 140 C355 200 372 250 365 310Z" fill="url(#au)"/>
+<path d="M380 310 C392 260 374 210 396 160 L418 160 C400 210 414 260 410 310Z" fill="url(#au)" opacity=".7"/>
+<text x="425" y="300">green 557.7 nm, ~100–150 km</text><text x="425" y="182" fill="#ff9c8a">red 630 nm, 200 km+</text>
+<path d="M130 370 L95 205 L185 205Z" fill="url(#bm)"/>
+<ellipse cx="140" cy="205" rx="45" ry="7" fill="#7fb8ff" opacity=".6"/>
+<text x="80" y="392">HAARP (Gakona)</text>
+<text x="84" y="196">heated spot ~20 km wide</text>
+<path d="M250 370 Q300 50 470 370" fill="none" stroke="#e6eef5" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="232" y="96">BaDASS rocket, 360 km</text>
+<path d="M255 370 Q295 110 420 370" fill="none" stroke="#9fb1c2" stroke-width="1.2" stroke-dasharray="2 4"/>
+<text x="252" y="392">Poker Flat</text>
+<path d="M540 365 l6 -10 l6 10z" fill="#e6eef5"/><text x="500" y="392">magnetometers</text>
+<path d="M60 330 Q330 315 600 330" fill="none" stroke="#ffd36b" stroke-width="2"/><text x="300" y="345" fill="#ffd36b">electrojet ~110 km, ~1 MA</text>
+</svg>
+</div>
+<div class="figs">
+<div class="fig"><b>3.6 MW</b><span>HAARP transmitter power, 180 antennas on 33 acres</span></div>
+<div class="fig"><b>~8 mW/m²</b><span>HAARP beam at 200 km altitude, about 1/170,000 of sunlight</span></div>
+<div class="fig"><b>1–10 keV</b><span>Typical auroral electrons: 6–20% of light speed</span></div>
+<div class="fig"><b>~1,800 nT</b><span>Ground field from a 1 MA electrojet 110 km up, against Earth's ~55,000 nT</span></div>
+</div>
+</div></header>
+
+<nav><div class="scroll">
+<a href="#plain">Plain language</a><a href="#haarp">HAARP</a><a href="#power">Power at altitude</a><a href="#myths">Claims vs physics</a><a href="#poker">Poker Flat</a><a href="#aurora">Aurora physics</a><a href="#mag">Magnetometers</a><a href="#infra">Infrasound</a><a href="#project">For the project</a><a href="#sources">Sources</a>
+</div></nav>
+
+<section id="plain"><div class="wrap">
+<h2>Plain language first</h2>
+<div class="plain">
+<div><b>Plasma is a real medium.</b> Above about 70 km, sunlight strips electrons off air atoms. The result is a thin gas of free electrons and ions called the ionosphere. Radio waves bend, slow and bounce in it, the way light bends in water.</div>
+<div><b>HAARP is a big radio transmitter pointed up.</b> It warms a patch of that plasma by a small amount, then watches how the patch responds. Think of tapping a drum skin and listening.</div>
+<div><b>The aurora is a natural particle beam.</b> Electrons from Earth's magnetic tail are pushed down field lines and hit the upper air at thousands of volts. The air glows like a neon sign.</div>
+<div><b>Magnetometers feel currents 110 km up.</b> The aurora carries million-amp currents. Their magnetic fields reach the ground, so a compass needle in Fairbanks twitches when the sky lights up.</div>
+<div><b>Rockets go and touch it.</b> Poker Flat launches instruments straight through the aurora to measure fields and particles in place.</div>
+<div><b>Infrasound is waves in air.</b> Volcanoes make sound too low to hear. Arrays of microphones time its arrival. Air is a medium with a "wind", and the arrays can measure it.</div>
+</div>
+<p class="note">Symbols used below: <i>f</i> frequency (Hz), <i>n</i><sub>e</sub> electron density (per m³), <i>B</i> magnetic field (tesla; 1 nT = 10⁻⁹ T), <i>E</i> electric field (V/m), <i>S</i> power per area (W/m²), <i>c</i> light speed, eV = energy one electron gains crossing 1 volt.</p>
+</div></section>
+
+<section id="haarp"><div class="wrap">
+<h2>1. HAARP: heating the ionosphere on purpose</h2>
+<p>The High-frequency Active Auroral Research Program sits near Gakona, Alaska. The Air Force and Navy ran it from 1990 to 2014. Equipment passed to UAF on August 11, 2015, and the land on February 18, 2025. It is not classified and has no military staff.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Item</th><th>Value</th><th>Tag</th></tr></thead>
+<tbody>
+<tr><td>Antennas</td><td>180 crossed dipoles (360 dipoles), 12 × 15 grid, 33 acres</td><td><span class="tag tm">Measured</span></td></tr>
+<tr><td>Transmitters</td><td>30 shelters, each with 6 pairs of 10 kW units: 3.6 MW total</td><td><span class="tag tm">Measured</span></td></tr>
+<tr><td>Frequency</td><td>2.7 to 10 MHz (shortwave)</td><td><span class="tag tm">Measured</span></td></tr>
+<tr><td>Effective radiated power</td><td>up to ~4 GW ERP (96 dBW). This is a gain figure, not real power: it means "as bright on the beam axis as a 4 GW bulb radiating in all directions"</td><td><span class="tag tm">Measured</span></td></tr>
+<tr><td>Steering</td><td>within 30° of straight up; best within 15°</td><td><span class="tag tm">Measured</span></td></tr>
+<tr><td>Prime power</td><td>~10 MW from five 2.6 MW diesel generators (45% efficient)</td><td><span class="tag tm">Measured</span></td></tr>
+<tr><td>Beam width</td><td>gain 4 GW / 3.6 MW ≈ 1,100 (30 dBi) → beam ≈ 6° wide → spot ≈ 21 km across at 200 km</td><td><span class="tag te">My estimate</span></td></tr>
+</tbody></table></div>
+
+<h3>Why 2.7–10 MHz: the plasma frequency</h3>
+<p>Electrons in a plasma have a natural "ring" frequency. A radio wave below it cannot pass and reflects. Above it, the wave goes through. The F-layer peak holds about 10¹² electrons per m³, which sets a ceiling near 9 MHz. HAARP works just under that ceiling so its wave stops inside the plasma and dumps energy there.</p>
+<div class="eq"><span class="f">f<sub>p</sub> ≈ 8.98 √n<sub>e</sub> Hz  (n<sub>e</sub> in m⁻³)</span>n<sub>e</sub> = 10¹² m⁻³ → f<sub>p</sub> = 8.98 MHz. A 5 MHz wave reflects where n<sub>e</sub> = (5×10⁶ / 8.98)² = 3.1 × 10¹¹ m⁻³. <span class="tag tm">Measured physics (ionosondes see this daily)</span></div>
+<div class="eq"><span class="f">n² = 1 − f<sub>p</sub>²/f²</span>Refractive index of a cold plasma (no magnetic field). n &lt; 1, so the wave's group speed c·n is below c. This is a textbook dispersive medium. Earth's field splits it into two polarizations (O and X modes). <span class="tag tm">Measured</span></div>
+<p>A second resonance matters: electrons circle Earth's field lines at the gyrofrequency, f<sub>ce</sub> = eB/(2πm<sub>e</sub>) ≈ 1.5 MHz for B ≈ 55,000 nT. Tuning HAARP near twice this (≈2.8–2.9 MHz) gives the strongest artificial glow.</p>
+
+<h3>What HAARP has done</h3>
+<div class="two">
+<div class="box"><h4>Artificial airglow <span class="tag tm">Measured</span></h4><ul>
+<li>2002: glow brightest along the magnetic field direction ("magnetic zenith"), ~15° from vertical.</li>
+<li>2004: green 557.7 nm oxygen line. Making it needs electrons above 4.19 eV, far hotter than the 0.1 eV background. So some electrons are being accelerated, not just warmed.</li>
+<li>March 2009: glow visible to the naked eye.</li></ul></div>
+<div class="box"><h4>Artificial plasma layers <span class="tag tm">Measured</span></h4><ul>
+<li>Found 2008–2009 (Pedersen et al.): new ionized layers form below the natural F layer and descend.</li>
+<li>That needs electrons above ~13.6–15.6 eV (oxygen and nitrogen ionization). Physics Today notes artificial plasma takes only ~5% of the beam's energy.</li></ul></div>
+<div class="box"><h4>ELF/VLF from the sky <span class="tag tm">Measured</span></h4><ul>
+<li>Pulsing the heater changes the conductivity of the auroral electrojet near 100 km. The current flickers at the pulse rate and radiates like a giant antenna.</li>
+<li>Range: below 1 Hz to ~20 kHz. Radiated power is tiny (watts-level in published estimates; I did not verify an exact figure), which is why it is a research tool, not a working sub-communication system.</li></ul></div>
+<div class="box"><h4>Recent campaigns <span class="tag tm">Measured</span></h4><ul>
+<li>3–4 research campaigns a year. Listed dates include Aug 9–14 and Nov 15–22, 2025, and Aug, Sep and Oct 2026.</li>
+<li>Open house June 14, 2025 (315+ visitors). Summer school (PARS) every year, next in 2026.</li>
+<li>Onsite tools: ionosonde, fluxgate magnetometer, riometers, VLF receiver, all-sky cameras, infrasound and seismic sensors.</li></ul></div>
+</div>
+</div></section>
+
+<section id="power"><div class="wrap">
+<h2>2. How much power actually reaches the sky</h2>
+<p>Spread the 4 GW ERP over a sphere of radius h (the altitude). This is the most generous case: on the beam axis, ignoring absorption.</p>
+<div class="eq"><span class="f">S = ERP / (4πh²),   E = √(2 S Z₀),   Z₀ = 376.7 Ω</span>
+h = 100 km: S = 31.8 mW/m², E = 4.9 V/m<br>h = 200 km: S = 7.96 mW/m², E = 2.4 V/m<br>h = 300 km: S = 3.54 mW/m², E = 1.6 V/m <span class="tag te">My estimate, checked in Python</span></div>
+<div class="lad" id="pw"></div>
+<p class="note">Bars on a log scale, 10⁻³ to 10³ W/m². Red marks HAARP.</p>
+<h3>Why such a small field still does something</h3>
+<p>A 2.4 V/m field at 5 MHz shakes an electron at only ~14 km/s. Its jiggle energy (ponderomotive energy) is about 0.0003 eV, which is 300 times less than the electrons' own thermal energy (0.086 eV at 1000 K). So HAARP does not "blast" electrons. It works through resonance: near the reflection height the wave slows, its field piles up, and plasma waves grow from instabilities. A few electrons ride those waves up to 5–20 eV, enough to light oxygen and even ionize it. The same idea, energy delivered by matching speeds, drives the aurora (section 5). <span class="tag te">My estimate</span> for the numbers, <span class="tag tm">Measured</span> for the airglow and layers that prove electron acceleration.</p>
+</div></section>
+
+<section id="myths"><div class="wrap">
+<h2>3. Claims about HAARP against what the physics allows</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Claim</th><th>What physics says</th><th>Numbers</th><th>Verdict</th></tr></thead>
+<tbody id="myth"></tbody></table></div>
+<p>The honest part: HAARP really does change the ionosphere, really does make light and radio waves there, and was really funded by the military for submarine communication and radiation-belt research. Those are its documented purposes. The effects fade within a second to 10 minutes after it turns off.</p>
+</div></section>
+
+<section id="poker"><div class="wrap">
+<h2>4. Poker Flat Research Range: rockets into the aurora</h2>
+<p>The Geophysical Institute owns Poker Flat at Mile 30 of the Steese Highway, north of Fairbanks, and runs it under contract with NASA's Wallops Flight Facility. It sits under the auroral oval, so rockets fly straight into active aurora. Four launch pads; BlackBrant IX rockets stand ~46 ft tall and pass 200 miles.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Mission (2026)</th><th>Date</th><th>Lead</th><th>Peak altitude</th><th>What it measured</th></tr></thead>
+<tbody>
+<tr><td>PolarNOx</td><td>Jan 30</td><td>Scott Bailey, Virginia Tech</td><td>not stated (BlackBrant IX)</td><td>Nitric oxide made by aurora, by watching starlight (Algenib) dim in ultraviolet at each height. Repeat of 2020, now at solar maximum.</td></tr>
+<tr><td>BaDASS</td><td>Feb 9</td><td>Marilia Samara, NASA Goddard</td><td>~360 km</td><td>"Black aurora": dark gaps in diffuse aurora where electrons are missing. All instruments worked.</td></tr>
+<tr><td>GNEISS (2 rockets, 30 s apart)</td><td>Feb 10</td><td>Kristina Lynch, Dartmouth</td><td>319.1 and 319.9 km</td><td>Electric, magnetic and particle fields, plus radio beacons to 11 ground receivers: a "CT scan" of plasma density under the aurora.</td></tr>
+</tbody></table></div>
+<p>Why rockets: satellites fly too fast and too high to linger at 100–300 km, and balloons stop near 40 km. A rocket spends minutes in the exact layer where the aurora deposits energy. <span class="tag tm">Measured</span></p>
+</div></section>
+
+<section id="aurora"><div class="wrap">
+<h2>5. Auroral physics with numbers</h2>
+<h3>How fast auroral electrons move</h3>
+<div class="eq"><span class="f">γ = 1 + K/(m<sub>e</sub>c²),   β = v/c = √(1 − 1/γ²),   m<sub>e</sub>c² = 511 keV</span>
+1 keV → β = 0.062 · 5 keV → β = 0.139 · 10 keV → β = 0.195. Relativistic correction at 10 keV: γ = 1.0196, about 2%. <span class="tag te">My calculation</span></div>
+<p>Higher energy electrons dig deeper before stopping: ~10 keV reach ~100–110 km and light the green line; ~1 keV stop higher, near 200 km, where the slower red 630 nm oxygen line dominates. <span class="tag tm">Measured (textbook ranges)</span></p>
+<h3>What pushes them: potential drops and Alfvén waves</h3>
+<div class="two">
+<div class="box"><h4>Quasi-static "inverted-V" <span class="tag tm">Measured</span></h4><p>Satellites (e.g. FAST) see an electric potential of a few kV along the field line, 1–2 Earth radii up. Electrons fall through it like a ball down a hill and arrive with matching energy. Upward currents run about 1–10 µA/m².</p></div>
+<div class="box"><h4>Alfvén waves <span class="tag tm">Measured in the lab, 2021</span></h4><p>An Alfvén wave is a wiggle of a magnetic field line carried by the plasma, like a wave on a guitar string. Schroeder et al. (Nature Communications, 2021) launched such waves in UCLA's 20 m Large Plasma Device and directly saw electrons near the wave speed gain energy (Landau resonance): 15.5 to 40.6 eV, wave speed matching ~24 eV.</p></div>
+</div>
+<div class="eq"><span class="f">v<sub>A</sub> = B / √(μ₀ ρ)</span>Using the paper's auroral case (B = 1140 nT, n = 4 × 10⁶ m⁻³ protons): v<sub>A</sub> ≈ 1.24 × 10⁷ m/s ≈ 0.041c. An electron moving at v<sub>A</sub> has 440 eV. One bounced off the moving wave reaches 2v<sub>A</sub>, about 1.8 keV, the right size for aurora. <span class="tag te">My estimate</span> (simplified; real waves are "inertial" and dispersive)</div>
+<h3>The circuit</h3>
+<ul>
+<li>Field-aligned (Birkeland) currents connect the magnetosphere to the ionosphere: millions of amperes in total during activity. <span class="tag tm">Measured</span></li>
+<li>The auroral electrojet closes the circuit horizontally near 110 km: of order 1 MA. <span class="tag tm">Measured</span></li>
+<li>Total auroral power during a substorm: of order 10¹¹ W (100 GW), roughly 28,000 HAARPs, spread over a continent. <span class="tag te">Order of magnitude</span></li>
+</ul>
+</div></section>
+
+<section id="mag"><div class="wrap">
+<h2>6. Magnetometers and space weather</h2>
+<p>The Geophysical Institute Magnetometer Array (GIMA) has sensors across Alaska. It plots the three field components (H north, D east, Z down) on scales up to 2,500 nT. It tells Poker Flat which aurora are worth a rocket and tracks how the solar wind is shaking the magnetosphere. Data are open in the GI archive.</p>
+<div class="eq"><span class="f">B = μ₀ I / (2π h)</span>Treat the electrojet as a line current I = 1 MA at h = 110 km: B = 1,820 nT at the ground. Real currents are spread out, so actual substorm swings are a few hundred to ~1,000+ nT, against a steady ~55,000 nT background. A 2–3% twitch, easy to see. <span class="tag te">My estimate</span></div>
+<h3>Fields pushing on matter, measured from the ground</h3>
+<p>The current flows through gas, so the magnetic force j × B acts on that gas. Rough numbers: a 1 A/m current sheet spread over 20 km depth gives j = 5 × 10⁻⁵ A/m². With B = 5.5 × 10⁻⁵ T the force is 2.8 × 10⁻⁹ N/m³. Air at 110 km has density ~10⁻⁷ kg/m³, so the acceleration is ~0.03 m/s², which builds up ~100 m/s of wind in an hour if nothing slowed it. Storm-time winds of hundreds of m/s at these heights are observed. <span class="tag te">My estimate</span> for the chain; <span class="tag tm">Measured</span> that storm winds and Joule heating occur.</p>
+<p>Space weather is the practical side: the same currents induce voltages in long power lines and pipelines, and changing plasma density shifts GPS signals.</p>
+</div></section>
+
+<section id="infra"><div class="wrap">
+<h2>7. Infrasound and the Alaska Volcano Observatory (briefly)</h2>
+<p>AVO is a partnership of the USGS, the Geophysical Institute and the state geological survey. Most volcanic sound is below 20 Hz, too low to hear. Arrays of 4–5 microphones time the arrivals and point back to the source, through clouds and at night. It travels at ~340 m/s, so about 15 minutes per 300 km. Kasatochi's 2008 eruption was recorded in Fairbanks, over 1,000 miles away (about 79 minutes). <span class="tag tm">Measured</span></p>
+<p><b>Why it matters here:</b> air is a medium with a rest frame. Sound arriving with the wind comes early; against it, late. Infrasound scientists correct for stratospheric winds all the time. This is exactly the "aether wind" test that Michelson and Morley ran for light, and it shows what a medium with a detectable rest frame looks like in data.</p>
+</div></section>
+
+<section id="project"><div class="wrap">
+<h2>8. What this means for the project</h2>
+<p>Locked hypothesis: "Space is a physical medium, described by Lorentz ether theory extended with modern quantum-field and gravitational additions." Alaska's plasma gives a measured template for what a medium does. Compare it point by point with the vacuum.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Test</th><th>Plasma (ionosphere)</th><th>Vacuum (space itself)</th></tr></thead>
+<tbody>
+<tr><td>Light speed depends on frequency?</td><td>Yes. GPS delay = 40.3·TEC/f²: 10 TECU at 1.575 GHz → 1.6 m <span class="tag tm">Measured</span></td><td>No, to gamma-ray-burst limits (the project's GRB dispersion test) <span class="tag tm">Measured null</span></td></tr>
+<tr><td>Cutoff frequency?</td><td>Yes, f<sub>p</sub> ≈ 9 MHz: waves below bounce <span class="tag tm">Measured</span></td><td>None found down to the lowest radio frequencies <span class="tag tm">Measured null</span></td></tr>
+<tr><td>Rest frame detectable by wave timing?</td><td>Yes (plasma drifts, Doppler radars); air too (infrasound wind) <span class="tag tm">Measured</span></td><td>No signal so far; sidereal bounds below ~10⁻³⁰ in some SME terms <span class="tag tm">Measured null</span></td></tr>
+<tr><td>Can you heat it or push it?</td><td>Yes: HAARP heats, j × B drives winds <span class="tag tm">Measured</span></td><td>Only through quantum effects (Casimir, vacuum polarization), see the high-voltage page <span class="tag tm">Measured, tiny</span></td></tr>
+<tr><td>Wave–particle energy transfer</td><td>Landau resonance with Alfvén waves <span class="tag tm">Measured, 2021</span></td><td>Cherenkov radiation only inside matter; none in vacuum <span class="tag tm">Measured</span></td></tr>
+</tbody></table></div>
+<div class="two">
+<div class="box"><h4>What it supports</h4><ul>
+<li>Media are real and measurable: everything a "medium" should do, the ionosphere does, with clean equations.</li>
+<li>Fields push on matter in exactly the textbook ways (q E, q v × B, j × B). No extra force has shown up at any of these facilities.</li></ul></div>
+<div class="box r"><h4>What it constrains</h4><ul>
+<li>If space is a medium, it is not a plasma-like one: no dispersion, no cutoff, no detectable drift. A Lorentz-ether medium must hide its rest frame in a way plasma does not.</li>
+<li>That is the job of Lorentz contraction and time dilation in Lorentz's theory. <span class="tag tp">Speculative</span>: whether a deeper medium could show itself at extreme fields or energies (the project's sidereal and Sgr A* tests).</li></ul></div>
+</div>
+</div></section>
+
+<section id="links"><div class="wrap">
+<h2>Related pages</h2>
+<ul class="links">
+<li><a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">How objects interact with space (combined page)</a></li>
+<li><a href="https://claude.ai/artifact/DzCQPR3QpkJMBEXkSCtmLc">High-voltage experiments and space</a></li>
+<li><a href="https://claude.ai/artifact/WQyHzycXzAYnuDoAKF82zB">Gravity as a medium</a></li>
+<li><a href="https://claude.ai/artifact/PbUyPzmX28LwtbJ9CNJcoF">Modern Lorentzian aether</a></li>
+<li><a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m">Physics simulator</a></li>
+</ul>
+</div></section>
+
+<section id="sources"><div class="wrap">
+<h2>Sources</h2>
+<ul class="src">
+<li><a href="https://haarp.gi.alaska.edu/faq">HAARP FAQ, UAF</a>: array, power, frequency, ownership dates, campaigns, statements on weather and other claims</li>
+<li><a href="https://haarp.gi.alaska.edu/diagnostic-suite">HAARP diagnostic suite</a> and <a href="https://haarp.gi.alaska.edu/2025openhouse">2025 open house</a></li>
+<li><a href="https://physicstoday.aip.org/quick-study/haarp-the-most-powerful-ionosphere-heater-on-earth">Pedersen, "HAARP, the most powerful ionosphere heater on Earth", Physics Today (2015)</a></li>
+<li><a href="https://britastro.org/sites/default/files/UAF-HAARP-IRI-2021_0.pdf">UAF HAARP IRI briefing (2021)</a>: 360 dipoles, 10 kW each, up to 4 GW ERP</li>
+<li><a href="https://uaf.edu/news/archives/news-archives-2010-2021/haarp-offers-new-frontiers-space-science.php">UAF news, "HAARP offers new frontiers in space science" (2016)</a></li>
+<li><a href="https://folk.uib.no/st07350/papers/pedersen2007JA012299.pdf">Pedersen et al., HAARP optical emissions (JGR)</a></li>
+<li><a href="https://www.gi.alaska.edu/news/first-rocket-2026-takes-flight-poker-flat">GI: first rocket of 2026 (PolarNOx)</a> · <a href="https://www.uaf.edu/news/black-aurora-mission-launches-from-poker-flat.php">BaDASS</a> · <a href="https://www.gi.alaska.edu/news/third-2026-mission-launches-poker-flat-research-range">GNEISS</a> · <a href="https://www.gi.alaska.edu/news/three-missions-four-rockets-poker-flat-ready-launches">2026 season preview</a></li>
+<li><a href="https://www.nasa.gov/blogs/wallops/2026/02/05/nasa-rocket-to-conduct-ct-scan-of-auroral-electricity/">NASA Wallops blog: GNEISS and BaDASS altitudes</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8184961">Schroeder et al., "Laboratory measurements of the physics of auroral electron acceleration by Alfvén waves", Nat. Commun. 12, 3103 (2021)</a></li>
+<li><a href="https://www.gi.alaska.edu/monitors/magnetometer/about">GI Magnetometer Array</a></li>
+<li><a href="https://avo.alaska.edu/about/infrasound">Alaska Volcano Observatory: infrasound</a></li>
+</ul>
+<p class="note">Order-of-magnitude values for auroral power, electrojet current and penetration depth are standard textbook ranges, not taken from one cited page. Calculations were run in Python on Dec 13, 2026.</p>
+</div></section>
+
+<footer><div class="wrap">Part of the "space" study. Observation and model are kept apart: "observed X; theory predicts X".</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=[[1361,'Sunlight at top of atmosphere',0],[100,'Bright aurora energy flux (~100 erg/cm²/s)',0],[1,'Faint aurora (~1 erg/cm²/s)',0],[0.0318,'HAARP on axis at 100 km',1],[0.00796,'HAARP on axis at 200 km',1],[0.00354,'HAARP on axis at 300 km',1]];
+document.getElementById('pw').innerHTML=P.map(([v,t,h])=>{const w=Math.max(1,(Math.log10(v)+3)/6*100);return `<div class="row"><div class="t"><span>${esc(t)}</span><i>${v>=1?v.toLocaleString():v.toPrecision(3)} W/m²</i></div><div class="bar${h?' h':''}"><div style="width:${w.toFixed(1)}%"></div></div></div>`}).join('');
+const V={n:'<span class="tag tc">Not supported</span>',y:'<span class="tag tm">True, small</span>'};
+const M=[
+['Controls the weather','Weather lives below ~15 km. Air there is neutral and does not absorb 2.7–10 MHz waves; the beam passes through.','Hurricane heat release ~6 × 10¹⁴ W, about 170 million times HAARP\'s 3.6 MW','n'],
+['Causes earthquakes','HF waves stop within meters of ground: skin depth in rock (σ ≈ 10⁻³ S/m, 5 MHz) ≈ 7 m. Beam points up, not down.','A full day at full power: 3.1 × 10¹¹ J. One magnitude-6 quake: 6.3 × 10¹³ J, 200 times more','n'],
+['Mind control','No mechanism. Field strength falls with distance squared; the beam goes skyward.','At 100 km on axis: 4.9 V/m, about what you feel half a meter from a 0.1 W WiFi router, and that is 100 km up, not at the ground','n'],
+['Permanently damages the ionosphere','Effects fade in under a second to 10 minutes after switch-off (UAF).','Heated patch ~20 km wide, compared to aurora spanning thousands of km','n'],
+['Makes its own aurora','Faint artificial airglow, yes; a real auroral display, no.','~8 mW/m² vs bright aurora ~100 mW/m² over a much larger area','y'],
+['Military origin','True: Navy wanted ELF to reach submarines; DARPA studied radiation-belt clearing. Now civilian, unclassified.','~$300 million built 1993–2007','y']];
+document.getElementById('myth').innerHTML=M.map(r=>`<tr>${r.slice(0,3).map(x=>`<td>${esc(x)}</td>`).join('')}<td>${V[r[3]]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

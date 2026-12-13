@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space physics simulator</title>
+<meta name="claude:search" content="An interactive physics calculator and visual sandbox for objects moving through space. Enter a speed, mass, area, distance or rotation with sliders or typed values and get relativistic kinematics, thin-sheet density and pressure derivatives by h-limit, light-clock, Michelson–Morley and Sagnac results, a spinning-disk (Ehrenfest) picture, interstellar gas and CMB effects at near-light speed, gravity clock rates and refractive index, cosmic-ray muon survival with and without time dilation, a preferred-frame direction test against Lorentz-violation limits, and black-hole shadow sizes in general relativity versus a refractive-medium model. Results show SI units in scientific notation with formulas beside them and flags where the idealized model breaks down. Dark space-toned lab tool with tabs and log charts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6fb,#0b0e1c);--ink:light-dark(#11142a,#e8ebf7);--mute:light-dark(#4a5070,#a3a9c6);
+--card:light-dark(#ffffff,#141a30);--line:light-dark(#d5daea,#2a3252);
+--hot:#ff4d2e;--teal:light-dark(#0d6f7e,#4fd1d9);--vio:light-dark(#4b5fd6,#8fa3ff);--ok:light-dark(#1d7a46,#5fd38d);--warn:light-dark(#a34a00,#ffb066);--bad:light-dark(#b3261e,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0;font-weight:600}
+h1{font-size:clamp(30px,4.6vw,46px)}h2{font-size:clamp(22px,3vw,30px)}h3{font-size:18px;margin-bottom:8px}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,3vw)}
+header{background:#0b0e1c;color:#e8ebf7;padding:28px 0 0}
+header p{color:#b9bfdc;max-width:70ch;margin:10px 0 0}
+header a{color:#4fd1d9}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:22px}
+.tabs a{flex:none;color:#b9bfdc;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:500;min-height:44px}
+.tabs a[aria-current]{background:var(--bg);color:var(--ink)}
+.tabs a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+main{padding:24px 0 40px}
+section[hidden]{display:none}
+.lead{color:var(--mute);max-width:72ch;margin:8px 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:20px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:2px 10px;align-items:center;margin:0 0 6px}
+.f label{font-size:15px;font-weight:500}.f label small{color:var(--mute);font-weight:400}
+.f input[type=text]{font:16px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+.f input[type=text].err{border-color:var(--bad)}
+.f input[type=range]{grid-column:1/-1;width:100%;height:30px;accent-color:var(--hot);margin:0}
+select{font:16px Inter,sans-serif;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;max-width:100%}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+button{font:500 14px Inter,sans-serif;padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
+button:hover{border-color:var(--hot)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.v{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+td.fm{color:var(--mute);font-size:14px}
+tr.hd td{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--teal);padding-top:14px;border-bottom:0}
+.flags{list-style:none;padding:0;margin:0}
+.flags li{padding:8px 12px;border-radius:8px;margin:6px 0;font-size:15px;border-left:4px solid var(--line);background:color-mix(in srgb,var(--line) 25%,transparent)}
+.flags li.on{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.flags li.ok{border-left-color:var(--ok)}
+.flags li.w{border-left-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+svg.g{width:100%;height:280px;display:block;touch-action:pan-y}
+svg text{fill:var(--mute);font:12px Inter,sans-serif}
+svg.g text{paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+svg .ax{stroke:var(--line)}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+.big{display:flex;flex-wrap:wrap;gap:10px 28px;margin:4px 0 12px}
+.big div{font-size:14px;color:var(--mute)}.big b{display:block;font:600 clamp(22px,3vw,30px)/1.1 "Space Grotesk",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.big b.h{color:var(--hot)}
+#disk{width:100%;max-width:440px;display:block;margin:0 auto}
+#clock{width:100%;height:230px;display:block}
+@media(prefers-reduced-motion:no-preference){#rot{animation:spin 8s linear infinite;transform-origin:220px 220px}}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:20px 0 40px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-weight:400}.stack td:empty{display:none}.stack tr.hd td{padding-inline-start:0}.stack tr.hd td::before{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Space physics simulator</h1>
+<p>Type a value or drag a slider; every result updates with its formula beside it. Speed is shared across tabs. Red flags mark where the idealized model stops matching real matter or measurement. Companion pages: <a href="https://claude.ai/artifact/Rt5ve3YBidnT13eQyeQFja">derivatives and limits flow chart</a> · <a href="https://claude.ai/artifact/HxEbqhKbtRmZW5GnVhWNib">near-light bodies and space</a>.</p>
+<nav class="tabs" id="tabs">
+<a href="#kinematics">Kinematics</a><a href="#sheet">Thin sheet</a><a href="#interferometers">Light clock · MM · Sagnac</a><a href="#disk-spin">Spinning disk</a><a href="#medium">Near-light medium</a><a href="#gravity">Gravity</a><a href="#muon">Muons</a><a href="#aether-test">Aether direction test</a><a href="#strong-gravity">Strong-gravity test</a>
+</nav>
+</div></header>
+
+<main class="wrap">
+
+<!-- KINEMATICS -->
+<section id="s-kinematics">
+<h2>Relativistic kinematics</h2>
+<p class="lead">Enter the speed as v, β, 1 − β, γ or rapidity; the slider runs on log₁₀(γ − 1) so it reaches from walking pace to cosmic-ray protons. Classical values sit next to relativistic ones.</p>
+<div class="grid">
+<div>
+<div class="card"><h3>Speed</h3><div class="spd" data-k="k"></div>
+<div id="in-kin"></div></div>
+<div class="card"><h3>Model limits</h3><ul class="flags" id="fl-kin"></ul></div>
+</div>
+<div>
+<div class="card"><div class="big" id="big-kin"></div>
+<svg class="g" id="g-kin"></svg>
+<p class="note">Horizontal axis counts "nines" of β (0.9, 0.99, 0.999…). Solid: relativistic. Dashed: classical. Momentum in units of mc, energy in units of mc². The dot is your current speed.</p></div>
+<div class="card scroll"><table class="stack" id="t-kin"></table></div>
+<div class="card"><h3>dp/dv from the h-limit</h3>
+<p class="note" style="margin-top:0">Forward difference [p(v+h) − p(v)]/h for p = γmv, against the exact γ³m. Shrinking h first improves the answer, then floating-point round-off takes over: the computer's version of "h → 0" has a floor near √ε ≈ 10⁻⁸ relative at low speed; near c it rises roughly ∝ γ (about 10⁻⁶ at 0.999c), because p(v) curves ever more sharply. <span id="hfloor"></span></p>
+<div class="scroll"><table class="stack" id="t-hkin"></table></div></div>
+</div>
+</div>
+</section>
+
+<!-- SHEET -->
+<section id="s-sheet" hidden>
+<h2>Thin sheet: ρ, σ, P and their derivatives</h2>
+<p class="lead">Mass m spread over area A with thickness t = t₀/Aᵏ (t₀ is the thickness at A = 1 m²), so V = A·t = t₀A¹⁻ᵏ. k = 1 is ordinary stretching at fixed volume; k &gt; 1 squeezes while spreading. The push F<sub>n</sub> = ma acts normal to the sheet.</p>
+<div class="grid">
+<div>
+<div class="card"><h3>Inputs</h3><div id="in-sheet"></div></div>
+<div class="card"><h3>Model limits</h3><ul class="flags" id="fl-sheet"></ul></div>
+</div>
+<div>
+<div class="card"><div class="big" id="big-sheet"></div><svg class="g" id="g-sheet"></svg>
+<p class="note">Against area A with your m, t₀, k and a held fixed. Dashed lines: nuclear density 2.3 × 10¹⁷ kg/m³ and one graphene layer, 7.7 × 10⁻⁷ kg/m².</p></div>
+<div class="card scroll"><table class="stack" id="t-sheet"></table></div>
+<div class="card"><h3>Any derivative by the h-limit</h3>
+<label style="display:block;margin-bottom:8px">Derivative <select id="dsel"></select></label>
+<svg class="g" id="g-h"></svg>
+<p class="note">Relative error of the forward difference against the exact derivative, as h shrinks from 10⁻¹ to 10⁻¹⁶ of the variable. Left (tiny h): round-off error ∝ ε/h (ε ≈ 2.2 × 10⁻¹⁶) falls as h grows. Right (large h): truncation error ∝ h rises. The minimum sits near h ≈ √ε ≈ 10⁻⁸. The dashed guide is |c₁|·h + ε/h using this formula's own leading truncation coefficient c₁ (shown under the table). Linear formulas (like dρ/dm, or dρ/dA at k = 2) have c₁ = 0, so only round-off shows; at k = 1 the exact dρ/dA is 0, so absolute error is plotted.</p>
+<div class="scroll"><table class="stack" id="t-h"></table></div></div>
+</div>
+</div>
+</section>
+
+<!-- INTERFEROMETERS -->
+<section id="s-interferometers" hidden>
+<h2>Light clock, Michelson–Morley and Sagnac</h2>
+<p class="lead">The light clock uses the shared speed. The interferometer uses its own medium wind v (default 30 km/s, Earth's orbital speed), computed in the medium's rest frame, which is how Lorentz framed it.</p>
+<div class="grid">
+<div>
+<div class="card"><h3>Light clock</h3><div class="spd" data-k="i"></div><div id="in-clock"></div></div>
+<div class="card"><h3>Michelson–Morley</h3><div class="pre" id="pre-mm"></div><div id="in-mm"></div></div>
+<div class="card"><h3>Sagnac</h3><div class="pre" id="pre-sg"></div><div id="in-sg"></div></div>
+<div class="card"><h3>Model limits</h3><ul class="flags" id="fl-int"></ul></div>
+</div>
+<div>
+<div class="card"><svg id="clock"></svg><p class="note">One tick seen from the medium frame: the photon runs the diagonal γL each way while the mirrors move βγL. Drawn to scale (shrunk to fit at high γ).</p></div>
+<div class="card"><div class="big" id="big-mm"></div><svg class="g" id="g-mm"></svg>
+<p class="note">Fringe shift on a 90° turn, against wind speed, for your arms and wavelength. Red: no contraction (the 1887 expectation). The dashed line is 0.01 fringe, about the 1887 sensitivity. With Lorentz contraction the prediction is exactly 0 at every speed, so it has no line on a log scale.</p></div>
+<div class="card scroll"><table class="stack" id="t-int"></table></div>
+</div>
+</div>
+</section>
+
+<!-- DISK -->
+<section id="s-disk-spin" hidden>
+<h2>Spinning disk (Ehrenfest)</h2>
+<p class="lead">Rulers laid along the rim, each of rest length ℓ, contract to ℓ/γ when the rim moves at v; radial rulers move sideways and do not contract. So co-rotating rulers measure the rim as 2πRγ while the diameter stays 2R. The drawing uses the real γ at your rim speed.</p>
+<div class="grid">
+<div>
+<div class="card"><h3>Disk</h3><div class="pre" id="pre-disk"></div><div id="in-disk"></div>
+<label style="display:block;margin-top:6px">Material <select id="mat"></select></label></div>
+<div class="card"><h3>Model limits</h3><ul class="flags" id="fl-disk"></ul></div>
+</div>
+<div>
+<div class="card"><div class="big" id="big-disk"></div>
+<svg id="disk" viewBox="0 0 440 440"></svg>
+<p class="note">24 rim rulers that fitted end to end at rest. The gaps are the rim length they no longer cover, a fraction 1 − 1/γ. Spokes stay full length. Animation speed is symbolic.</p></div>
+<div class="card scroll"><table class="stack" id="t-disk"></table></div>
+</div>
+</div>
+</section>
+
+<!-- MEDIUM -->
+<section id="s-medium" hidden>
+<h2>Moving through the medium at near-light speed</h2>
+<p class="lead">What a body meets head-on: interstellar gas as a proton beam, dust grains, and the cosmic microwave background, all computed in the body's own frame. The CMB rest frame is a natural cosmological reference frame (the frame in which the CMB dipole vanishes); local experiments show no physics that singles it out. The Sun moves relative to it at 369.82 km/s.</p>
+<div class="grid">
+<div>
+<div class="card"><h3>Speed</h3><div class="spd" data-k="m"></div><h3 style="margin-top:14px">Medium and body</h3><div class="pre" id="pre-ism"></div><div id="in-med"></div></div>
+<div class="card"><h3>Model limits</h3><ul class="flags" id="fl-med"></ul></div>
+</div>
+<div>
+<div class="card"><div class="big" id="big-med"></div><svg class="g" id="g-med"></svg>
+<p class="note">Heating power per m² of frontal area from gas (perfect absorber, your density and composition) and the CMB temperature straight ahead. Dashed: sunlight at Earth, 1361 W/m², and the Sun's surface, 5772 K.</p></div>
+<div class="card scroll"><table class="stack" id="t-med"></table></div>
+</div>
+</div>
+</section>
+
+<!-- GRAVITY -->
+<section id="s-gravity" hidden>
+<h2>Gravity: field, clock rate and refractive index</h2>
+<p class="lead">Newtonian g = GM/r², clock rates from the Schwarzschild metric (exact) next to the weak-field gh/c², and space treated as an optical medium with index n(r). In the medium picture, slower clocks and slower coordinate light go together, but not one-for-one: in a weak field clocks run as ≈ n^(−1/2), not 1/n, because half of the light slowing comes from spatial curvature. A scalar index describes light correctly only in static fields.</p>
+<div class="grid">
+<div>
+<div class="card"><h3>Body and position</h3><div class="pre" id="pre-grav"></div><div id="in-grav"></div></div>
+<div class="card"><h3>Model limits</h3><ul class="flags" id="fl-grav"></ul></div>
+</div>
+<div>
+<div class="card"><div class="big" id="big-grav"></div><svg class="g" id="g-grav"></svg>
+<p class="note">Against distance in units of the Schwarzschild radius r<sub>s</sub>. Solid: exact. Dashed: weak-field approximation. They agree far out and split near r<sub>s</sub>; the dot is your r.</p></div>
+<div class="card scroll"><table class="stack" id="t-grav"></table></div>
+<p class="note">Formulas from the gravity-as-medium model being built in the project will be added to this tab.</p>
+</div>
+</div>
+</section>
+<!-- MUON -->
+<section id="s-muon" hidden>
+<h2>Cosmic-ray muons: the clock that should not have made it</h2>
+<p class="lead">Muons are made about 15 km up when cosmic rays hit air nuclei. At rest a muon lives τ = 2.197 µs, which at nearly c is only about 660 m of travel, yet most reach the ground. Both readings below use the same numbers: in the medium frame the muon's clock runs slow by γ; in the muon's frame the atmosphere is contracted by γ.</p>
+<div class="grid">
+<div>
+<div class="card"><h3>Muon and path</h3><div class="pre" id="pre-mu"></div><div id="in-mu"></div>
+<label style="display:flex;gap:8px;align-items:center;margin-top:6px;min-height:44px"><input type="checkbox" id="mu-loss"> Include energy loss in air (≈ 2 MeV per g/cm²)</label></div>
+<div class="card"><h3>Model limits</h3><ul class="flags" id="fl-mu"></ul></div>
+</div>
+<div>
+<div class="card"><div class="big" id="big-mu"></div><svg class="g" id="g-mu"></svg>
+<p class="note">Fraction still alive along the path. Red: with time dilation. Dashed: without (clock running at the rest rate). Teal: with dilation and energy loss in an exponential atmosphere, when switched on.</p></div>
+<div class="card"><h3>Two readings, one number</h3><div class="scroll"><table class="stack" id="t-mu2"></table></div>
+<p class="note">Plainly: the muon only has about 2 µs on its own clock. Seen from the ground (the medium frame), that clock ticks γ times slower, so 2 µs of muon time lasts γ × 2 µs of ground time. Seen by the muon, its clock is normal but the whole column of air is squashed by γ and rushes past in about 2 µs. Every observable, the count at the detector, comes out identical.</p></div>
+<div class="card scroll"><table class="stack" id="t-mu"></table></div>
+</div>
+</div>
+</section>
+<!-- AETHER DIRECTION -->
+<section id="s-aether-test" hidden>
+<h2>Aether direction test: what a real preferred frame would make labs see</h2>
+<p class="lead">Plainly: pure Lorentz ether theory predicts exactly what relativity predicts, so it can only be tested if the medium has some small extra effect. Here you give that effect a size, ε. As Earth spins (once per 23 h 56 min, a sidereal day) and orbits, a lab's speed and direction through the medium change, so any ε ≠ 0 shows up as a daily and yearly rhythm. Experiments have looked for that rhythm and not found it; the table shows how small ε must be.</p>
+<div class="grid">
+<div>
+<div class="card"><h3>Medium frame and lab</h3><div class="pre" id="pre-ae"></div><div id="in-ae"></div></div>
+<div class="card"><h3>Model limits</h3><ul class="flags" id="fl-ae"></ul></div>
+</div>
+<div>
+<div class="card"><div class="big" id="big-ae"></div><svg class="g" id="g-ae1"></svg>
+<p class="note">Lab speed through the medium over one sidereal day on your chosen date: total, and the part lying in the horizontal plane (what a rotating resonator on a table feels).</p>
+<svg class="g" id="g-ae2"></svg><p class="note">Total lab speed through the medium over the year (daily average): Earth's 29.8 km/s orbit adds to or subtracts from the Sun's motion.</p></div>
+<div class="card scroll"><table class="stack" id="t-ae"></table>
+<p class="note">One coupling ε for every experiment assumes the medium acts on light, clocks and spins with the same strength. Each row's formula says what ε multiplies, so you can also read the rows one at a time.</p></div>
+<div class="card scroll"><table class="stack" id="t-ae2"></table></div>
+</div>
+</div>
+</section>
+
+<!-- STRONG GRAVITY -->
+<section id="s-strong-gravity" hidden>
+<h2>Strong-gravity test: black-hole shadow size</h2>
+<p class="lead">Plainly: light skims around a black hole at a certain radius and the dark patch it frames, the shadow, has a size set only by mass and distance. General relativity puts its edge at b = √27 GM/c². The self-coupled exponential medium (n = e^(2GM/rc²)) puts it at b = 2e GM/c², 4.6% wider, and has no horizon. The Event Horizon Telescope measures this size; the question is when its error bars get small enough to tell 4.6% apart.</p>
+<div class="grid">
+<div>
+<div class="card"><h3>Source and measurement</h3><div class="pre" id="pre-bh"></div><div id="in-bh"></div></div>
+<div class="card"><h3>Model limits</h3><ul class="flags" id="fl-bh"></ul></div>
+</div>
+<div>
+<div class="card"><div class="big" id="big-bh"></div><svg class="g" id="g-bh"></svg>
+<p class="note">Horizontal axis: fractional shadow-size deviation δ = (measured ÷ GR) − 1. Vertical lines: GR (δ = 0) and the medium (δ = +0.046). Bars: today's EHT result (1σ), and a future result with your error, drawn as if nature were GR and as if it were the medium.</p></div>
+<div class="card scroll"><table class="stack" id="t-bh"></table></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">Version 4, 13 December 2026 (aether direction and strong-gravity test tabs added). SI units throughout; constants CODATA 2022 (c, G, mₚ, mₑ, e) and Planck/FIRAS for the CMB (T₀ = 2.7255 K). Inputs are remembered in this browser. Ask in the project to add formulas or tabs.</div></footer>
+
+<script>
+{
+const c=299792458,G=6.67430e-11,mp=1.67262192595e-27,me=9.1093837139e-31,qe=1.602176634e-19,aR=7.565723e-16,T0=2.7255,Ms=1.98847e30,Me=5.9722e24,Re=6.371e6,OmE=7.2921159e-5,day=86400,yr=3.15576e7;
+const $=id=>document.getElementById(id);
+const SUP='⁻⁰¹²³⁴⁵⁶⁷⁸⁹';
+const sup=s=>[...String(s)].map(ch=>SUP['-0123456789'.indexOf(ch)]??ch).join('');
+const fmt=(x,u='',p=4)=>{if(x===null||Number.isNaN(x))return '—';if(!isFinite(x))return (x<0?'−':'')+'∞';const a=Math.abs(x);let s;
+ if(a===0)s='0';else if(a>=1e5||a<1e-3){let [m,e]=x.toExponential(p-1).split('e');m=m.replace(/\.?0+$/,'');s=m+' × 10'+sup(+e)}else s=String(+x.toPrecision(p));
+ return s.replace('-','−')+(u?' '+u:'')};
+const fin=x=>{if(!isFinite(x))return String(x);const a=Math.abs(x);if(a===0)return '0';if(a>=1e-3&&a<1e6)return String(+x.toPrecision(7));return x.toExponential(5).replace(/\.?0+e/,'e').replace('e+','e')};
+const eV=J=>fmt(J/qe,'eV');
+
+/* ---------- state ---------- */
+const D={g1:2/Math.sqrt(3)-1,kin:{m:1,L0:1,tau:1,a:9.81},sheet:{m:1,A:1,t0:1e-3,k:1.5,a:9.81},clock:{L:1},mm:{L1:11,L2:11,v:3e4,lam:5.5e-7},sg:{A:2.078e5,W:OmE*Math.sin(41.77*Math.PI/180),N:1,lam:5.7e-7},disk:{R:12000,f:716},mat:3,med:{n:1,A:100,M:1e6,md:1.26e-17,he:0},grav:{M:Me,R:Re,r:Re,h:22.5},mode:'b',dsel:0,muon:{E:4000,hp:15000,hd:0,N0:10000,loss:0},aeth:{v:369.82,l:264.021,b:48.253,lat:52.5,day:80,eps:1e-10},bh:{M:4.0e6,D:8150,dm:-0.08,sm:0.09,sf:1,smd:0.5}};
+let S;try{S=Object.assign(structuredClone(D),JSON.parse(localStorage.getItem('physim1')||'{}'))}catch(e){S=structuredClone(D)}
+for(const k in D)if(typeof D[k]==='object')S[k]=Object.assign({},D[k],S[k]);
+const save=()=>{try{localStorage.setItem('physim1',JSON.stringify(S))}catch(e){}};
+
+/* ---------- speed ---------- */
+const K=()=>{const g1=S.g1,g=1+g1,bg=Math.sqrt(g1*(g1+2)),b=bg/g,omb=1/(g*g*(1+b));return {g1,g,b,omb,bg,phi:Math.asinh(bg),v:b*c}};
+const fromB=(b,omb)=>{if(omb===undefined)omb=1-b;const s=Math.sqrt(omb*(1+b));return b*b/((1+s)*s)};
+const MODES={v:['v (m/s)',k=>k.v,x=>x>=c?null:fromB(x/c)],b:['β = v/c',k=>k.b,x=>x>=1?null:fromB(x)],omb:['1 − β',k=>k.omb,x=>x<=0||x>1?null:fromB(1-x,x)],g:['γ',k=>k.g,x=>x<1?null:x-1],phi:['rapidity φ',k=>k.phi,x=>2*Math.sinh(x/2)**2]};
+const SPRE=[['car 30 m/s',fromB(30/c)],['ISS',fromB(7660/c)],['Earth orbit',fromB(29780/c)],['Sun vs CMB',fromB(369820/c)],['0.1c',fromB(.1)],['0.5c',fromB(.5)],['0.9c',fromB(.9)],['0.99c',fromB(.99)],['0.999c',fromB(.999)],['LHC 6.8 TeV p',6800e9*qe/(mp*c*c)-1],['3 × 10²⁰ eV (if p)',3e20*qe/(mp*c*c)-1]];
+const spds=[...document.querySelectorAll('.spd')];
+spds.forEach(d=>{const k=d.dataset.k;
+ d.innerHTML=`<div class="f"><label for="sm-${k}">Enter as <select id="sm-${k}">${Object.entries(MODES).map(([m,[n]])=>`<option value="${m}">${n}</option>`).join('')}</select></label><input type="text" inputmode="decimal" id="sv-${k}" aria-label="speed value"><input type="range" id="sr-${k}" min="-18" max="12" step="0.01" aria-label="speed slider, log of gamma minus 1"></div><div class="pre">${SPRE.map((p,i)=>`<button data-sp="${i}">${p[0]}</button>`).join('')}</div>`;
+ d.addEventListener('click',e=>{const i=e.target.dataset?.sp;if(i!==undefined){S.g1=SPRE[i][1];syncSpeed();upd()}});
+ $('sm-'+k).onchange=e=>{S.mode=e.target.value;syncSpeed()};
+ $('sr-'+k).oninput=e=>{S.g1=10**+e.target.value;syncSpeed();upd()};
+ $('sv-'+k).onchange=e=>{const x=parseFloat(e.target.value.replace('−','-'));const r=isFinite(x)?MODES[S.mode][2](x):null;
+  if(r===null||!(r>=0)){e.target.classList.add('err');return}e.target.classList.remove('err');S.g1=r;syncSpeed();upd()};
+});
+function syncSpeed(){const k=K();spds.forEach(d=>{const s=d.dataset.k;$('sm-'+s).value=S.mode;const t=$('sv-'+s);if(document.activeElement!==t)t.value=String(+MODES[S.mode][1](k).toPrecision(12));t.classList.remove('err');$('sr-'+s).value=S.g1>0?Math.log10(S.g1):-18})}
+
+/* ---------- generic fields ---------- */
+function fields(host,grp,list){$(host).innerHTML=list.map(([id,lab,unit,lo,hi,log])=>`<div class="f"><label for="${grp}-${id}">${lab} ${unit?`<small>(${unit})</small>`:''}</label><input type="text" inputmode="decimal" id="${grp}-${id}"><input type="range" id="${grp}-${id}-r" min="${log?Math.log10(lo):lo}" max="${log?Math.log10(hi):hi}" step="${log?0.01:(hi-lo)/300}" aria-label="${lab} slider"></div>`).join('');
+ list.forEach(([id,,,lo,hi,log])=>{const t=$(`${grp}-${id}`),r=$(`${grp}-${id}-r`);
+  r.oninput=()=>{S[grp][id]=log?10**+r.value:+r.value;t.value=fin(S[grp][id]);t.classList.remove('err');upd()};
+  t.onchange=()=>{const x=parseFloat(t.value.replace('−','-'));if(!isFinite(x)||(log&&x<=0)){t.classList.add('err');return}t.classList.remove('err');S[grp][id]=x;r.value=log?Math.log10(x):x;upd()};
+ });FL.push([grp,list])}
+const FL=[];
+function syncFields(){FL.forEach(([grp,list])=>list.forEach(([id,,,lo,hi,log])=>{const v=S[grp][id],t=$(`${grp}-${id}`);if(document.activeElement!==t)t.value=fin(v);$(`${grp}-${id}-r`).value=log?Math.log10(v):v}))}
+function presets(host,list,fn){$(host).innerHTML=list.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');$(host).onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){fn(list[i][1]);syncFields();upd()}}}
+
+fields('in-kin','kin',[['m','Mass m','kg',1e-31,1e12,1],['L0','Rest length L₀','m',1e-15,1e12,1],['tau','Proper time τ','s',1e-12,1e12,1],['a','Acceleration a, coordinate (medium frame)','m/s²',1e-3,1e12,1]]);
+$('in-kin').insertAdjacentHTML('afterbegin','<div class="pre" id="pre-kin"></div>');
+presets('pre-kin',[['electron',{m:me}],['proton',{m:mp}],['1 kg',{m:1}],['1 t probe',{m:1000}]],o=>Object.assign(S.kin,o));
+fields('in-sheet','sheet',[['m','Mass m','kg',1e-9,1e30,1],['A','Area A','m²',1e-6,1e14,1],['t0','Thickness at 1 m², t₀','m',1e-12,10,1],['k','Thinning power k','',0,3,0],['a','Acceleration a','m/s²',1e-3,1e12,1]]);
+fields('in-clock','clock',[['L','Mirror separation L','m',1e-6,1e9,1]]);
+fields('in-mm','mm',[['L1','Arm 1 length L₁','m',1e-3,1e5,1],['L2','Arm 2 length L₂','m',1e-3,1e5,1],['v','Medium wind v','m/s',1,2.9e8,1],['lam','Wavelength λ','m',1e-9,1e-3,1]]);
+presets('pre-mm',[['MM 1887',{L1:11,L2:11,v:3e4,lam:5.5e-7}],['Unequal arms',{L1:0.32,L2:0.16,v:3e4,lam:5.46e-7}],['LIGO-size arms',{L1:4000,L2:4000,v:3e4,lam:1.064e-6}]],o=>Object.assign(S.mm,o));
+fields('in-sg','sg',[['A','Enclosed area A','m²',1e-6,1e16,1],['W','Rotation Ω normal to loop','rad/s',1e-9,1e4,1],['N','Loops N','',1,1e5,1],['lam','Wavelength λ','m',1e-9,1e-3,1]]);
+presets('pre-sg',[['Michelson–Gale 1925',{A:2.078e5,W:OmE*Math.sin(41.77*Math.PI/180),N:1,lam:5.7e-7}],['Equator loop (GPS)',{A:Math.PI*6.378137e6**2,W:OmE,N:1,lam:1.9e-1}],['Fibre gyro',{A:0.0079,W:OmE,N:1000,lam:1.55e-6}],['Lab turntable',{A:0.1,W:6.28,N:1,lam:6.33e-7}]],o=>Object.assign(S.sg,o));
+fields('in-disk','disk',[['R','Radius R','m',1e-3,1e9,1],['f','Spin rate f','rev/s',1e-3,1e9,1]]);
+presets('pre-disk',[['CD at 10,000 rpm',{R:0.06,f:166.7}],['Ultracentrifuge',{R:0.08,f:2500}],['Fastest pulsar (about)',{R:12000,f:716}],['Rim at 0.9c, 1 m',{R:1,f:0.9*c/(2*Math.PI)}]],o=>Object.assign(S.disk,o));
+const MATS=[['Steel (high strength)',7850,2e9],['Carbon-fibre composite',1600,3.5e9],['Graphene (ideal)',2267,1.3e11],['Neutron star (gravity-bound)',0,0]];
+$('mat').innerHTML=MATS.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join('');$('mat').onchange=e=>{S.mat=+e.target.value;upd()};
+fields('in-med','med',[['n','Hydrogen density n','H/cm³',1e-8,1e8,1],['A','Frontal area A','m²',1e-4,1e8,1],['M','Body mass M','kg',1e-6,1e12,1],['md','Dust grain mass','kg',1e-21,1e-6,1]]);
+$('in-med').insertAdjacentHTML('beforeend','<label style="display:flex;gap:8px;align-items:center;margin-top:6px;min-height:44px"><input type="checkbox" id="med-he"> Include helium (He/H = 0.1 by number: 1.4 mₚ of gas per H atom)</label>');
+$('med-he').checked=!!S.med.he;$('med-he').onchange=e=>{S.med.he=e.target.checked?1:0;upd()};
+presets('pre-ism',[['Intergalactic',{n:1e-7}],['Local Bubble',{n:0.005}],['Local cloud',{n:0.3}],['Warm ISM',{n:1}],['Molecular cloud',{n:1e3}]],o=>Object.assign(S.med,o));
+fields('in-grav','grav',[['M','Mass M','kg',1e10,1e42,1],['R','Body radius R','m',1e-3,1e13,1],['r','Distance from centre r','m',1e-3,1e15,1],['h','Height step h','m',1e-3,1e9,1]]);
+presets('pre-grav',[['Earth, Pound–Rebka',{M:Me,R:Re,r:Re,h:22.5}],['GPS orbit',{M:Me,R:Re,r:2.656e7,h:1}],['Sun surface',{M:Ms,R:6.957e8,r:6.957e8,h:1000}],['Sirius B',{M:1.018*Ms,R:5.8e6,r:5.8e6,h:1}],['Neutron star',{M:1.4*Ms,R:1.2e4,r:1.2e4,h:1}],['10 M☉ black hole, r = 3rₛ',{M:10*Ms,R:2*G*10*Ms/c**2,r:6*G*10*Ms/c**2,h:1}]],o=>Object.assign(S.grav,o));
+
+/* ---------- rendering helpers ---------- */
+const table=(id,rows)=>{$(id).innerHTML='<thead><tr><th>Quantity</th><th>Value</th><th>Formula</th></tr></thead><tbody>'+rows.map(r=>typeof r==='string'?`<tr class="hd"><td colspan="3">${r}</td></tr>`:`<tr><td>${r[0]}</td><td class="v">${r[1]}</td><td class="fm">${r[2]||''}</td></tr>`).join('')+'</tbody>'};
+const flags=(id,list)=>{$(id).innerHTML=list.map(([cls,t])=>`<li class="${cls}">${t}</li>`).join('')};
+const big=(id,list)=>{$(id).innerHTML=list.map(([l,v,h])=>`<div>${l}<b class="${h?'h':''}">${v}</b></div>`).join('')};
+const CS={h:'#ff4d2e',t:'var(--teal)',v:'var(--vio)',g:'var(--ok)',m:'var(--mute)'};
+function plot(id,o){const svg=$(id),W=svg.clientWidth||640,H=280,L=60,R=14,T=14,B=38,N=300;
+ const [t0,t1]=o.t,ts=[...Array(N+1)].map((_,i)=>t0+(t1-t0)*i/N);
+ const ser=o.s.map(q=>({...q,ys:ts.map(q.f)}));
+ let all=ser.flatMap(q=>q.ys).concat((o.ref||[]).map(r=>r.y),o.mk!==undefined?ser.map(q=>q.f(o.mk)):[]).filter(y=>isFinite(y)&&y>0).map(Math.log10);
+ let y0=Math.floor(Math.min(...all)),y1=Math.ceil(Math.max(...all));if(o.span&&y1-y0>o.span)y0=y1-o.span;if(y1-y0<2)y1=y0+2;
+ const X=t=>L+(t-t0)/(t1-t0)*(W-L-R),Y=v=>T+(y1-Math.log10(v))/(y1-y0)*(H-T-B);
+ const st=Math.max(1,Math.ceil((y1-y0)/6));let h='';
+ for(let e=y0;e<=y1;e+=st){const y=Y(10**e);h+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/><text x="${L-6}" y="${y+4}" text-anchor="end">10${sup(e)}</text>`}
+ const sk=Math.ceil(o.xt.length/Math.max(2,(W-L)/64));
+ o.xt.forEach(([t,lab],i)=>{const x=X(t);h+=`<line class="ax" x1="${x}" x2="${x}" y1="${T}" y2="${H-B}"/>`;if(i%sk==0)h+=`<text x="${x}" y="${H-B+16}" text-anchor="${i==0?'start':i==o.xt.length-1?'end':'middle'}">${lab}</text>`});
+ h+=`<text x="${(L+W-R)/2}" y="${H-3}" text-anchor="middle">${o.xl}</text>`;
+ (o.ref||[]).forEach(r=>{const l=Math.log10(r.y);if(l<=y1&&l>=y0){const y=Y(r.y);h+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--mute)" stroke-dasharray="5 4"/><text x="${L+6}" y="${y-5}">${r.n}</text>`}});
+ h+=`<clipPath id="cp-${id}"><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}"/></clipPath>`;
+ const ends=[];
+ ser.forEach(q=>{let d='',pen=0;ts.forEach((t,i)=>{const y=q.ys[i];if(isFinite(y)&&y>0){d+=(pen?'L':'M')+X(t).toFixed(1)+' '+Y(y).toFixed(1);pen=1}else pen=0});
+  h+=`<path d="${d}" fill="none" stroke="${q.c}" stroke-width="2.5" ${q.dash?'stroke-dasharray="7 5"':''} clip-path="url(#cp-${id})"/>`;
+  if(q.n){let i=N;while(i>0&&!(q.ys[i]>0&&Math.log10(q.ys[i])<=y1&&Math.log10(q.ys[i])>=y0))i--;ends.push({q,y:Math.min(H-B-4,Math.max(T+10,Y(q.ys[i])-7))})}});
+ ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<15)ends[i].y=ends[i-1].y+15;
+ ends.forEach(e=>h+=`<text x="${W-R-4}" y="${e.y}" text-anchor="end" style="fill:${e.q.c};font-weight:600">${e.q.n}</text>`);
+ if(o.mk!==undefined&&o.mk>=t0&&o.mk<=t1){const x=X(o.mk);h+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${H-B}" stroke="var(--ink)" opacity=".25"/>`;ser.forEach(q=>{const y=q.f(o.mk);if(y>0&&isFinite(y)&&Math.log10(y)<=y1&&Math.log10(y)>=y0)h+=`<circle cx="${x}" cy="${Y(y)}" r="5" fill="${q.c}" stroke="var(--card)" stroke-width="2"/>`})}
+ (o.pts||[]).forEach(p=>{if(p[1]>0&&isFinite(p[1])&&Math.log10(p[1])>=y0)h+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="${CS.h}"/>`});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h}
+const nines=[[0,'0'],[1,'0.9'],[2,'0.99'],[3,'0.999'],[4,'0.9999'],[5,'1−10⁻⁵'],[6,'1−10⁻⁶']];
+const bOf=t=>1-10**-t,gOf=t=>{const omb=10**-t,b=1-omb;return 1/Math.sqrt(omb*(1+b))};
+
+/* ---------- KINEMATICS ---------- */
+function kin(){const k=K(),{m,L0,tau,a}=S.kin,{g,g1,b,v,omb}=k,mc2=m*c*c;
+ const KEc=.5*m*v*v,KEr=g1*mc2;
+ const r2=b>0?2*g1/(b*b):1;big('big-kin',[['γ',g1<1e-4?'1 + '+fmt(g1,'',3):fmt(g,'',6),1],['β',k.b>0.999?'1 − '+fmt(omb):fmt(b,'',6)],['KE, relativistic ÷ classical',r2-1<1e-4?'1 + '+fmt(b<1e-4?0.75*b*b:r2-1,'',3):fmt(r2,'',5)]]);
+ table('t-kin',['Speed',['β',fmt(b,'',12),'v/c'],['1 − β',fmt(omb),'1/[γ²(1+β)] (no round-off)'],['v',fmt(v,'m/s',6),'βc'],['γ',fmt(g,'',7),'1/√(1−β²)'],['γ − 1',fmt(g1),'β²/[√(1−β²)(1+√(1−β²))] (no round-off)'],['γ³',fmt(g**3),'longitudinal inertia factor'],['Rapidity φ',fmt(k.phi),'artanh β; adds linearly'],['Doppler factor ahead',fmt(g*(1+b)),'√((1+β)/(1−β))'],
+ 'Momentum',['p classical',fmt(m*v,'kg·m/s'),'mv'],['p relativistic',fmt(g*m*v,'kg·m/s'),'γmv'],['pc',eV(g*m*v*c),'in electron-volts'],['dp/dv classical',fmt(m,'kg'),'m'],['dp/dv relativistic',fmt(g**3*m,'kg'),'γ³m'],
+ 'Energy',['KE classical',fmt(KEc,'J')+' · '+eV(KEc),'½mv²'],['KE relativistic',fmt(KEr,'J')+' · '+eV(KEr),'(γ−1)mc²'],['Rest energy',fmt(mc2,'J')+' · '+eV(mc2),'mc²'],['Total energy',fmt(g*mc2,'J'),'γmc²'],
+ 'Force for acceleration a',['F along motion',fmt(g**3*m*a,'N'),'γ³ma, a = coordinate acceleration in the medium frame (classical ma = '+fmt(m*a,'N')+'; for proper acceleration α it is mα)'],['F sideways',fmt(g*m*a,'N'),'γma (a coordinate)'],
+ 'Length and time',['Contracted length',fmt(L0/g,'m'),'L₀/γ'],['Dilated time',fmt(tau*g,'s'),'γτ'],['Distance covered in τ',fmt(k.bg*c*tau,'m'),'γβcτ (medium frame)']]);
+ const err=b>0?2*g1/(b*b)-1:0;
+ flags('fl-kin',[[err>0.01?'on':'ok',`Classical KE is off by ${fmt(100*err,'%',3)} here (≈ ¾β²·100%). It is under 1% only below about 0.115c.`],
+ [g>5.3e10?'on':'w','γ is unbounded in the math. Highest-energy cosmic rays: about 3 × 10²⁰ eV (primary type unknown; γ ≈ 3 × 10¹¹ if a proton). Above about 5 × 10¹⁹ eV (γ ≈ 5.3 × 10¹⁰ for a proton) blueshifted CMB photons make pions and strip energy away (GZK suppression); the observed cut-off may be partly a limit of the sources themselves.'],
+ [m<1e-20?'w':'ok','Particle masses are fine at any γ. A macroscopic body at high γ meets the medium as radiation: see the near-light medium tab.'],
+ [v>0&&v*1e-2>=c-v?'w':'ok','The h-limit table uses double precision. Near c a forward step v + h can leave the domain v < c; use a backward step or h < c − v (the backward column does). The derivative γ³m itself exists for every v < c.']]);
+ plot('g-kin',{t:[0,6],xt:nines,xl:'β',s:[{n:'γβ  (p/mc)',c:CS.h,f:t=>{const G2=gOf(t);return G2*bOf(t)}},{n:'β classical',c:CS.h,dash:1,f:bOf},{n:'γ−1  (KE/mc²)',c:CS.t,f:t=>gOf(t)-1},{n:'½β² classical',c:CS.t,dash:1,f:t=>.5*bOf(t)**2}],mk:-Math.log10(omb),span:8});
+ const pf=x=>{const bb=x/c;return bb>=1?NaN:m*x/Math.sqrt((1-bb)*(1+bb))},ex=g**3*m;
+ const hs=[1e-2,1e-4,1e-6,1e-8,1e-10,1e-12,1e-14];
+ let best=Infinity;
+ $('t-hkin').innerHTML='<thead><tr><th>h ÷ v</th><th>Forward estimate</th><th>Forward rel. error</th><th>Backward rel. error</th></tr></thead><tbody>'+hs.map(r=>{const h=r*v,est=(pf(v+h)-pf(v))/h,bk=(pf(v)-pf(v-h))/h,ef=Math.abs(est/ex-1),eb=Math.abs(bk/ex-1);if(v+h<c&&isFinite(ef))best=Math.min(best,ef);return `<tr><td>10${sup(Math.log10(r))}</td><td class="v">${v+h>=c?'v + h ≥ c: outside domain':fmt(est,'kg',8)}</td><td class="v">${v+h>=c||!isFinite(est)?'—':fmt(ef,'',2)}</td><td class="v">${v>0&&isFinite(eb)?fmt(eb,'',2):'—'}</td></tr>`}).join('')+`<tr><td>exact</td><td class="v">${fmt(ex,'kg',8)}</td><td>γ³m</td><td></td></tr></tbody>`;
+ $('hfloor').textContent=v>0?`Here: estimated floor ≈ ${fmt(Math.max(2*Math.sqrt(1.5*g*g*b*b*2.2e-16),2.2e-16),'',2)}; best forward row ${isFinite(best)?fmt(best,'',2):'—'}.`:''}
+
+/* ---------- SHEET ---------- */
+const DER=[
+ ['dρ/dm (A, k fixed)','m',(s,x)=>x*s.A**(s.k-1)/s.t0,s=>s.A**(s.k-1)/s.t0,'1/V',s=>0],
+ ['dρ/dA along the thinning law','A',(s,x)=>s.m*x**(s.k-1)/s.t0,s=>(s.k-1)*s.m*s.A**(s.k-2)/s.t0,'(k−1)mAᵏ⁻²/t₀',s=>(s.k-2)/2],
+ ['∂ρ/∂V (m fixed)','V',(s,x)=>s.m/x,s=>-s.m/(s.t0*s.A**(1-s.k))**2,'−m/V²',s=>-1],
+ ['dσ/dA','A',(s,x)=>s.m/x,s=>-s.m/s.A**2,'−m/A²',s=>-1],
+ ['∂P/∂a','a',(s,x)=>s.m*x/s.A,s=>s.m/s.A,'m/A',s=>0],
+ ['∂P/∂A','A',(s,x)=>s.m*s.a/x,s=>-s.m*s.a/s.A**2,'−ma/A²',s=>-1],
+ ['dp/dv relativistic (v from the speed control)','v',(s,x)=>{const bb=x/c;return s.m*x/Math.sqrt((1-bb)*(1+bb))},s=>{const k=K();return k.g**3*s.m},'γ³m',s=>{const k=K();return 1.5*k.g*k.g*k.b*k.b}]];
+$('dsel').innerHTML=DER.map((d,i)=>`<option value="${i}">${d[0]}</option>`).join('');$('dsel').onchange=e=>{S.dsel=+e.target.value;upd()};
+function sheet(){const s=S.sheet,{m,A,t0,k,a}=s,k2=K(),t=t0/A**k,V=t0*A**(1-k),rho=m/V,sig=m/A,F=m*a,P=F/A;
+ big('big-sheet',[['Density ρ',fmt(rho,'kg/m³'),1],['Surface density σ',fmt(sig,'kg/m²')],['Pressure P',fmt(P,'Pa')]]);
+ table('t-sheet',['Geometry',['Thickness t',fmt(t,'m'),'t₀/Aᵏ'],['Volume V',fmt(V,'m³'),'A·t = t₀A¹⁻ᵏ'],
+ 'Densities and pressure',['ρ',fmt(rho,'kg/m³'),'m/V = mAᵏ⁻¹/t₀'],['σ',fmt(sig,'kg/m²'),'m/A'],['F_n',fmt(F,'N'),'ma'],['P',fmt(P,'Pa'),'F_n/A = ma/A'],
+ 'Derivatives (exact)',['dρ/dm',fmt(1/V,'m⁻³'),'1/V'],['∂ρ/∂V',fmt(-m/V/V,'kg/m⁶'),'−m/V²'],['dρ/dA (thinning law)',fmt((k-1)*m*A**(k-2)/t0,'kg/m⁵'),'(k−1)mAᵏ⁻²/t₀'],['dσ/dA',fmt(-m/A/A,'kg/m⁴'),'−m/A²'],['∂P/∂a',fmt(m/A,'kg/m²'),'m/A'],['∂P/∂A',fmt(-m*a/A/A,'Pa/m²'),'−ma/A²'],['∂²P/∂A∂a',fmt(-m/A/A,'kg/m⁴'),'−m/A²'],
+ 'Sheet moving face-on at the shared speed',['γ',fmt(k2.g,'',6),'from speed control'],['Rest-mass density, medium observer',fmt(k2.g*rho,'kg/m³'),'γρ (thickness contracts, area does not)'],['Mass-energy density, medium observer',fmt(k2.g*k2.g*rho,'kg/m³'),'γ²ρ (each unit of mass also carries energy γmc²)'],['σ (rest mass per area)',fmt(sig,'kg/m²'),'unchanged: area is transverse'],['P for push along motion',fmt(k2.g**3*m*a/A,'Pa'),'γ³ma/A, a = coordinate acceleration in medium frame']]);
+ flags('fl-sheet',[[t<3.35e-10?'on':'ok',`Thickness ${fmt(t,'m')}. One atomic layer is about 3.35 × 10⁻¹⁰ m (graphite interlayer spacing); a continuous sheet cannot be thinner.`],
+ [sig<7.7e-7?'on':'ok','σ floor: graphene, one carbon layer, is 7.7 × 10⁻⁷ kg/m². Below that the "sheet" is scattered atoms.'],
+ [rho>2.3e17?'on':rho>1e9?'w':'ok',rho>2.3e17?'ρ is past nuclear density (2.3 × 10¹⁷ kg/m³): only neutron-star matter (neutron degeneracy plus nuclear repulsion) exists here; neutron-star cores reach several times this. Collapse is set by total mass, not by density: above roughly 2–2.3 M☉ (the TOV limit) no static star exists.':rho>1e9?'ρ is in white-dwarf range: only electron degeneracy pressure holds matter here.':'ρ is within ordinary matter (solids are about 5 × 10²–2.3 × 10⁴ kg/m³, lithium to osmium).'],
+ [k!==1?'w':'ok',k>1?'k > 1 compresses the material while it spreads: it needs an outside pressure of roughly the bulk modulus (10¹⁰–10¹¹ Pa for solids) to get far.':k<1?'k < 1 makes the sheet thicker as it spreads, so volume and mass would have to come from somewhere: not a fixed body.':'k = 1: fixed volume, the physical case for stretching a fixed body.'],
+ ['w','The h-limit on a computer stops improving near h ≈ √ε ≈ 10⁻⁸ of the variable; physically, h below an atomic spacing has no meaning for a real sheet.']]);
+ const Amin=Math.max(1e-6,A/1e6),Amax=A*1e6,lg=Math.log10;
+ plot('g-sheet',{t:[lg(Amin),lg(Amax)],xt:[...Array(7)].map((_,i)=>{const e=Math.round(lg(Amin))+2*i;return [e,'10'+sup(e)]}).filter(x=>x[0]<=lg(Amax)),xl:'area A (m²)',s:[{n:'ρ (kg/m³)',c:CS.h,f:x=>m*(10**x)**(k-1)/t0},{n:'σ (kg/m²)',c:CS.t,f:x=>m/10**x},{n:'P (Pa)',c:CS.v,f:x=>m*a/10**x}],ref:[{y:2.3e17,n:'nuclear density'},{y:7.7e-7,n:'graphene'}],mk:lg(A),span:30});
+ const d=DER[S.dsel]||DER[0],sv={...s,V};const x0={m,A,V,a,v:k2.v}[d[1]],f=x=>d[2](sv,x),ex=d[3](sv),c1=d[5](sv),absE=ex===0||Math.abs(ex)<1e-300,f0=Math.abs(f(x0));
+ const H=[...Array(16)].map((_,i)=>10**-(i+1)),pts=H.map(r=>{const h=r*x0,est=(f(x0+h)-f(x0))/h;return [lg(r),absE?Math.abs(est):Math.abs(est/ex-1),est,h]});
+ const guide=t=>{const r=10**t;return absE?2.2e-16*f0/(r*Math.abs(x0)):Math.abs(c1)*r+2.2e-16/r};
+ plot('g-h',{t:[-16,-1],xt:[-16,-13,-10,-7,-4,-1].map(e=>[e,'10'+sup(e)]),xl:'h ÷ variable',s:[{c:CS.m,dash:1,f:guide}],pts:pts.map(p=>[p[0],p[1]===0?(absE?1e-30:1e-17):p[1]]),span:absE?30:18});
+ $('t-h').innerHTML='<thead><tr><th>h ÷ '+d[1]+'</th><th>[f(x+h) − f(x)]/h</th><th>'+(absE?'Absolute error (exact is 0)':'Relative error')+'</th></tr></thead><tbody>'+pts.filter((_,i)=>i%3==0||i==15).map(p=>`<tr><td>10${sup(p[0])}</td><td class="v">${isFinite(p[2])?fmt(p[2],'',9):'undefined'}</td><td class="v">${isFinite(p[1])?fmt(p[1],'',2):'—'}</td></tr>`).join('')+`<tr><td>exact ${d[4]}</td><td class="v">${fmt(ex,'',9)}</td><td></td></tr><tr><td>leading truncation coefficient c₁</td><td class="v">${absE?'— (exact derivative 0)':fmt(c1,'',3)}</td><td>${c1===0&&!absE?'linear in the variable: no truncation':'rel. error ≈ |c₁|·(h ÷ variable)'}</td></tr></tbody>`}
+
+/* ---------- INTERFEROMETERS ---------- */
+function inter(){const k=K(),{L}=S.clock,{L1,L2,v,lam}=S.mm,{A,W,N,lam:ls}=S.sg;
+ const bm=v/c,gm1=fromB(bm),gm=1+gm1;
+ const tpar0=2*L1*gm*gm/c,tperp=2*L2*gm/c,tparC=2*L1*gm/c;
+ const shift0=2*gm*gm1*(L1+L2)/lam,ktC=2*gm1*(L1-L2)/lam;
+ const dts=4*A*W*N/c**2;
+ big('big-mm',[['Expected shift, no contraction',fmt(shift0,'fringe'),1],['With contraction','0 fringe'],['Sagnac Δt, east − west',fmt(dts,'s')]]);
+ table('t-int',['Light clock (shared speed)',['Proper tick',fmt(2*L/c,'s'),'2L/c'],['Tick seen from medium',fmt(2*L*k.g/c,'s'),'γ·2L/c'],['Photon path per half tick',fmt(k.g*L,'m'),'γL'],['Mirror travel per tick',fmt(2*k.bg*L,'m'),'2βγL'],
+ 'Michelson–Morley (medium frame)',['β of wind',fmt(bm),'v/c'],['t∥ arm 1, no contraction',fmt(tpar0,'s'),'L₁/(c−v) + L₁/(c+v) = 2L₁γ²/c'],['t⊥ arm 2',fmt(tperp,'s'),'2L₂γ/c'],['Δt, no contraction',fmt(tpar0-tperp,'s'),'2γ(γL₁ − L₂)/c'],['t∥ with contraction L₁/γ',fmt(tparC,'s'),'2L₁γ/c'],['Δt with contraction',fmt(tparC-tperp,'s'),'2γ(L₁ − L₂)/c'],
+ ['Fringe shift on 90° turn, no contraction',fmt(shift0,'fringes'),'2γ(γ−1)(L₁+L₂)/λ ≈ (L₁+L₂)β²/λ'],['Same, with contraction','0','exactly, for any L₁, L₂'],
+ ['Kennedy–Thorndike: shift between wind v and 0, contraction only',fmt(ktC,'fringes'),'2(γ−1)(L₁−L₂)/λ'],['Same, contraction + clock slowing','0','source frequency also drops by 1/γ'],
+ 'Sagnac',['Time difference between the two directions (east − west)',fmt(dts,'s'),'Δt = 4AΩN/c²'],['One circuit with the rotation, vs non-rotating frame',fmt(dts/2,'s'),'2AΩN/c² (the GPS/Ashby figure)'],['Path difference',fmt(dts*c,'m'),'cΔt'],['Fringe shift',fmt(dts*c/ls,'fringes'),'4AΩN/(λc)']]);
+ flags('fl-int',[['ok','Observed: the 1887 run saw under about 0.02 fringe against 0.4 expected; modern rotating resonators bound Δc/c to about 10⁻¹⁸. Both the contraction-only and the relativistic prediction (0) fit; so does Lorentz ether theory, which has the same equations. Kennedy–Thorndike (next flag) then rules out contraction alone.'],
+ [Math.abs(L1-L2)>1e-9?'w':'ok','Contraction alone does not null Kennedy–Thorndike (unequal arms, changing speed). Clocks, here the light source, must slow by γ too. Kennedy and Thorndike (1932) found no change, so the medium picture needs both contraction and time dilation.'],
+ ['ok','Sagnac: the effect is observed (Michelson–Gale 1925: 0.230 ± 0.005 fringe against 0.236 predicted). GPS: a signal or clock carried once round the equator eastward lags by 2AΩ/c² ≈ 207 ns relative to a non-rotating frame (Ashby); the table\'s 4AΩ/c² ≈ 415 ns is the east-minus-west difference. It is the same in the medium picture and in relativity (to first order in ΩR/c), so it does not pick one.'],
+ [bm>0.01?'w':'ok','The interferometer formulas assume ideal mirrors, one wind speed and straight arms. At real wind speeds of 30 to 370 km/s the effect would be second order in β, which is why it needed interferometry.']]);
+ const lg=Math.log10;
+ plot('g-mm',{t:[0,lg(2.9e8)],xt:[0,2,4,6,8].map(e=>[e,'10'+sup(e)]),xl:'wind v (m/s)',s:[{n:'no contraction',c:CS.h,f:t=>{const b=10**t/c,g1=fromB(b);return 2*(1+g1)*g1*(L1+L2)/lam}}],ref:[{y:0.01,n:'0.01 fringe'}],mk:lg(v),span:24});
+ clockSVG(k,L)}
+function clockSVG(k,L){const svg=$('clock'),W=svg.clientWidth||600,H=230,top=30,bot=H-40,hy=bot-top;
+ let sx=k.bg*hy*2,scale=1,x0=40;if(sx>W-120){scale=(W-120)/sx;sx=W-120}const hh=hy*scale,ty=bot-hh;
+ const mir=(x)=>`<rect x="${x-26}" y="${ty-6}" width="52" height="6" rx="2" fill="var(--vio)"/><rect x="${x-26}" y="${bot}" width="52" height="6" rx="2" fill="var(--vio)"/>`;
+ let h=mir(x0)+mir(x0+sx/2)+mir(x0+sx);
+ h+=`<path d="M${x0} ${bot} L${x0+sx/2} ${ty} L${x0+sx} ${bot}" fill="none" stroke="#ff4d2e" stroke-width="3"/>`;
+ h+=`<line x1="${x0+sx/2}" x2="${x0+sx/2}" y1="${ty}" y2="${bot}" stroke="var(--mute)" stroke-dasharray="4 4"/>`;
+ h+=`<text x="${x0+sx/2+8}" y="${(ty+bot)/2}">L</text><text x="${x0+sx/4-30}" y="${(ty+bot)/2-8}" style="fill:#ff4d2e">γL</text>`;
+ h+=`<text x="${x0}" y="${H-10}">tick starts</text><text x="${x0+sx}" y="${H-10}" text-anchor="end">tick ends: ${fmt(2*k.bg*L,'m')} later along v</text>`;
+ if(scale<1)h+=`<text x="${W-10}" y="16" text-anchor="end">height shrunk ×${fmt(scale,'',2)} to fit</text>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h}
+
+/* ---------- DISK ---------- */
+function disk(){const {R,f}=S.disk,w=2*Math.PI*f,v=w*R,b=v/c,ok=b<1,g1=ok?fromB(b):Infinity,g=1+g1,[mn,rho,str]=MATS[S.mat];
+ const vmax=rho?Math.sqrt(str/rho):null;
+ big('big-disk',[['Rim β',fmt(b,'',5),1],['γ at rim',ok?fmt(g,'',6):'no value'],['Co-rotating C ÷ D',ok?fmt(Math.PI*g,'',7):'—']]);
+ table('t-disk',['Rotation',['ω',fmt(w,'rad/s'),'2πf'],['Rim speed v',fmt(v,'m/s'),'ωR'],['Rim β',fmt(b,'',6),'ωR/c'],['Max ω for this R',fmt(c/R,'rad/s'),'c/R (rim at c)'],['γ at rim',ok?fmt(g,'',7):'v ≥ c: impossible','1/√(1−ω²R²/c²)'],['γ − 1',ok?fmt(g1):'—','precise'],
+ 'Geometry (Ehrenfest)',['Rim, lab rulers',fmt(2*Math.PI*R,'m'),'2πR'],['Rim, co-rotating rulers',ok?fmt(2*Math.PI*R*g,'m'):'—','2πRγ'],['Diameter, any rulers',fmt(2*R,'m'),'2R (radial: no contraction)'],['C ÷ D, co-rotating',ok?fmt(Math.PI*g,'',8):'—','πγ (π in flat space)'],['Rim gap fraction',ok?fmt(1-1/g,'',4):'—','1 − 1/γ'],
+ 'Clocks and light on the rim',['Rim clock rate',ok?fmt(1/g,'',8):'—','1/γ of centre clock'],['Sagnac Δt, lab',ok?fmt(4*Math.PI*R*R*w*g*g/c**2,'s'):'—','4πR²ωγ²/c²'],['Sagnac Δt, rim clock',ok?fmt(4*Math.PI*R*R*w*g/c**2,'s'):'—','4πR²ωγ/c²'],['Centripetal acceleration',fmt(v*v/R,'m/s²'),'v²/R (proper: γ²v²/R)'],
+ 'Material',['Hoop stress in a thin ring',rho?fmt(rho*v*v,'Pa'):'—','ρv² (non-relativistic)'],['Burst rim speed',rho?fmt(vmax,'m/s'):'—','√(strength/ρ)'],['Burst β',rho?fmt(vmax/c):'—','']]);
+ const fl=[];
+ if(!ok)fl.push(['on','Rim speed at or above c: no rotating body can do this. Lower f or R.']);
+ if(rho)fl.push([v>vmax?'on':'ok',`${mn}: a thin ring bursts near ${fmt(vmax,'m/s')} (β ≈ ${fmt(vmax/c,'',2)}). ${v>vmax?'This disk has flown apart.':'This disk holds.'} Real matter can never reach relativistic rim speeds, because its bonds are electromagnetic and far weaker than ρc².`]);
+ else{const Mns=1.4*Ms,vk=Math.sqrt(G*Mns/R),fmax=1045*Math.sqrt(1.4)*(1e4/R)**1.5,vmx=2*Math.PI*fmax*R;fl.push([f>fmax?'on':'w',`Gravity-bound: a 1.4 M☉ star of this radius sheds mass from the equator above f ≈ 1045 (M/M☉)^½ (10 km/R)^{3/2} Hz = ${fmt(fmax,'Hz')}, rim v ≈ ${fmt(vmx,'m/s')} (β ≈ ${fmt(vmx/c,'',2)}), from general-relativistic rotating models (Lattimer & Prakash 2004). ${f>fmax?'This spin is past that limit. ':''}The Newtonian √(GM/R) = ${fmt(vk,'m/s')} (β ≈ ${fmt(vk/c,'',2)}) overestimates it. Fastest known pulsar spins at 716 Hz; radius about 12 km is a typical estimate, not measured.`])}
+ fl.push(['w','Born rigidity: no body can be spun up from rest while staying Born-rigid at all, even with signals at c (Herglotz–Noether theorem). Real materials are worse still: stress travels at sound speed (km/s, not c). The drawing assumes an ideal rim spun up gently, with rulers not bonded to each other; a bonded rim would be under tension instead of showing gaps, and real material would stretch and tear first.']);
+ fl.push(['ok','Measured on rotating systems: rotor clock-rate experiments (Mössbauer, Kündig 1963 and Champeney 1965) found the rim clock rate 1/γ to a few percent (Kündig: about 1%).']);
+ flags('fl-disk',fl);
+ const n=24,fr=ok?1/g:0,cx=220,cy=220,r=170;let h=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--line)" opacity=".35"/><g id="rot">`;
+ for(let i=0;i<n;i++){const a0=i*2*Math.PI/n,a1=a0+fr*2*Math.PI/n,lg=a1-a0>Math.PI?1:0;
+  h+=`<path d="M${cx+r*Math.cos(a0)} ${cy+r*Math.sin(a0)} A${r} ${r} 0 ${lg} 1 ${cx+r*Math.cos(a1)} ${cy+r*Math.sin(a1)}" fill="none" stroke="${i%2?'#ff4d2e':'var(--vio)'}" stroke-width="16"/>`}
+ for(let i=0;i<6;i++){const a=i*Math.PI/3;h+=`<line x1="${cx}" y1="${cy}" x2="${cx+(r-12)*Math.cos(a)}" y2="${cy+(r-12)*Math.sin(a)}" stroke="var(--teal)" stroke-width="5"/>`}
+ h+=`</g><circle cx="${cx}" cy="${cy}" r="7" fill="var(--ink)"/><text x="${cx}" y="${cy+r+38}" text-anchor="middle" style="font-size:14px">rim rulers cover ${ok?fmt(100*fr,'%',6):'—'} of the rim</text>`;
+ $('disk').innerHTML=h}
+
+/* ---------- MEDIUM ---------- */
+const cmbP=(b,g,omb)=>{const u0=aR*T0**4;let val=0;if(b<0.5){for(let n=1;n<400;n+=2){const t=(n+1)*(n+2)/3*b**n;val+=t;if(t<1e-17*val)break}}else{const Fw=w=>(1/(3*w**3)-1/w**2+1/w);val=(Fw(omb)+Fw(1+b)-2*Fw(1))/b**3}return u0*val/(2*g**4)};
+function med(){const k=K(),{n,A,M,md,he}=S.med,{g,g1,b,v,omb}=k,N=n*1e6,u0=aR*T0**4,mu=he?1.4:1;
+ const flux=N*g*v,Ep=g1*mp*c*c,pw=mu*flux*Ep,ram=mu*N*g*g*mp*v*v,dE=g1*md*c*c,nd=0.01*mu*N*mp/md;
+ const Tf=T0*g*(1+b),Tb=T0/(g*(1+b)),pc=cmbP(b,g,omb);
+ big('big-med',[['Gas heating',fmt(pw,'W/m²'),1],['Per proton',eV(Ep)],['CMB ahead',fmt(Tf,'K')]]);
+ table('t-med',['Interstellar gas (body frame)',['Composition',he?'H + He (μ = 1.4)':'H only','helium adds ~40% to energy flux and drag'],['Proton (H) flux',fmt(flux/1e4,'cm⁻²s⁻¹'),'nγv'],['Energy per nucleon',eV(Ep),'(γ−1)mₚc²'],['Heating power per m²',fmt(pw,'W/m²'),(he?'1.4 × ':'')+'nγv(γ−1)mₚc², all absorbed'],['Total heating',fmt(pw*A,'W'),'× A'],['Ram pressure',fmt(ram,'Pa'),(he?'1.4 × ':'')+'nγ²mₚv²'],['Drag force',fmt(ram*A,'N'),'× A'],['Deceleration',fmt(ram*A/M,'m/s²'),'F/M (proper)'],
+ 'Dust',['Grain impact energy',fmt(dE,'J')+' · '+fmt(dE/4.184e6,'kg TNT'),'(γ−1)m_d c²'],['Grain hits per m² per year',fmt(nd*g*v*yr),'n_d γ v, dust/gas mass 1%'],
+ 'Cosmic microwave background',['T straight ahead',fmt(Tf,'K'),'T₀√((1+β)/(1−β))'],['T straight behind',fmt(Tb,'K'),'T₀√((1−β)/(1+β))'],['T at 90° (body frame)',fmt(T0/g,'K'),'T₀/γ'],['Peak wavelength ahead',fmt(2.897772e-3/Tf,'m'),'Wien b/T'],['Energy density seen',fmt(u0*g*g*(1+b*b/3),'J/m³'),'u₀γ²(1+β²/3), u₀ = aT₀⁴'],['Drag pressure on flat black plate',fmt(pc,'Pa'),'(u₀/2γ⁴)∫sgn μ·μ²(1−βμ)⁻⁴dμ → (4/3)u₀γ²'],['CMB drag force',fmt(pc*A,'N'),'× A'],['Sun-vs-CMB dipole for scale','3.36 mK','T₀β at 369.82 km/s (Planck 2018)']]);
+ flags('fl-med',[[Ep>2e9*qe?'on':'w',`Each proton arrives at ${eV(Ep)}. Above a few hundred MeV (β ≈ 0.6) they pass through thin shielding and shower in thick shielding; the "perfect absorber" heating is an upper estimate for thin skins and a fair one for metres of material.`],
+ [2.701*1.380649e-23*Tf>1.6e-13?'on':'ok','CMB photons ahead have mean energy 2.70 kT ≈ '+eV(2.701*1.380649e-23*Tf)+'. Above about 1 MeV they make electron–positron pairs on nuclei. Protons above about 5 × 10¹⁹ eV (γ ≈ 5 × 10¹⁰) start making pions on them (GZK onset); head-on with a mean-energy photon needs γ ≈ 10¹¹.'],
+ [pw>1361?'on':'ok',pw>1361?'Gas heating exceeds full sunlight at Earth. Over 10⁶ W/m², most materials need active cooling or ablate.':'Gas heating is below sunlight at Earth.'],
+ ['w','Uniform gas is an idealization: real ISM density varies by ×10⁶ between bubbles and clouds, and 1% of its mass is dust. Most warm-ISM hydrogen is neutral, so magnetic fields cannot deflect it at all; charged particles are deflected only well below these energies. '+(he?'Helium is included (He/H = 0.1, μ = 1.4).':'Gas is treated as pure hydrogen; tick “Include helium” for ~40% more heating and drag.')]]);
+ plot('g-med',{t:[0,6],xt:nines,xl:'β',s:[{n:'gas heating W/m²',c:CS.h,f:t=>{const G2=gOf(t),bb=bOf(t);return (S.med.he?1.4:1)*N*G2*bb*c*(G2-1)*mp*c*c}},{n:'CMB ahead K',c:CS.t,f:t=>{const G2=gOf(t);return T0*G2*(2-10**-t)}}],ref:[{y:1361,n:'sunlight at Earth'},{y:5772,n:'Sun surface'}],mk:-Math.log10(omb),span:22})}
+
+/* ---------- GRAVITY ---------- */
+function grav(){const {M,R,r,h}=S.grav,GM=G*M,rs=2*GM/c**2,g=GM/r**2,cp=GM/(r*c*c),ok=r>rs;
+ const rate=x=>0.5*Math.log1p(-rs/x);
+ const dStat=ok?Math.expm1(rate(r+h)-rate(r)):NaN,weak=g*h/c**2;
+ const orb=r>1.5*rs&&R>rs?Math.expm1(0.5*Math.log1p(-1.5*rs/r)-rate(R)):NaN,orbW=GM/c**2*(1/R-1/r)-GM/(2*r*c*c);
+ const rho=(r-rs/2+Math.sqrt(r*r-r*rs))/2,q=rs/(4*rho),nEx=ok?(1+q)**3/(1-q):Infinity,nW=1+2*cp;
+ const dg=-2*GM/r**3,hh=r*1e-6,dgN=(GM/(r+hh)**2-g)/hh,isGPS=Math.abs(M/Me-1)<1e-6&&Math.abs(R/Re-1)<1e-6&&Math.abs(r/2.656e7-1)<2e-3;
+ big('big-grav',[['g',fmt(g,'m/s²'),1],['Clock step over h',fmt(dStat),0],['n − 1',fmt(nEx-1)]]);
+ table('t-grav',['Field',['g',fmt(g,'m/s²'),'GM/r²'],['Tidal gradient dg/dr',fmt(dg,'s⁻²'),'−2GM/r³ (h-limit check: '+fmt(dgN,'',5)+')'],['Escape speed',fmt(Math.sqrt(2*GM/r),'m/s'),'√(2GM/r)'],['Circular orbit speed',fmt(Math.sqrt(GM/r),'m/s'),'√(GM/r)'],['Schwarzschild radius rₛ',fmt(rs,'m'),'2GM/c²'],['Compactness',fmt(cp),'GM/(rc²)'],
+ 'Clock rates',['Static clock at r vs far away',ok?fmt(Math.expm1(rate(r)),'',6):'inside horizon','√(1 − rₛ/r) − 1'],['Rate gain going up h, exact',fmt(dStat),'√(1−rₛ/(r+h))/√(1−rₛ/r) − 1'],['Weak-field',fmt(weak),'gh/c²'],['Per day, exact',fmt(dStat*day,'s'),'× 86 400 s'],
+ ['Orbit clock at r vs static clock at R, exact',fmt(orb),'√(1−1.5rₛ/r)/√(1−rₛ/R) − 1'],['Same, weak-field',fmt(orbW),'(GM/c²)(1/R − 1/r) − GM/(2rc²)'],['Per day',fmt(orb*day,'s'),isGPS?'GPS check: +38.5 µs/day (static ground clock at mean radius; the GPS design value referenced to the rotating geoid is 4.4647 × 10⁻¹⁰ ≈ 38.57 µs/day, Ashby)':'× 86 400 s'],
+ 'Space as an optical medium',['n, weak-field',fmt(nW,'',12),'1 + 2GM/(rc²)'],['n, exact (isotropic coordinates)',fmt(nEx,'',12),'(1+rₛ/4ρ)³/(1−rₛ/4ρ)'],['Isotropic radius ρ',fmt(rho,'m'),'[r − rₛ/2 + √(r² − rrₛ)]/2'],['Coordinate light speed',fmt(c/nEx,'m/s',10),'c/n'],['dn/dr, weak-field',fmt(-2*GM/(c*c*r*r),'m⁻¹'),'−2GM/(c²r²)'],['Clock rate from n, weak-field',fmt(Math.expm1(-0.5*Math.log(nEx))),(cp>0.1?'n^(−1/2) − 1: a weak-field relation, so it departs from the exact clock row here':'n^(−1/2) − 1: matches the static clock row')+'; 1/n − 1 = '+fmt(1/nEx-1)+' would be about twice as large'],['Light bending, grazing at r (weak-field)',cp>0.1?'weak-field formula not valid here':fmt(4*cp,'rad')+' · '+fmt(4*cp*206264.806,'″'),'4GM/(rc²), weak-field only']]);
+ flags('fl-grav',[[r<R*(1-1e-9)?'on':'ok',r<R*(1-1e-9)?'r is inside the body: GM/r² and the exterior metric use the full mass; inside, only the mass within r counts.':'r is outside or on the surface: the exterior (Schwarzschild) formulas apply for a non-rotating sphere.'],
+ [!ok?'on':cp>0.1?'w':'ok',!ok?'r is at or inside rₛ: no static clock exists here.':cp>0.1?'Strong field (GM/rc² > 0.1): weak-field gh/c² and 1 + 2GM/rc² are visibly off; use the exact rows.':'Weak field: the approximations agree with the exact rows to about GM/rc².'],
+ [r<=3*rs?'w':'ok','No stable circular orbit inside 3rₛ, and none at all inside 1.5rₛ (photon sphere); the orbit-clock rows go blank there.'],
+ ['ok','Measured: Pound–Rebka (1960, 22.5 m: 2.46 × 10⁻¹⁵) to about 10%; Pound–Snider (1965) to about 1%; Gravity Probe A (1976) to about 10⁻⁴ (Galileo satellites 5 and 6, 2018: about 2.5 × 10⁻⁵); optical clocks resolve 1 mm of height (2022); GPS runs a correction of about +38.5 µs/day. For static fields the index n reproduces light propagation exactly; clock rates follow from g_tt (≈ n^(−1/2) in weak field); moving or rotating masses need an anisotropic medium. Here n is derived from the metric, so the agreement is by construction.'],
+ ['w','n(r) is a coordinate speed of light. A local observer with local clocks and rulers still measures c; the index shows only when comparing places.']]);
+ const xr=r/rs,lg=Math.log10,tmax=Math.max(3,lg(xr)+1);
+ plot('g-grav',{t:[lg(1.02),tmax],xt:[...Array(Math.floor(tmax)+1)].map((_,i)=>[i,'10'+sup(i)]).filter(x=>x[0]>=lg(1.02)),xl:'r / rₛ',s:[{n:'clock slowing (exact)',c:CS.h,f:t=>-Math.expm1(0.5*Math.log1p(-1/10**t))},{c:CS.h,dash:1,f:t=>0.5/10**t},{n:'n − 1 (exact)',c:CS.t,f:t=>{const R2=10**t,rh=(R2-.5+Math.sqrt(R2*R2-R2))/2,qq=1/(4*rh);return (1+qq)**3/(1-qq)-1}},{c:CS.t,dash:1,f:t=>1/10**t}],mk:ok?lg(xr):undefined,span:Math.ceil(tmax)+2})}
+
+/* ---------- MUON ---------- */
+const mmu=105.6583755,tmu=2.1969811e-6,ctau=c*tmu;
+fields('in-mu','muon',[['E','Total energy E','MeV',106,1e6,1],['hp','Production altitude','m',1,4e4,1],['hd','Detector altitude','m',0,1e4,0],['N0','Muons at the start','count',1,1e9,1]]);
+presets('pre-mu',[['Typical sea-level muon',{E:4000,hp:15000,hd:0,N0:10000,loss:0}],['Frisch–Smith 1963',{E:1080,hp:1907,hd:0,N0:563,loss:0}],['CERN 1977 ring, γ = 29.33',{E:29.33*mmu,hp:15000,hd:0,N0:10000,loss:0}]],o=>{Object.assign(S.muon,o);$('mu-loss').checked=!!o.loss});
+$('mu-loss').checked=!!S.muon.loss;$('mu-loss').onchange=e=>{S.muon.loss=e.target.checked?1:0;upd()};
+const colX=h=>1030*Math.exp(-h/8400);
+function muPath(E0,hp,hd){const n=3000,dh=(hp-hd)/n,sv=[1],ev=[E0];let E=E0,tp=0,stop=-1;
+ for(let i=0;i<n;i++){const h=hp-(i+.5)*dh,g=E/mmu;if(stop<0){const b=Math.sqrt(1-1/(g*g));tp+=dh/(g*b*c);E-=2*(1030/8400)*Math.exp(-h/8400)*dh;if(E<=mmu*1.0005){E=mmu;stop=i+1}}
+  sv.push(stop>=0?0:Math.exp(-tp/tmu));ev.push(E)}
+ return {sv,ev,stop,n,Ef:E}}
+function muon(){const {E,hp,hd,N0,loss}=S.muon,okE=E>mmu,g=okE?E/mmu:1,b=Math.sqrt(1-1/(g*g)),d=hp-hd,okd=d>0;
+ const Ld=g*b*ctau,L0=b*ctau,tl=d/(b*c),tpr=tl/g,sD=Math.exp(-d/Ld),sN=Math.exp(-d/L0),P=muPath(E,hp,hd),sL=P.sv[P.n];
+ const dX=colX(hd)-colX(hp);
+ big('big-mu',[['Reach detector, with dilation',fmt(100*sD,'%',3),1],['Without dilation',fmt(100*sN,'%',3)],['Decay length γβcτ',fmt(Ld,'m')]]);
+ table('t-mu2',['Medium frame (clock slows)',['Muon lifetime seen from ground',fmt(g*tmu*1e6,'µs',4),'γτ'],['Flight time to detector',fmt(tl*1e6,'µs',4),'d/(βc)'],['Survival',fmt(sD,'',5),'exp(−t/γτ)'],
+ "Muon's frame (atmosphere contracts)",['Air column length',fmt(d/g,'m'),'d/γ'],['Time for it to pass',fmt(tpr*1e6,'µs',4),'d/(γβc)'],['Survival',fmt(sD,'',5),'exp(−t′/τ)']]);
+ table('t-mu',['Muon',['γ',fmt(g,'',5),'E/mc², mc² = 105.658 MeV'],['β',fmt(b,'',8),'√(1 − 1/γ²)'],['Kinetic energy',fmt(E-mmu,'MeV'),'E − mc²'],['Lifetime at rest τ','2.197 µs','measured'],['Decay length, with dilation',fmt(Ld,'m'),'γβcτ'],['Decay length, without',fmt(L0,'m'),'βcτ'],
+ 'Path (vertical, constant speed)',['Distance d',fmt(d,'m'),'production − detector altitude'],['Flight time, ground clocks',fmt(tl,'s'),'d/(βc)'],['Elapsed on muon clock',fmt(tpr,'s'),'t/γ'],
+ 'Survival',['With time dilation',fmt(sD,'',5),'exp(−d/(γβcτ))'],['Without time dilation',fmt(sN,'',5),'exp(−d/(βcτ))'],['Ratio',fmt(sD/sN,'',4),'exp[(d/βcτ)(1 − 1/γ)]'],['Expected count, with',fmt(N0*sD,'',4),'N₀·exp(−d/γβcτ)'],['Expected count, without',fmt(N0*sN,'',4),'N₀·exp(−d/βcτ)'],
+ 'Energy loss in air (exponential atmosphere)',['Air column crossed',fmt(dX,'g/cm²'),'1030[e^(−h_d/8.4 km) − e^(−h_p/8.4 km)]'],['Energy lost, about',fmt(2*dX,'MeV'),'2 MeV × column'],['Energy at detector',P.stop>=0?'stops in the air':fmt(P.Ef,'MeV'),'step-by-step'],['Survival with loss',fmt(sL,'',5),'∫ dt/γ along the path'],['Expected count with loss',fmt(N0*sL,'',4),''],
+ 'Reference measurements',['Frisch–Smith 1963','563/h at 1907 m → 408/h at sea level','≈ 27/h expected without dilation (their calibrated decay curve)'],['CERN storage ring 1977','γ = 29.33 → lab lifetime ≈ 64.4 µs','γτ = '+fmt(29.33*tmu*1e6,'µs',4)+'; agreement about 1 part in 10³']]);
+ flags('fl-mu',[[!okE?'on':'ok',!okE?'Total energy must exceed the muon rest energy, 105.66 MeV.':'Vertical path, fixed lifetime τ = 2.197 µs (μ⁺ in vacuum; μ⁻ captured in matter lives shorter).'],
+ [loss?'ok':'w',loss?`Energy loss is on: the muon loses about ${fmt(2*dX,'MeV')} over this path${P.stop>=0?' and stops before the detector':''}. Slower muons have smaller γ, so loss lowers survival.`:`Main simplification: constant speed. Real muons lose about 2 MeV per g/cm²; from 15 km to sea level that is about ${fmt(2*(colX(0)-colX(15000)),'MeV')} of a ~1030 g/cm² column. Tick the box to include it.`],
+ [g<3?'w':'ok','Below about 300 MeV kinetic energy, dE/dx rises steeply (Bethe–Bloch) and 2 MeV per g/cm² underestimates the loss.'],
+ ['w','Atmosphere modelled as isothermal: column 1030 g/cm² at sea level, scale height 8.4 km. Real muons are made over a range of altitudes and angles; the sea-level flux is about 1 per cm² per minute, mean energy about 4 GeV.'],
+ ['ok','Frisch–Smith: this constant-speed model gives a slightly higher no-dilation count than their 27/h, because they used their measured decay curve and the energy spread. Both readings (clock slowing, atmosphere contraction) give the same detector count; the experiment cannot tell them apart.']]);
+ const T=d/1000,step=T/4;
+ plot('g-mu',{t:[0,T],xt:[0,1,2,3,4].map(i=>[i*step,fmt(i*step,'',3)+' km']),xl:'distance travelled down from production altitude',s:[{n:'with dilation',c:CS.h,f:t=>Math.exp(-t*1000/Ld)},{n:'without',c:CS.h,dash:1,f:t=>Math.exp(-t*1000/L0)}].concat(loss?[{n:'dilation + energy loss',c:CS.t,f:t=>P.sv[Math.min(P.n,Math.round(t/T*P.n))]}]:[]),span:14})}
+
+/* ---------- linear chart ---------- */
+function plotLin(id,o){const svg=$(id),W=svg.clientWidth||640,H=280,L=60,R=14,T=14,B=38,N=240,[t0,t1]=o.t;
+ const ts=[...Array(N+1)].map((_,i)=>t0+(t1-t0)*i/N),ser=o.s.map(q=>({...q,ys:ts.map(q.f)}));
+ let all=ser.flatMap(q=>q.ys).filter(isFinite),y0=Math.min(...all),y1=Math.max(...all);if(o.zero)y0=Math.min(0,y0);const pad=(y1-y0)*0.08||1;y0-=o.zero&&y0===0?0:pad;y1+=pad;
+ const X=t=>L+(t-t0)/(t1-t0)*(W-L-R),Y=v=>T+(y1-v)/(y1-y0)*(H-T-B);let h='';
+ const st=10**Math.floor(Math.log10((y1-y0)/4)),st2=(y1-y0)/st>8?st*2:st;
+ for(let v=Math.ceil(y0/st2)*st2;v<=y1;v+=st2){const y=Y(v);h+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/><text x="${L-6}" y="${y+4}" text-anchor="end">${fmt(v,'',4)}</text>`}
+ o.xt.forEach(([t,lab],i)=>{const x=X(t);h+=`<line class="ax" x1="${x}" x2="${x}" y1="${T}" y2="${H-B}"/><text x="${x}" y="${H-B+16}" text-anchor="${i==0?'start':i==o.xt.length-1?'end':'middle'}">${lab}</text>`});
+ h+=`<text x="${(L+W-R)/2}" y="${H-3}" text-anchor="middle">${o.xl}</text><text x="${L+4}" y="${T+10}">${o.yl}</text>`;
+ ser.forEach((q,k)=>{h+=`<path d="${ts.map((t,i)=>(i?'L':'M')+X(t).toFixed(1)+' '+Y(q.ys[i]).toFixed(1)).join('')}" fill="none" stroke="${q.c}" stroke-width="2.5" ${q.dash?'stroke-dasharray="7 5"':''}/>`;
+  h+=`<text x="${W-R-4}" y="${Math.max(T+24,Y(q.ys[N])-8)+k*14}" text-anchor="end" style="fill:${q.c};font-weight:600">${q.n}</text>`});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h}
+
+/* ---------- AETHER DIRECTION ---------- */
+fields('in-ae','aeth',[['v','Sun speed through medium','km/s',1,1e5,1],['l','Direction, galactic longitude l','°',0,360,0],['b','Direction, galactic latitude b','°',-90,90,0],['lat','Lab latitude','°',-90,90,0],['day','Day of year 2027','',1,365,0],['eps','Preferred-frame coupling ε','',1e-36,1e-1,1]]);
+presets('pre-ae',[['CMB frame (default)',{v:369.82,l:264.021,b:48.253}],['Galactic centre frame (about)',{v:250,l:90,b:0}],['Pure Lorentz theory, ε = 0',{eps:1e-36}]],o=>Object.assign(S.aeth,o));
+const RAD=Math.PI/180,TG=[[-0.0548755604,-0.8734370902,-0.4838350155],[0.4941094279,-0.4448296300,0.7469822445],[-0.8676661490,-0.1980763734,0.4559837762]];
+function aeVel(a,dJ,rot){const l=a.l*RAD,b=a.b*RAD,g=[Math.cos(b)*Math.cos(l),Math.cos(b)*Math.sin(l),Math.sin(b)];
+ const e=[0,1,2].map(i=>TG[0][i]*g[0]+TG[1][i]*g[1]+TG[2][i]*g[2]).map(x=>x*a.v);
+ const gm=(357.528+0.9856003*dJ)*RAD,lam=(280.460+0.9856474*dJ+1.915*Math.sin(gm)+0.020*Math.sin(2*gm))*RAD,ob=23.439*RAD,V=29.78;
+ const ox=V*Math.sin(lam),oy=-V*Math.cos(lam);const v=[e[0]+ox,e[1]+oy*Math.cos(ob),e[2]+oy*Math.sin(ob)];
+ const lst=((280.46061837+360.98564736629*dJ)%360)*RAD,la=a.lat*RAD;
+ if(rot){const vr=OmE*Re/1000*Math.cos(la);v[0]+=-vr*Math.sin(lst);v[1]+=vr*Math.cos(lst)}
+ const up=[Math.cos(la)*Math.cos(lst),Math.cos(la)*Math.sin(lst),Math.sin(la)],vu=v[0]*up[0]+v[1]*up[1]+v[2]*up[2],tot=Math.hypot(...v);
+ return {v,tot,hor:Math.sqrt(Math.max(0,tot*tot-vu*vu)),perp:Math.hypot(v[0],v[1]),e}}
+function aeth(){const a=S.aeth,eps=a.eps,d0=9861.5+a.day-1,sd=0.99726957;
+ const day=[...Array(97)].map((_,i)=>aeVel(a,d0+i*sd/96,1)),yr=[...Array(74)].map((_,i)=>aeVel(a,9861.5+i*5,0));
+ const now=day[0],tots=day.map(x=>x.tot),hors=day.map(x=>x.hor);
+ const b2=v=>(v*1000/c)**2,half=arr=>(Math.max(...arr)-Math.min(...arr))/2;
+ const sidKT=half(tots.map(b2)),annKT=half(yr.map(x=>b2(x.tot))),hmax=Math.max(...hors),bperp=now.perp*1000/c;
+ const ra=(Math.atan2(now.e[1],now.e[0])/RAD+360)%360,dec=Math.asin(now.e[2]/a.v)/RAD;
+ const rows=[['Rotating optical resonator (Michelson–Morley type)','δν/ν = ½ε β_h²',0.5*b2(hmax),1e-18,'δν/ν ≈ 10⁻¹⁸ (rotating cavities, 2015)'],
+  ['Clock vs cavity, sidereal (Kennedy–Thorndike type)','δν/ν = ε Δ(β²) over a sidereal day',sidKT,null,'ε ≲ 10⁻⁸ on the RMS coefficient'],
+  ['Clock vs cavity, annual','δν/ν = ε Δ(β²) over a year',annKT,null,'same coefficient'],
+  ['Moving-clock rate (Ives–Stilwell, Li⁺ at 0.34c)','δγ/γ = ε β_ion²',0.34**2,null,'ε ≲ 2 × 10⁻⁸ (2014)'],
+  ['Muon lifetime in storage ring (CERN 1977, γ = 29.33)','δτ/τ = ε β_μ²; direction term averages out around the ring',1,null,'ε ≲ 10⁻³'],
+  ['Muon spin precession, sidereal (BNL g − 2)','b⊥ = ε mμc² β⊥ (GeV)',0.1056584*bperp,1.4e-24,'b⊥ < 1.4 × 10⁻²⁴ GeV (2008)'],
+  ['Neutron spin, sidereal (Hughes–Drever, K–³He)','b̃⊥ = ε mₙc² β⊥ (GeV)',0.9395654*bperp,1e-33,'b̃⊥ ≲ 10⁻³³ GeV (2010)']];
+ const epsLim={1:1e-8,2:1e-8,3:2e-8,4:1e-3};
+ const out=rows.map((r,i)=>{const mx=r[3]!==null?r[3]/r[2]:epsLim[i];return {r,mx,sig:eps*r[2]}});
+ const best=out.reduce((p,q)=>q.mx<p.mx?q:p);
+ big('big-ae',[['Lab speed through medium now',fmt(now.tot,'km/s'),1],['Largest ε still allowed',fmt(best.mx,'',2)],['Your ε is',eps>best.mx?'excluded':'allowed']]);
+ $('t-ae').innerHTML='<thead><tr><th>Experiment</th><th>Signal at your ε</th><th>Bound</th><th>Largest ε allowed</th><th>Verdict</th></tr></thead><tbody>'+out.map(o=>`<tr><td>${o.r[0]}<br><span class="fm" style="color:var(--mute);font-size:13px">${o.r[1]}</span></td><td class="v">${fmt(o.sig)}</td><td>${o.r[4]}</td><td class="v">${fmt(o.mx,'',2)}</td><td style="color:${eps>o.mx?'var(--bad)':'var(--ok)'};font-weight:600">${eps>o.mx?'excluded':'allowed'}</td></tr>`).join('')+'</tbody>';
+ table('t-ae2',['Medium velocity (equatorial)',['Sun speed',fmt(a.v,'km/s'),'input'],['Direction RA, Dec',fmt(ra,'°',5)+', '+fmt(dec,'°',4),'from l, b (J2000)'],['β of Sun',fmt(a.v*1000/c),'v/c'],
+ 'Lab on your date',['Total speed now',fmt(now.tot,'km/s',5),'|v_Sun + v_orbit + v_rotation|'],['Daily range',fmt(Math.min(...tots),'',5)+' to '+fmt(Math.max(...tots),'km/s',5),'Earth rotation 0.465 cos(lat) km/s'],['Horizontal part, daily range',fmt(Math.min(...hors),'',4)+' to '+fmt(hmax,'km/s',4),'drives resonator signal'],['Part perpendicular to Earth axis β⊥',fmt(bperp),'drives sidereal spin signals'],
+ 'Kinematic factors',['β² peak (horizontal)',fmt(b2(hmax)),'(v_h/c)²'],['Δ(β²) sidereal, half range',fmt(sidKT),'≈ 2β_Sun⊥ β_rot'],['Δ(β²) annual, half range',fmt(annKT),'≈ 2β_Sun β_orb cos(angle)']]);
+ flags('fl-ae',[[eps>best.mx?'on':'ok',eps>best.mx?`ε = ${fmt(eps,'',2)} would already have been seen. The tightest bound here is the ${best.r[0].split(' (')[0].toLowerCase()} (ε < ${fmt(best.mx,'',2)}).`:`ε = ${fmt(eps,'',2)} is below every bound shown.`],
+ ['w','Each experiment constrains its own coefficient. A medium could couple to spins far more weakly than to light; reading the rows separately drops the universal-ε assumption.'],
+ ['ok','Pure Lorentz ether theory has ε = 0 by construction: every signal here is exactly zero, matching relativity. These tests rule out an aether that does anything extra at these levels, not the Lorentz picture itself.'],
+ ['w','Simplified kinematics: circular orbit (±1.7% speed error), no nutation, and one generic quadratic (ε β²) or linear (ε β⊥) form per experiment. The published bounds come from full Standard-Model-Extension fits, so treat the "largest ε" as an order of magnitude.']]);
+ const ip=(arr,x,k)=>{const i=Math.min(arr.length-2,Math.floor(x)),f=x-i;return arr[i][k]*(1-f)+arr[i+1][k]*f};plotLin('g-ae1',{t:[0,24],xt:[0,6,12,18,24].map(h=>[h,h+' h']),xl:'sidereal hours from local sidereal time on this date',yl:'km/s',s:[{n:'total',c:CS.h,f:t=>ip(day,t/24*96,'tot')},{n:'horizontal',c:CS.t,f:t=>ip(day,t/24*96,'hor')}]});
+ plotLin('g-ae2',{t:[0,365],xt:[[0,'Jan'],[90,'Apr'],[181,'Jul'],[273,'Oct'],[365,'Dec']],xl:'2027',yl:'km/s',s:[{n:'total speed',c:CS.h,f:t=>ip(yr,Math.min(73,t/5),'tot')}]})}
+
+/* ---------- STRONG GRAVITY ---------- */
+fields('in-bh','bh',[['M','Mass','M☉',1e5,1e11,1],['D','Distance','pc',1e3,1e8,1],['dm','Measured δ (EHT)','',-0.5,0.5,0],['sm','Its 1σ error','',0.001,0.5,1],['sf','Future error on δ','%',0.1,30,1],['smd','Mass–distance uncertainty','%',0.01,30,1]]);
+presets('pre-bh',[['Sgr A*, EHT 2022 (VLTI priors)',{M:4.0e6,D:8150,dm:-0.08,sm:0.09,smd:0.5}],['Sgr A*, EHT 2022 (Keck priors)',{M:3.951e6,D:7953,dm:-0.04,sm:0.095,smd:1.5}],['M87*, EHT 2017',{M:6.5e9,D:16.8e6,dm:-0.01,sm:0.17,smd:11}]],o=>Object.assign(S.bh,o));
+function bh(){const o=S.bh,M=o.M*Ms,D=o.D*3.0857e16,tg=G*M/(c*c*D)/(Math.PI/180/3600)*1e6;
+ const dGR=2*Math.sqrt(27)*tg,dMed=4*Math.E*tg,gap=2*Math.E/Math.sqrt(27)-1,sf=o.sf/100,smd=o.smd/100,st=Math.hypot(sf,smd);
+ const need=s=>{const x=(gap/s)**2-smd*smd;return x>0?Math.sqrt(x):NaN};
+ big('big-bh',[['GR shadow',fmt(dGR,'µas',4),0],['Medium shadow',fmt(dMed,'µas',4),1],['Future separation',fmt(gap/st,'σ',2)]]);
+ table('t-bh',['Prediction',['Angular gravitational radius GM/(c²D)',fmt(tg,'µas',4),'θ_g'],['Shadow diameter, GR',fmt(dGR,'µas',4),'2√27 θ_g = 10.392 θ_g'],['Shadow diameter, exponential medium',fmt(dMed,'µas',4),'4e θ_g = 10.873 θ_g'],['Gap',fmt(100*gap,'%',3),'2e/√27 − 1'],['Gap in µas',fmt(dMed-dGR,'µas',3),''],
+ 'Today',['Measured δ',fmt(o.dm,'',3)+' ± '+fmt(o.sm,'',3),'EHT, 1σ'],['GR vs measurement',fmt(Math.abs(o.dm)/o.sm,'σ',2),'|δ|/σ'],['Medium vs measurement',fmt(Math.abs(gap-o.dm)/o.sm,'σ',2),'|0.046 − δ|/σ'],
+ 'Future',['Total error',fmt(100*st,'%',3),'√(σ_future² + σ_M/D²)'],['Separation of the two models',fmt(gap/st,'σ',3),'0.046/σ_total'],['Error needed for 3σ',isNaN(need(3))?'impossible: mass–distance error too large':fmt(100*need(3),'%',3),'√((0.046/3)² − σ_M/D²)'],['Error needed for 5σ',isNaN(need(5))?'impossible: mass–distance error too large':fmt(100*need(5),'%',3),'√((0.046/5)² − σ_M/D²)']]);
+ flags('fl-bh',[[Math.abs(gap-o.dm)/o.sm<1&&Math.abs(o.dm)/o.sm<1?'w':'ok','Today both GR and the medium sit within about 1σ of the EHT result, so it cannot pick between them yet.'],
+ [smd>gap/3?'on':'ok',smd>gap/3?'The mass–distance uncertainty alone exceeds a third of the 4.6% gap: no imaging error bar can reach 3σ until M/D is known better (for M87*, the mass is about ±11%).':'Mass and distance are known well enough that the imaging error decides.'],
+ ['w','EHT measures a bright ring, not the shadow edge. Converting ring to shadow uses calibration on simulated images, worth several percent; that systematic is inside today’s σ and must shrink too.'],
+ ['w','Spin changes the GR shadow by up to about 7% in shape but only a few percent in mean diameter; a spinning medium model has not been worked out, so the comparison assumes no spin.'],
+ ['ok','Planned: next-generation EHT (more stations, 345 GHz) and space VLBI aim at photon-ring measurements at the 1–few % level, about what a 3σ split needs.']]);
+ const svg=$('g-bh'),W=svg.clientWidth||640,H=280,L=20,R=20,x0=-0.35,x1=0.35,X=d=>L+(d-x0)/(x1-x0)*(W-L-R);let h='';
+ for(let d=-0.3;d<=0.301;d+=0.1){const x=X(d);h+=`<line class="ax" x1="${x}" x2="${x}" y1="20" y2="${H-40}"/><text x="${x}" y="${H-22}" text-anchor="middle">${fmt(+d.toFixed(1))}</text>`}
+ h+=`<text x="${W/2}" y="${H-4}" text-anchor="middle">δ = measured ÷ GR − 1</text>`;
+ h+=`<line x1="${X(0)}" x2="${X(0)}" y1="16" y2="${H-40}" stroke="var(--vio)" stroke-width="3"/><text x="${X(0)-6}" y="14" text-anchor="end" style="fill:var(--vio);font-weight:600">GR</text>`;
+ h+=`<line x1="${X(gap)}" x2="${X(gap)}" y1="16" y2="${H-40}" stroke="#ff4d2e" stroke-width="3"/><text x="${X(gap)+6}" y="14" style="fill:#ff4d2e;font-weight:600">medium</text>`;
+ const bar=(y,c,s,lab,cl)=>{const a=X(Math.max(x0,c-s)),b=X(Math.min(x1,c+s));return `<line x1="${a}" x2="${b}" y1="${y}" y2="${y}" stroke="${cl}" stroke-width="4"/><line x1="${a}" x2="${a}" y1="${y-8}" y2="${y+8}" stroke="${cl}" stroke-width="3"/><line x1="${b}" x2="${b}" y1="${y-8}" y2="${y+8}" stroke="${cl}" stroke-width="3"/><circle cx="${X(c)}" cy="${y}" r="6" fill="${cl}"/><text x="${L}" y="${y-12}">${lab}</text>`};
+ h+=bar(70,o.dm,o.sm,'EHT today','var(--ink)')+bar(140,0,st,'future, if nature is GR','var(--vio)')+bar(205,gap,st,'future, if nature is the medium','#ff4d2e');
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h}
+
+/* ---------- routing / update ---------- */
+const TABS=['kinematics','sheet','interferometers','disk-spin','medium','gravity','muon','aether-test','strong-gravity'],RUN={kinematics:kin,sheet,interferometers:inter,'disk-spin':disk,medium:med,gravity:grav,muon,'aether-test':aeth,'strong-gravity':bh};
+let cur=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'kinematics';
+function show(){TABS.forEach(t=>{$('s-'+t).hidden=t!==cur});document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+cur));upd()}
+function upd(){try{RUN[cur]()}catch(e){console.error(e)}save()}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h)){cur=h;show()}});
+$('mat').value=S.mat;$('dsel').value=S.dsel;
+syncSpeed();syncFields();show();
+let lw=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.width);if(w!==lw){lw=w;upd()}});ro.observe(document.querySelector('main'));
+}
+</script>
+</body>
+</html>

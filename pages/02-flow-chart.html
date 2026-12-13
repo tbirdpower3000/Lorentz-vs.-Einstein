@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derivatives and limits flow chart</title>
+<meta name="claude:search" content="A flow chart of classical physics formulas for momentum, density, surface density and pressure. Each row runs from the formula to its limit-definition derivative, then to an extreme limit, then to a physical reality check. Relativity is the starting framework, with a section that stress-tests its assumptions against experiments and open problems. It has interactive graphs of each derivative with sliders. It is a study reference sheet with rendered equations on a dark space-toned page, like a lecture handout or concept map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6fb,#0b0e1c);--ink:light-dark(#11142a,#e8ebf7);--mute:light-dark(#4a5070,#a3a9c6);
+--card:light-dark(#ffffff,#141a30);--line:light-dark(#d5daea,#2a3252);
+--hot:#ff4d2e;--teal:light-dark(#0d6f7e,#4fd1d9);--ok:light-dark(#1d7a46,#5fd38d);--warn:light-dark(#a34a00,#ffb066);--bad:light-dark(#b3261e,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:600}
+h2{font-size:clamp(24px,3.4vw,32px);font-weight:600;margin-bottom:8px}
+h3{font-size:18px;font-weight:600}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:#0b0e1c;color:#e8ebf7;padding:40px 0 34px;border-bottom:4px solid var(--hot)}
+header p{max-width:68ch;color:#b9bfdc;margin:12px 0 0}
+.scroll{overflow-x:auto;display:flex;gap:18px;white-space:nowrap;padding:12px 0;font-weight:500}
+.scroll a{flex:none;text-decoration:none}
+nav{background:var(--card);border-bottom:1px solid var(--line)}nav .scroll{padding:12px 20px}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+section{padding:40px 0 8px}
+.lead{color:var(--mute);max-width:70ch;margin:0 0 18px}
+/* legend of stages */
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:26px 0 0}
+.stg{padding:12px 14px;border-top:3px solid;position:relative;font-weight:600;font-family:"Space Grotesk",sans-serif;color:#e8ebf7}
+.stg small{display:block;font:400 14px/1.4 Inter,sans-serif;color:#b9bfdc;margin-top:4px}
+.s1{border-color:#8fa3ff}.s2{border-color:#4fd1d9}.s3{border-color:#ff4d2e}.s4{border-color:#5fd38d}
+/* flow rows */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:18px 0 10px}
+.box{background:var(--card);border:1px solid var(--line);border-top:4px solid;border-radius:10px;padding:14px 16px;position:relative}
+.box .k{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.box p{margin:8px 0 0;font-size:15px}
+.f{border-top-color:#8fa3ff}.d{border-top-color:var(--teal)}.l{border-top-color:var(--hot)}.r{border-top-color:var(--ok)}
+.box:not(:last-child)::after{content:"";position:absolute;right:-22px;top:50%;width:16px;height:16px;border-top:3px solid var(--mute);border-right:3px solid var(--mute);transform:translateY(-50%) rotate(45deg)}
+@media(max-width:900px){.flow,.stages{grid-template-columns:minmax(0,1fr)}.flow{gap:30px}
+.box:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-24px;transform:translateX(-50%) rotate(135deg)}}
+.math{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.katex-display{margin:.5em 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;margin-top:8px}
+.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.warn{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.bad{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+/* k cases bars */
+.kcase{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;align-items:center;margin:8px 0}
+.kcase div:last-child{padding:8px 12px;border-radius:8px;border-left:4px solid}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 20px;margin:10px 0}
+.ctl label{display:grid;gap:2px;font-size:15px}.ctl b{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
+svg.g{width:100%;height:300px;display:block;touch-action:pan-y}
+svg.g text{fill:var(--mute);font:12px Inter,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}svg.g .ax{stroke:var(--line)}
+.rd{font-size:14px;color:var(--mute);min-height:1.5em;font-variant-numeric:tabular-nums}
+.bar{height:12px;background:var(--hot);border-radius:6px;min-width:3px}
+footer{margin:40px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Formula → derivative → limit → reality</h1>
+<p>Every formula we have worked on, followed through four steps: write it, differentiate it from the h-limit definition, push a variable to an extreme, then ask whether real physics allows that. Relativity is the starting framework, treated as the best-tested model we have and not as unquestionable fact. Read each row left to right (top to bottom on a phone).</p>
+<div class="stages">
+<div class="stg s1">1 · Formula<small>Relativistic form first, classical as its slow limit</small></div>
+<div class="stg s2">2 · Derivative<small>From the limit as h → 0</small></div>
+<div class="stg s3">3 · Extreme limit<small>What the math says</small></div>
+<div class="stg s4">4 · Reality check<small>Where real physics steps in</small></div>
+</div>
+</div></header>
+
+<nav><div class="wrap scroll">
+<a href="#method">The h-limit method</a><a href="#relativity">Relativity first</a><a href="#momentum">Momentum</a><a href="#density">Density</a><a href="#setup">Sheet setup</a><a href="#surface">Surface density</a><a href="#pressure">Pressure</a><a href="#space">Describing space</a><a href="#graphs">Graphs</a><a href="#summary">Summary</a><a href="#stress">Stress-testing relativity</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="method">
+<h2>The one rule every row uses</h2>
+<p class="lead">A derivative is the slope you get by nudging one input by a tiny amount h, measuring the change, dividing by h, and letting h shrink to zero. Every derivative below comes from this definition, not from shortcut rules.</p>
+<div class="panel math">$$\frac{df}{dx}=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}$$
+<p style="margin:6px 0 0">When a formula has two or more inputs (like pressure, which depends on both a and A) we nudge one input and hold the others still. That is a <b>partial</b> derivative, written with ∂ instead of d.</p></div>
+</section>
+
+<section id="relativity">
+<h2>Starting framework: relativity, with classical physics as its slow limit</h2>
+<p class="lead">We start from special relativity and recover the classical formulas by letting v/c become small. That way every classical result on this page is labelled with where it stops working. Relativity itself is put on trial in the last section.</p>
+<div class="flow">
+<div class="box f"><div class="k">Relativistic rule</div><div class="math">$$\gamma=\frac{1}{\sqrt{1-v^2/c^2}}$$</div><p>Everything relativistic on this page runs through γ.</p></div>
+<div class="box d"><div class="k">Expand for small v</div><div class="math">$$\gamma\approx1+\frac{1}{2}\frac{v^2}{c^2}+\frac{3}{8}\frac{v^4}{c^4}+\dots$$</div></div>
+<div class="box l"><div class="k">Limit v/c → 0</div><div class="math">$$\gamma\to1$$</div><p>Every relativistic formula collapses to its classical one.</p><span class="tag ok">Classical recovered</span></div>
+<div class="box r"><div class="k">Reality check</div><p>The classical momentum is off by about v²/2c². For a car at 30 m/s that is 5 × 10⁻¹⁵, far below anything you could measure. At 10% of c it is already 0.5%.</p></div>
+</div>
+</section>
+
+<section id="momentum">
+<h2>Momentum: p = γm₀v (classical p = mv when v ≪ c)</h2>
+<p class="lead">In relativity the slope of momentum against speed is γ³m₀. It equals the classical m₀ at low speed and grows without bound as v approaches c, so no finite push gets a mass to light speed.</p>
+<div class="flow">
+<div class="box f"><div class="k">Formula</div><div class="math">$$p=\gamma m_0 v$$</div><p>m₀ is the rest mass. When v ≪ c, γ ≈ 1 and this becomes \(p=mv\).</p></div>
+<div class="box d"><div class="k">Derivative</div><div class="math">$$\frac{dp}{dv}=m_0\frac{d}{dv}(\gamma v)=\gamma^3 m_0$$</div><p>Classical version from the h-limit: \(\lim_{h\to0}\frac{m(v+h)-mv}{h}=m\), which is the γ = 1 case.</p></div>
+<div class="box l"><div class="k">Limit v → c</div><div class="math">$$p\to\infty,\qquad \frac{dp}{dv}=\gamma^3m_0\to\infty$$</div><p>The classical limit v → ∞ is replaced by v → c, because v cannot pass c.</p><span class="tag warn">Approach only</span></div>
+<div class="box r"><div class="k">Reality check</div><p>The LHC pushes protons to about 0.9999999905c (γ ≈ 7,250 for 6.8 TeV beams). Machine design built on p = γm₀v works at γ ≈ 7,000: speed saturates just below c while momentum and energy keep rising, as relativistic kinematics predicts. Accelerators measure momentum and energy, not dp/dv directly. The speed never reaches c.</p></div>
+</div>
+<div class="panel">
+<h3>How fast the relativistic slope grows</h3>
+<p style="margin:6px 0 10px;color:var(--mute)">γ³ is how many times steeper dp/dv is than the classical value m₀. At 10% of light speed the classical slope is off by about 1.5%.</p>
+<div id="gam"></div>
+<p style="margin:10px 0 0;font-size:15px">Check of the γ³ result: \(\frac{d}{dv}(\gamma v)=\gamma+v\cdot\gamma^3\frac{v}{c^2}=\gamma^3\left(\frac{1}{\gamma^2}+\frac{v^2}{c^2}\right)=\gamma^3\), since \(1/\gamma^2=1-v^2/c^2\).</p>
+</div>
+</section>
+
+<section id="density">
+<h2>Density: ρ = m / V</h2>
+<p class="lead">The slope of density against mass is one over the volume. Shrink the volume and both density and that slope blow up, until matter itself pushes back.</p>
+<div class="flow">
+<div class="box f"><div class="k">Formula</div><div class="math">$$\rho=\frac{m}{V}$$</div><p>Volume V held constant while mass changes.</p></div>
+<div class="box d"><div class="k">Derivative</div><div class="math">$$\frac{d\rho}{dm}=\lim_{h\to0}\frac{\frac{m+h}{V}-\frac{m}{V}}{h}=\frac{1}{V}$$</div><p>Holding m fixed instead: \(\partial\rho/\partial V=-m/V^2\).</p></div>
+<div class="box l"><div class="k">Limit V → 0</div><div class="math">$$\rho\to\infty,\qquad \frac{d\rho}{dm}=\frac1V\to\infty$$</div><p>See the sheet setup below for how V reaches 0.</p><span class="tag bad">Not physical</span></div>
+<div class="box r"><div class="k">Reality check</div><p>Matter resists being squeezed. Past ordinary solids (about 10⁴ kg/m³), electron degeneracy pressure holds up white-dwarf matter (about 10⁹ kg/m³), then neutron degeneracy holds near nuclear density (about 2 × 10¹⁷ kg/m³). Squeeze harder and, if the total mass exceeds the neutron-star maximum (about 2 to 3 solar masses), it collapses to a black hole, where classical density no longer describes it. A small mass cannot be crushed this way by its own gravity.</p><p><span class="tag warn">Relativity note</span> A sheet moving at speed v is length-contracted by γ along its motion, so an observer it passes measures its rest-mass density as γρ. Its mass-energy density (energy per volume ÷ c²) goes as γ²ρ, which is what row A's formula uses with P = 0. For a sheet, σ grows by γ only for motion in its own plane; motion straight through the sheet leaves σ unchanged. Density depends on who measures it.</p></div>
+</div>
+</section>
+
+<section id="setup">
+<h2>Sheet setup for the extreme limits</h2>
+<p class="lead">To push density and pressure to extremes together, picture a flat sheet of mass m, area A and thickness t. The area grows without bound while the thickness shrinks in a way we control with one number, k.</p>
+<div class="cols">
+<div class="panel math">
+<h3>Definitions</h3>
+$$V=A\,t,\qquad \sigma=\frac{m}{A}\ \text{(surface density)}$$
+$$t=\frac{t_0}{A^k}\ \Rightarrow\ V=A\cdot\frac{t_0}{A^k}=t_0\,A^{1-k}$$
+$$\rho=\frac{m}{V}=\frac{m\,A^{k-1}}{t_0}$$
+</div>
+<div class="panel">
+<h3>What k does as A → ∞</h3>
+<div class="kcase"><div>\(k&lt;1\)</div><div style="border-color:var(--teal)">V → ∞, so ρ → 0. The sheet gets bigger overall.</div></div>
+<div class="kcase"><div>\(k=1\)</div><div style="border-color:var(--ok)">V = t₀ stays fixed, so ρ stays fixed. This is ordinary stretching of real material.</div></div>
+<div class="kcase"><div>\(k&gt;1\)</div><div style="border-color:var(--hot)">V → 0, so ρ → ∞ and dρ/dm = 1/V → ∞. This needs k &gt; 1.</div></div>
+<p style="margin:10px 0 0;font-size:15px"><span class="tag warn">Physics flag</span> Only k = 1 matches stretching a sheet of fixed mass made of incompressible material (real solids gain a little volume under tension, so effectively k is slightly below 1). k &gt; 1 means the material is being compressed while it spreads, which needs a huge outside pressure. A real sheet also cannot get thinner than one layer of atoms (about 0.1 to 0.35 nm).</p>
+</div>
+</div>
+</section>
+
+<section id="surface">
+<h2>Surface density: σ = m / A</h2>
+<p class="lead">Mass per unit area thins out toward zero as the sheet spreads, and this limit has no conflict with physics until the sheet reaches one atom thick.</p>
+<div class="flow">
+<div class="box f"><div class="k">Formula</div><div class="math">$$\sigma=\frac{m}{A}$$</div></div>
+<div class="box d"><div class="k">Derivative</div><div class="math">$$\frac{d\sigma}{dA}=\lim_{h\to0}\frac{\frac{m}{A+h}-\frac{m}{A}}{h}=\lim_{h\to0}\frac{-m}{A(A+h)}=-\frac{m}{A^2}$$</div></div>
+<div class="box l"><div class="k">Limit A → ∞</div><div class="math">$$\sigma\to0,\qquad \frac{d\sigma}{dA}\to0$$</div><span class="tag ok">Fine as a trend</span></div>
+<div class="box r"><div class="k">Reality check</div><p>A single atomic layer sets a floor for each material. For a graphene sheet, one carbon atom thick, the limit is σ ≈ 7.7 × 10⁻⁷ kg/m² (0.77 mg/m²), so a fixed mass m of graphene can only spread to about \(A_{max}\approx m/(7.7\times10^{-7}\ \text{kg/m}^2)\) as a continuous sheet. Other materials have their own monolayer floor, and sparse nets or meshes can go lower.</p></div>
+</div>
+</section>
+
+<section id="pressure">
+<h2>Pressure: P = F<sub>n</sub> / A</h2>
+<p class="lead">Pressure uses the normal contact force pressing on the surface, not the net force. With a push F<sub>n</sub> = ma spread over a growing area, the pressure and every one of its slopes fade to zero.</p>
+<div class="flow">
+<div class="box f"><div class="k">Formula</div><div class="math">$$P=\frac{F_n}{A},\qquad F_n=ma$$$$P=\frac{ma}{A}$$</div><p>F<sub>n</sub> = ma when the push is the only force accelerating the sheet.</p></div>
+<div class="box d"><div class="k">Derivatives</div><div class="math">$$\frac{\partial P}{\partial a}=\lim_{h\to0}\frac{\frac{m(a+h)}{A}-\frac{ma}{A}}{h}=\frac{m}{A}$$
+$$\frac{\partial P}{\partial A}=\lim_{h\to0}\frac{\frac{ma}{A+h}-\frac{ma}{A}}{h}=-\frac{ma}{A^2}$$
+$$\frac{\partial^2 P}{\partial A\,\partial a}=\frac{\partial}{\partial A}\!\left(\frac{m}{A}\right)=-\frac{m}{A^2}$$</div></div>
+<div class="box l"><div class="k">Limit A → ∞ (m, a fixed)</div><div class="math">$$P\to0,\quad \frac{\partial P}{\partial a}\to0,\quad \frac{\partial P}{\partial A}\to0,\quad \frac{\partial^2P}{\partial A\,\partial a}\to0$$</div><p>For the a-derivative, limit and derivative can be swapped: differentiating then letting A → ∞ gives 0, and so does letting A → ∞ first (P → 0 for every a) then differentiating.</p><span class="tag ok">Consistent</span></div>
+<div class="box r"><div class="k">Reality check</div><p><b>Coasting sheet in vacuum:</b> nothing touches it, so F<sub>n</sub> = 0 and P = 0, even while it moves. In air, ambient pressure (about 10⁵ Pa) presses on both faces: the net push is zero, but P is not.</p><p><b>Pushed sheet:</b> the same force over more area really does press less per square metre, which is why snowshoes work.</p><p><span class="tag warn">Relativity note</span> F = ma is the slow limit. For a push along the direction of motion the relativistic law is \(F=\gamma^3m_0a\), with a = dv/dt the coordinate acceleration in the frame where v is measured, so \(P=\gamma^3m_0a/A\). For fixed v and a this still goes to 0 as A → ∞.</p><p><span class="tag warn">Flag</span> If the push grows with the area, say \(a\propto A^j\), then \(P\propto A^{j-1}\): it goes to 0 for j &lt; 1, stays constant for j = 1 and blows up for j &gt; 1.</p></div>
+</div>
+</section>
+
+<section id="space">
+<h2>Four ways to describe space itself</h2>
+<p class="lead">Each row below treats space as a physical thing with its own formula, run through the same four steps. Rows B and D are medium-style pictures compatible with a Lorentz-aether reading: space as an optical medium (row B), and a medium whose own dynamics make moving objects contract (row D). Rows A and C describe a 'substance' of space (a vacuum fluid, discrete parts) that is itself Lorentz-invariant and has no preferred frame, so they cannot supply the rest frame a Lorentz aether needs. Each reality check keeps what has been measured separate from what is still open.</p>
+
+<h3>A · Space as a fluid with density and pressure</h3>
+<div class="flow">
+<div class="box f"><div class="k">Formula</div><div class="math">$$T'^{00}=\gamma^2\left(\rho c^2+\beta^2P\right)$$</div><p>The energy density of a fluid, measured by an observer moving through it at β = v/c. ρ is its density and P is its pressure.</p></div>
+<div class="box d"><div class="k">Derivative</div><div class="math">$$\frac{dT'^{00}}{d\beta}=2\beta\gamma^4\left(\rho c^2+P\right)$$</div><p>Uses \(d(\gamma^2)/d\beta=2\beta\gamma^4\) and \(1-\beta^2=1/\gamma^2\). The slope is zero at every speed exactly when \(P=-\rho c^2\).</p></div>
+<div class="box l"><div class="k">Limit β → 1</div><div class="math">$$T'^{00}\to\infty\ \text{(ordinary fluid)}$$$$T'^{00}=\rho c^2\ \text{always, if } P=-\rho c^2$$</div><p>A medium with that pressure looks the same to every observer, so moving through it cannot be detected.</p><span class="tag warn">Inferred, not explained</span></div>
+<div class="box r"><div class="k">Reality check</div><p><b>Inferred (in ΛCDM):</b> the vacuum's dark-energy density is ρ ≈ 5.8 × 10⁻²⁷ kg/m³ (about 3.5 hydrogen atoms per cubic metre), with P = −ρc² ≈ −5.3 × 10⁻¹⁰ Pa. Planck 2018 combined with supernova and BAO data gives w = P/ρc² = −1.03 ± 0.03 (assuming constant w).</p><p><b>Open:</b> why the value is roughly 10¹²⁰ times smaller than quantum theory estimates (60 to 120 orders of magnitude, depending on the cutoff). DESI results from 2024 and 2025 hint (2.8 to 4.2σ, below 5σ) that w may change over time. That would give the dark-energy component its own rest frame (the cosmic frame), though not a violation of local Lorentz symmetry. It is not yet confirmed.</p></div>
+</div>
+
+<h3>B · Space as a lens (an optical medium)</h3>
+<div class="flow">
+<div class="box f"><div class="k">Formula</div><div class="math">$$n(r)\approx1+\frac{2GM}{rc^2}$$</div><p>The refractive index of space at distance r from a mass M. This is the <b>first-order (weak-field) index only</b>; r is the isotropic radius, not the Schwarzschild r. Half of the coefficient 2 comes from time curvature and half from space curvature (PPN γ = 1); a clock-only medium would give n = 1 + GM/rc² and half the bending. Taken literally at second order, the linear form gives β = 2 and the wrong Mercury precession. Exact isotropic form: \(n=\frac{(1+r_s/4r)^3}{1-r_s/4r}\), with \(r_s=2GM/c^2\).</p></div>
+<div class="box d"><div class="k">Derivative</div><div class="math">$$\frac{dn}{dr}=\lim_{h\to0}\frac{2GM}{c^2h}\left(\frac{1}{r+h}-\frac1r\right)=-\frac{2GM}{c^2r^2}$$</div><p>Light bends toward higher n. Adding up that bend along a ray that passes at distance b gives \(\alpha=4GM/(bc^2)\).</p></div>
+<div class="box l"><div class="k">Limit r → horizon</div><div class="math">$$n\to\infty\ \text{ at } r=r_s/4$$</div><p>In these (isotropic) coordinates the horizon sits at r = r_s/4. At r = r_s the weak-field formula gives n = 2 against the exact 2.60, so it fails long before the horizon.</p><span class="tag warn">Weak field only</span></div>
+<div class="box r"><div class="k">Reality check</div><p><b>Measured:</b> light bends by 1.75″ at the Sun's edge, confirmed by radio telescopes to about 0.01%. The Shapiro delay of radio signals from the Cassini spacecraft (2002 solar conjunction, published 2003) matched GR to about 2 parts in 10⁵ (γ − 1 = (2.1 ± 2.3) × 10⁻⁵).</p><p><b>Flag:</b> n is a coordinate speed. A local observer anywhere still measures light at exactly c. The medium picture works only for static (or stationary) fields and depends on the coordinate choice; unlike a real material it bends all frequencies equally.</p></div>
+</div>
+
+<h3>C · Space as a set (causal sets)</h3>
+<div class="flow">
+<div class="box f"><div class="k">Formula</div><div class="math">$$\Pr(N)=\frac{(\rho_cV)^N e^{-\rho_cV}}{N!}$$</div><p>Spacetime is a set C with an order x ≺ y ("x can influence y"). The elements are scattered at random (a Poisson process) usually assumed to be about one per Planck 4-volume, \(\rho_c\sim1/\ell_P^4\) (the scale is a free parameter of the theory). Volume is counting: \(\langle N\rangle=\rho_cV\), \(\Delta N=\sqrt N\).</p></div>
+<div class="box d"><div class="k">Derivative</div><div class="math">$$\frac{d\langle N\rangle}{dV}=\lim_{h\to0}\frac{\rho_c(V+h)-\rho_cV}{h}=\rho_c$$$$\frac{\Delta N}{N}=\frac{1}{\sqrt{N}}$$</div><p>Sorkin's argument: the fluctuation in N shows up as a fluctuation in Λ of size about \(1/\sqrt N\) in Planck units.</p></div>
+<div class="box l"><div class="k">Limits</div><div class="math">$$V\to\infty:\ \frac{\Delta N}{N}\to0$$$$V\lesssim\ell_P^4:\ N\in\{0,1,\dots\}$$</div><p>Large regions look smooth and continuous. Below the Planck scale, "volume" is just a small whole number.</p><span class="tag warn">Open</span></div>
+<div class="box r"><div class="k">Reality check</div><p><b>Heuristic anticipation:</b> the observable universe spans about 10⁶¹ Planck times, so N ≈ 10²⁴⁴ and \(1/\sqrt N\approx10^{-122}\). The observed Λ is 2.9 × 10⁻¹²² in Planck units. Before 1998, Sorkin estimated that Λ should fluctuate with magnitude about \(1/\sqrt N\), which matches this order of magnitude. The sign and the detailed dynamics are not predicted; current 'everpresent Λ' models fit supernova data in rare realisations but struggle with the CMB.</p><p><b>Open:</b> no discreteness has been detected. Random scattering does not pick out a preferred frame (it is Lorentz-invariant in every realisation), so gamma-ray-burst limits on Lorentz violation do not rule it out. The price is fundamental non-locality, and causal-set effects such as momentum 'swerves' have their own constraints.</p></div>
+</div>
+
+<h3>D · Contraction made by the medium (a sine-Gordon kink)</h3>
+<div class="flow">
+<div class="box f"><div class="k">Formula</div><div class="math">$$\phi=4\arctan e^{\gamma(x-vt)/w}$$$$\text{width}=\frac{w}{\gamma}=w\sqrt{1-v^2/c_s^2}$$</div><p>A twist (kink) travelling through a chain of coupled pendulums. Here γ uses the medium's wave speed c<sub>s</sub>, not c. Its energy is \(E=\gamma E_0\).</p></div>
+<div class="box d"><div class="k">Derivative</div><div class="math">$$\frac{d}{dv}\left(\frac{w}{\gamma}\right)=-\frac{w\gamma v}{c_s^2}$$</div><p>The width shrinks faster and faster as v approaches c<sub>s</sub>. Nothing in the model postulates this. It follows from the medium's own equation, \(\phi_{tt}-c_s^2\phi_{xx}+\omega_0^2\sin\phi=0\), which is itself Lorentz-invariant with c<sub>s</sub> as the invariant speed.</p></div>
+<div class="box l"><div class="k">Limit v → c<sub>s</sub></div><div class="math">$$\frac{w}{\gamma}\to0,\quad E\to\infty,\quad \frac{d}{dv}\frac{w}{\gamma}\to-\infty$$</div><p>The same pattern as momentum near c: contraction and a speed limit, built into the medium.</p><span class="tag ok">Proven math</span></div>
+<div class="box r"><div class="k">Reality check</div><p><b>Measured:</b> magnetic flux quanta (fluxons) in long Josephson junctions obey a perturbed sine-Gordon equation (with small damping and bias-current terms) to good approximation. Laub et al. (1995) imaged the fluxon–antifluxon collision region, which shrank as γ predicts as fluxons neared the junction's wave speed.</p><p><b>Floor:</b> in a real lattice the width cannot shrink below the atom spacing a. The kink starts radiating, so a medium with a smallest scale would show slight departures near the speed limit. This is Lorentz's (and Bell's) case: matter held together by the medium's forces contracts on its own. This shows contraction can arise dynamically. It is an analogy, not evidence that space is such a medium.</p></div>
+</div>
+</section>
+
+<section id="graphs">
+<h2>The derivatives, graphed</h2>
+<p class="lead">Each graph draws a formula and its derivatives so you can see the limits happen. Move the sliders to change m, a and k, and hover or tap a graph to read exact values. Most graphs use log scales (each grid line is 10 times the last), so a power law like 1/A shows as a straight line.</p>
+
+<div class="panel">
+<h3>Momentum slope: dp/dv = γ³m₀ against the classical m₀</h3>
+<div class="ctl"><label>Rest mass m₀ = <b id="o-m0"></b><input id="m0" type="range" min="0" max="2" step="0.01" value="0"></label></div>
+<svg class="g" id="g1"></svg><div class="rd" id="r1"></div>
+<p style="margin:6px 0 0;font-size:15px">Speed runs from 0 to 0.995c. The classical slope stays flat at m₀; the relativistic slope bends up and heads to infinity as v → c. Changing m₀ only shifts both lines up or down.</p>
+</div>
+
+<div class="panel">
+<h3>Density on the stretching sheet: ρ and dρ/dm against area A</h3>
+<div class="ctl"><label>Mass m = <b id="o-m"></b><input id="m" type="range" min="0" max="2" step="0.01" value="1"></label>
+<label>Thinning power k = <b id="o-k"></b><input id="k" type="range" min="0" max="3" step="0.05" value="1.5"></label></div>
+<svg class="g" id="g2"></svg><div class="rd" id="r2"></div>
+<p style="margin:6px 0 0;font-size:15px">Here \(t_0=1\) mm, so \(\rho=mA^{k-1}/t_0\) and \(d\rho/dm=A^{k-1}/t_0\). Both lines have slope k − 1: they rise for k &gt; 1, stay flat at k = 1 and fall for k &lt; 1. The dashed line marks nuclear density, about 2 × 10¹⁷ kg/m³, where real matter stops obeying this formula.</p>
+</div>
+
+<div class="panel">
+<h3>Surface density: σ and |dσ/dA| against area A</h3>
+<svg class="g" id="g3"></svg><div class="rd" id="r3"></div>
+<p style="margin:6px 0 0;font-size:15px">Uses the mass slider above. \(\sigma=m/A\) falls with slope −1 and \(|d\sigma/dA|=m/A^2\) with slope −2. The dashed line is graphene, about 7.7 × 10⁻⁷ kg/m², the one-atom-thick floor for a carbon sheet (other materials have their own floor).</p>
+</div>
+
+<div class="panel">
+<h3>Pressure: P and its derivatives against area A</h3>
+<div class="ctl"><label>Mass m = <b id="o-pm"></b><input id="pm" type="range" min="0" max="2" step="0.01" value="1"></label>
+<label>Acceleration a = <b id="o-a"></b><input id="a" type="range" min="-1" max="2" step="0.01" value="1"></label></div>
+<svg class="g" id="g4"></svg><div class="rd" id="r4"></div>
+<p style="margin:6px 0 0;font-size:15px">\(P=ma/A\), \(\partial P/\partial a=m/A\), \(|\partial P/\partial A|=ma/A^2\), \(|\partial^2P/\partial A\,\partial a|=m/A^2\). The last two are negative, so their size is drawn. Every line slopes down toward 0 as A grows. \(\partial P/\partial a\) and the mixed derivative do not depend on a, so the a slider moves only P and ∂P/∂A.</p>
+</div>
+</section>
+
+<section id="summary">
+<h2>Summary: which limits survive real physics</h2>
+<p class="lead">The math is correct in every row. What changes is whether nature lets the variable actually get there.</p>
+<div class="panel">
+<table class="stack">
+<thead><tr><th>Quantity</th><th>Derivative</th><th>Extreme limit</th><th>Math result</th><th>Real physics</th></tr></thead>
+<tbody id="sum"></tbody>
+</table>
+</div>
+</section>
+
+<section id="stress">
+<h2>Stress-testing relativity</h2>
+<p class="lead">We use relativity as the starting point, but we keep poking holes in it. To be fair to it, this section separates three things: what it assumes, what experiments have confirmed, and what is genuinely unsolved. The weak spots are real but mostly sit at the edges (singularities, the quantum scale, cosmology), not in the everyday predictions.</p>
+<div class="cols">
+<div class="panel"><h3>What it assumes</h3>
+<p style="margin:8px 0 0"><b>Special relativity</b> rests on two postulates: the laws of physics are the same in every inertial frame, and light in vacuum travels at c for every observer.</p>
+<p style="margin:8px 0 0"><b>General relativity</b> adds the equivalence principle (gravity and acceleration are locally the same) and treats spacetime as a smooth, curved four-dimensional manifold (spacetime geometry) shaped by energy and momentum.</p>
+<p style="margin:8px 0 0"><span class="tag warn">Soft spot</span> Only the round-trip speed of light can be measured. The one-way speed depends on how distant clocks are synchronised, so "c is the same in every direction" is partly a convention.</p></div>
+<div class="panel"><h3>What experiments have confirmed</h3>
+<ul id="conf" style="margin:8px 0 0;padding-left:20px"></ul><p style="margin:8px 0 0;font-size:15px"><span class="tag warn">Fairness note</span> These confirm Lorentz symmetry. They do not distinguish SR from an empirically equivalent Lorentz ether theory.</p></div>
+<div class="panel"><h3>What is genuinely open</h3>
+<ul id="open" style="margin:8px 0 0;padding-left:20px"></ul></div>
+</div>
+<div class="panel"><h3>Is it held together by patches?</h3>
+<p style="margin:8px 0 0">Special relativity has no adjustable parameters at all: c is measured, and everything else follows from the two postulates. The patch criticism lands on <b>cosmology</b>. To make general relativity match galaxy rotation and the accelerating expansion, we add dark matter, a cosmological constant (dark energy) and inflation, none of which has been detected directly. Together they make up about 95% of the universe's energy. Either those things exist, or gravity behaves differently on huge scales (theories like MOND try this, but none yet fits all the data as well). That is a fair, open target for holes.</p></div>
+</section>
+
+</main>
+<footer><div class="wrap">
+Version 2, 13 December 2026 (audit fixes: caveats, first-order index note, LET framing of rows A–D, GPS values). Version 1, 13 December 2026. Relativity is the starting framework and is open to challenge. Every derivative is checked from the h-limit definition. Physical figures are order-of-magnitude reference values. Graphs added 13 December 2026. Rows A to D (ways to describe space) added 13 December 2026. Ask in the project to add new formulas or limits to this chart.
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const gam=[["0.1c",1.005,1.015],["0.5c",1.155,1.540],["0.9c",2.294,12.07],["0.99c",7.089,356.2]];
+const mx=Math.log10(356.2);
+document.getElementById('gam').innerHTML='<table class="stack"><thead><tr><th>Speed v</th><th>γ</th><th>γ³ (slope ÷ m₀)</th><th>Relative size (log scale)</th></tr></thead><tbody>'+
+gam.map(([v,g,g3])=>`<tr><td>${v}</td><td>${g}</td><td>${g3}</td><td><div class="bar" style="width:${Math.max(2,Math.log10(g3)/mx*100).toFixed(1)}%"></div></td></tr>`).join('')+'</tbody></table>';
+const rows=[
+["Momentum p = γm₀v","\\(dp/dv=\\gamma^3m_0\\) (→ m when v ≪ c)","v → c","p → ∞, slope → ∞",["warn","Approached, never reached: v stays below c"]],
+["Density ρ = m/V","\\(d\\rho/dm=1/V\\)","V → 0 (k > 1)","ρ → ∞, slope → ∞",["bad","Blocked by degeneracy pressure; above ~2–3 solar masses, black-hole collapse"]],
+["Surface density σ = m/A","\\(d\\sigma/dA=-m/A^2\\)","A → ∞","σ → 0",["ok","Fine until one atom thick (graphene floor ≈ 0.77 mg/m²; other materials differ)"]],
+["Vacuum fluid T′⁰⁰ = γ²(ρc²+β²P)","\\(dT'^{00}/d\\beta=2\\beta\\gamma^4(\\rho c^2+P)\\)","β → 1","∞ unless P = −ρc², then fixed",["warn","w = −1.03 ± 0.03 (Planck + SNe + BAO); possible drift is open"]],
+["Optical space n = 1 + 2GM/rc² (first order)","\\(dn/dr=-2GM/c^2r^2\\)","r → horizon","n → ∞ (exact form)",["ok","1.75″ bending and Shapiro delay confirmed"]],
+["Causal set ⟨N⟩ = ρ_cV","\\(d\\langle N\\rangle/dV=\\rho_c\\)","V → ∞","ΔN/N → 0, smooth",["warn","Λ ~ 10⁻¹²² order anticipated (heuristic); discreteness not seen"]],
+["Kink width w/γ","\\(d(w/\\gamma)/dv=-w\\gamma v/c_s^2\\)","v → c_s","width → 0, E → ∞",["ok","Seen in Josephson fluxons (perturbed sine-Gordon); lattice spacing is the floor"]],
+["Pressure P = ma/A","\\(\\partial P/\\partial a=m/A\\), \\(\\partial P/\\partial A=-ma/A^2\\), \\(\\partial^2P/\\partial A\\partial a=-m/A^2\\)","A → ∞, m and a fixed","All → 0; limit and ∂/∂a can be swapped",["ok","Physical. Coasting sheet in vacuum has P = 0 exactly"]]];
+const conf=["Observed: fast-moving clocks show the dilation γ predicts. Cosmic-ray muons live long enough to reach the ground, and stored muons at CERN matched γ to about 0.1%.","Atomic clocks flown on airliners (Hafele and Keating, 1971) gained and lost time as predicted, to about 10% precision.","Observed: GPS satellite clocks run fast by ≈38.5–38.6 µs a day relative to ground clocks. GR predicts +45.7 (gravitational potential) and −7.2 (orbital speed); the 38.5 figure assumes a static clock at Earth's mean radius, and the GPS design value, referenced to the rotating geoid, is 4.465 × 10⁻¹⁰ ≈ 38.6 µs a day. The clocks are pre-adjusted; uncorrected, range errors would grow by about 10 km a day.","E = mc² checks out in nuclear mass defects to better than 1 part in a million.","Mercury's orbit precesses 43 arcseconds per century more than Newton predicts, matching GR's 43″ within the measurement error.","Starlight bends near the Sun, and LIGO detected gravitational waves in 2015.","Searches for a preferred frame or a varying c (Lorentz violation) have found nothing, to very high precision."];
+const open=["Singularities: GR predicts infinite density inside black holes and at the Big Bang, which signals the theory breaking down there.","GR and quantum mechanics do not fit together. There is no tested theory of quantum gravity.","Dark matter and dark energy: GR only matches observations if we add components never detected directly.","The Hubble tension: two methods of measuring the expansion rate disagree by up to about 8% (about 5σ for the Cepheid distance ladder); some newer distance-ladder analyses find a smaller gap."];
+document.getElementById('conf').innerHTML=conf.map(t=>`<li>${t}</li>`).join('');
+document.getElementById('open').innerHTML=open.map(t=>`<li>${t}</li>`).join('');
+document.getElementById('sum').innerHTML=rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="tag ${r[4][0]}" style="margin:0">${r[4][1]}</span></td></tr>`).join('');
+
+const $=id=>document.getElementById(id);
+const C={t:'var(--teal)',h:'#ff4d2e',v:'#8fa3ff',g:'var(--ok)',m:'var(--mute)'};
+const sup=n=>[...String(n)].map(c=>'⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]).join('');
+const pw=v=>{const e=Math.round(Math.log10(v));return (e>=-2&&e<4)?fmt(v):'10'+sup(e)};
+const fmt=x=>{if(!isFinite(x))return '∞';const a=Math.abs(x);if(a===0)return '0';if(a>=1e4||a<1e-2)return x.toExponential(2).replace(/e\+?(-?)(\d+)/,(_,s,d)=>' × 10'+[...(s+d)].map(c=>'⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]).join(''));return +x.toPrecision(3)+''};
+function plot(id,rid,o){
+ const svg=$(id),W=svg.clientWidth||600,H=300,L=58,R=12,T=14,B=36,N=240;
+ const tx=v=>o.logx?Math.log10(v):v,fx=v=>o.logx?10**v:v;
+ const [x0,x1]=[tx(o.x[0]),tx(o.x[1])];
+ const xs=[...Array(N+1)].map((_,i)=>fx(x0+(x1-x0)*i/N));
+ const ser=o.s.map(q=>({...q,ys:xs.map(q.f)}));
+ let all=ser.flatMap(q=>q.ys).concat(o.ref?o.ref.map(r=>r.y):[]).filter(y=>isFinite(y)&&y>0).map(Math.log10);
+ let y0=Math.floor(Math.min(...all)),y1=Math.ceil(Math.max(...all));if(y1-y0<2)y1=y0+2;
+ if(o.ymax)y1=Math.min(y1,o.ymax);
+ const X=v=>L+(tx(v)-x0)/(x1-x0)*(W-L-R),Y=v=>T+(y1-Math.log10(v))/(y1-y0)*(H-T-B);
+ const step=Math.max(1,Math.ceil((y1-y0)/6));let h='';
+ for(let e=y0;e<=y1;e+=step){const y=Y(10**e);h+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/><text x="${L-6}" y="${y+4}" text-anchor="end">${pw(10**e)}</text>`}
+ const xt=o.logx?[...Array(Math.round(x1-x0)+1)].map((_,i)=>10**(x0+i)):o.xt;
+ const sk=Math.ceil(xt.length/(W/70));xt.forEach((v,i)=>{const x=X(v);h+=`<line class="ax" x1="${x}" x2="${x}" y1="${T}" y2="${H-B}"/>`;if(i%sk==0)h+=`<text x="${x}" y="${H-B+16}" text-anchor="${i==xt.length-1?'end':i==0?'start':'middle'}">${o.logx?pw(v):fmt(v)}</text>`});
+ h+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">${o.xl}</text>`;
+ (o.ref||[]).forEach(r=>{if(Math.log10(r.y)<=y1&&Math.log10(r.y)>=y0){const y=Y(r.y);h+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--mute)" stroke-dasharray="5 4"/><text x="${L+6}" y="${y-5}">${r.n}</text>`}});
+ h+=`<clipPath id="c${id}"><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}"/></clipPath>`;
+ const ends=[];
+ ser.forEach(q=>{let d='',pen=0;xs.forEach((x,i)=>{const y=q.ys[i];if(isFinite(y)&&y>0){d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=1}else pen=0});
+  h+=`<path d="${d}" fill="none" stroke="${q.c}" stroke-width="2.5" ${q.dash?'stroke-dasharray="7 5"':''} clip-path="url(#c${id})"/>`;
+  let i=N;while(i>0&&!(q.ys[i]>0&&Math.log10(q.ys[i])<=y1))i--;ends.push({q,y:Math.min(H-B-4,Math.max(T+10,Y(q.ys[i])-6))})});
+ ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<15)ends[i].y=ends[i-1].y+15;
+ ends.forEach(e=>h+=`<text x="${W-R-4}" y="${e.y}" text-anchor="end" style="fill:${e.q.c};font-weight:600">${e.q.n}</text>`);
+ h+=`<line id="${id}h" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="var(--ink)" opacity="0"/>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h;
+ const rd=$(rid),show=x=>{rd.textContent=`${o.xn} = ${fmt(x)}:  `+ser.map(q=>`${q.n} = ${fmt(q.f(x))}`).join('   ·   ')};
+ show(fx(x0+(x1-x0)*0.75));
+ svg.onpointermove=ev=>{const b=svg.getBoundingClientRect(),px=(ev.clientX-b.left)*W/b.width;if(px<L||px>W-R)return;
+  const v=fx(x0+(px-L)/(W-L-R)*(x1-x0));const ln=$(id+'h');ln.setAttribute('x1',px);ln.setAttribute('x2',px);ln.setAttribute('opacity',.4);show(v)};
+}
+const gf=b=>1/Math.sqrt(1-b*b);
+function draw(){
+ const m0=10**+$('m0').value,m=10**+$('m').value,k=+$('k').value,pm=10**+$('pm').value,a=10**+$('a').value,t0=1e-3;
+ $('o-m0').textContent=fmt(m0)+' kg';$('o-m').textContent=fmt(m)+' kg';$('o-k').textContent=k.toFixed(2);$('o-pm').textContent=fmt(pm)+' kg';$('o-a').textContent=fmt(a)+' m/s²';
+ plot('g1','r1',{x:[0,0.995],xt:[0,.2,.4,.6,.8,1],xl:'speed v / c',xn:'v/c',s:[{n:'relativistic γ³m₀ (kg)',c:C.h,f:b=>m0*gf(b)**3},{n:'classical m₀ (kg)',c:C.t,dash:1,f:()=>m0}]});
+ plot('g2','r2',{logx:1,x:[1,1e6],xl:'area A (m²)',xn:'A',s:[{n:'ρ (kg/m³)',c:C.h,f:A=>m*A**(k-1)/t0},{n:'dρ/dm (1/m³)',c:C.t,f:A=>A**(k-1)/t0}],ref:[{y:2.3e17,n:'nuclear density'}]});
+ plot('g3','r3',{logx:1,x:[1e-2,1e9],xl:'area A (m²)',xn:'A',s:[{n:'σ (kg/m²)',c:C.h,f:A=>m/A},{n:'|dσ/dA| (kg/m⁴)',c:C.t,f:A=>m/A/A}],ref:[{y:7.7e-7,n:'graphene, one atom thick'}]});
+ plot('g4','r4',{logx:1,x:[1e-1,1e4],xl:'area A (m²)',xn:'A',s:[{n:'P (Pa)',c:C.h,f:A=>pm*a/A},{n:'∂P/∂a',c:C.t,f:A=>pm/A},{n:'|∂P/∂A|',c:C.v,f:A=>pm*a/A/A},{n:'|∂²P/∂A∂a|',c:C.g,dash:1,f:A=>pm/A/A}]});
+}
+['m0','m','k','pm','a'].forEach(i=>$(i).addEventListener('input',draw));
+const gro=new ResizeObserver(draw);gro.observe($('g1'));
+const go=()=>{try{renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}};
+if(window.renderMathInElement)go();else addEventListener('load',go);
+}
+</script>
+</body>
+</html>

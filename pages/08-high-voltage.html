@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High-voltage experiments and space</title>
+<meta name="claude:search" content="A study page on high-voltage experiments as they relate to space, the aether and propulsion: Tesla, Townsend Brown and lifters, EmDrive, Podkletnov and other unreplicated thrust claims, real vacuum forces such as Casimir and solar sails, Trouton–Noble, electrogravitics, Kaufmann and Bucherer, Van de Graaff and Cockcroft–Walton, lightning and gamma-ray flashes, and Schwinger pair production. A log-scale field ladder, worked equations, and a table separating measured results from unreplicated claims.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1328);--ink:light-dark(#111a2e,#e8edf8);--mute:light-dark(#4a5670,#a7b2cc);--band:light-dark(#1b47c9,#132a73);--bandink:#ffffff;--acc:light-dark(#e2412a,#ff7a5c);--line:light-dark(#dfe4ee,#24315a);--card:light-dark(#f4f6fb,#111c3a);--eq:light-dark(#eef2ff,#0f1a38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-top:.2em}
+h3{font-size:20px;font-weight:600;margin-top:1.2em}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+p,li{max-width:70ch}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:var(--bandink);padding:40px 0 32px}
+header p{font-size:19px;max-width:62ch;opacity:.95}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:24px 0 8px}
+.fig{border-top:2px solid rgba(255,255,255,.5);padding-top:10px}
+.fig b{display:block;font:800 30px/1.1 Archivo,sans-serif}
+.fig span{font-size:15px;opacity:.9}
+.ladder{background:var(--band);color:var(--bandink);padding:6px 0 36px}
+.lad{display:grid;gap:7px}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.row .t{display:flex;justify-content:space-between;gap:12px;font-size:15px;flex-wrap:wrap}
+.row .t i{font-style:normal;opacity:.85}
+.bar{height:16px;background:rgba(255,255,255,.18);border-radius:3px;overflow:hidden}
+.bar div{height:100%;background:#fff;border-radius:3px}
+.bar.hot div{background:var(--acc)}
+.axis{display:flex;justify-content:space-between;font-size:13px;opacity:.8;margin-top:4px}
+nav{position:static;background:var(--bg);border-bottom:1px solid var(--line)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+nav .scroll{display:flex;gap:18px;padding:12px 20px;max-width:1240px;margin:0 auto;white-space:nowrap}
+nav a{flex:none;font-size:15px;text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+.plain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.plain div{background:var(--card);padding:16px 18px;border-radius:6px}
+.plain b{font-family:Archivo,sans-serif}
+.eq{background:var(--eq);border-radius:6px;padding:12px 16px;margin:12px 0;font-size:16px}
+.eq .f{font:600 18px/1.5 "Cambria Math","Times New Roman",serif;display:block;margin-bottom:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:12px}
+.box{border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.box h4{margin:0 0 6px;font:600 15px/1.2 Archivo,sans-serif}
+.m h4{color:var(--band)}:root[data-theme=dark] .m h4{color:#8fb0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .m h4{color:#8fb0ff}}
+.c{border-color:var(--acc)}.c h4{color:var(--acc)}
+.box ul{margin:0;padding-left:18px}.box li{margin:4px 0}
+.let{border-left:3px solid var(--acc);padding:4px 0 4px 14px;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Archivo,sans-serif;font-weight:600}
+.num td:not(:first-child),.num th:not(:first-child){text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;white-space:nowrap}
+.tm{background:var(--band);color:#fff}.tc{border:1px solid var(--acc);color:var(--acc)}.tp{border:1px solid var(--mute);color:var(--mute)}
+.safe{background:var(--card)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;padding:0;list-style:none}
+.links a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:6px;text-decoration:none;min-height:44px}
+.links a:hover{border-color:var(--acc)}
+small,.note{color:var(--mute);font-size:14px}
+footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+.tpk .bar div{background:var(--band)}.tpk .bar{background:var(--card)}.tpk .bar.hot div{background:var(--acc)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<h1>High voltage moves charge and air. It has never been measured pushing on space.</h1>
+<p>A century of high-voltage experiments confirmed the γ factor, E = mc², and electrons running away to near light speed inside thunderstorms. Every claimed thrust or anti-gravity effect vanished in vacuum or under controls. Empty space does respond to an electric field, but only near 1.3 × 10<sup>18</sup> V/m, about 1,450 times stronger than the strongest laser focus yet made.</p>
+<div class="figs">
+<div class="fig"><b>3 × 10<sup>6</sup> V/m</b><span>where sea-level air breaks down into a spark</span></div>
+<div class="fig"><b>&lt; 10 µN</b><span>Tajmar's bound on any lifter force once ion wind is blocked (estimated wind: 163 mN)</span></div>
+<div class="fig"><b>40 MeV</b><span>electron energies inferred in gamma flashes from storms, γ ≈ 80</span></div>
+<div class="fig"><b>1.32 × 10<sup>18</sup> V/m</b><span>Schwinger field, where the vacuum itself makes electron–positron pairs</span></div>
+</div>
+</div>
+</header>
+
+<div class="ladder">
+<div class="wrap">
+<h3 style="margin-top:0">Field ladder: how close each experiment gets to breaking the vacuum</h3>
+<div class="lad" id="lad"></div>
+<div class="axis"><span>10² V/m</span><span>10⁶</span><span>10¹⁰</span><span>10¹⁴</span><span>10¹⁸</span></div>
+<p class="note" style="color:rgba(255,255,255,.8)">Log scale: each tick is 10,000×. The coral bars are fields that act on the vacuum itself (the E-144 value is the field in the electron's own frame).</p>
+</div>
+</div>
+
+<nav><div class="scroll">
+<a href="#plain">Plain language</a><a href="#tesla">Tesla</a><a href="#brown">Townsend Brown</a><a href="#lifters">Lifters</a><a href="#trouton">Trouton–Noble</a><a href="#egrav">Electrogravitics</a><a href="#claims">Other claims</a><a href="#real">Real vacuum forces</a><a href="#kaufmann">Kaufmann, Bucherer</a><a href="#accel">Accelerators</a><a href="#lightning">Lightning, TGFs</a><a href="#schwinger">Schwinger</a><a href="#ledger">Measured vs claimed</a><a href="#aether">For Lorentz aether</a><a href="#safety">Safety</a><a href="#links">Sources</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="plain">
+<h2>The plain-language layer</h2>
+<div class="plain">
+<div><b>Voltage (V)</b> is electrical "pressure": energy per unit of charge. One electron pushed through 1 million volts gains 1 MeV of energy.</div>
+<div><b>Field (E, volts per metre)</b> is how steeply that pressure changes over distance, like the slope of a hill. Field, not voltage, is what tears atoms apart. 30 kV across 1 cm is the same field as 3 MV across 1 m.</div>
+<div><b>Breakdown</b> happens when the field gives a free electron enough energy between collisions to knock another electron loose. The count doubles, then doubles again: a spark. Thinner gas means longer gaps between collisions, so breakdown needs less field.</div>
+<div><b>γ (gamma)</b> = 1/√(1 − v²/c²), the factor from your near-light study. High-voltage electron beams were the first lab tool that could push particles to large γ.</div>
+<div><b>Ion wind</b>: charged air molecules dragged by a field bump into neutral air and push it. It is a fan with no blades. No air, no wind, no thrust.</div>
+<div><b>Measured vs claimed</b>: "measured" below means repeated by independent groups with controls. "Claimed" means reported, but not reproduced when someone else checked.</div>
+</div>
+</section>
+
+<section id="tesla">
+<h2>Tesla: Colorado Springs (1899) and Wardenclyffe (1901–1917)</h2>
+<p>At Colorado Springs (May 1899 to January 1900) Tesla ran a large resonant transformer, his "magnifying transmitter". He reported discharges tens of metres long, voltages he estimated in the millions, and, on 3 July 1899, what he took to be stationary electrical waves in the Earth set up by a distant storm. Wardenclyffe on Long Island, funded by J. P. Morgan, was meant for transatlantic signalling and, in Tesla's plan, wireless power. Funding stopped, the tower never operated as designed, and it was demolished in 1917.</p>
+<div class="eq"><span class="f">f = 1 / (2π √(LC))</span>A coil (L) and capacitance (C) ring at one frequency. Tesla's coils ran in the tens to hundreds of kHz. At resonance, energy sloshes between the two and the voltage builds far above the supply: that is the whole trick, and it is ordinary circuit physics.</div>
+<div class="eq"><span class="f">f<sub>n</sub> = (c / 2πa) √(n(n+1))</span>The Earth–ionosphere cavity really does resonate (Schumann resonances, predicted 1952, measured 1960). With a = 6.371 × 10⁶ m, c/2πa = 7.49 Hz, so the ideal first mode is 7.49 × √2 = <b>10.6 Hz</b>. Measured: <b>7.83 Hz</b>, because the cavity walls leak. Its quality factor Q ≈ 4 to 6 means stored energy rings down in about Q/(πf) ≈ <b>0.2 s</b>. A global standing wave can be detected, but it is far too lossy to carry useful power around the planet.</div>
+<div class="two">
+<div class="box m"><h4>Measured</h4><ul><li>Resonant transformers reach MV levels; standard engineering since.</li><li>Earth–ionosphere resonances exist: 7.83, 14.3, 20.8 Hz.</li><li>Short-range wireless power by resonant coupling works (metres, falling off fast with distance).</li></ul></div>
+<div class="box c"><h4>Claimed, not reproduced</h4><ul><li>Lighting lamps miles away from Colorado Springs: no independent record.</li><li>Global wireless power through the Earth: never shown.</li><li>Tesla's high-frequency "aether" effects and his gravity theory: no published theory or data (see <a href="https://claude.ai/artifact/SZyMptZWhSUHi8K6nAxCRH">Tesla page</a>).</li></ul></div>
+</div>
+</section>
+
+<section id="brown">
+<h2>Thomas Townsend Brown: the man behind the claim</h2>
+<p><b>In plain words:</b> Brown asked the right question, whether a strong electric field can grip space itself and push on it. His devices really did move in air. But every careful test since shows the push goes into the air, not into space, and stops in vacuum.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Year</th><th>What happened</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>1921–26</td><td>As a teenager, Brown notices a high-voltage Coolidge X-ray tube seems to push on its stand. Works with Paul Biefeld at Denison University on charged capacitors.</td><td><span class="tag tc">Claimed</span></td></tr>
+<tr><td>1928</td><td>British patent GB 300,311, "a method of and an apparatus or machine for producing force or motion". Interprets the force as electricity coupling to gravity.</td><td><span class="tag tc">Claimed</span></td></tr>
+<tr><td>1950s</td><td>Flying disc demonstrations on a tethered rotor (Pearl Harbor 1950, then others). Proposal "Project Winterhaven" (1952) for military electrogravitic craft. Paris tests (1955–56) where he reports thrust persisting in vacuum.</td><td><span class="tag tc">Claimed</span></td></tr>
+<tr><td>1956</td><td>Trade report "Electrogravitics Systems" (Aviation Studies, London) spreads the idea; no data.</td><td><span class="tag tc">Claimed</span></td></tr>
+<tr><td>1960s</td><td>US patents including 3,187,206 (1965), which claims force "even in a vacuum".</td><td><span class="tag tc">Claimed</span></td></tr>
+<tr><td>1988–90</td><td>Talley, US Air Force: no thrust at 10⁻⁶ Torr with steady DC; force only during sparking, with current flowing.</td><td><span class="tag tm">Measured</span></td></tr>
+<tr><td>2003–04</td><td>Army Research Lab, NASA contractor study, Tajmar: force matches ion wind in air; blocking the wind leaves under 10 µN.</td><td><span class="tag tm">Measured</span></td></tr>
+<tr><td>2024</td><td>Tajmar, Kößling, Neunzig: capacitors in high vacuum, no anomalous force down to nanonewtons.</td><td><span class="tag tm">Measured</span></td></tr>
+</tbody></table></div>
+<div class="eq"><span class="f">E<sub>capacitor</sub> / E<sub>S</sub> ≈ 10⁷ / 1.3 × 10¹⁸ ≈ 10⁻¹¹</span>Even the best solid insulators fail near 10⁷ to 10⁸ V/m. The vacuum's first measured nonlinear response is set by the Schwinger field, so Brown's capacitors sat 10 to 11 orders of magnitude below where empty space is known to react to a field.</div>
+<div class="let"><b>Verdict.</b> Biefeld–Brown force: <b>measured, as ion wind</b>. Electrogravitic or vacuum-thrust interpretation: <b>ruled out</b> down to nanonewtons. What would revive it: thrust in hard vacuum with ion currents, outgassing, cable forces and heating all excluded, repeated by a second lab. That has not been reported.</div>
+</section>
+
+<section id="lifters">
+<h2>The physics of lifters: ion wind</h2>
+<p>Thomas Townsend Brown, working with Paul Biefeld in the 1920s, found that an asymmetric capacitor at tens of kilovolts pushes toward its smaller electrode. He believed this was a coupling between electricity and gravity. Hobby "lifters" (foil and thin wire on a balsa frame) do fly at 30 to 40 kV. The question is what they push against.</p>
+<div class="eq"><span class="f">F = I d / μ</span>Ion wind thrust in a one-dimensional drift gap. I = ion current, d = gap, μ = ion mobility in air ≈ 2 × 10⁻⁴ m²/(V·s). Tajmar's 2004 device: I = 0.6 mA, d = 6 cm gives F = 0.6×10⁻³ × 0.06 / 2×10⁻⁴ = <b>0.18 N</b>, close to his own corona-wind estimate of 163 mN.</div>
+<div class="eq"><span class="f">F / P = d / (μ V)</span>Thrust per watt. At d = 3 cm and V = 30 kV this is 0.03 / (2×10⁻⁴ × 3×10⁴) = <b>5 N/kW</b>. Higher voltage gives less thrust per watt, a real limit on ion-wind aircraft (MIT flew one 60 m in 2018).</div>
+<div class="eq"><span class="f">λ ≈ 5 × 10⁻⁵ m·Torr / P</span>Mean free path of air molecules. At 10⁻⁶ Torr, λ ≈ <b>50 m</b>. Ions in a 6 cm gap hit almost nothing, so there is no medium to push and the formula above predicts zero.</div>
+<div class="two">
+<div class="box m"><h4>Measured</h4><ul><li>Talley (US Air Force, report 1990): no thrust in 10⁻⁶ Torr vacuum under DC; force appeared only during breakdown, with current flowing.</li><li>Tajmar (AIAA Journal 2004): electrodes sealed in a 50 cm grounded box to stop the wind; any linear thrust below 10 µN at ~38 kV, at least 5 orders of magnitude under corona wind. (This test was in air, not vacuum.)</li><li>NASA contractor report (Canning, Melcher, Winet 2004) and Army Research Lab (Bahder &amp; Fazi 2003): forces consistent with ion wind.</li><li>Air Force DBD plasma report in your Desktop folder: about 0.11 N/m in air, zero in vacuum. Same physics.</li></ul></div>
+<div class="box c"><h4>Claimed, not reproduced</h4><ul><li>Brown's claim the force persists in vacuum to 10⁻⁶ Torr (and his 1965 patent "even in a vacuum").</li><li>Force tied to gravity or the mass of the dielectric.</li></ul></div>
+</div>
+</section>
+
+<section id="trouton">
+<h2>Trouton–Noble (1903): a charged capacitor and aether drift</h2>
+<p>FitzGerald reasoned that a charged capacitor moving through the aether carries electromagnetic momentum that is not parallel to its velocity, so it should twist to line its plates up with the motion. Trouton and Noble hung one from a fine fibre and looked. Nothing turned. Tomaschek (1925–26), Chase (1926–27) and Hayden (1994) repeated it with increasing sensitivity: still nothing.</p>
+<div class="eq"><span class="f">τ ~ U (v/c)² sin 2θ</span>Expected torque size before relativity was applied to the capacitor's own stresses. U = stored energy, v = speed through the aether, θ = angle between plate normal and motion. The exact numerical factor depends on the model of the charges, so treat this as order of magnitude. Illustrative: 100 pF at 3 kV stores U = ½CV² = <b>0.45 mJ</b>. Earth's orbit, v = 30 km/s, (v/c)² = 1.0 × 10⁻⁸ gives τ ≈ <b>4.5 × 10⁻¹² N·m</b>. CMB frame, v = 370 km/s, (v/c)² = 1.5 × 10⁻⁶ gives τ ≈ <b>6.9 × 10⁻¹⁰ N·m</b>.</div>
+<div class="let"><b>Lorentz aether reading.</b> This one matters for your framework. Lorentz (1904) argued molecular forces must cancel the twist. Laue (1911) showed exactly how: the elastic stress holding the plates apart carries its own momentum when it moves, and that cancels the field's torque. Any theory with full Lorentz transformations, including Lorentz aether theory, predicts the null. So Trouton–Noble rules out a naive aether, not Lorentz's.</div>
+</section>
+
+<section id="egrav">
+<h2>Electrogravitics claims</h2>
+<p>"Electrogravitics" grew from Brown's work and a 1956 trade report ("Electrogravitics Systems", Aviation Studies) that speculated about anti-gravity aircraft. Later claims include Podkletnov's 1992 weight reduction above a spinning superconductor and, more recently, the EmDrive. None has survived independent testing.</p>
+<div class="eq"><span class="f">u = ½ ε₀ E² ,  m = u / c²</span>The most energy a field can store in sea-level air (at breakdown, 3 MV/m) is ½ × 8.85×10⁻¹² × (3×10⁶)² = <b>39.8 J/m³</b>. Its mass-equivalent is 39.8 / (3×10⁸)² = <b>4.4 × 10⁻¹⁶ kg per m³</b>. Even if that energy fell upward instead of down, it would change the weight of a cubic metre by 4 × 10⁻¹⁵ N. Lifting 1 kg needs 9.8 N.</div>
+<div class="eq"><span class="f">η = Δa / a</span>Does electrical energy fall like everything else? Nuclear Coulomb energy is about 0.41% of platinum's mass and 0.21% of titanium's (semi-empirical estimate). MICROSCOPE (2022) found the two fall alike to η ≈ 10⁻¹⁵. So electrostatic energy has weight equal to its inertia to roughly 10⁻¹⁵ / 0.002 ≈ <b>10⁻¹²</b>.</div>
+<div class="two">
+<div class="box m"><h4>Measured</h4><ul><li>Tajmar, Kößling, Neunzig (Scientific Reports 2024): capacitors, coils and tunnelling currents on shielded balances in high vacuum, no anomalous force or torque down to the nanonewton range.</li><li>Equivalence-principle tests above: field energy gravitates normally.</li><li>Tajmar group (2021): EmDrive "thrust" traced to thermal effects.</li></ul></div>
+<div class="box c"><h4>Claimed, not reproduced</h4><ul><li>Brown's electrogravitic force.</li><li>Podkletnov's 0.3 to 2% shielding; NASA Marshall's replication attempt found none.</li><li>Classified anti-gravity programmes: no data in the public record.</li></ul></div>
+</div>
+</section>
+
+<section id="claims">
+<h2>Other experiments that claimed to push on space or gravity</h2>
+<p><b>In plain words:</b> a rocket works by throwing something backward. Every claim below says it moves without throwing anything, or by pushing on the vacuum or on gravity. The yardstick is simple: the cheapest "throw nothing but light" engine, a flashlight, gives 3.3 micronewtons per kilowatt. Anything that claims much more with no exhaust has to be pushing on something new. In each case below, the bigger the claimed effect, the more firmly better instruments made it disappear.</p>
+<div class="eq"><span class="f">F = P / c  =  3.34 µN per kW</span>Thrust of a perfect photon rocket: power P leaves as light, carrying momentum P/c. This is the most a closed box can do by emitting only light.</div>
+<h3>Thrust per kilowatt, log scale</h3>
+<div class="lad tpk" id="tpk"></div>
+<div class="axis"><span>10⁻⁶ N/kW</span><span>10⁻⁴</span><span>10⁻²</span><span>1</span><span>10² N/kW</span></div>
+<p class="note">Coral bars are claims that were not reproduced. The Dresden bound is the largest thrust their 2021 balance could have missed (about 30 nN at 11 W).</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Experiment</th><th>Claimed</th><th>Checked by</th><th>Sensitivity</th><th>Verdict</th></tr></thead>
+<tbody id="clm"></tbody></table></div>
+<p class="note">Woodward's figure is an order-of-magnitude summary; I could not open the primary reports to confirm the exact value.</p>
+<h3>What the list shows</h3>
+<ul>
+<li>Each positive result came from a small force on a sensitive balance, next to large heat, vibration, current or magnetic effects. When those were controlled, the force shrank with the noise floor. That is the signature of an artifact, not of new physics.</li>
+<li>Claims ran 300 to 90,000 times above the photon-rocket limit with no exhaust. If true, a sealed box could accelerate itself forever, which would also make a perpetual-energy machine. That is why physicists asked for very strong evidence.</li>
+<li>NASA's Breakthrough Propulsion Physics programme (1996–2002, led by Marc Millis at Glenn, a small budget) was set up to test such ideas fairly. It funded several checks, found no breakthrough, and wrote up its methods in <i>Frontiers of Propulsion Science</i> (2009).</li>
+</ul>
+</section>
+
+<section id="real">
+<h2>Pushes on the vacuum that are measured</h2>
+<p><b>In plain words:</b> the vacuum does push. Two metal plates close together are squeezed by it, a rapidly "moving" mirror shakes real light out of it, and light itself carries momentum that can sail a spacecraft. What all of these share is that momentum is always balanced: something carries it away or something else is pushed back. None gives free thrust.</p>
+<div class="eq"><span class="f">F / A = π² ħ c / (240 d⁴)</span><b>Casimir force</b> between perfect plates a distance d apart. d = 1 µm: <b>1.3 × 10⁻³ Pa</b>. d = 100 nm: <b>13 Pa</b>, about 1/10,000 of air pressure. Measured by Lamoreaux (1997, ~5%), Mohideen and Roy (1998, ~1%), Bressi et al. (2002, parallel plates, ~15%). It pulls the plates together, an internal force, so it cannot move the pair as a whole.</div>
+<div class="eq"><span class="f">photon pairs at ω<sub>drive</sub> / 2</span><b>Dynamical Casimir effect.</b> Wilson et al. (Nature 2011) changed the electrical length of a superconducting line billions of times a second, acting like a mirror moving at a sizeable fraction of light speed. Real microwave photons appeared in correlated pairs at half the drive frequency, light made from vacuum fluctuations. Repeated by Lähteenmäki et al. (2013). The photons carry away momentum, so the thrust is at most P/c.</div>
+<div class="eq"><span class="f">p = I / c (absorbed),  2I / c (reflected)</span><b>Radiation pressure.</b> Sunlight at 1 AU, I = 1361 W/m²: 4.5 × 10⁻⁶ Pa absorbed, <b>9.1 × 10⁻⁶ Pa</b> reflected. First measured by Lebedev (1900) and Nichols and Hull (1901). JAXA's IKAROS (2010), a 14 m square sail of 196 m², would get 1.8 mN at perfect reflection; it measured about <b>1.1 mN</b>, as expected for a real sail at an angle, and steered by switching reflectivity. LightSail 2 (2019) raised its orbit with sunlight.</div>
+<div class="eq"><span class="f">F = P / c</span><b>Photon rocket, measured by accident.</b> Pioneer 10 and 11 slowed by an extra 8.74 × 10⁻¹⁰ m/s². With m ≈ 241 kg, F = 2.1 × 10⁻⁷ N, which needs P = Fc ≈ <b>63 W</b> more heat radiated forward than backward, out of about 2.5 kW from its nuclear generators. Turyshev et al. (2012) modelled the heat and found exactly that.</div>
+<div class="eq"><span class="f">γγ → γγ</span><b>Light-by-light scattering.</b> In classical physics, light beams pass through each other. Quantum vacuum makes them scatter faintly. ATLAS saw it in lead–lead collisions in 2017 (13 events over 2.6 background, 4.4σ) and confirmed it at 8.2σ in 2019. The vacuum acts as a very weak nonlinear medium, as Heisenberg and Euler predicted in 1936.</div>
+<div class="let"><b>Lorentz aether reading.</b> These are real properties of the vacuum, the closest thing to a measured "aether". Each one is Lorentz invariant: the Casimir force, pair creation and light-by-light scattering look the same in every uniformly moving frame. If the vacuum is a medium, these experiments say it has no measurable rest frame you could push against.</div>
+</section>
+
+<section id="kaufmann">
+<h2>Kaufmann, Bucherer and Bertozzi: high voltage confirms γ</h2>
+<p>Kaufmann (1901–1906) bent radium's beta rays (fast electrons) with electric and magnetic fields and found e/m falling as speed rose: the electron gets harder to push. His 1906 data seemed to favour Abraham's rigid electron. Bucherer (1908) used a velocity filter and found Lorentz's formula, which is the same as Einstein's. Later work (Guye and Lavanchy 1915, Rogers et al. 1940) settled it to about 1%. Bertozzi (1964) used a Van de Graaff and a linear accelerator to time electrons over 8.4 m.</p>
+<div class="eq"><span class="f">v = E / B ,  e / (γm) measured</span>In crossed fields only electrons with v = E/B go straight; the magnetic bend then gives e/(γm). The apparent mass grows as γ.</div>
+<div class="eq"><span class="f">γ = 1 + K / mc² ,  β = √(1 − 1/γ²)</span>K = kinetic energy from the accelerating voltage, mc² = 0.511 MeV.</div>
+<div class="scroll"><table class="num">
+<thead><tr><th>Kinetic energy</th><th>γ</th><th>β (relativity)</th><th>Newton's v/c</th><th>Time over 8.4 m</th></tr></thead>
+<tbody id="bert"></tbody></table></div>
+<p class="note">Light takes 28.02 ns over 8.4 m. Bertozzi's times flattened toward that, while Newton predicts speeds above c.</p>
+<div class="let"><b>Lorentz aether reading.</b> Lorentz's 1904 contracting electron gives exactly the same m(v) as special relativity, so these experiments confirm γ but cannot tell the two apart. They did rule out Abraham's rigid electron.</div>
+</section>
+
+<section id="accel">
+<h2>Van de Graaff and Cockcroft–Walton</h2>
+<p>Robert Van de Graaff (1929–31) carried charge on a moving belt to a hollow sphere, reaching about 1.5 MV in his early demonstrations; pressurised tandem machines later reached about 25 MV. Cockcroft and Walton (1932) built a voltage-multiplier cascade and fired protons at lithium, the first nuclear reaction driven by an accelerator.</p>
+<div class="eq"><span class="f">V<sub>max</sub> ≈ E<sub>b</sub> R</span>A sphere's surface field is V/R, so it sparks when V/R reaches breakdown. R = 1 m in air: 3 × 10⁶ × 1 = <b>3 MV</b>. Pressurised insulating gas raises E<sub>b</sub>, which is why big machines sit in tanks.</div>
+<div class="eq"><span class="f">⁷Li + p → 2 ⁴He + Q</span>From atomic masses: Q = (7.016003 + 1.007825 − 2 × 4.002602) u × 931.494 MeV/u = <b>17.35 MeV</b>. The alpha particles came out sharing about 17.2 MeV, an early direct check of E = mc² to about 1%. The reaction showed up at only ~125 keV because protons tunnel through the Coulomb barrier, a quantum effect.</div>
+<div class="two">
+<div class="box m"><h4>Measured</h4><ul><li>Mass–energy equivalence in nuclear reactions.</li><li>γ for electrons to 15 MeV (Bertozzi).</li><li>Breakdown scaling with radius and gas pressure.</li></ul></div>
+<div class="box"><h4>Relevance to space</h4><ul><li>These machines move particles through a field; nothing in their behaviour needs or shows a preferred frame.</li><li>The same voltages in a vacuum tube above ~10 kV make X-rays (see safety).</li></ul></div>
+</div>
+</section>
+
+<section id="lightning">
+<h2>Lightning, sprites and terrestrial gamma-ray flashes</h2>
+<p>Thunderstorms are natural high-voltage machines. Since 1994, when NASA's BATSE instrument spotted gamma-ray bursts coming up from Earth, we know storms accelerate electrons to tens of MeV. Fermi later saw beams of positrons (antimatter) from them (2011), and Enoto et al. (2017) found lightning triggering nuclear reactions in air. This is the closest thing on Earth to your core question: matter moving near light speed through a medium.</p>
+<div class="eq"><span class="f">E<sub>th</sub> ≈ 2.84 × 10⁵ V/m × (n / n₀)</span>Runaway threshold: the field at which a fast electron gains energy faster than air friction takes it away (minimum friction ≈ 2.2 MeV per g/cm² × 1.225×10⁻³ g/cm³ ≈ 2.7 × 10⁵ V/m). It is <b>10× lower than spark breakdown</b>, so electrons can run away in fields that never spark. n/n₀ is air density relative to sea level. At 10 km: about <b>96 kV/m</b>, a field balloon soundings do find in storms.</div>
+<div class="eq"><span class="f">λ ≈ 7.3 MeV / (eE − 0.276 MeV/m)</span>Avalanche growth length at sea level (Dwyer's fit). At E = 400 kV/m: 7.3 / (0.400 − 0.276) = <b>59 m</b> per e-fold. Over a few hundred metres one seed electron becomes millions.</div>
+<div class="eq"><span class="f">γ = 1 + K/mc² ; Cherenkov when β &gt; 1/n</span>20 MeV electrons: γ = 40.1, β = 0.99969. Air's refractive index n = 1.000293 means electrons above γ ≈ 41, or K ≈ <b>21 MeV</b>, outrun light in air and radiate Cherenkov light. TGF electrons sit right at that line: a measured case of particles beating the local speed of light in a medium, without beating c.</div>
+<div class="eq"><span class="f">E<sub>b</sub>(h) = 3 MV/m × ρ(h)/ρ₀</span>Sprites (first photographed 1989) are red flashes 50 to 90 km up after strong positive lightning. At 70 km, ρ/ρ₀ ≈ 6.8 × 10⁻⁵, so breakdown needs only about <b>200 V/m</b>. The field left behind by the lightning stroke exceeds that.</div>
+<div class="two">
+<div class="box m"><h4>Measured</h4><ul><li>TGFs: sub-millisecond flashes, photons to ~40 MeV (Fermi GBM).</li><li>Positron beams from storms; 511 keV annihilation line; photonuclear neutrons.</li><li>Sprites, elves and jets imaged from ground, aircraft and the ISS.</li></ul></div>
+<div class="box c"><h4>Claimed or still open</h4><ul><li>AGILE reports photons to ~100 MeV; disputed.</li><li>How lightning leaders start in fields below breakdown: open, with runaway electrons one candidate.</li></ul></div>
+</div>
+</section>
+
+<section id="schwinger">
+<h2>Schwinger pair production: when empty space breaks down</h2>
+<p>Quantum theory says the vacuum is not inert: it holds fleeting electron–positron pairs. A strong enough field can pull a pair apart before it recombines, making real matter out of empty space (Sauter 1931, Heisenberg and Euler 1936, Schwinger 1951). This is the one place where a high-voltage field acts on space itself.</p>
+<div class="eq"><span class="f">E<sub>S</sub> = m²c³ / (eħ) = 1.32 × 10¹⁸ V/m</span>Meaning: the field does work mc² on an electron over one reduced Compton wavelength, ħ/mc = 3.86 × 10⁻¹³ m. The matching laser intensity is I = ½cε₀E² = <b>2.3 × 10²⁹ W/cm²</b>.</div>
+<div class="eq"><span class="f">Γ ∝ E² exp(−π E<sub>S</sub> / E)</span>Pair rate in a steady field. The record laser focus (CoReLS, Korea, 2021) is 1.1 × 10²³ W/cm², E = 9.1 × 10¹⁴ V/m, so E<sub>S</sub>/E = 1,454 and the exponent is π × 1,454 = 4,566. The suppression is e⁻⁴⁵⁶⁶ ≈ <b>10⁻¹⁹⁸³</b>: zero, in practice.</div>
+<div class="eq"><span class="f">E′ ≈ 2γE  (head-on)</span>The shortcut used so far: fire a fast electron into the laser. SLAC's E-144 (1997) used 46.6 GeV electrons, γ = 91,000, against a laser of about 10¹⁸ W/cm² (E ≈ 2.7 × 10¹² V/m). In the electron's frame the field was about <b>5 × 10¹⁷ V/m</b>, 38% of Schwinger's, and they counted about 100 positrons made from light alone.</div>
+<div class="eq"><span class="f">F = E² − c²B² ,  G = E·B</span>The vacuum responds to these two invariants, which every observer agrees on. A single plane light wave has F = G = 0, so no matter how intense, one beam alone never makes pairs. That is why plans use colliding pulses or electron beams.</div>
+<div class="two">
+<div class="box m"><h4>Measured</h4><ul><li>E-144 (1997): nonlinear Compton scattering and multiphoton pair production.</li><li>ATLAS (2017): light-by-light scattering, the vacuum acting as a nonlinear medium.</li><li>STAR (2021): pairs from colliding photons around heavy ions.</li><li>Analogue Schwinger effect in graphene (2023).</li></ul></div>
+<div class="box"><h4>Not yet done</h4><ul><li>Pure Schwinger pairs from a field alone in vacuum.</li><li>Under way or planned: E-320 at SLAC FACET-II, LUXE at DESY, ELI 10 PW lasers.</li></ul></div>
+</div>
+</section>
+
+<section id="ledger">
+<h2>Measured vs claimed, in one table</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Experiment</th><th>Status</th><th>Key number</th><th>What it tells us about space</th></tr></thead>
+<tbody id="ledg"></tbody></table></div>
+</section>
+
+<section id="aether">
+<h2>What this means for a Lorentz aether</h2>
+<p>None of these results breaks Lorentz aether theory, and none supports a naive aether that high voltage could grab. Trouton–Noble, Kaufmann–Bucherer and Bertozzi all confirm the Lorentz transformations, which Lorentz's theory and Einstein's share. The vacuum breakdown is controlled by frame-independent invariants, so if the vacuum is a medium, its electrical properties look the same to every uniformly moving observer. That is the "hidden frame" version of the aether from your <a href="https://claude.ai/artifact/PbUyPzmX28LwtbJ9CNJcoF">modern Lorentzian aether page</a>, not a frame you can push off.</p>
+<p>The live, testable edge is where strong fields meet the vacuum: E-320 and LUXE will measure pair rates near the Schwinger field, and any deviation from the QED formula would be the first sign of vacuum structure beyond the standard picture. The near-light study's numbers for a body crossing space at 0.99c are the other half of this: there the medium is real gas and photons, and the interactions are measured.</p>
+</section>
+
+<section id="safety" class="safe">
+<h2>Safety note</h2>
+<ul>
+<li>Current through the body kills, and around 0.1 A across the chest is enough. High-voltage supplies, ignition coils, microwave oven transformers and neon-sign transformers can deliver that.</li>
+<li>Capacitors keep their charge after power is off, sometimes for days.</li>
+<li>Above about 10 kV in a vacuum or low-pressure tube, electrons hitting metal make X-rays you cannot see or feel.</li>
+<li>Resonant coils cause deep RF burns, and corona makes ozone and nitrogen oxides.</li>
+<li>Lightning: when thunder is audible you are within striking distance; go indoors.</li>
+</ul>
+<p>This page is history and physics. It deliberately leaves out build details.</p>
+</section>
+
+<section id="links">
+<h2>Your related pages</h2>
+<ul class="links">
+<li><a href="https://claude.ai/artifact/SZyMptZWhSUHi8K6nAxCRH">Tesla, frequency and gravity</a></li>
+<li><a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m">Space physics simulator</a></li>
+<li><a href="https://claude.ai/artifact/HxEbqhKbtRmZW5GnVhWNib">Near-light bodies and space</a></li>
+<li><a href="https://claude.ai/artifact/WQyHzycXzAYnuDoAKF82zB">Gravity as a medium</a></li>
+<li><a href="https://claude.ai/artifact/K3FcJqkR3CiWQg8a4ceXPW">Aether hypothesis notes</a></li>
+<li><a href="https://claude.ai/artifact/PbUyPzmX28LwtbJ9CNJcoF">Modern Lorentzian aether</a></li>
+<li><a href="https://claude.ai/artifact/Rt5ve3YBidnT13eQyeQFja">Derivatives and limits flow chart</a></li>
+</ul>
+<h3>Sources</h3>
+<ul>
+<li>M. Tajmar, "Biefeld–Brown effect: misinterpretation of corona wind phenomena", AIAA Journal 42, 315 (2004). <a href="https://tu-dresden.de/die_tu_dresden/fakultaeten/fakultaet_maschinenwesen/ilr/rfs/forschung/folder.2007-08-21.5231434330/ag_raumfahrtantriebe/Biefeld-Brown%20Effect%20AIAA%20Journal%20Revised.pdf">PDF</a></li>
+<li>Canning, Melcher, Winet, "Asymmetrical capacitors for propulsion", NASA CR (2004). <a href="https://ntrs.nasa.gov/citations/20040171929">NTRS</a></li>
+<li>Tajmar, Kößling, Neunzig, "In-depth search for a coupling between gravity and electromagnetism with steady fields", Sci. Rep. 14, 19427 (2024). <a href="https://arxiv.org/abs/2402.15640">arXiv</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Trouton%E2%80%93Noble_experiment">Trouton–Noble experiment</a> and <a href="https://en.wikipedia.org/wiki/Biefeld%E2%80%93Brown_effect">Biefeld–Brown effect</a> overviews, with primary references (Hayden, Rev. Sci. Instrum. 65, 788 (1994); Talley, USAF report (1990)).</li>
+<li>Record laser intensity 1.1 × 10²³ W/cm²: <a href="https://www.optica.org/en-us/about/newsroom/news_releases/2021/researchers_produce_laser_pulses_with_record-break/">Optica news release (2021)</a></li>
+<li>Bertozzi, Am. J. Phys. 32, 551 (1964); Burke et al. (E-144), Phys. Rev. Lett. 79, 1626 (1997); Fishman et al., Science 264, 1313 (1994); Briggs et al., GRL (2011); Enoto et al., Nature 551, 481 (2017); Dwyer, GRL (2003).</li>
+<li>Dresden EMDrive tests: Kößling et al., CEAS Space Journal (2021). <a href="https://link.springer.com/article/10.1007/s12567-021-00385-1">Springer</a>. Review of superconductor–gravity claims (Podkletnov, Tajmar, Graham): <a href="https://arxiv.org/abs/2206.07574">arXiv 2206.07574</a>. <a href="https://en.wikipedia.org/wiki/EmDrive">EmDrive overview</a>.</li>
+<li>Wilson et al., Nature 479, 376 (2011); Lamoreaux, PRL 78, 5 (1997); Turyshev et al., PRL 108, 241101 (2012); ATLAS, Nature Physics 13, 852 (2017).</li>
+</ul>
+<p class="note">Numbers on this page were computed for this page (constants CODATA 2018). Historical voltages for Tesla are his own estimates; no independent measurement exists.</p>
+</section>
+</main>
+
+<footer><div class="wrap">Part of the "space" study. Observations and models are kept separate: "observed X; theory predicts X".</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sup=x=>{const e=Math.floor(Math.log10(x)),m=x/10**e;return (Math.abs(m-1)<.005?'':m.toFixed(m<10&&m%1?1:0).replace(/\.0$/,'')+' × ')+'10<sup>'+e+'</sup>'};
+const L=[
+[200,'Sprite breakdown at 70 km altitude',0],
+[2.84e5,'Runaway-electron threshold, sea-level air',0],
+[6.7e5,'Average field in a lifter gap (40 kV over 6 cm)',0],
+[3e6,'Spark breakdown, sea-level air',0],
+[5.14e11,'Field holding hydrogen\'s electron',0],
+[9.1e14,'Record laser focus, 2021',0],
+[5e17,'E-144: laser field in a 46.6 GeV electron\'s frame',1],
+[1.32e18,'Schwinger field: vacuum makes pairs',1]];
+document.getElementById('lad').innerHTML=L.map(([E,t,h])=>{const w=Math.max(1,(Math.log10(E)-2)/17*100);return `<div class="row"><div class="t"><span>${esc(t)}</span><i>${sup(E)} V/m</i></div><div class="bar${h?' hot':''}"><div style="width:${w.toFixed(1)}%"></div></div></div>`}).join('');
+const P=[[5,'Ion wind lifter, in air (F/P = d/μV)',0],[2.88e-1,'Yang (China) 2010 EmDrive claim',1],[2.35e-2,'Shawyer 2002 EmDrive claim',1],[1.2e-3,'NASA Eagleworks 2016 EmDrive claim',1],[2.7e-6,'Dresden 2021 bound on EmDrive',0],[3.34e-6,'Perfect photon rocket, P/c',0]];
+document.getElementById('tpk').innerHTML=P.map(([v,t,h])=>{const w=Math.max(1,(Math.log10(v)+6)/8*100);return `<div class="row"><div class="t"><span>${esc(t)}</span><i>${sup(v)} N/kW</i></div><div class="bar${h?' hot':''}"><div style="width:${w.toFixed(1)}%"></div></div></div>`}).join('');
+const V={r:'<span class="tag tm">Ruled out</span>',c:'<span class="tag tc">Claimed, unreplicated</span>'};
+const C=[
+['Podkletnov rotating superconductor (1992, 1997)','Weight loss up to 0.05% (1992), then 0.3–0.5% (1997) above a spinning YBCO disc','Woods et al., BAE (2001); Hathaway, Cleveland, Bao (2003)','No change down to 0.001%','r'],
+['Tajmar "gravitomagnetic London moment" (2006)','Acceleration 10⁻⁴ to 10⁻³ m/s² near spun-up niobium rings, ~10¹⁸× above GR','Graham et al. ring laser (2008); Tajmar\'s own upgraded setup (2011)','Graham null within 1σ; Tajmar signal fell ~100× and was traced to vibration','r'],
+['Woodward Mach-effect thruster (1990s–2020s)','Micronewton-level thrust from vibrating piezo stacks (order of a few µN at ~100 W)','Dresden SpaceDrive (2018–2021)','Forces explained by vibration and thermal effects','r'],
+['EmDrive (Shawyer 2002; Yang 2010; Eagleworks 2016)','0.02 N at 850 W; 720 mN at 2.5 kW; 1.2 ± 0.1 mN/kW in vacuum','Yang\'s own repeat (2014); Dresden (2021)','Dresden noise floor 10–30 nN: ≥100× below the claim; thrust traced to heating of the balance and unshielded cables in Earth\'s field','r'],
+['Dean drive (1950s)','Net thrust from rotating unbalanced masses (US patent 2,886,976, 1959)','Inspections and later analyses','Motion explained by friction with the floor; never shown in free suspension','r'],
+['Hutchison effect (1979 onward)','Levitation and metal deformation near Tesla coils and Van de Graaff generators','Attempts by visiting researchers (1980s)','No controlled reproduction published','c'],
+['Searl effect generator (1946 onward)','Self-powered levitating magnetic disc','Roschin and Godin (Russia, 2000) claimed a weight change','No independent controlled replication','c'],
+['Biefeld–Brown in vacuum (1928–1965)','Thrust from charged capacitors persisting in vacuum','Talley (1990); Tajmar (2004, 2024)','No thrust at 10⁻⁶ Torr; nN nulls','r']];
+document.getElementById('clm').innerHTML=C.map(r=>`<tr>${r.slice(0,4).map(x=>`<td>${esc(x)}</td>`).join('')}<td>${V[r[4]]}</td></tr>`).join('');
+const mc2=0.51099895,c=299792458;
+document.getElementById('bert').innerHTML=[0.5,1,1.5,4.5,15].map(K=>{const g=1+K/mc2,b=Math.sqrt(1-1/g/g),n=Math.sqrt(2*K/mc2),t=8.4/(b*c)*1e9;return `<tr><td>${K} MeV</td><td>${g.toFixed(2)}</td><td>${b.toFixed(4)}</td><td>${n.toFixed(2)}</td><td>${t.toFixed(1)} ns</td></tr>`}).join('');
+const T={m:'<span class="tag tm">Measured</span>',c:'<span class="tag tc">Claimed, unreplicated</span>',p:'<span class="tag tp">Not yet done</span>'};
+const R=[
+['Schumann resonances','m','7.83 Hz (ideal 10.6 Hz)','Earth–ionosphere cavity is real and lossy (Q ≈ 5)'],
+['Tesla global wireless power','c','none recorded','No evidence of power through the Earth'],
+['Lifter thrust in air','m','~0.18 N from F = Id/μ','Momentum goes into air, not space'],
+['Lifter thrust in vacuum (Brown)','c','0 at 10⁻⁶ Torr (Talley)','Nothing to push without a gas'],
+['Wind-blocked lifter (Tajmar 2004)','m','< 10 µN','Force is corona wind'],
+['Trouton–Noble torque','m','0 (predicted ~10⁻¹²–10⁻⁹ N·m naive)','No drift detected; consistent with Lorentz and Einstein'],
+['Electrogravitics, Podkletnov, EmDrive','c','nN-level nulls (2024)','No electric–gravity coupling found'],
+['Weight of electrostatic energy','m','equal to inertia to ~10⁻¹²','Field energy falls like mass'],
+['γ for electrons (Bucherer, Bertozzi)','m','β → 1, never above','Lorentz transformations hold'],
+['E = mc² (Cockcroft–Walton)','m','17.35 MeV predicted, ~17.2 seen','Mass and energy interchange'],
+['Runaway electrons, TGFs, positrons','m','up to ~40 MeV, γ ≈ 80','Near-c matter crossing a medium, observed'],
+['TGF photons to 100 MeV (AGILE)','c','disputed','Open'],
+['Strong-field pairs via boost (E-144)','m','~100 positrons at 0.38 E_S','Vacuum responds to invariant fields'],
+['Townsend Brown electrogravitics','c','ion wind in air; 0 in vacuum','No field–gravity coupling'],
+['Podkletnov weight shielding','c','null at 0.001%','No gravity shielding'],
+['EmDrive and Mach-effect thrusters','c','≤ ~3 µN/kW (Dresden)','No reactionless thrust above the photon limit'],
+['Casimir force','m','1.3 mPa at 1 µm, to ~1%','Vacuum pressure is real but internal'],
+['Dynamical Casimir effect','m','photon pairs from vacuum (2011)','Moving boundaries make real light'],
+['Solar sail (IKAROS)','m','~1.1 mN on 196 m²','Light momentum propels craft'],
+['Pioneer anomaly','m','63 W of forward heat','A photon rocket, measured'],
+['Light-by-light scattering','m','8.2σ (ATLAS 2019)','Vacuum acts as a nonlinear medium'],
+['Schwinger pairs from a field alone','p','needs 1.32 × 10¹⁸ V/m','The direct test of vacuum breakdown']];
+document.getElementById('ledg').innerHTML=R.map(([a,s,k,w])=>`<tr><td>${esc(a)}</td><td>${T[s]}</td><td>${esc(k)}</td><td>${esc(w)}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

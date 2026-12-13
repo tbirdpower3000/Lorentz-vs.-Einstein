@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiments: home and Stony Brook</title>
+<meta name="claude:search" content="A field guide to hands-on physics experiments that test whether space behaves like a physical medium, in two tiers: cheap home builds and university or national-lab experiments on Long Island. Each experiment lists materials, steps, expected numbers with worked math, safety notes and a measured, expected or speculative tag. Styled like a scientific plate with a log-scale chart of signal versus noise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#4a505c,#a4abb8);--line:light-dark(#d9dce2,#2a303a);--red:light-dark(#c1121f,#ff6b6b);--blue:light-dark(#0b4f8a,#7cb8ee);--soft:light-dark(#f3f6fa,#161b23);--warn:light-dark(#fff4e5,#2a2114)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);padding:40px 0 28px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 16px;font-weight:700}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 10px}
+h3{font-size:22px;line-height:1.2;margin:0 0 6px}
+h4{font-size:17px;margin:18px 0 4px}
+p{max-width:70ch}
+.lead{font-size:18.5px}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+nav.scroll{display:flex;gap:6px;white-space:nowrap;padding:10px 0;border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;padding:8px 12px;border-radius:6px;text-decoration:none;font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+figure{margin:0}
+#reach{background:var(--soft);border-radius:10px;padding:18px 18px 12px}
+#reach h3{font-size:17px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.track{position:relative;height:22px;background:linear-gradient(90deg,transparent calc(40% - 1px),var(--ink) calc(40% - 1px),var(--ink) 40%,transparent 40%)}
+.bar{position:absolute;top:3px;bottom:3px;left:0;border-radius:3px}
+.bar span{position:absolute;left:calc(100% + 6px);top:-1px;white-space:nowrap;font-size:13px}
+.axis{display:flex;justify-content:space-between;margin-left:calc(13em + 10px);font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;padding:1px 9px;border-radius:20px;border:1.5px solid;margin-right:6px;font-weight:600;vertical-align:2px}
+.m{color:var(--blue)}.e{color:light-dark(#2d6a2e,#8fd18f)}.s{color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:22px}
+.card{border:1px solid var(--line);border-radius:10px;padding:22px}
+.card .meta{font-size:14px;color:var(--mute);margin:2px 0 10px}
+.math{background:var(--soft);border-radius:8px;padding:12px 14px;font-size:15px;margin:10px 0}
+.math b{color:var(--red)}
+.tie{border-left:3px solid var(--blue);padding:4px 0 4px 12px;margin-top:12px}
+.safe{background:var(--warn);border-radius:10px;padding:18px 20px}
+ul,ol{padding-left:22px}li{margin:3px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;padding:10px 0 10px 46px;position:relative;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:32px;height:32px;border-radius:50%;background:var(--blue);color:var(--bg);display:grid;place-items:center;font-weight:700}
+details{margin-top:8px}summary{cursor:pointer;color:var(--blue);min-height:32px}
+footer{padding:30px 0 60px;font-size:14px;color:var(--mute)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,9em) minmax(0,1fr)}.axis{margin-left:calc(9em + 10px)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+<div class="wrap hero">
+<div>
+<h1>Experiments you can run: at home and at Stony Brook</h1>
+<p class="lead">Most of these ten home builds can see their signal. Two Earth-scale tests fall about 17 and 80 times short, and that is the most useful lesson here: tests of the medium need big, quiet instruments.</p>
+<p>The home tier costs from about $0 to $150 per build. The lab tier uses real equipment that Stony Brook's advanced lab course already runs (muon lifetime, Compton scattering, Zeeman-type optical pumping, Mössbauer), plus Brookhaven's public days and internships.</p>
+<p class="small mute">Part of the project's <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">combined page</a>. Hypothesis being tested: “Space is a physical medium, described by Lorentz ether theory extended with modern quantum-field and gravitational additions.”</p>
+</div>
+<figure id="reach" aria-label="Signal versus noise for each home experiment">
+<h3>Can a home build see it? Signal divided by noise (log scale)</h3>
+<div id="bars"></div>
+<div class="axis"><span>0.01</span><span>0.1</span><span>1</span><span>10</span><span>100</span><span>1000</span></div>
+<p class="small mute" style="margin:8px 0 0">The black line is 1: right of it the signal beats the noise. Signals are worked out below; noise levels are my estimates for a careful first build.</p>
+</figure>
+</div>
+</header>
+<nav class="scroll wrap" aria-label="Sections">
+<a href="#read">How to read this</a><a href="#safety">Safety</a><a href="#home">Home tier</a><a href="#sbu">Stony Brook and Brookhaven</a><a href="#lab">Lab experiments</a><a href="#plan">Suggested order</a><a href="#sources">Sources</a>
+</nav>
+
+<main class="wrap">
+<section id="read">
+<h2>How to read this</h2>
+<p>Every experiment carries one tag. It says how much to trust the number next to it.</p>
+<p><span class="tag m">Measured</span>Someone has done this and published the result. The number is real data.</p>
+<p><span class="tag e">Expected</span>Standard physics predicts this number, and I worked it out below. You should get close to it if the build is good.</p>
+<p><span class="tag s">Speculative</span>Either the build might not reach the needed sensitivity, or the access route is not confirmed. Treat it as a plan to check, not a promise.</p>
+<p>A word on wording, kept from the rest of the project: we write “observed X; relativity predicts it,” and also “Lorentz ether theory predicts it.” Both models give the same answer for almost everything here. The places where a home experiment could tell a <em>naive</em> ether apart from both are marked.</p>
+</section>
+
+<section id="safety">
+<h2>Safety comes first</h2>
+<div class="safe">
+<h4 style="margin-top:0">Lasers</h4>
+<ul>
+<li>Use a <b>Class 2</b> pointer (under 1 mW) for everything on this page. Class 2 is protected by your blink reflex for brief accidental exposure. Never stare into it.</li>
+<li><b>Class 3R</b> (1 to 5 mW) is the highest class worth having at home, and only with care. Many cheap pointers sold as “5 mW” put out far more, especially green ones that leak invisible infrared. Buy from a seller who lists the class and the standard (IEC 60825-1), not from a marketplace no-name.</li>
+<li>Never use Class 3B or Class 4 at home. Their beams and reflections can blind instantly.</li>
+<li>Keep the beam below eye level when seated, end every beam on a matte black stop, take off watches and rings, and remove shiny tools from the bench. Interferometers send reflections in unexpected directions.</li>
+</ul>
+<h4>Radiation sources</h4>
+<ul>
+<li>Nothing in the home tier uses a radioactive source. Cosmic rays and natural background are the “source”.</li>
+<li>The Stony Brook lab experiments (Compton, gamma-gamma, Mössbauer) use sealed sources such as cesium-137, cobalt-60 and cobalt-57. These are handled only under the lab's rules and supervision. Expect to complete the university's radiation safety training first and to wear a dosimeter if they issue one. Do not buy or build with sources at home.</li>
+</ul>
+<h4>Everything else</h4>
+<ul>
+<li><b>Microwave</b>: never run it empty. Keep a cup of water inside next to the plate, and run it for 15 to 30 seconds at a time.</li>
+<li><b>Lead weights</b> (Cavendish): wear gloves or wash your hands after handling, and keep them away from children and food areas. Steel dumbbell plates work too.</li>
+<li><b>Radio</b>: receiving needs no license. Transmitting on ham bands needs an FCC amateur license (WSPR on 30 m needs a General class).</li>
+<li><b>Mains power</b>: run sensitive receivers from batteries. That is better for the data and for you.</li>
+<li><b>Foucault pendulum</b>: a heavy bob on a long wire stores a lot of energy. Anchor the top to a structural beam and keep people out of its path.</li>
+</ul>
+</div>
+</section>
+
+<section id="home">
+<h2>Tier A: home experiments</h2>
+<p>Each card says what it shows in plain words, what you need, how to do it, the number you should get with the math worked out, and how it connects to the hypothesis. Symbols are defined where they first appear.</p>
+<div class="cards">
+
+<article class="card" id="michelson">
+<h3>1. Homemade Michelson interferometer</h3>
+<p class="meta"><span class="tag e">Expected</span>About $40 to $90 · a weekend · medium difficulty</p>
+<p><b>Plain idea.</b> Split one laser beam in two, send the halves down two arms at right angles, and bring them back together. They make light and dark stripes called fringes. If light travels at different speeds along the two arms, the fringes shift. This is a small copy of the 1887 Michelson–Morley experiment.</p>
+<h4>Materials</h4>
+<ul><li>Class 2 laser pointer, held in a clamp</li><li>50/50 plate beamsplitter (about $15 to $30) and two front-surface mirrors</li><li>Mirror mounts with fine screws (3D-printed or kinematic mounts)</li><li>A heavy base (granite tile or 2 cm plywood) sitting on a bicycle inner tube or a box of sand</li><li>A short-focus lens to spread the fringes on a white card, and a lazy-Susan bearing to rotate the whole thing</li></ul>
+<h4>Steps</h4>
+<ol><li>Mount the splitter at 45° and the mirrors about 10 cm away on each arm.</li><li>Adjust until the two return spots overlap on the card. Then add the lens. You should see rings or stripes.</li><li>Lightly press the base, breathe on one arm, or warm it with your hand, and watch the fringes run. That is the vibration and thermal lesson.</li><li>Let it settle, mark a fringe, rotate the base 90° slowly, and see whether the fringe moves by more than its usual drift. Repeat at different times of day.</li></ol>
+<div class="math">
+Fringe shift from length change: N = 2ΔL / λ. Aluminum arm, L = 10 cm, α = 23×10⁻⁶ per °C, λ = 650 nm (red):<br>ΔL = αLΔT = 2.3 µm per °C, so <b>N ≈ 7.1 fringes per °C</b>. A warm hand is enough.<br><br>
+A naive ether with no length contraction predicts a shift on rotating 90° of N = 2L v² / (λc²), where v is your speed through the medium and c is the speed of light.<br>
+• v = 30 km/s (Earth's orbit): N = <b>0.003 fringe</b>. Too small for a home build.<br>
+• v = 370 km/s (our motion relative to the cosmic microwave background): N = <b>0.47 fringe</b>. Big enough to see.<br>
+If you can read shifts down to 0.05 fringe, you rule out a no-contraction ether faster than about <b>120 km/s</b>.
+</div>
+<p class="tie"><b>Connection.</b> Lorentz ether theory says arms shrink by exactly the right amount, so it predicts zero shift, the same as relativity. A home null result therefore rules out only the naive version, but it does rule it out in the frame the hypothesis names as the candidate rest frame. The hard part is honest: 0.47 fringe needs the temperature steady to about 0.07 °C during one rotation, so rotate in under a minute.</p>
+</article>
+
+<article class="card" id="lightspeed">
+<h3>2. Measuring the speed of light</h3>
+<p class="meta"><span class="tag m">Measured</span>Microwave: $0 · an hour · easy. Scope: needs a 100 MHz oscilloscope</p>
+<p><b>Plain idea.</b> A microwave oven sets up a standing wave inside. Food melts fastest at the hot spots, which sit half a wavelength apart. Multiply the wavelength by the frequency printed on the oven and you get c.</p>
+<h4>Steps (microwave)</h4>
+<ol><li>Take out the turntable. Put a plate covered with chocolate, cheese or marshmallows on an upside-down bowl, with a cup of water beside it.</li><li>Heat for 15 to 25 seconds until 2 or 3 melted spots appear.</li><li>Measure between spot centers. Read the frequency on the oven label, usually 2.45 GHz.</li></ol>
+<div class="math">Wavelength λ = c / f = 3.00×10⁸ / 2.45×10⁹ = 12.24 cm, so spots should be <b>6.12 cm apart</b>.<br>c = 2 × d × f. Measuring d to ±0.5 cm gives c to about ±8%. The oven's frequency can also drift by about 1%.</div>
+<h4>Better: time of flight with an oscilloscope</h4>
+<p>Pulse a fast LED or laser diode, catch it on two photodiodes, and lengthen one path by 10 m with a mirror. Or send a pulse down a long coax cable and see its reflection.</p>
+<div class="math">Light in air: 10 m takes <b>33.4 ns</b>. In coax with velocity factor 0.66, 10 m takes <b>50.5 ns</b>, because the plastic slows the wave to 0.66c.</div>
+<p class="tie"><b>Connection.</b> Maxwell's c = 1/√(μ₀ε₀) says the vacuum's own properties set the speed of light (see section 2 of the combined page). In coax you watch a material medium do the same thing with a refractive index of 1/0.66 ≈ 1.52. In the hypothesis, the vacuum is a medium with index 1 far from mass.</p>
+</article>
+
+<article class="card" id="muons">
+<h3>3. CosmicWatch muon counters</h3>
+<p class="meta"><span class="tag m">Measured</span> (design published) <span class="tag e">Expected</span> (your rates) · roughly $100 per detector · weekend build</p>
+<p><b>Plain idea.</b> Muons are heavy cousins of electrons, made when cosmic rays hit the top of the atmosphere about 15 km up. CosmicWatch is an open design from MIT: a small plastic scintillator that flashes when a muon passes, a silicon light sensor, and an Arduino. Two stacked detectors that fire together (a coincidence) are almost surely seeing a muon, not radioactivity.</p>
+<h4>Steps</h4>
+<ol><li>Build two units from the published plans (parts lists, boards and code are open; see sources).</li><li>Stack them and log coincidences for an hour. This is your baseline rate.</li><li>Tilt the stack 30°, 45°, 60° and 90° from vertical, an hour each.</li><li>Take them up something high: a flight, or a mountain such as Mount Washington, where Frisch and Smith ran their famous 1963 measurement.</li></ol>
+<div class="math">Sea-level flux on a flat surface is about 0.66 muons per cm² per minute. A 5 cm × 5 cm scintillator has 25 cm², so at most <b>about 16 per minute</b> when stacked touching. Spacing them apart lowers the rate.<br><br>
+Muons arrive with intensity I(θ) ≈ I₀ cos²θ, where θ is the angle from straight up. Expected relative rate: <b>0.75 at 30°, 0.50 at 45°, 0.25 at 60°, nearly 0 at 90°</b> (a small floor of chance coincidences remains).<br><br>
+Altitude: the simulator's Frisch–Smith tab gives, for their muon selection, 424 per hour at sea level with time dilation versus <b>31 per hour without it</b>, against 408 measured.</div>
+<p class="tie"><b>Connection.</b> Observed: far more muons survive the trip down than their 2.2 µs lifetime allows. Relativity predicts it as time dilation; Lorentz ether theory predicts the same number as moving clocks running slow in the medium. Your altitude comparison is a real test of that shared prediction. Treat flight numbers as rough: at cruising height many counts are electrons and other particles, not muons.</p>
+</article>
+
+<article class="card" id="foucault">
+<h3>4. Foucault pendulum</h3>
+<p class="meta"><span class="tag e">Expected</span>$30 to $80 · needs 3 m or more of height · hard to do well</p>
+<p><b>Plain idea.</b> A long pendulum keeps swinging in the same plane while the Earth turns under it, so the swing line slowly rotates. You detect the planet's rotation without looking outside.</p>
+<h4>Steps</h4>
+<ol><li>Hang a heavy, smooth bob (5 kg or more) on thin steel wire at least 3 m long from a rigid point, such as a stairwell beam.</li><li>Pull it aside with a thread and burn the thread to release it with no sideways push.</li><li>Mark the swing direction on a protractor under the bob and read it every 10 minutes for an hour.</li></ol>
+<div class="math">Rotation rate = 15.04°/h × sin(latitude). Long Island is at about 40.9° N, so <b>9.85° per hour</b> (a full turn in 36.6 hours).<br>In 30 minutes expect about 4.9°. The common error is the swing turning into an ellipse, which adds its own rotation. Keep the swing small (under about 5% of the length) and the release clean.</div>
+<p class="tie"><b>Connection.</b> Uniform motion through the medium can't be detected from inside, but rotation can. Every model agrees on that. In the hypothesis, the pendulum holds its plane relative to the local frame of the medium.</p>
+</article>
+
+<article class="card" id="cavendish">
+<h3>5. Cavendish torsion balance: measure G</h3>
+<p class="meta"><span class="tag e">Expected</span>$40 to $100 · a week of patience · medium difficulty</p>
+<p><b>Plain idea.</b> Hang a light bar with two small weights on a very thin fiber. Put two heavy weights next to them. Gravity between ordinary objects twists the fiber a tiny amount, and a laser spot on a wall turns that twist into centimeters.</p>
+<h4>Materials and steps</h4>
+<ol><li>Two 50 g lead or brass weights on a 15 cm rod, hung from fine fishing line or tungsten wire inside a clear box (draughts ruin it).</li><li>A small mirror on the rod and a laser spot thrown onto a wall 3 m away.</li><li>Two 4.5 kg (10 lb) dumbbells placed so that each sits about 6 cm center to center from a small weight.</li><li>Time one swing period T. Log the spot position, swap the big weights to the other side, and log again.</li></ol>
+<div class="math">Force between pairs: F = GMm / r² = 6.674×10⁻¹¹ × 4.5 × 0.05 / 0.06² = <b>4.2×10⁻⁹ N</b> (about the weight of a speck of dust).<br>
+With a 10-minute period, the fiber's stiffness is κ = 4π²I / T² = 6.2×10⁻⁸ N·m/rad, so the bar turns θ = 2Fd / κ ≈ <b>0.010 rad</b>.<br>
+A mirror doubles the angle: the spot moves 2θ × 3 m = <b>6 cm</b>, and <b>12 cm</b> when you swap sides.<br>
+Solve back for G = 2π² d θ r² / (M T²), with d = half the bar length. Expect 10 to 30% accuracy on a first build.</div>
+<p class="tie"><b>Connection.</b> In the project's gravity-as-medium model, G sets the index of space, n = e^(2GM/rc²). Next to your dumbbell it is only about <b>1 + 1×10⁻²⁵</b>, yet the twist is easy to see. Gravity is weak, not hard to measure.</p>
+</article>
+
+<article class="card" id="wspr">
+<h3>6. WSPR radio: sounding the ionosphere</h3>
+<p class="meta"><span class="tag m">Measured</span> (worldwide network live) · receive: about $40 to $60 · easy</p>
+<p><b>Plain idea.</b> Thousands of hams send weak, slow digital beacons (WSPR) around the clock and report who heard whom to a public map. Whether a signal makes it over the horizon depends on the ionosphere, the charged layer 80 to 400 km up that you met on the Alaska page.</p>
+<h4>Steps</h4>
+<ol><li>Get an HF-capable SDR (the RTL-SDR v4 tunes HF directly) and string 10 to 20 m of wire outside as an antenna.</li><li>Run the free WSJT-X program in WSPR mode on 10.1387 MHz (30 m band) or 14.0956 MHz (20 m).</li><li>Log spots for a week. Plot farthest distance heard against time of day, and compare with sunrise and sunset.</li></ol>
+<div class="math">The ionosphere reflects waves below its plasma frequency f_p ≈ 8.98 √n_e Hz, where n_e is electrons per m³.<br>n_e = 10¹² m⁻³ (a typical daytime peak) gives f_p ≈ <b>9 MHz</b> straight up. Signals hitting at a slant reflect up to roughly 3 times that, which is why 20 m opens by day and 40 to 80 m by night.</div>
+<p class="tie"><b>Connection.</b> This is a medium acting as a filter, exactly the “high-pass” box in the combined page's section 6. A plasma has a real refractive index below 1. The hypothesis says the vacuum has index 1 with no such dispersion, which gamma-ray bursts confirm to about 1 part in 10¹⁷.</p>
+</article>
+
+<article class="card" id="vlf">
+<h3>7. VLF and Schumann listening</h3>
+<p class="meta"><span class="tag e">Expected</span> (VLF tweeks) <span class="tag s">Speculative</span> (Schumann at home) · $20 to $60</p>
+<p><b>Plain idea.</b> Lightning sends radio clicks around the world, guided between the ground and the ionosphere. A long wire into a laptop sound card lets you hear them: “sferics” (clicks), “tweeks” (pinging chirps at night), and rarely “whistlers”.</p>
+<h4>Steps</h4>
+<ol><li>Use a 1 to 3 m whip antenna or a NASA INSPIRE-style VLF kit into a sound card sampling at 48 kHz or more, all on battery.</li><li>Go at least a few hundred meters from power lines, at night.</li><li>Record 10 minutes, and look at a spectrogram in free software (Audacity or Spectrum Lab).</li></ol>
+<div class="math">Tweeks have a sharp low-frequency cutoff f_c where the guide stops carrying waves. The guide height is then h = c / (2 f_c).<br>f_c ≈ 1.8 kHz gives <b>h ≈ 83 km</b>, the night-time bottom of the ionosphere. You measure the height of the ionosphere from your yard.<br><br>
+Schumann resonances: for a perfect cavity, f = (c / 2πa) √(n(n+1)) with Earth radius a gives 10.6, 18.3 and 25.9 Hz. Observed: <b>7.8, 14.3 and 20.8 Hz</b>, lower because the cavity is lossy. The signal is about a picotesla, around 50 million times weaker than Earth's field, and buried under 60 Hz power hum. It needs a large coil far from any building, so it is speculative at home.</div>
+<p class="tie"><b>Connection.</b> The Earth-ionosphere gap is a resonant cavity: a medium with walls has modes. That is the same idea the hypothesis applies to quantum fields in the vacuum.</p>
+</article>
+
+<article class="card" id="mag">
+<h3>8. Magnetometer space-weather log</h3>
+<p class="meta"><span class="tag e">Expected</span>$0 (phone) to $80 (sensor) · ongoing</p>
+<p><b>Plain idea.</b> When the Sun hits Earth with a storm of charged particles, the magnetic field on the ground wobbles. You can log it and check your data against the official observatory.</p>
+<h4>Steps</h4>
+<ol><li>Start with phyphox on a phone lying still in a quiet spot. Upgrade to a fluxgate sensor module, or a “jam-jar” magnetometer: a small magnet hung on a thread with a mirror and laser spot.</li><li>Log continuously, away from cars and steel.</li><li>Compare with the USGS Fredericksburg observatory record and NOAA's Kp index on storm days.</li></ol>
+<div class="math">Normal daily swing at mid-latitudes: about <b>20 to 50 nT</b> (nanotesla). A strong storm: <b>100 to 500 nT</b>. Earth's field itself is about 50,000 nT. A phone reads only to about 100 to 500 nT, so it catches only big storms. A fluxgate or jam-jar sensor sees the daily swing.</div>
+<p class="tie"><b>Connection.</b> Links to the Alaska page (aurora, HAARP magnetometers). Here the “medium” is the solar wind plasma pushing on Earth's field. It is a good place to practice separating a real signal from local noise, which every aether test needs.</p>
+</article>
+
+<article class="card" id="doppler">
+<h3>9. Doppler with sound: detecting a medium</h3>
+<p class="meta"><span class="tag e">Expected</span>$0 to $20 · an afternoon · easy</p>
+<p><b>Plain idea.</b> Sound travels in air, a real medium. If the speaker moves, or you move, the pitch changes. Because air is a medium, a moving speaker and a moving listener at the same speed give <em>slightly different</em> pitches. That tiny difference tells you which one is moving relative to the air. Light shows no such difference, and that contrast is the heart of the aether question.</p>
+<h4>Steps</h4>
+<ol><li>Play a steady 2,000 Hz tone from a phone (a tone generator app) taped to a car, or a bike at a steady speed.</li><li>Record from a phone at the roadside with phyphox's audio spectrum. Note the pitch approaching and moving away.</li><li>Swap roles: speaker fixed at the roadside, phone in the car at the same speed.</li></ol>
+<div class="math">At 13.4 m/s (30 mph) with sound at c_s = 343 m/s:<br>moving speaker: f = f₀ c_s/(c_s − v) = <b>2,081.3 Hz</b> approaching, <b>1,924.8 Hz</b> receding.<br>Speed back from the data: v = c_s (f₁ − f₂)/(f₁ + f₂) = 13.4 m/s.<br>
+Moving listener instead: f = f₀(1 + v/c_s) = 2,078.1 Hz. The difference from the moving-speaker case is <b>3.2 Hz</b>. An FFT over 1 s resolves 1 Hz, so it is just measurable. Wind shifts it too, so pick a calm day.</div>
+<p class="tie"><b>Connection.</b> For sound, the asymmetry reveals motion relative to the air. For light, the observed Doppler shift depends only on relative speed (Ives–Stilwell type tests). Relativity predicts it, and Lorentz ether theory predicts it too, because moving clocks slow by exactly enough to hide the medium. This experiment shows you what “hiding” means.</p>
+</article>
+
+<article class="card" id="sagnac">
+<h3>10. Fiber-loop Sagnac: why it can't see the Earth</h3>
+<p class="meta"><span class="tag e">Expected</span> (turntable) <span class="tag s">Speculative</span> (Earth rotation) · $100 to $200</p>
+<p><b>Plain idea.</b> Send light both ways around a coil of optical fiber. If the coil rotates, the beam going with the rotation takes slightly longer, and the two beams shift against each other. Aircraft gyros use this. The question is how big the shift is for a home coil.</p>
+<div class="math">Phase shift Δφ = 4π L R Ω / (λ c): L is fiber length, R coil radius, Ω rotation rate.<br>Home coil: L = 100 m, R = 0.1 m, λ = 1,550 nm.<br>
+• Earth's rotation (vertical part at 40.9° N, Ω = 4.77×10⁻⁵ rad/s): Δφ = <b>1.3×10⁻⁵ rad</b>.<br>
+• On a turntable at one turn per 10 s: Δφ = <b>0.17 rad</b>, easy to see.<br>
+Without phase modulation and a lock-in amplifier, a home build reads about 10⁻³ rad at best, and temperature changes in the fiber (the Shupe effect) wander more. Earth's signal is about <b>80 times too small</b>. Commercial gyros fix this with 1 km or more of fiber and modulation electronics.</div>
+<p class="tie"><b>Connection.</b> The Sagnac effect is first-order in speed and is predicted identically by relativity and by Lorentz ether theory (the simulator's interferometer tab has the large Michelson–Gale version: 0.236 fringe). Use the turntable result as a working gyro, and the Earth number as an honest lesson in sensitivity.</p>
+</article>
+</div>
+</section>
+
+<section id="sbu">
+<h2>Tier B: Stony Brook and Brookhaven</h2>
+<p>Here is what I could confirm from the universities' and labs' own pages, with the year each page shows. Things I could not confirm are marked.</p>
+<div class="two">
+<div>
+<h3>Stony Brook's advanced lab: PHY 445/515</h3>
+<p><span class="tag m">Measured</span>Syllabi from Fall 2021, 2023 and 2024 list PHY 445/515, titled “Methods of Experimental Research” in the 2023 file. Students do three experiments and a talk or poster. The experiments listed:</p>
+<ul>
+<li><b>Atomic and optical:</b> magnetic resonance and optical pumping (Zeeman splitting in rubidium, Earth's field), diode laser saturation spectroscopy, X-ray diffraction and fluorescence, quantum entanglement and Bell's inequalities, and (2023–24) classical and quantum chaos.</li>
+<li><b>Condensed matter:</b> Hall effect, pulsed NMR, superconductivity and the Josephson effect, phase transitions.</li>
+<li><b>Nuclear and particle</b> (2021 and 2024 lists): Compton effect, gamma-gamma angular correlation with cobalt-60, <b>muon lifetime</b>, Mössbauer spectroscopy.</li>
+</ul>
+<p class="small mute">Prerequisites and a radiation-training rule are not stated in these syllabi. Ask the department. I found no evidence of a sister course with a different number, so none is named here.</p>
+</div>
+<div>
+<h3>Laser Teaching Center</h3>
+<p><span class="tag m">Measured</span>The Harold Metcalf Laser Teaching Center, founded in 1998 in the Physics building, runs hands-on optics. Its current page (2025) lists semester research for Stony Brook undergraduates, URECA summer research, an REU (applications usually open in early December and are due mid-January), and the Simons summer program for high school students. These programs are for enrolled students.</p>
+<h3>Brookhaven National Laboratory</h3>
+<p><span class="tag m">Measured</span><b>Summer Sundays</b>: free public open days, 10 a.m. to 3 p.m., no reservations, photo ID needed for visitors 16 and older. The 2023 program toured RHIC and the Electron-Ion Collider work, sPHENIX, NSLS-II and the nanomaterials center. I could not find 2026 or 2027 dates yet; they are usually announced in late spring on bnl.gov.</p>
+<p><span class="tag m">Measured</span><b>DOE internships at Brookhaven</b>: SULI and CCI (Community College Internships). Applications for summer 2027 are open now. Eligibility rules are on the DOE and Brookhaven program pages.</p>
+</div>
+</div>
+</section>
+
+<!-- Personal access notes (education, routes, email template) are kept only in the private artifact. -->
+
+<section id="lab">
+<h2>Lab experiments worth asking for</h2>
+<p>The first five run in PHY 445/515 now. The last two are not on any list I found and would be projects.</p>
+<div class="cards">
+<article class="card">
+<h3>Muon lifetime with a scintillator</h3>
+<p class="meta"><span class="tag m">Measured</span>On the PHY 445/515 list</p>
+<p>A muon stops in a block of plastic scintillator (one flash), then decays (a second flash). The time between flashes, collected thousands of times, falls off exponentially.</p>
+<div class="math">Fit N(t) = N₀ e^(−t/τ) + B. Expected τ ≈ <b>2.1 µs</b>: positive muons decay at 2.197 µs, while negative muons stopped in carbon are partly captured by nuclei and show about 2.03 µs. The statistical error is about τ/√N, so 10,000 decays give about 1%.</div>
+<p class="tie">This is the rest-frame clock for your CosmicWatch altitude test. With τ measured, the at-altitude versus sea-level count becomes a full time-dilation measurement with your own numbers.</p>
+</article>
+<article class="card">
+<h3>Compton scattering</h3>
+<p class="meta"><span class="tag m">Measured</span>On the 2021 and 2024 lists · sealed Cs-137 source</p>
+<div class="math">Gamma rays of 662 keV bounce off electrons and lose energy: E′ = E / (1 + (E/m_ec²)(1 − cos θ)), with m_ec² = 511 keV.<br>θ = 60°: <b>402 keV</b>; θ = 90°: <b>288 keV</b>; θ = 180°: <b>184 keV</b> (so the “Compton edge” in the detector sits at 478 keV).</div>
+<p class="tie">It shows light carrying momentum like a particle, the same E = pc that the near-light study page uses for photon rockets.</p>
+</article>
+<article class="card">
+<h3>Zeeman effect by optical pumping</h3>
+<p class="meta"><span class="tag m">Measured</span>On all three lists (rubidium, Earth's field)</p>
+<div class="math">A magnetic field B splits atomic levels. The resonance frequency is f = g_F μ_B B / h: <b>0.700 MHz per gauss</b> for Rb-87 and <b>0.467 MHz per gauss</b> for Rb-85. In Earth's field (about 0.5 G) that is about <b>350 kHz and 233 kHz</b>. The 3 : 2 ratio reveals the two nuclear spins.</div>
+<p class="tie"><span class="tag s">Speculative extension</span>The tightest tests of a preferred frame (Hughes–Drever-type, ε below about 10⁻³⁰ in the simulator) watch exactly this kind of spin precession for a daily or sidereal wobble. Logging the resonance over several days and searching for a 23 h 56 min pattern is a real, if far less sensitive, version.</p>
+</article>
+<article class="card">
+<h3>Mössbauer spectroscopy</h3>
+<p class="meta"><span class="tag m">Measured</span>On the 2021 and 2024 lists · Co-57 source, Fe-57 absorber</p>
+<div class="math">The 14.4 keV gamma line of iron-57 is extremely sharp: width 4.7×10⁻⁹ eV, which corresponds to moving the source at just <b>0.098 mm/s</b>. Moving the source at 1 mm/s shifts the energy by 4.8×10⁻⁸ eV, and that Doppler drive is how you scan the line.</div>
+<p class="tie">Pound and Rebka used this same isotope in 1960 to measure gravitational redshift over 22.5 m of height: a shift of 2.46×10⁻¹⁵, about 1/130 of the line width. Observed; general relativity predicts it, and the index model n(r) gives the same value at this order. In the lab you will see the line and iron's six-line magnetic pattern. That shows you how the famous test was possible.</p>
+</article>
+<article class="card">
+<h3>Bell inequality with entangled photons</h3>
+<p class="meta"><span class="tag m">Measured</span>On all three lists</p>
+<div class="math">Local hidden-variable models obey S ≤ 2. Quantum mechanics predicts up to S = 2√2 = <b>2.83</b>. Teaching setups typically show S well above 2.</div>
+<p class="tie">This is the experiment for part 4 of the hypothesis, a preferred “now” for quantum mechanics. A preferred frame is one way to make the nonlocal correlations you measure fit together, and Bell himself said in a 1985 interview that reviving the aether was the “cheapest solution”. Running it lets you see that the correlations are real. It cannot tell which frame is preferred.</p>
+</article>
+<article class="card">
+<h3>Gamma-gamma angular correlation</h3>
+<p class="meta"><span class="tag m">Measured</span>On the 2021 and 2024 lists · Co-60</p>
+<div class="math">Cobalt-60 emits two gamma rays in a row. Their directions are correlated: W(θ) = 1 + 0.125 cos²θ + 0.042 cos⁴θ, so back-to-back pairs are <b>16.7% more common</b> than pairs at 90°.</div>
+<p class="tie">A clean lesson in angular statistics, the same skill as the cos²θ muon test.</p>
+</article>
+<article class="card">
+<h3>Ring-laser Sagnac gyro</h3>
+<p class="meta"><span class="tag s">Speculative</span>No evidence Stony Brook has one; ask the Laser Teaching Center</p>
+<div class="math">In a ring laser, rotation splits the two beams' frequencies: Δf = 4AΩ / (λP), with A the enclosed area and P the perimeter. For a 1 m square, a HeNe at 633 nm and Earth's vertical rotation at 40.9° N: <b>Δf ≈ 75 Hz</b>. Small rings “lock in” and read zero below a threshold, so meter-scale rings are needed; the big ones in Germany and New Zealand measure Earth's rotation this way.</div>
+</article>
+<article class="card">
+<h3>Optical cavity sidereal test</h3>
+<p class="meta"><span class="tag s">Speculative</span>A research-group project, not a teaching experiment</p>
+<p>Lock two lasers to two optical cavities at right angles and watch their beat note for a wobble that repeats every sidereal day (23 h 56 min) or every turn of a rotating table. That is the modern Michelson–Morley test.</p>
+<div class="math">Best published limits are around 10⁻¹⁸ in Δc/c. A teaching-lab build might reach about 10⁻¹² (my estimate), which is 1,000,000 times weaker but still strong enough to rule out the naive 370 km/s ether by a huge margin, since that predicts (v/c)² ≈ 1.5×10⁻⁶.</div>
+</article>
+</div>
+</section>
+
+<section id="plan">
+<h2>Suggested order</h2>
+<ol class="steps">
+<li><b>This month:</b> microwave light speed, sound Doppler and a phone magnetometer log. They cost nothing and teach data logging and error bars.</li>
+<li><b>Winter:</b> build two CosmicWatch detectors and take the cos²θ data. Start WSPR receiving at the same time, since it runs unattended.</li>
+<li><b>Before January deadlines:</b> check SULI eligibility and dates (summer 2027 is open now). Email a PHY 445 instructor with your muon data attached.</li>
+<li><b>Spring:</b> Michelson interferometer and Cavendish balance. Both reward a quiet basement and patience.</li>
+<li><b>Summer:</b> take the muon counters on a flight or up Mount Washington, and visit Brookhaven on a Summer Sunday.</li>
+<li><b>Fall:</b> if enrolled, run muon lifetime and Mössbauer at Stony Brook, and combine your τ with your altitude data.</li>
+</ol>
+</section>
+
+<section id="sources">
+<h2>Sources</h2>
+<ul class="small">
+<li>Stony Brook PHY 445/515 syllabi: <a href="https://llrc.stonybrook.edu/commcms/grad-physics-astronomy/_pdf/PHY445PHY515_Syllabus_Fall2021_V1.pdf">Fall 2021</a>, <a href="https://ehs.stonybrook.edu/commcms/physics/undergrad/_syllabi/2023.F/PHY%20445.pdf">Fall 2023</a>, <a href="https://ehs.stonybrook.edu/commcms/grad-physics-astronomy/_pdf/515S2024Syllabus.pdf">Fall 2024</a></li>
+<li>Laser Teaching Center: <a href="https://ltc.physics.stonybrook.edu/about">current about page</a>, <a href="https://www.stonybrook.edu/laser/about/index.html">older about page (2021)</a></li>
+<li>Stony Brook <a href="https://www.stonybrook.edu/ugrdbulletin/policiesandregulations/admissions/nondegree.php">non-degree admission (Undergraduate Bulletin)</a> and <a href="https://www.stonybrook.edu/spd/lifelong/auditing.html">senior auditing</a></li>
+<li>DOE <a href="https://science.osti.gov/wdts/suli/Eligibility">SULI eligibility</a>, <a href="https://science.osti.gov/wdts/cci/eligibility">CCI eligibility</a>, <a href="https://science.osti.gov/wdts/suli/Key-Dates">SULI key dates</a>, <a href="https://www.energy.gov/science/articles/discover-science-applications-open-summer-2027-undergraduate-internships">summer 2027 applications open</a></li>
+<li>Brookhaven <a href="https://www.bnl.gov/newsroom/news.php?a=121314">Summer Sundays (2023 program)</a> and <a href="https://www.bnl.gov/newsroom/tags/tags.php?tag=summer+sundays">later announcements</a></li>
+<li>CosmicWatch: <a href="https://arxiv.org/abs/1801.03029v1">Axani et al., desktop muon detector</a>, <a href="https://arxiv.org/pdf/1908.00146">the physics behind it</a>, <a href="https://arxiv.org/html/2508.12111v2">v3X</a></li>
+<li>Project pages: <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">combined page</a>, <a href="https://claude.ai/artifact/Sg48myVX1iA1VsqNRXHRBC">cloud chamber</a>, <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m">simulator</a></li>
+</ul>
+<p class="small mute">Standard values used: c = 299,792,458 m/s; G = 6.674×10⁻¹¹; μ_B/h = 1.400 MHz/G; Earth's rotation 7.292×10⁻⁵ rad/s; latitude 40.9° N. Noise levels in the top chart and the teaching-lab cavity figure are my estimates, not measurements.</p>
+</section>
+</main>
+<footer class="wrap">Built Dec 2026 for the “space” project. Check dates and eligibility on the linked pages before you apply.</footer>
+
+<script>
+{
+const rows=[
+["Fiber Sagnac, turntable",170,"e"],
+["Cavendish balance (G)",24,"e"],
+["Michelson, naive ether at 370 km/s",9.4,"e"],
+["Foucault pendulum, 1 hour",5,"e"],
+["Sound Doppler, source vs listener",3.2,"e"],
+["Michelson, naive ether at 30 km/s",0.06,"s"],
+["Fiber Sagnac, Earth's rotation",0.013,"s"]];
+const pos=v=>Math.max(1,Math.min(100,(Math.log10(v)+2)/5*100));
+const col={e:"var(--blue)",s:"var(--red)"};
+document.getElementById('bars').innerHTML=rows.map(([n,v,t])=>{const w=pos(v);const lbl=v>=1?(v>=10?Math.round(v):v)+"×":v+"×";const inside=w>78;return `<div class="row"><div>${n}</div><div class="track"><div class="bar" style="width:${w}%;background:${col[t]}"><span style="${inside?'left:auto;right:6px;color:#fff':''}">${lbl}</span></div></div></div>`}).join('');
+}
+</script>
+</body>
+</html>

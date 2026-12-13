@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Near-light bodies and space</title>
+<meta name="claude:search" content="A worked physics study of how bodies moving at 0.5c to 0.999c interact with interstellar gas, dust, the cosmic microwave background, the quantum vacuum, gravity and the cosmological constant. A speed slider recomputes radiation flux, heating, drag and Doppler temperatures, with log charts against speed. Includes a set-theoretic framing of spacetime, light cones, frames and simultaneity, and compares the Lorentz aether reading with special relativity and preferred-frame theories with experimental bounds.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1d1f22);--ink:light-dark(#0d0e10,#eceef0);--mute:light-dark(#555a61,#a3a8af);--line:light-dark(#c9ccd1,#33363b);--acc:#ff4f00;--b2:light-dark(#0b57d0,#7fb0ff);--b3:light-dark(#0a7f6f,#5fd3c0);--b4:light-dark(#7a3fbf,#c9a0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+main,header .in,nav .in{max-width:1240px;margin:0 auto;padding:0 20px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:700;margin:0 0 12px;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:56px 0 10px;letter-spacing:-.01em}
+h3{font-size:19px;margin:28px 0 6px}
+p,li{max-width:72ch}a{color:var(--b2)}
+header{padding:36px 0 8px}
+.lede{font-size:18px;color:var(--mute);max-width:70ch;margin:0}
+nav{position:relative;border-block:1px solid var(--line);margin-top:24px;background:var(--bg)}
+nav .in{display:flex;gap:18px;overflow-x:auto;padding-block:10px;white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14.5px}nav a:hover{color:var(--acc)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+.inst{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:22px}
+.scale{position:relative;margin:8px 0 2px}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);position:relative;height:18px}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.big{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline}
+.big b{font-size:clamp(40px,7vw,64px);line-height:1;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
+.big span{color:var(--mute)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+label{font-size:14px;color:var(--mute);display:block}
+select,input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:6px 10px}
+select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.read{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.read div{background:var(--card);padding:10px 12px;box-shadow:0 0 0 .5px var(--line)}
+.read i{font-style:normal;font-size:13px;color:var(--mute);display:block}
+.read b{font-size:19px;font-variant-numeric:tabular-nums}
+.read .hot b{color:var(--acc)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px;margin-top:18px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+figcaption{font-weight:500;margin-bottom:4px}
+svg.ch{width:100%;height:240px;display:block}
+.eq{background:var(--card);border-left:3px solid var(--acc);padding:10px 14px;margin:12px 0;font-size:17px;max-width:72ch;overflow-x:auto}
+.eq small{display:block;color:var(--mute);font-size:14px}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:10px;overflow:hidden;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}th{font-weight:500;color:var(--mute);font-size:14px}
+.tl td,.tl th{text-align:left}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.box h3{margin-top:0}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:99px;border:1px solid currentColor;margin-right:6px}
+.obs{color:var(--b3)}.mod{color:var(--b2)}.open{color:var(--acc)}
+.warn{border-left:3px solid var(--acc);padding-left:12px;color:var(--ink)}
+footer{margin:64px 0 40px;color:var(--mute);font-size:14.5px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header><div class="in">
+<h1>At 0.99c, space is not empty: the gas is a particle beam, the CMB is not</h1>
+<p class="lede">What a body moving at 0.5c to 0.999c actually meets: interstellar gas and dust, the cosmic microwave background, the vacuum, gravity and Λ. Each mechanism is worked with real numbers, then read in set-theoretic terms, in the Lorentz aether picture, and against preferred-frame theories that would predict something different. Tags mark <span class="tag obs">observed</span> <span class="tag mod">model prediction</span> <span class="tag open">open problem</span>.</p>
+<div class="inst" id="inst">
+ <div class="big"><b id="bv">0.990c</b><span id="gv">γ = 7.09</span></div>
+ <div class="scale"><input type="range" id="beta" min="0.30103" max="3.30103" step="0.001" value="2" aria-label="Speed as a fraction of c"><div class="ticks" id="ticks"></div></div>
+ <div class="ctl">
+  <div><label for="n">Gas density</label><select id="n"><option value="0.1">0.1 /cm³ local interstellar cloud</option><option value="1" selected>1 /cm³ typical warm ISM</option><option value="100">100 /cm³ cold cloud</option><option value="10000">10⁴ /cm³ molecular core</option></select></div>
+  <div><label for="A">Frontal area (m²)</label><input type="number" id="A" value="10" min="0.01" step="any"></div>
+  <div><label for="M">Ship rest mass (tonnes)</label><input type="number" id="M" value="1000" min="0.001" step="any"></div>
+ </div>
+ <div class="read" id="read"></div>
+</div>
+</div></header>
+<nav><div class="in"><a href="#sets">Set theory</a><a href="#ism">Gas</a><a href="#dust">Dust</a><a href="#cmb">CMB</a><a href="#vac">Vacuum</a><a href="#grav">Gravity and Λ</a><a href="#aether">Aether vs SR</a><a href="#obs">Observed cases</a><a href="#limits">Where math breaks</a><a href="#src">Sources</a></div></nav>
+<main>
+<div class="charts">
+ <figure><figcaption>Energy hitting the front, per m² (n from the selector)</figcaption><svg class="ch" id="c1" role="img" aria-label="Power per square metre versus speed"></svg></figure>
+ <figure><figcaption>Temperatures: shield in equilibrium vs CMB effects</figcaption><svg class="ch" id="c2" role="img" aria-label="Temperatures versus speed"></svg></figure>
+ <figure><figcaption>Drag pressure: gas vs CMB photons</figcaption><svg class="ch" id="c3" role="img" aria-label="Drag pressure versus speed"></svg></figure>
+ <figure><figcaption>Lorentz factor, Doppler factor, and years of 1 g to get there</figcaption><svg class="ch" id="c4" role="img" aria-label="Gamma, Doppler factor and proper time versus speed"></svg></figure>
+</div>
+<p style="color:var(--mute);font-size:14px">Horizontal axis is spaced by −log₁₀(1−β), so 0.9, 0.99 and 0.999 are evenly spaced. The orange line follows the slider, which runs from 0.5c to 0.9995c. The default frontal area (10 m²) is smaller than the Space physics simulator’s 100 m², so totals such as power and drag are 10 times lower here; per-m² values agree.</p>
+
+<h2 id="sets">Set theory: at constant velocity, the body feels only what is not a fixed point of the boosts</h2>
+<p>This is the organizing idea for the whole study. Write the Lorentz group as a set G acting on everything physical. Anything that G leaves unchanged (a fixed point of the action) looks the same at every speed, so a body moving at constant velocity cannot feel it. (Acceleration and gravity act even on invariant structures: see the Unruh and gravity sections below.) Anything that picks out a rest frame is not a fixed point, and that is exactly the list of things a near-light body runs into.</p>
+<div class="two">
+<div class="box"><h3>Spacetime as a set of events</h3>
+<p>M is a set; each element is an event p. The causal relation is a partial order: p ≤ q when q can be reached from p at or below light speed. The causal future is the set J⁺(p) = {q ∈ M : p ≤ q}; the chronological future I⁺(p) uses strictly slower than light. The light cone is the boundary ∂J⁺(p) = J⁺(p) \ I⁺(p).</p>
+<p><span class="tag obs">theorem</span>Robb (1914) and Zeeman (1964): in Minkowski space of dimension ≥ 3, every bijection f: M → M that preserves ≤ in both directions is an orthochronous Lorentz transformation times a translation and a dilation. Malament (1977) and Hawking–King–McCarthy (1976) extend this to curved spacetimes that are past- and future-distinguishing: the order fixes the geometry up to a local scale. So the set M plus one relation ≤ already contains the light cones and the Lorentz group. The missing scale is volume; causal set theory supplies it by counting (“order + number = geometry”, Bombelli–Lee–Meyer–Sorkin 1987).</p></div>
+<div class="box"><h3>Frames, velocities and the group</h3>
+<p>The proper orthochronous Lorentz group SO⁺(1,3) is the set of 4×4 matrices Λ with ΛᵀηΛ = η, det Λ = 1, Λ⁰₀ ≥ 1, closed under multiplication. Its orbit on future-pointing unit timelike vectors u is the set of 4-velocities, that is, inertial rest frames up to a spatial rotation (the hyperboloid SO⁺(1,3)/SO(3)). A frame with axes is an orthonormal tetrad, on which the group acts simply transitively.</p>
+<p>Boosts along one axis form a subgroup. Its velocities are the open interval (−1, 1) under β₁ ⊕ β₂ = (β₁+β₂)/(1+β₁β₂). The map φ = artanh β is a group isomorphism ((−1,1), ⊕) ≅ (ℝ, +). In rapidity, 0.5c is φ = 0.55, 0.99c is 2.65, 0.999c is 3.80. Nothing special happens near c; c itself is not an element of the set, which is why no amount of boosting reaches it.</p></div>
+<div class="box"><h3>Simultaneity is a partition, and the aether picks one</h3>
+<p>A frame u partitions M into slices Σᵤ(t) = {p : −u·(p−o) = ct}. “Simultaneous in u” is an equivalence relation; the slices are its classes, a foliation of M. Different u give different partitions; G maps one to another.</p>
+<p><span class="tag mod">interpretation</span>Special relativity keeps the whole set of foliations with none chosen. Lorentz aether theory selects one, u* (the natural candidate is the CMB rest frame). If every law is G-invariant, the choice is invisible: u* is extra structure that no experiment can locate. Einstein-aether and the SME make u* a field that enters the laws. Then the choice is physical and testable (see the bounds below).</p></div>
+<div class="box"><h3>Encounters are set intersections, so counts are invariant</h3>
+<p>The ship sweeps out a worldtube W ⊂ M. Each gas atom i is a worldline γᵢ ⊂ M. The set of atoms met over a trip is E = {i : γᵢ ∩ W ≠ ∅}. Its cardinality |E| is a property of sets, so every frame agrees on it.</p>
+<p>Check in numbers, over a path of length L in the gas frame: gas frame says N = n·A·L. Ship frame says density γn (length contraction), path L/γ, so N = γn·A·L/γ = nAL. Same count. Frames disagree on the energy of each element of E, not on |E|. In 4-vector form, N = ∫ N^μ dΣ_μ with N^μ = n u^μ_gas, an invariant integral. The same holds for CMB photons. This is why the aether and SR readings can never disagree on a counting experiment.</p></div>
+</div>
+<div class="eq">Fixed points of G (invisible at any constant speed): the vacuum state, a ω³ zero-point spectrum, a cosmological constant (T<sub>μν</sub> = −ρ<sub>Λ</sub>c² g<sub>μν</sub>).<br>Not fixed points (felt, growing with γ): interstellar gas and dust, the CMB, starlight, magnetic fields, any matter or radiation with a rest frame.</div>
+
+<h2 id="ism">Interstellar gas: in the ship frame it is a proton beam</h2>
+<p>Take hydrogen at number density n at rest in the galaxy. In the ship frame the gas is contracted to density γn and approaches at v. Each proton carries kinetic energy (γ−1)m<sub>p</sub>c² and momentum γm<sub>p</sub>v.</p>
+<div class="eq">Flux Φ′ = γ n v   ·   energy per proton K = (γ−1) m<sub>p</sub>c²<br>Power per area P/A = γ n v (γ−1) m<sub>p</sub>c²<br>Drag pressure F/A = γ² ρ v²  (ρ = n m<sub>p</sub>; gas stopped in the ship frame)<small>Ship-frame quantities. At low speed these reduce to ½ρv³ and ρv², the classical ram expressions. Hydrogen only: helium (about 1 atom in 10) adds about 40% to the energy flux and drag.</small></div>
+<div class="scroll"><table class="stack"><thead><tr><th>β</th><th>γ</th><th>K per proton</th><th>Flux (cm⁻² s⁻¹)</th><th>P/A (W/m²)</th><th>Shield T</th><th>Dose, protons (Gy/s)</th><th>Dose with e⁻ and He (Gy/s)</th><th>F/A (N/m²)</th></tr></thead><tbody id="tism"></tbody></table></div>
+<p style="color:var(--mute);font-size:14px">n = 1 cm⁻³. Shield T: blackbody front face radiating forward only, σT⁴ = P/A. Dose, protons: minimum-ionizing estimate, 2 MeV cm²/g, a floor; at 0.5c the 145 MeV protons stop in about 15 cm of tissue and deposit more. Dose with e⁻ and He: adds one electron per H atom (and two per He) at about 1.9 MeV cm²/g, and helium nuclei (He/H ≈ 0.1 by number, 4 times the proton stopping power each), about 2.5 times the proton floor. This is surface dose; nuclear interactions and showers in the body (about 30% of 5.7 GeV protons interact in 30 cm of tissue) add more, and more again behind a thick shield.</p>
+<ul>
+<li><b>Radiation, not drag, is the problem.</b> At 0.99c the flux is about 2×10¹¹ protons per cm² per second, roughly 5×10¹⁰ times the galactic cosmic-ray flux (about 4 cm⁻² s⁻¹). An unshielded person takes about 70 Gy/s from protons at minimum ionization alone, roughly 100–200 Gy/s with the electrons and helium that come with the gas, and more from hadronic showers; about 5 Gy is lethal. Edelstein and Edelstein reached the same conclusion.</li>
+<li><b>Heating.</b> At 0.999c, P/A ≈ 2×10⁷ W/m², about 16,000 times sunlight at Earth. The front would sit near 4,400 K, above tungsten’s melting point (3,695 K). In a 100 cm⁻³ cloud it is 100 times worse.</li>
+<li><b>Drag barely matters for the trajectory.</b> The pressure is under 0.1 N/m². With gas re-emitted isotropically in the ship frame, rapidity falls as dφ/dx = γβρA/M, and γ halves after a distance of about M/(γρA). For a 1,000-tonne ship with 10 m² frontage at 0.999c in 1 cm⁻³ gas, that is about 3×10⁸ light years. Same formula as the deceleration radius of a gamma-ray-burst blast wave (Blandford–McKee): the outflow slows once the swept rest mass reaches M/γ.</li>
+<li><b>Secondaries.</b> Above about 280 MeV per proton (β ≈ 0.64, the pp → ppπ⁰ threshold) the impacts make pions, so the shield becomes a hadron-shower target, like a fixed-target accelerator experiment. Electrons arrive at the same flux. They carry 1/1836 of the energy, so they add little heating or drag, but near minimum ionization they roughly double the surface dose.</li>
+</ul>
+<p><span class="tag obs">observed</span>Every ingredient here is accelerator physics: proton stopping power, pion production and shower development are measured at exactly these energies (0.15 to 20 GeV). Only the setting is extrapolated.</p>
+
+<h3 id="dust">Dust: rare grains, concentrated energy</h3>
+<p>Dust is about 1% of interstellar mass, so it delivers about 1% of the gas energy flux (same energy per unit mass, (γ−1)c²). The difference is that it arrives in lumps.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Grain (radius, 3 g/cm³)</th><th>Mass</th><th>K at 0.5c</th><th>K at 0.9c</th><th>K at 0.99c</th><th>K at 0.999c</th></tr></thead><tbody id="tdust"></tbody></table></div>
+<p>A 1 µm grain at 0.99c carries about 7 kJ, about 1.6 g of TNT, delivered to a spot microns wide. Grains of 1 µm and larger are rare: the interstellar size distribution is dominated by grains of 0.25 µm and smaller, so the 0.1 µm row is the typical case. Hoang and colleagues (2017) modelled this for 0.2c light sails and found two main threats, worse at higher γ: dust impacts (explosive evaporation and cratering) and track damage in the surface from heavy elements in the gas. At these energies the grain does not behave as a solid projectile: its atoms separate within the first atomic layers and act as a spray of GeV nucleons, so the gas formulas apply to it with a short spike in time.</p>
+
+<h2 id="cmb">The cosmic microwave background: a real rest frame</h2>
+<p><span class="tag obs">observed</span>The CMB is a 2.7255 K blackbody with a dipole: the Sun moves at 369.82 ± 0.11 km/s (β = 1.23×10⁻³) relative to it (Planck 2018). So a CMB rest frame exists and is measured. It is a frame of matter and radiation, not a frame of space itself.</p>
+<div class="eq">T′(θ′) = T₀ / (γ(1 − β cos θ′))   forward: T₀√((1+β)/(1−β))   behind: T₀√((1−β)/(1+β))<br>Energy density in ship frame u′ = γ²(1 + β²/3) u,   u = aT₀⁴ = 4.17×10⁻¹⁴ J/m³<br>Drag (absorbing sphere of cross-section A): F = (4/3) γ² β u A<br>Equilibrium temperature from the CMB alone: T = T₀ [γ²(1+β²/3)]^¼<small>θ′ is measured from the direction of motion in the ship frame. The drag formula is the same one used for Compton drag on electrons, with σ<sub>T</sub> replaced by A. It is exact for a sphere or an isotropic re-emitter; a flat black plate facing forward (the Space physics simulator’s integral) gets 19% less at 0.5c, 5% less at 0.9c and under 0.5% less above 0.99c.</small></div>
+<div class="scroll"><table class="stack"><thead><tr><th>β</th><th>T forward</th><th>T behind</th><th>Body T (CMB only)</th><th>Peak λ ahead</th><th>CMB drag (N/m²)</th><th>Gas drag / CMB drag</th></tr></thead><tbody id="tcmb"></tbody></table></div>
+<p>The CMB is a weak effect at these speeds. At 0.999c the sky ahead is 122 K (Wien peak around 24 µm, at the mid-/far-infrared boundary) and the drag is about 3×10⁻¹¹ N/m², a few billion times smaller than gas drag at 1 cm⁻³.</p>
+<h3>The GZK analogue</h3>
+<p>The CMB becomes destructive only when photons in the body frame cross a reaction threshold. For protons, pion production (p + γ → Δ⁺ → N + π) needs about 145 MeV in the proton frame. A typical CMB photon is 6×10⁻⁴ eV. Head-on it is boosted by about 2γ, so a typical photon needs 2γ ≈ 2.3×10¹¹, γ ≈ 1.1×10¹¹: proton energies near 10²⁰ eV. Photons in the high-energy tail of the blackbody bring the effective threshold down to about 5×10¹⁹ eV (γ ≈ 5×10¹⁰), the GZK cutoff. A ship at 0.999c (γ = 22) is about 10 orders of magnitude short. For a ship the lowest threshold is atomic and chemical: its bonds are 1–10 eV, and head-on CMB photons become ultraviolet (5–10 eV) at γ ≈ 4,000–8,000. Nuclear photodisintegration (about 10 MeV) needs γ ~ 10¹⁰, which matters only for bare nuclei. Even at γ ≈ 8,000 the CMB energy density in the ship frame is small beside the gas, so the CMB stays a weak effect.</p>
+<p><span class="tag obs">observed</span>The Pierre Auger Observatory and Telescope Array see the cosmic-ray flux fall steeply above about 5×10¹⁹ eV (10<sup>19.7</sup> eV). <span class="tag open">open</span>Whether this is GZK losses or sources running out of energy is still argued; Auger composition data get heavier, and apparently less mixed, toward the highest energies, which many read as sources reaching their maximum energy.</p>
+
+<h2 id="vac">The vacuum: no drag at constant speed, a glow under acceleration</h2>
+<p><span class="tag mod">model prediction</span>The quantum vacuum state is invariant under G. For the zero-point field this has a concrete form: the energy spectrum ρ(ω) ∝ ω³ is the only isotropic spectrum that is unchanged by a boost (Marshall 1963, Boyer 1969). Forward photons are blueshifted and more numerous, backward ones redshifted and fewer, and with ω³ the two exactly cancel. A body at constant velocity feels no vacuum drag, at 0.5c or 0.999c.</p>
+<p><span class="tag obs">observed</span>No vacuum drag has ever been seen: particles in storage rings coast for hours at γ in the thousands, and their losses are fully accounted for by residual gas and radiation from bending.</p>
+<div class="eq">Unruh temperature T<sub>U</sub> = ħa / (2π c k<sub>B</sub>) = 4.05×10⁻²¹ K per m/s²<small>Depends on proper acceleration a, not on speed.</small></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Acceleration</th><th>T<sub>U</sub></th><th>Comment</th></tr></thead><tbody>
+<tr><td>1 g (9.81 m/s²)</td><td>4.0×10⁻²⁰ K</td><td>A 1 g ship reaches 0.99c in 2.6 years of its own time and never sees it</td></tr>
+<tr><td>10¹⁵ m/s²</td><td>4×10⁻⁶ K</td><td>No practical system (an electron in a field of only about 6 kV/m)</td></tr>
+<tr><td>2.5×10²⁰ m/s²</td><td>1 K</td><td>Needed for a 1 K glow</td></tr>
+<tr><td>~10²³ m/s²</td><td>~10³ K</td><td>Electrons circulating in high-energy storage rings (Bell–Leinaas 1983 reading of spin polarization)</td></tr>
+<tr><td>~5×10²³ to 5×10²⁵ m/s²</td><td>~2×10³ to 2×10⁵ K</td><td>Electron in a 10¹⁸–10²² W/cm² laser, order of magnitude (Chen–Tajima 1999 proposal)</td></tr>
+</tbody></table></div>
+<p><span class="tag open">open</span>The Unruh effect is a firm prediction of quantum field theory, but there is no unambiguous direct detection; the storage-ring spin data and analogue experiments are consistent with it. In the aether reading the vacuum is still a fixed point; acceleration is what breaks the symmetry, and the effect needs no preferred frame.</p>
+
+<h2 id="grav">Gravity, Λ and the expanding background</h2>
+<div class="two">
+<div class="box"><h3>Λ has no rest frame</h3>
+<p>A cosmological constant has T<sub>μν</sub> = −ρ<sub>Λ</sub>c² g<sub>μν</sub>, and g<sub>μν</sub> is unchanged by any Lorentz transformation. Observed value: ρ<sub>Λ</sub> ≈ 5.8×10⁻²⁷ kg/m³, about 5.2×10⁻¹⁰ J/m³ (Planck 2018). A ship at 0.999c measures exactly that, in every direction. Λ cannot be an aether wind.</p>
+<p><span class="tag open">open</span>Two tensions sit here. Quantum field theory estimates the vacuum energy 10⁵⁰ to 10¹²⁰ times larger than ρ<sub>Λ</sub>. DESI (2024–2025) prefers dark energy that changes with time at roughly 3–4σ. Changing dark energy has w ≠ −1, so ρ + p ≠ 0 and it does have a rest frame. It still couples only through gravity, so no drag on a ship is expected.</p></div>
+<div class="box"><h3>A fast body gravitates through its energy</h3>
+<p>A mass M passing a resting test particle at speed v and closest distance b gives it a sideways kick</p>
+<div class="eq">Δv = 2GMγ(1+β²) / (b v)</div>
+<p>The factor γ(1+β²) is 1.44 at 0.5c, 14 at 0.99c, 45 at 0.999c. At β = 1 it gives the light-deflection result 4GE/(bc³). A 1,000-tonne ship at 0.99c passing at 1 m gives Δv ≈ 6×10⁻¹² m/s. Energy and momentum gravitate, not just rest mass. A fast body still does not become a black hole: whether collapse happens cannot depend on the observer’s frame.</p></div>
+<div class="box"><h3>Expansion slows peculiar motion</h3>
+<p><span class="tag mod">model prediction</span>In an expanding (FLRW) universe, momentum relative to comoving observers decays as p ∝ 1/a(t), at any speed. At today’s expansion rate H₀ ≈ 67–73 km/s/Mpc (the Hubble tension) the loss is about 7×10⁻¹¹ of the momentum per year. This is a real interaction between a moving body and the large-scale structure of space, and it is the one place where cosmology defines a natural rest frame at every point: the comoving observers, which coincide with the CMB frame.</p></div>
+</div>
+
+<h2 id="aether">Lorentz aether vs special relativity vs a dynamical aether</h2>
+<p>For every mechanism above, Lorentz aether theory and special relativity predict the same numbers. They share the transformation group G and the same G-invariant laws; they differ only on whether one foliation is privileged. A preferred-frame theory that lets u* enter the laws predicts different numbers, and that is where experiments bite.</p>
+<div class="scroll"><table class="tl stack"><thead><tr><th>Effect</th><th>SR reading</th><th>Lorentz aether reading</th><th>What a dynamical aether (SME, Einstein-aether) would change</th></tr></thead><tbody>
+<tr><td>Gas as a beam</td><td>Gas is denser in the ship frame by length contraction</td><td>The ship’s rulers are contracted by motion through the aether, so it measures the gas as denser</td><td>Species-dependent maximum speeds shift thresholds, e.g. pion production</td></tr>
+<tr><td>CMB Doppler</td><td>Frame-dependent photon energies</td><td>Same, with clocks slowed by aether motion</td><td>Photon dispersion ω(k) ≠ ck would change the boosted spectrum at high energy</td></tr>
+<tr><td>Vacuum drag</td><td>None: vacuum is Lorentz invariant</td><td>None if the aether’s fluctuations are ω³; the aether is then undetectable by drag</td><td>Vacuum Cherenkov radiation if particles can outrun light; drag-like losses at very high γ</td></tr>
+<tr><td>Time dilation</td><td>Kinematic, symmetric</td><td>Real slowing of moving clocks relative to u*</td><td>Small extra terms depending on speed relative to u*, e.g. Earth’s 370 km/s through the CMB</td></tr>
+<tr><td>Gravity</td><td>General relativity</td><td>Lorentz’s own theory had no theory of gravity; it can be paired with a preferred-time gravity (Einstein-aether, khronometric/Hořava, shape dynamics)</td><td>Preferred-frame PPN terms α₁, α₂; gravitational waves at a speed other than c</td></tr>
+</tbody></table></div>
+<h3>Current bounds on a physical preferred frame</h3>
+<div class="scroll"><table class="tl stack"><thead><tr><th>Test</th><th>Bound</th><th>Source</th></tr></thead><tbody>
+<tr><td>Isotropy of light speed (modern Michelson–Morley)</td><td>Δc/c ≲ 10⁻¹⁸</td><td>Nagel et al. 2015, cryogenic resonators</td></tr>
+<tr><td>Time dilation at 0.34c (Ives–Stilwell)</td><td>Deviation α ≲ 2×10⁻⁸ (Mansouri–Sexl)</td><td>Botermann et al. 2014, Li⁺ ions in a storage ring</td></tr>
+<tr><td>Moving-clock lifetime</td><td>Muons at γ = 29.3 live 64.4 µs, matching SR to about 0.1%</td><td>Bailey et al. 1977, CERN</td></tr>
+<tr><td>Max-speed differences between particles</td><td>|c<sub>i</sub> − c<sub>j</sub>|/c ≲ 10⁻²² to 10⁻²³</td><td>Coleman–Glashow 1999 from cosmic rays near the GZK range, if the GZK suppression is due to photopion losses</td></tr>
+<tr><td>Energy-dependent photon speed</td><td>Linear Lorentz-violation scale > 1.2 E<sub>Planck</sub> (later analyses of GRB 221009A push higher)</td><td>Fermi, GRB 090510 (2009)</td></tr>
+<tr><td>Gravitational-wave speed</td><td>−3×10⁻¹⁵ < (c<sub>gw</sub>−c)/c < 7×10⁻¹⁶</td><td>GW170817 with GRB 170817A</td></tr>
+<tr><td>Preferred-frame gravity</td><td>α₁ ≲ 4×10⁻⁵, α₂ ≲ 1.6×10⁻⁹</td><td>α₁: binary pulsar J1738+0333 (Shao &amp; Wex 2012); α₂: solitary millisecond pulsars (Shao et al. 2013). Solar spin alignment gives only α₂ ≲ 2.4×10⁻⁷</td></tr>
+</tbody></table></div>
+<p>A hidden aether (Lorentz’s, with G-invariant laws) survives all of these, because it predicts nothing different. A dynamical aether survives only with couplings squeezed to the sizes above. <span class="tag open">open</span>A real crack worth watching: the dipole in distant quasar counts is about twice the size the CMB dipole implies (Secrest et al. 2021 reported 4.9σ; later analyses give 3–5σ depending on the catalogue and on how clustering and systematics are treated, so it is unresolved). If confirmed, matter and the CMB would disagree about the rest frame, which bears directly on which foliation an aether should pick.</p>
+
+<h2 id="obs">Bodies that already move this fast</h2>
+<div class="scroll"><table class="tl stack"><thead><tr><th>System</th><th>Speed</th><th>What it shows about interaction with space</th></tr></thead><tbody>
+<tr><td>LHC protons, 6.8 TeV</td><td>γ ≈ 7,250, 1−β ≈ 10⁻⁸</td><td>Coast for hours. Losses come from residual gas in the beam pipe and from collisions, not from the vacuum.</td></tr>
+<tr><td>CERN muon ring, Fermilab g−2</td><td>γ = 29.3</td><td>Lifetime stretched 29.3 times, as predicted.</td></tr>
+<tr><td>Cosmic-ray protons and nuclei</td><td>γ ≈ 3.4×10¹¹ for the Oh-My-God particle (3.2×10²⁰ eV) if it was a proton (the primary is unknown); Amaterasu 2.4×10²⁰ eV, 2023</td><td>The CMB becomes an opaque wall above the GZK energy; flux suppression seen.</td></tr>
+<tr><td>Relativistic jets (M87, blazars)</td><td>Γ ≈ 3–50; M87 knots appear to move at about 6c</td><td>Jets plough into gas and drive bow shocks, the ISM drag of this page at galactic scale. In the jet frame the CMB energy density is boosted by about Γ², the same γ²(1+β²/3) law; whether this explains quasar X-ray jets is disputed by Fermi limits.</td></tr>
+<tr><td>Gamma-ray burst blast waves</td><td>Γ ≈ 100–1000 at launch</td><td>Decelerate once swept rest mass reaches about M/Γ. This is the ship drag formula, observed in afterglow light curves.</td></tr>
+</tbody></table></div>
+
+<h2 id="limits">Where the idealized math stops matching real physics</h2>
+<ul>
+<li class="warn">The F = γ²ρv²A drag assumes every proton stops in the ship. At GeV energies many pass through or shower forward; the real drag is somewhat lower and the energy is deposited deep inside, not on the surface.</li>
+<li class="warn">The shield temperature assumes a perfect blackbody radiating only forward. A real shield conducts heat inward, sputters and ablates; ablation probably sets the limit before melting.</li>
+<li class="warn">The gas is not uniform. The Sun sits in a 0.1–0.2 cm⁻³ cloud inside a hot 0.005 cm⁻³ bubble; a straight path crosses both, with denser clouds at 100 cm⁻³ and up.</li>
+<li class="warn">Interstellar magnetic fields (a few µG) deflect charged particles in the gas frame. In the ship frame they appear as an electric field E′ = γ v×B, about 0.6 V/m at 0.99c for 3 µG. Small, but it acts on any charged ship.</li>
+<li class="warn">Starlight adds a radiation field of about 0.5–1 eV/cm³, roughly two to four times the CMB energy density (0.26 eV/cm³), boosted the same way. It raises the CMB-only body temperature by about 30–50%; it is still negligible beside the gas.</li>
+<li class="warn">Constant speed is an idealization. Getting to 0.99c is the hard part: kinetic energy (γ−1)Mc² is 5.5×10²³ J for 1,000 tonnes, about 900 years of world energy use.</li>
+</ul>
+
+<h2>Related pages</h2>
+<ul>
+<li><a href="https://claude.ai/artifact/Rt5ve3YBidnT13eQyeQFja">Derivatives and limits flow chart</a>: where p = mv, ρ = m/V and P = ma/A break down; this page is the relativistic continuation.</li>
+<li><a href="https://claude.ai/artifact/K3FcJqkR3CiWQg8a4ceXPW">Aether hypothesis notes</a>: history, Lorentz–FitzGerald, the experiments.</li>
+<li><a href="https://claude.ai/artifact/PbUyPzmX28LwtbJ9CNJcoF">Modern Lorentzian aether</a>: Einstein-aether, SME, Hořava, the CMB frame and the quasar dipole.</li>
+</ul>
+
+<h2 id="src">Sources</h2>
+<ul style="font-size:15px">
+<li>A. A. Robb, <i>A Theory of Time and Space</i> (1914). E. C. Zeeman, “Causality implies the Lorentz group”, J. Math. Phys. 5, 490 (1964).</li>
+<li>D. Malament, J. Math. Phys. 18, 1399 (1977). Hawking, King, McCarthy, J. Math. Phys. 17, 174 (1976). Bombelli, Lee, Meyer, Sorkin, Phys. Rev. Lett. 59, 521 (1987).</li>
+<li>W. A. Edelstein & A. D. Edelstein, “Speed kills” (arXiv:0903.4183). T. Hoang et al., ApJ 837, 5 (2017), relativistic spacecraft and the ISM.</li>
+<li>R. Blandford & C. McKee, Phys. Fluids 19, 1130 (1976). Planck 2018 cosmological parameters. DESI DR2 BAO results (2025).</li>
+<li>T. H. Boyer, Phys. Rev. 182, 1374 (1969); T. W. Marshall (1963). W. Unruh, Phys. Rev. D 14, 870 (1976). Bell & Leinaas, Nucl. Phys. B 212, 131 (1983).</li>
+<li>Nagel et al., Nat. Commun. 6, 8174 (2015). Botermann et al., Phys. Rev. Lett. 113, 120405 (2014). Bailey et al., Nature 268, 301 (1977).</li>
+<li>Coleman & Glashow, Phys. Rev. D 59, 116008 (1999). Abdo et al. (Fermi), Nature 462, 331 (2009). Abbott et al., ApJL 848, L13 (2017). Shao et al., Class. Quantum Grav. 30, 165019 (2013). Shao &amp; Wex, Class. Quantum Grav. 29, 215018 (2012). T. Chen &amp; T. Tajima, Phys. Rev. Lett. 83, 256 (1999).</li>
+<li>Pierre Auger Collaboration, flux suppression; Telescope Array, Science 382, 903 (2023). Secrest et al., ApJL 908, L51 (2021).</li>
+</ul>
+<footer>Numbers on this page are computed live in your browser from the formulas shown. Constants: m<sub>p</sub>c² = 938.272 MeV, T₀ = 2.7255 K, σ = 5.670×10⁻⁸ W m⁻² K⁻⁴.</footer>
+</main>
+<script>
+{
+const c=2.998e8,mp=1.6726e-27,mpc2=938.272e6,eV=1.602e-19,sig=5.670e-8,T0=2.7255,u=7.566e-16*T0**4,LY=9.461e15,YR=3.156e7,GMsun=1.32712e20,AU=1.495979e11,WIEN=2.8978e-3,HE=0.1,SE=1.9;
+const $=id=>document.getElementById(id);
+const gam=b=>1/Math.sqrt(1-b*b);
+const bx=x=>1-10**(-x);
+const f=(v,d=2)=>{if(!isFinite(v))return'–';const a=Math.abs(v);if(a!==0&&(a>=1e3||a<1e-2)){let e=Math.floor(Math.log10(a));let m=v/10**e;if(Math.abs(+m.toFixed(d-1))>=10){m/=10;e++}return m.toFixed(d-1)+'×10'+String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}return v.toPrecision(d+1).replace(/\.?0+$/,m=>m.includes('.')?'':m)};
+const fE=ev=>ev>=1e9?f(ev/1e9)+' GeV':f(ev/1e6)+' MeV';
+const phys=(b,n,A,M)=>{const g=gam(b),N=n*1e6,v=b*c;const K=(g-1)*mpc2,flux=N*g*v,P=flux*K*eV;
+ return{g,K,flux,P,Ptot:P*A,Tsh:(P/sig)**.25,dose:flux*1e-4*2*1.602e-13*1e3,doseAll:flux*1e-4*2*1.602e-13*1e3*(1+HE*4+(1+2*HE)*SE/2),lam:WIEN/(T0*Math.sqrt((1+b)/(1-b))),sunTh:2*GMsun*(1+b*b)/(AU*v*v),sunDv:2*GMsun*(1+b*b)/(AU*v),F:g*g*N*mp*v*v,Tf:T0*Math.sqrt((1+b)/(1-b)),Tb:T0*Math.sqrt((1-b)/(1+b)),Teq:T0*(g*g*(1+b*b/3))**.25,Fc:4/3*g*g*b*u,phi:Math.atanh(b),tau:c*Math.atanh(b)/9.81/YR,kick:g*(1+b*b),D:g*(1+b),L:M*1e3/(N*mp*A)/g/LY}};
+const ticks=[0.5,0.9,0.99,0.999];
+$('ticks').innerHTML=ticks.map(b=>`<span style="left:${(-Math.log10(1-b)-0.30103)/3*100}%">${b}c</span>`).join('');
+const st={b:0.99,n:1,A:10,M:1000};
+function chart(svg,series,ylab){
+ const W=svg.clientWidth||600,H=svg.clientHeight||240,L=48,R=118,T=10,B=26;
+ const xs=[];for(let x=0.30103;x<=3.30104;x+=0.02)xs.push(x);
+ let lo=Infinity,hi=-Infinity;const pts=series.map(s=>xs.map(x=>{const y=s.f(bx(x));if(y>0){lo=Math.min(lo,y);hi=Math.max(hi,y)}return y}));
+ const l0=Math.floor(Math.log10(lo)),l1=Math.ceil(Math.log10(hi));
+ const X=x=>L+(x-0.30103)/3*(W-L-R),Y=y=>T+(l1-Math.log10(y))/(l1-l0||1)*(H-T-B);
+ let o='';const step=Math.max(1,Math.ceil((l1-l0)/6));
+ for(let e=l0;e<=l1;e+=step){const y=Y(10**e);o+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="12" fill="var(--mute)">10${String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}</text>`}
+ for(const b of ticks){const x=X(-Math.log10(1-b));o+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${H-B}" stroke="var(--line)" stroke-dasharray="2 3"/><text x="${x}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${b}</text>`}
+ const labs=[];
+ series.forEach((s,i)=>{const d=xs.map((x,j)=>pts[i][j]>0?`${j?'L':'M'}${X(x).toFixed(1)},${Y(pts[i][j]).toFixed(1)}`:'').join('');o+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2.4"/>`;labs.push({y:Y(pts[i][xs.length-1]),t:s.l,c:s.c})});
+ labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<15)labs[i].y=labs[i-1].y+15;
+ labs.forEach(l=>o+=`<text x="${W-R+6}" y="${l.y+4}" font-size="12.5" fill="${l.c}">${l.t}</text>`);
+ const cx=X(-Math.log10(1-st.b));o+=`<line x1="${cx}" x2="${cx}" y1="${T}" y2="${H-B}" stroke="var(--acc)" stroke-width="2"/>`;
+ series.forEach(s=>{const y=s.f(st.b);if(y>0)o+=`<circle cx="${cx}" cy="${Y(y)}" r="4" fill="var(--acc)"/>`});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o}
+function draw(){
+ const p=b=>phys(b,st.n,st.A,st.M);
+ chart($('c1'),[{f:b=>p(b).P,l:'gas, W/m²',c:'var(--acc)'},{f:b=>p(b).P/100,l:'dust, W/m²',c:'var(--b4)'},{f:b=>1361,l:'sunlight at Earth',c:'var(--mute)'}]);
+ chart($('c2'),[{f:b=>p(b).Tsh,l:'gas-heated shield',c:'var(--acc)'},{f:b=>3695,l:'tungsten melts',c:'var(--mute)'},{f:b=>p(b).Tf,l:'CMB ahead',c:'var(--b2)'},{f:b=>p(b).Teq,l:'body, CMB only',c:'var(--b3)'}]);
+ chart($('c3'),[{f:b=>p(b).F,l:'gas, N/m²',c:'var(--acc)'},{f:b=>p(b).Fc,l:'CMB, N/m²',c:'var(--b2)'}]);
+ chart($('c4'),[{f:b=>p(b).g,l:'γ',c:'var(--acc)'},{f:b=>p(b).D,l:'Doppler factor',c:'var(--b2)'},{f:b=>p(b).tau,l:'years at 1 g',c:'var(--b3)'}]);
+}
+function read(){
+ const r=phys(st.b,st.n,st.A,st.M);
+ $('bv').textContent=(st.b>=0.9995?st.b.toFixed(4):st.b.toFixed(3))+'c';
+ $('gv').textContent=`γ = ${f(r.g)}   rapidity φ = ${r.phi.toFixed(2)}`;
+ const items=[['Energy per proton',fE(r.K)],['Proton flux',f(r.flux*1e-4)+' /cm²·s'],['Power on the front',f(r.Ptot)+' W',1],['Shield temperature',Math.round(r.Tsh).toLocaleString()+' K',1],['Unshielded dose: protons / with e⁻ and He',f(r.dose)+' / '+f(r.doseAll)+' Gy/s',1],['Gas drag',f(r.F*st.A)+' N'],['Distance for γ to halve',f(r.L)+' ly'],['CMB ahead / behind',f(r.Tf)+' K / '+f(r.Tb)+' K'],['CMB peak wavelength ahead',f(r.lam*1e6)+' µm'],['CMB drag (sphere)',f(r.Fc*st.A)+' N'],['Proper time at 1 g',f(r.tau)+' yr'],['Gravity kick factor γ(1+β²), × Newtonian 2GM/(bv)',f(r.kick)],['Sun flyby at 1 AU: ship deflection, sideways Δv',f(r.sunTh)+' rad, '+f(r.sunDv)+' m/s'],['Kinetic energy',f((r.g-1)*st.M*1e3*c*c)+' J']];
+ $('read').innerHTML=items.map(([i,b,h])=>`<div${h?' class="hot"':''}><i>${i}</i><b>${b}</b></div>`).join('');
+ draw()}
+function tables(){
+ const B=[0.5,0.9,0.99,0.999];
+ $('tism').innerHTML=B.map(b=>{const r=phys(b,1,1,1);return`<tr><td>${b}</td><td>${f(r.g)}</td><td>${fE(r.K)}</td><td>${f(r.flux*1e-4)}</td><td>${f(r.P)}</td><td>${Math.round(r.Tsh).toLocaleString()} K</td><td>${f(r.dose)}</td><td>${f(r.doseAll)}</td><td>${f(r.F)}</td></tr>`}).join('');
+ $('tcmb').innerHTML=B.map(b=>{const r=phys(b,1,1,1);return`<tr><td>${b}</td><td>${f(r.Tf)} K</td><td>${f(r.Tb)} K</td><td>${f(r.Teq)} K</td><td>${f(r.lam*1e6)} µm</td><td>${f(r.Fc)}</td><td>${f(r.F/r.Fc)}</td></tr>`}).join('');
+ const G=[['0.1 µm',1e-7],['1 µm',1e-6],['10 µm',1e-5]];
+ const fj=j=>j>=1e3?f(j/1e3)+' kJ':f(j)+' J';
+ $('tdust').innerHTML=G.map(([l,r])=>{const m=4/3*Math.PI*r**3*3000;return`<tr><td>${l}</td><td>${f(m)} kg</td>${B.map(b=>`<td>${fj((gam(b)-1)*m*c*c)}</td>`).join('')}</tr>`}).join('');
+}
+$('beta').addEventListener('input',e=>{st.b=bx(+e.target.value);read()});
+$('n').addEventListener('change',e=>{st.n=+e.target.value;read()});
+$('A').addEventListener('input',e=>{const v=+e.target.value;if(v>0){st.A=v;read()}});
+$('M').addEventListener('input',e=>{const v=+e.target.value;if(v>0){st.M=v;read()}});
+tables();read();
+const ro=new ResizeObserver(()=>draw());document.querySelectorAll('svg.ch').forEach(s=>ro.observe(s));
+}
+</script>
+</body></html>

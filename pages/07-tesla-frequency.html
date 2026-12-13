@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tesla, frequency and gravity</title>
+<meta name="claude:search" content="A physics reference page on Nikola Tesla's ether, vibration and gravity claims, checked against primary sources, and on gravity as a gradient in clock frequency. Opens with a plain-language version with everyday analogies, then shows the math from clock rates to free fall, the Compton frequency of matter, de Broglie's internal clock, the atom-interferometer Compton clock debate and zitterbewegung, with a scorecard of what is measured and what is speculative.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1517);--ink:light-dark(#11201f,#e3eeee);--mute:light-dark(#4a5c5c,#9db2b2);--field:light-dark(#0f4c5c,#0f3f4c);--pale:light-dark(#e7f2f3,#13262a);--acc:light-dark(#b8432c,#ee7a5c);--line:light-dark(#cfe0e2,#24393d);--ok:light-dark(#1d6b4f,#5fcf9f);--warn:light-dark(#9a6a00,#e2b443)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;font-weight:600}
+h1{font-size:clamp(32px,5vw,50px);margin:0 0 14px;line-height:1.05}
+h2{font-size:clamp(24px,3.2vw,32px);margin:56px 0 12px}
+h3{font-size:19px;margin:28px 0 6px}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.text{max-width:780px}
+header{background:var(--field);color:#f2fbfb}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;padding-block:40px 36px;align-items:center}
+header p{color:#cfe6e8;max-width:62ch;margin:0 0 12px}
+header svg{width:100%;height:auto;display:block}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-top:22px}
+.figs div{border-top:2px solid #ffffff40;padding-top:8px}
+.figs b{display:block;font:600 26px/1.1 "Space Grotesk",sans-serif;color:#fff}
+.figs b.a{color:#ffb39f}
+.figs span{font-size:13.5px;color:#cfe6e8}
+nav{border-bottom:1px solid var(--line);background:var(--bg)}
+nav .scroll{display:flex;gap:20px;padding:12px 20px;max-width:1240px;margin:0 auto;white-space:nowrap;font-size:14.5px}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--acc)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+.eq{background:var(--pale);border-left:3px solid var(--field);padding:12px 18px;margin:14px 0;overflow-x:auto}
+.key{background:var(--pale);padding:16px 20px;margin:18px 0;border-radius:4px}
+.key strong{color:var(--acc)}
+.flag{border-left:3px solid var(--acc);padding:4px 0 4px 16px;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:10px;white-space:nowrap}
+.m{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.s{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.x{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+blockquote{margin:10px 0;padding:0 0 0 16px;border-left:2px solid var(--line);color:var(--ink);font-style:italic}
+.bars{margin:14px 0}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;align-items:center;margin:7px 0;font-size:14.5px}
+.bar i{display:block;height:20px;background:var(--field);border-radius:2px}
+.bar i.a{background:var(--acc)}
+.bar em{font-style:normal;color:var(--mute);font-size:13.5px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+footer{background:var(--field);color:#d6ecee;margin-top:64px;padding:32px 0}
+footer a{color:#fff}
+ol.src{font-size:14.5px;padding-left:22px}ol.src li{margin:5px 0}
+.katex{font-size:1.06em}
+.lede{color:var(--mute)}.defs{padding-left:20px;margin:8px 0 12px}.defs li{margin:4px 0}.simple h3{font-size:21px;margin-top:32px}
+@media(max-width:820px){header .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bar{grid-template-columns:1fr}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+<div>
+<h1>Near Earth, gravity shows up as a gradient in clock frequency</h1>
+<p>Every clock is an oscillator. Clocks higher up run faster by 1.09&nbsp;×&nbsp;10⁻¹⁶ per metre, and the rate at which that frequency changes with height gives the free-fall acceleration <i>g</i> (to a part in 10⁹). Tesla believed a medium, not curved space, did this. He never published the math. This page supplies it, first in plain language, then in full, and marks what is measured and what is not.</p>
+<div class="figs">
+<div><b>1.09×10⁻¹⁶</b><span>clock-rate change per metre at Earth's surface</span></div>
+<div><b>2.5×10⁻⁵</b><span>how closely the redshift is confirmed (Galileo satellites, 2018)</span></div>
+<div><b class="a">½</b><span>of the observed light bending, if a medium changes only clock rates</span></div>
+<div><b>No source</b><span>for the "energy, frequency and vibration" quote</span></div>
+</div>
+</div>
+<svg viewBox="0 0 520 380" role="img" aria-label="Diagram: waves at three heights, tighter at the top; an apple falls toward the slower waves">
+<g font-family="Inter,sans-serif" fill="#cfe6e8" font-size="13">
+<text x="20" y="40">higher: clocks tick faster</text>
+<text x="20" y="352">lower: clocks tick slower</text>
+</g>
+<g fill="none" stroke-width="2.5" id="waves"></g>
+<line x1="440" y1="70" x2="440" y2="300" stroke="#ffb39f" stroke-width="2.5" marker-end="url(#ar)"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb39f"/></marker></defs>
+<circle cx="440" cy="58" r="14" fill="#ee7a5c"/><path d="M440 44q4-10 10-12" stroke="#7fd1a6" stroke-width="3" fill="none"/>
+<text x="466" y="190" font-family="Inter,sans-serif" font-size="13" fill="#ffd8cc" transform="rotate(90 466 190)" text-anchor="middle">falls toward slower clocks</text>
+<text x="20" y="378" font-family="Inter,sans-serif" font-size="11" fill="#9fc8cc">Rate difference exaggerated about 10¹⁵ times</text>
+</svg>
+</div></header>
+
+<nav><div class="scroll">
+<a href="#simple">Plain-language version</a><a href="#tesla">What Tesla said</a><a href="#quote">The quote</a><a href="#math">Clocks to free fall</a><a href="#correction">A correction</a><a href="#light">The light test</a><a href="#matter">Matter as a clock</a><a href="#compton">Compton clock</a><a href="#zbw">Zitterbewegung</a><a href="#score">Scorecard</a><a href="#src">Sources</a>
+</div></nav>
+
+<main class="wrap">
+<div class="text">
+<section id="simple" class="simple">
+<h2 style="margin-top:36px">The short version, in plain language</h2>
+<p class="lede">This part needs no physics beyond a first college course. The full technical version follows it.</p>
+
+<h3>1. What Tesla believed</h3>
+<p>Tesla thought all of space is filled with an invisible substance, the <b>ether</b>, and that matter is made of tiny whirlpools in it. He did not accept Einstein's idea that gravity is "curved space". In 1937 he said he had a better theory of gravity based on the ether, but he never published it, and no manuscript, notes or equations for it have been published or reported from his papers. So we know what he <i>believed</i>, but not his reasoning or his math.</p>
+
+<h3>2. The famous quote isn't his</h3>
+<p>"If you want to find the secrets of the universe, think in terms of energy, frequency and vibration" does not appear in anything Tesla wrote or said on record. Its earliest known source is a much later web page by Ralph Bergstresser claiming a 1942 conversation; no record from Tesla's lifetime has been found, and no dated first appearance is known. It does sum up his general outlook fairly well.</p>
+
+<h3>3. The real fact behind the idea: clocks tick at different speeds at different heights</h3>
+<p>An atomic clock works by counting something that vibrates extremely steadily, like a perfect tuning fork. Put one such clock on the floor and an identical one on a shelf a metre higher. The higher one ticks very slightly faster. This has been measured many times, most recently with clocks precise enough to see a height change of 1 millimetre.</p>
+<div class="eq">$$\nu(h)=\nu_0\Big(1+\frac{g\,h}{c^2}\Big)$$</div>
+<ul class="defs">
+<li><b>ν</b> (Greek letter "nu") is the <b>frequency</b>: how many vibrations happen each second, measured in hertz (Hz).</li>
+<li><b>ν₀</b> is the frequency of the clock on the floor.</li>
+<li>Both frequencies mean each clock's rate <b>as compared with one common reference clock</b> (for example by sending light signals between them). Each clock checked on its own, locally, always reads the same ν₀.</li>
+<li><b>h</b> is how much higher the second clock is, in metres.</li>
+<li><b>g</b> is the acceleration of falling objects at Earth's surface, 9.8 m/s².</li>
+<li><b>c</b> is the speed of light, 3.0 × 10⁸ m/s, so c² = 9.0 × 10¹⁶ m²/s².</li>
+</ul>
+<p><b>What it says:</b> the higher clock is faster by the fraction gh/c². For 1 metre that is 9.8 ÷ (9.0 × 10¹⁶) ≈ 1.1 × 10⁻¹⁶, about one part in ten thousand trillion. Tiny, but real.</p>
+
+<h3>4. Why a difference in ticking makes things fall</h3>
+<p>Picture a marching band crossing a field. If the marchers on the left take slightly slower steps than the ones on the right, the whole line swings around toward the left, the slow side. Light does the same thing when it enters water or glass, where it travels more slowly: it bends toward the slow region. One way to picture it: every object, even an apple, also behaves like a wave (a result of quantum physics), and a wave bends toward where its clock runs slower. The picture is optional, not required: the same result follows from the clock-rate map alone, with no quantum physics, because a free object follows the path along which its own clock ticks the most. Either way, objects head toward where clocks run slower, and near Earth that means <b>down</b>.</p>
+<div class="eq">$$a=-c^2\times\frac{\Delta(\ln\nu)}{\Delta h}$$</div>
+<ul class="defs">
+<li><b>a</b> is the acceleration of a falling object, in m/s².</li>
+<li><b>ln ν</b> is the natural logarithm of the frequency. A change in ln ν equals the <i>fractional</i> (percentage-style) change in ν, which is the useful quantity here.</li>
+<li><b>Δ</b> means "change in", so Δ(ln ν)/Δh is how fast the clock rate changes, as a fraction, per metre of height.</li>
+<li>The <b>minus sign</b> means the acceleration points toward lower frequency, that is, downward.</li>
+</ul>
+<p><b>Check it:</b> from step 3, the fractional change per metre is g/c². Multiply by c² and you get g = 9.8 m/s². The measured clock difference alone predicts how fast things fall, and the object's mass cancels, which is why a feather and a hammer fall together in a vacuum.</p>
+
+<h3>5. "Everything is vibration" does have real physics behind it</h3>
+<p>Two of the best-tested equations in physics are E = mc² (mass is a form of energy) and E = hν (energy comes in packets tied to a frequency). Put them together and every piece of matter has its own built-in frequency:</p>
+<div class="eq">$$\nu=\frac{m\,c^2}{h}$$</div>
+<ul class="defs">
+<li><b>m</b> is the mass in kilograms.</li>
+<li><b>h</b> is Planck's constant, 6.63 × 10⁻³⁴ joule-seconds. It links energy to frequency.</li>
+</ul>
+<p><b>What it says:</b> an electron "ticks" about 1.2 × 10²⁰ times a second, and a caesium atom about 3 × 10²⁵ times. This is called the <b>Compton frequency</b>. In 1924 Louis de Broglie used this idea to predict that electrons act as waves, which was confirmed in 1927. Whether anything inside a particle physically shakes at this rate is still unknown. Ironically, Tesla rejected E = mc², the very equation this depends on.</p>
+
+<h3>6. Where the simple "frequency only" idea falls short</h3>
+<p>If gravity changed only how fast clocks tick, starlight passing the Sun would bend by 0.88 arc-seconds. Measurements give 1.75, exactly double. So if you think of space as a medium, as Tesla and Lorentz did, that medium has to do two things near a heavy object: slow clocks <i>and</i> shrink rulers by the same factor, which together slow light twice as much, like glass. A medium model that does both matches the redshift, free-fall, light-bending and time-delay tests. Mercury's orbit is also a weak-gravity test, but it needs the next-order clock term to be exactly right as well (β = 1), and gravitational waves need the medium to have its own dynamics. Whether a medium model can supply those is still to be shown.</p>
+
+<h3>7. Measured versus not yet known</h3>
+<div class="two">
+<div class="key" style="margin:0"><strong style="color:var(--ok)">Measured</strong><br>Clocks run faster higher up, by the amount in step 3. The fall rate follows from that difference. Matter has a frequency tied to its mass.</div>
+<div class="key" style="margin:0"><strong>Not yet known</strong><br>Whether a medium (an ether) is what causes it. What Tesla's gravity theory said. Whether particles really vibrate inside.</div>
+</div>
+<p style="margin-top:28px;color:var(--mute)">The technical version, with derivations and sources, starts below.</p>
+<hr style="border:0;border-top:2px solid var(--line);margin:28px 0 0">
+</section>
+
+<h2 id="technical">The technical version</h2>
+
+<div class="key"><strong>Bottom line.</strong> Tesla's instinct that frequency is central fits one measured fact well: gravity changes the frequency of every oscillator by the same fraction, and that frequency gradient alone predicts how slow objects fall. Three things limit it. A medium that changes only frequencies predicts half the measured bending of light, so it must also shrink rulers by the same factor, which together act like a refractive index for light. Tesla rejected <i>E</i> = <i>mc</i>², which the "matter is a frequency" idea needs. And no version of his gravity theory has been published or reported.</div>
+
+<h2 id="tesla">What Tesla actually said, by source</h2>
+<p>Only what can be traced to a dated document is listed. His claims are reported as his claims.</p>
+<table class="stack">
+<thead><tr><th>Year, source</th><th>His words</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Attributed to the 1891 AIEE lecture on high-frequency currents</td><td><blockquote>Nature has stored up in the universe infinite energy. The eternal recipient and transmitter of this infinite energy is the ether.</blockquote>Widely repeated, but not yet located in the text of the 20 May 1891 lecture; the only attribution found is an unvetted secondary page.</td><td><span class="tag s">Unverified attribution</span></td></tr>
+<tr><td>1900, New York Herald, 30 Dec, "Nikola Tesla Shows How Men of Future May Become as Gods"</td><td>Describes matter as <blockquote>merely whirling ether</blockquote> and refers to the Vedas.</td><td><span class="tag m">Interview</span></td></tr>
+<tr><td>Written c. 1907, printed 1930, "Man's Greatest Achievement"</td><td><blockquote>…all perceptible matter comes from a primary substance, or tenuity beyond conception, filling all space, the Akasa or luminiferous ether, which is acted upon by the life-giving Prana or creative force… The primary substance, thrown into infinitesimal whirls of prodigious velocity, becomes gross matter.</blockquote>Matter as whirls in the ether. The "c. 1907, printed 1930" dating is commonly repeated but not checked here. The language is borrowed from Vedanta (Akasa, Prana), likely via Swami Vivekananda, whom he met in 1896.</td><td><span class="tag m">Primary</span></td></tr>
+<tr><td>1931, TIME, "Tesla at 75"</td><td><blockquote>My conclusions in certain respects differ from and to that extent tend to disprove the Einstein Theory.</blockquote></td><td><span class="tag m">Interview</span></td></tr>
+<tr><td>1932, New York Herald Tribune</td><td><blockquote>I hold that space cannot be curved, for the simple reason that it can have no properties.</blockquote></td><td><span class="tag m">Interview</span></td></tr>
+<tr><td>1935, New York Times</td><td>Relativity is <blockquote>a magnificent mathematical garb which fascinates, dazzles and makes people blind to the underlying errors.</blockquote></td><td><span class="tag m">Interview</span></td></tr>
+<tr><td>1937, prepared statement, 81st birthday</td><td><blockquote>The first was a Dynamic Theory of Gravity, which I have worked out in all details and hope to give to the world very soon.</blockquote> It would end "false conceptions, as that of curved space", and that "all attempts to explain the workings of the universe without recognizing the existence of the ether" are futile. Also: <blockquote>There is no energy in matter other than that received from the environment.</blockquote> He called mass-to-energy conversion "rank nonsense".</td><td><span class="tag m">Primary</span></td></tr>
+<tr><td>After 1943</td><td>No manuscript, notes or equations for the dynamic theory have been published or reported from his papers. The Office of Alien Property seized them in January 1943; after reviewing them, John G. Trump judged his last years' work "primarily of a speculative, philosophical, and somewhat promotional character". The papers went to Belgrade in 1952 and are now at the Nikola Tesla Museum, which has not published a full catalogue. The theory's content is unknown beyond the 1937 description.</td><td><span class="tag x">Never published</span></td></tr>
+</tbody></table>
+
+<p class="flag">Tesla's ether is a medium that carries energy and makes matter. It is not Lorentz's ether, which is a rest frame for electromagnetism. He gave no equations for either gravity or the medium, so "Tesla's theory" cannot be tested as stated. What can be tested is the idea you are building on: that gravity is a property of a medium expressed as frequency.</p>
+
+<h2 id="quote">"Think in terms of energy, frequency and vibration"</h2>
+<p><b>Not traced to Tesla.</b> It appears in none of his lectures, articles, patents or interviews. The careful quotation archive Today in Science History files it under "Anonymous" and marks it "[Dubious]". The only cited origin is a webpage by Ralph Bergstresser describing a 1942 conversation with Tesla. The page is undated and apparently much later, and there is no contemporary record. The idea is in keeping with his 1900 and later writing about the ether, so it is a fair one-line summary of his outlook. It is not his sentence.</p>
+
+<h2 id="math">From clock rates to free fall</h2>
+<p><b>Observed:</b> identical clocks at different heights tick at different rates. <b>Model:</b> general relativity, or any metric theory, writes the rate of a static clock as a lapse factor <i>N</i>(x). In the weak field:</p>
+<div class="eq">$$N(\mathbf x)=\frac{d\tau}{dt}=\sqrt{1+\frac{2\Phi}{c^2}}\approx 1+\frac{\Phi}{c^2},\qquad \nu(h)=\nu_0\Big(1+\frac{gh}{c^2}\Big)$$</div>
+<p>Two clocks <i>h</i> apart differ by Δν/ν = <i>gh</i>/c² = 1.09 × 10⁻¹⁶ per metre, or 1.09 × 10⁻¹⁸ per centimetre.</p>
+
+<h3>Why the gradient gives g</h3>
+<p>Take any particle in a static medium whose only effect is the local clock rate <i>N</i>(x). Its energy, as counted with the far-away time <i>t</i>, is the local energy scaled by <i>N</i>:</p>
+<div class="eq">$$H=N(\mathbf x)\sqrt{m^2c^4+p^2c^2}\quad\Rightarrow\quad \dot{\mathbf p}=-\frac{\partial H}{\partial\mathbf x}=-H\,\nabla\ln N$$</div>
+<p>For a slow body, <i>H</i> ≈ <i>mc</i>²<i>N</i> and <i>p</i> ≈ <i>mv</i>, so</p>
+<div class="eq">$$\mathbf a=-c^2\,\nabla\ln N=-c^2\,\nabla\ln\nu \;\approx\; -\nabla\Phi$$</div>
+<p>With ν = ν₀(1 + <i>gh</i>/c²), c²·d(ln ν)/dh = c²·(<i>g</i>/c²) = <i>g</i>. The mass cancels, which is why everything falls alike. This is Newton's law recovered from nothing but a map of clock rates.</p>
+<p>Here ν is a clock's frequency as compared with a common reference clock (for example via light signals), not its locally measured value, which is always ν₀.</p>
+<p>A stronger statement holds without the weak-field approximation. In any static spacetime, a body held at rest needs a proper acceleration of exactly c²∇ln <i>N</i> (measured with local rulers). At Earth's surface the difference from <i>g</i> = c²·d(ln ν)/dh is a part in 10⁹.</p>
+
+<div class="bars">
+<div class="bar"><span>Pound–Rebka, 1959–60</span><span><i style="width:10%"></i><em>22.5 m tower, shift 2.46×10⁻¹⁵, confirmed to about 10%</em></span></div>
+<div class="bar"><span>Pound–Snider, 1964</span><span><i style="width:30%"></i><em>Same tower, about 1%</em></span></div>
+<div class="bar"><span>Gravity Probe A, 1976</span><span><i style="width:65%"></i><em>Hydrogen maser rocket to 10,000 km, about 10⁻⁴</em></span></div>
+<div class="bar"><span>Galileo 5 and 6, 2018</span><span><i style="width:78%"></i><em>Satellites in eccentric orbits, 2.5×10⁻⁵</em></span></div>
+<div class="bar"><span>Optical clocks, 2010–22</span><span><i class="a" style="width:100%"></i><em>Shift seen for a 33 cm lift (NIST 2010), then across a 1 mm atom cloud (JILA 2022)</em></span></div>
+</div>
+<p style="font-size:14px;color:var(--mute)">Bar length is a rough log scale of precision or height resolution, for orientation only.</p>
+
+<h2 id="correction">A correction to the starting quote</h2>
+<p>The quote said the curved-space part near Earth is "about 10⁻⁹" and the clock part dominates. The 10⁻⁹ figure is right for the space part of the metric (g<sub>rr</sub>), and the conclusion is right. What needs tightening is the reason: the time and space parts are the same size, so the time part dominates only because of how it enters the motion:</p>
+<div class="eq">$$ds^2=-\Big(1+\frac{2\Phi}{c^2}\Big)c^2dt^2+\Big(1-\frac{2\Phi}{c^2}\Big)d\mathbf x^2,\qquad \frac{|\Phi|}{c^2}\Big|_{\text{Earth}}=6.96\times10^{-10}$$</div>
+<p>The time and space parts of the metric (h<sub>00</sub> and h<sub>rr</sub>) are each perturbed by 2|Φ|/c² ≈ 1.39 × 10⁻⁹. Equivalently, clock rates and ruler lengths each change by |Φ|/c² ≈ 7 × 10⁻¹⁰. The time part wins for slow objects because it is multiplied by c² in the equation of motion. The spatial part only enters multiplied by <i>v</i>², so its effect on a falling apple is smaller by (<i>v</i>/c)²: about 3 × 10⁻¹⁶ at 5 m/s. For light, <i>v</i> = c and the two parts contribute equally. That is the next test.</p>
+
+<h2 id="light">The light test: frequency alone is not enough</h2>
+<p>Apply the same Hamiltonian to light, <i>H</i> = <i>N</i>·<i>pc</i>, in a medium that changes only clock rates. Light then bends by half the measured amount:</p>
+<table class="stack">
+<thead><tr><th>Medium changes</th><th>Bending at the Sun's edge</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Clock rate only (rulers unchanged): effective index n = 1 + GM/(rc²), PPN γ = 0</td><td>0.875″</td><td>Same number as Soldner 1801 (published ≈0.84″, from Newtonian particles, not a clock-rate medium) and Einstein 1911 (≈0.83″, from the equivalence principle alone); 0.875″ is the theoretical half value</td></tr>
+<tr><td>Clocks in a conformally flat scalar field, PPN γ = −1</td><td>0″</td><td>Nordström's scalar gravity, 1913</td></tr>
+<tr><td>Clock rate <i>and</i> refractive index n ≈ 1 + 2GM/(rc²), PPN γ = 1</td><td>1.75″</td><td>General relativity; optical-medium models</td></tr>
+<tr><td><b>Measured</b></td><td><b>1.75″</b></td><td>Eclipses since 1919; radio VLBI to about 10⁻⁴; Cassini time delay, γ = 1 ± 2.3×10⁻⁵</td></tr>
+</tbody></table>
+<p style="font-size:14px;color:var(--mute)">In every row, light speed measured locally with local clocks and rulers is always c. The rows differ only in the coordinate (far-away) light speed.</p>
+<p><b>What this means for a Lorentz-ether model:</b> the medium has to do two things near mass. It slows clocks by the factor 1 + Φ/c² and shrinks rulers by the same factor 1 + Φ/c² (= 1 − GM/rc²). Together these make the coordinate speed of light c(1 + 2Φ/c²), so the medium acts like a refractive index n = 1 − 2Φ/c². A Lorentz-type ether can do this if it is assumed to change rods and clocks by the same factor near mass (PPN γ = 1), by analogy with what Lorentz assumed for motion; this has to be postulated, not derived. Eddington noted in 1920 that gravity in the weak field acts like an optical medium of this index. Whether a medium can supply the right second-order terms and gravitational waves is the work of the separate gravity-as-medium thread.</p>
+
+<h2 id="matter">Matter as a clock: the Compton frequency</h2>
+<p><b>Model, well supported:</b> if <i>E</i> = <i>mc</i>² and <i>E</i> = <i>h</i>ν, every mass has a frequency</p>
+<div class="eq">$$\nu_C=\frac{mc^2}{h}:\qquad \nu_C(e^-)=1.236\times10^{20}\ \text{Hz},\qquad \nu_C(^{133}\text{Cs})=2.993\times10^{25}\ \text{Hz}$$</div>
+<p>Raise a caesium atom 1 m and, compared with a clock at the bottom, its Compton frequency rises by 2.99 × 10²⁵ × 1.09 × 10⁻¹⁶ ≈ 3.3 GHz. This is the same fractional shift every clock gets, applied to a very fast one.</p>
+
+<h3>de Broglie's internal clock (1924)</h3>
+<p>de Broglie gave each particle an internal oscillation at ν₀ = <i>mc</i>²/<i>h</i> in its rest frame. Seen moving at <i>v</i>, that clock runs slow, ν₀/γ. He required it to stay in step with a wave spread over space. The wave that does this has frequency γν₀ and phase velocity c²/<i>v</i>, and its wavelength is</p>
+<div class="eq">$$\lambda=\frac{h}{\gamma m v}=\frac{h}{p}$$</div>
+<p>That is the de Broglie wavelength, confirmed by electron diffraction in 1927. The internal clock was the idea that produced it. Whether the clock is a physical vibration is still open.</p>
+
+<h3>Free fall as refraction of a matter wave</h3>
+<p>A matter wave's phase accumulates at its Compton frequency along its own proper time:</p>
+<div class="eq">$$\varphi=-\omega_C\!\int d\tau=-\frac{mc^2}{\hbar}\int\Big(1+\frac{\Phi}{c^2}-\frac{v^2}{2c^2}\Big)dt=\frac1\hbar\int\Big(\tfrac12mv^2-m\Phi-mc^2\Big)dt$$</div>
+<p>The bracket is the Newtonian Lagrangian (plus a constant). Paths where the phase is stationary are the paths of free fall. In plain words: a wave packet bends toward where its internal clock runs slower, just as light bends toward higher refractive index. This is standard textbook physics, and it is the cleanest sense in which "gravity is about frequency" is literally correct.</p>
+
+<h2 id="compton">The Compton clock and the argument about it</h2>
+<table class="stack">
+<thead><tr><th>Work</th><th>Claim</th><th>Reception</th></tr></thead>
+<tbody>
+<tr><td>Müller, Peters, Chu, <i>Nature</i> 2010</td><td>Reinterpreted a caesium atom-interferometer gravimeter as a redshift test at the Compton frequency, at 7 × 10⁻⁹, about 10,000 times tighter than earlier clock tests.</td><td><span class="tag x">Disputed</span></td></tr>
+<tr><td>Wolf, Blanchet, Bordé, Reynaud, Salomon, Cohen-Tannoudji, <i>Nature</i> 2010 and <i>CQG</i> 2011</td><td>The Compton phase cancels between the two arms. The final phase depends only on <i>k</i>·<i>g</i>·<i>T</i>², so the device measures <i>g</i> (free fall), not clock rates. Both arms carry the same "clock", so nothing ticks differently.</td><td><span class="tag m">Widely accepted</span></td></tr>
+<tr><td>Lan, Kuan, Estey, English, Brown, Müller, <i>Science</i> 2013</td><td>"A clock directly linking time to a particle's mass": a frequency comb locked to the Cs Compton frequency via atom interferometry, to about 4 × 10⁻⁹. Shows matter's mass can define a clock.</td><td><span class="tag m">Accepted as a mass–time link</span></td></tr>
+<tr><td>Roura, <i>Phys. Rev. X</i> 2020, and later proposals</td><td>A true redshift test with matter waves needs a clock inside the atom (a superposition of internal states) so the two arms age differently. Proposals exist; these experiments are being developed.</td><td><span class="tag s">In progress</span></td></tr>
+</tbody></table>
+<p>Takeaway for your model: the Compton frequency is real and measurable, but an ordinary atom interferometer tests the free-fall half of the story, not the clock half. Both halves agree to high precision. That agreement is what a frequency-gradient medium must explain: why every kind of oscillator, from atomic transitions to the Compton frequency, shifts by the same fraction.</p>
+
+<h2 id="zbw">Zitterbewegung: the electron's trembling</h2>
+<p>Schrödinger found in 1930 that the free Dirac electron's position oscillates at twice the Compton frequency with an amplitude near the reduced Compton wavelength:</p>
+<div class="eq">$$\nu_{zb}=\frac{2mc^2}{h}=2.47\times10^{20}\ \text{Hz},\qquad r_{zb}\approx\frac{\hbar}{2mc}=1.93\times10^{-13}\ \text{m}$$</div>
+<table class="stack">
+<thead><tr><th>Evidence</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Arises from interference between positive- and negative-energy Dirac solutions. In the Foldy–Wouthuysen picture it disappears for a free positive-energy electron.</td><td><span class="tag s">Interpretation open</span></td></tr>
+<tr><td>Simulated with a trapped ion (Gerritsma et al., <i>Nature</i> 2010) and in Bose–Einstein condensates (2013). These reproduce the Dirac equation's math, not the electron's own motion.</td><td><span class="tag m">Measured in analogues</span></td></tr>
+<tr><td>Channeling experiment claiming a resonance at the electron's internal clock frequency (Catillon et al., <i>Found. Phys.</i> 2008).</td><td><span class="tag x">Not confirmed</span></td></tr>
+<tr><td>Never directly observed for a free electron. Hestenes's "zitter" model treats it as a real internal circulation and links it to spin.</td><td><span class="tag s">Speculative</span></td></tr>
+</tbody></table>
+
+<h2 id="score">Scorecard: gravity as a frequency gradient in a medium</h2>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Requirement</th><th>Frequency gradient alone</th><th>Gradient plus refractive index</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Gravitational redshift</td><td><span class="tag m">Yes, by construction</span></td><td><span class="tag m">Yes</span></td><td>Measured to 2.5×10⁻⁵</td></tr>
+<tr><td>Newtonian free fall, a = −c²∇ln ν</td><td><span class="tag m">Yes</span></td><td><span class="tag m">Yes</span></td><td>Follows from the redshift, no extra input</td></tr>
+<tr><td>Light bending, Shapiro delay</td><td><span class="tag x">Half</span></td><td><span class="tag m">Yes</span></td><td>γ = 1 to 2.3×10⁻⁵</td></tr>
+<tr><td>Mercury's perihelion (weak-field, first post-Newtonian; needs β = 1)</td><td><span class="tag x">No (1/3 of observed)</span></td><td><span class="tag s">Only if second-order terms are fixed (β = 1)</span></td><td>β = 1 to about 10⁻⁴–10⁻⁵</td></tr>
+<tr><td>Every oscillator shifts alike</td><td colspan="2"><span class="tag s">Must be assumed; this is the equivalence principle</span></td><td>Different clock types agree within current limits</td></tr>
+<tr><td>Where the gradient comes from</td><td colspan="2"><span class="tag s">Needs a field equation for the medium, e.g. ∇²N ∝ ρ at first order</span></td><td>Handed to the gravity-as-medium thread</td></tr>
+<tr><td>Gravitational waves at speed c</td><td colspan="2"><span class="tag s">Needs medium dynamics</span></td><td>GW170817: |v−c|/c below about 10⁻¹⁵</td></tr>
+</tbody></table>
+</div>
+<div class="text">
+<p>A frequency-gradient medium gets the first two rows for free. With an index added it matches the redshift, free-fall, light-bending and time-delay tests (PPN γ = 1). Mercury's perihelion is also a weak-field test, but it additionally needs β = 1. Rows four to seven are where any medium theory, Tesla-inspired or Lorentzian, has to show its own equations.</p>
+
+<h2>Where Tesla's own views break</h2>
+<div class="two">
+<div><h3>Against measurement</h3><p>He called mass–energy conversion "rank nonsense". <i>E</i> = <i>mc</i>² is measured directly in nuclear mass defects (to 4 × 10⁻⁷, Rainville et al., <i>Nature</i> 2005). The Compton frequency mc²/h, the strongest "matter is a vibration" result, depends on it.</p></div>
+<div><h3>Against his own medium</h3><p>"Space can have no properties" and an ether that carries energy can coexist only if the ether, not space, holds the properties. A frequency gradient is such a property. His view fits a Lorentz-style picture in which flat space is filled by a medium whose state varies.</p></div>
+</div>
+
+<h2>Related pages</h2>
+<p><a href="https://claude.ai/artifact/Rt5ve3YBidnT13eQyeQFja">Derivation and limits flow chart</a> · <a href="https://claude.ai/artifact/HxEbqhKbtRmZW5GnVhWNib">Near-light study</a> · <a href="https://claude.ai/artifact/K3FcJqkR3CiWQg8a4ceXPW">Aether hypothesis notes</a> · <a href="https://claude.ai/artifact/PbUyPzmX28LwtbJ9CNJcoF">Modern Lorentzian aether</a></p>
+</div>
+</main>
+
+<footer id="src"><div class="wrap"><div class="text">
+<h3 style="margin-top:0">Sources</h3>
+<ol class="src">
+<li>Tesla, "Experiments with Alternate Currents of Very High Frequency", AIEE lecture, Columbia College, 20 May 1891.</li>
+<li><a href="https://teslauniverse.com/nikola-tesla/articles/nikola-tesla-shows-how-men-future-may-become-gods">"Nikola Tesla Shows How Men of Future May Become as Gods", New York Herald, 30 Dec 1900</a> (Tesla Universe archive). Tesla, "Man's Greatest Achievement", commonly dated c. 1907, printed 1930 (dating not verified here; no link).</li>
+<li><a href="https://time.com/archive/6747615/science-tesla-at-75">"Science: Tesla at 75", TIME, 20 July 1931</a>.</li>
+<li><a href="https://teslauniverse.com/nikola-tesla/articles/prepared-statement-nikola-tesla">Tesla, prepared statement, 10 July 1937</a>.</li>
+<li><a href="https://en.wikibooks.org/wiki/Nikola_Tesla/Later_years">Wikibooks, Nikola Tesla: Later years</a> (cites NY Herald Tribune 11 Sep 1932; NYT 11 Jul 1935).</li>
+<li>Quote check: <a href="https://todayinsci.com/QuotationsCategories/I_Cat/IfYouWantToFind-Quotations.htm">Today in Science History, "If you want to find…"</a> and <a href="https://www.todayinsci.com/T/Tesla_Nikola/TeslaNikola-Quotations.htm">Tesla quotations, marked Dubious</a>.</li>
+<li>Papers after 1943: <a href="https://www.pbs.org/tesla/ll/ll_mispapers.html">PBS, "Tesla: Master of Lightning", Missing Papers</a>.</li>
+<li>Pound &amp; Rebka, Phys. Rev. Lett. 4, 337 (1960); Pound &amp; Snider, Phys. Rev. 140, B788 (1965); Vessot et al., PRL 45, 2081 (1980); Delva et al. and Herrmann et al., PRL 121 (2018).</li>
+<li>Chou, Hume, Rosenband, Wineland, Science 329, 1630 (2010); Bothwell et al., Nature 602, 420 (2022).</li>
+<li><a href="https://www.nature.com/articles/nature09341">Müller, Peters, Chu, Nature 463, 926 (2010)</a>; <a href="https://arxiv.org/abs/1009.0602">Wolf et al., "Atom gravimeters and gravitational redshift"</a>; <a href="https://arxiv.org/abs/1012.1194">Wolf et al., CQG 28, 145017 (2011)</a>; <a href="https://arxiv.org/abs/1106.3412">"Testing the gravitational redshift with atomic gravimeters?"</a>.</li>
+<li>Lan et al., Science 339, 554 (2013); Roura, Phys. Rev. X 10, 021014 (2020).</li>
+<li>de Broglie, thesis "Recherches sur la théorie des quanta" (1924); Schrödinger, Sitzungsber. Preuss. Akad. Wiss. 24, 418 (1930); Gerritsma et al., Nature 463, 68 (2010); Catillon et al., Found. Phys. 38, 659 (2008).</li>
+<li>Bertotti, Iess, Tortora, Nature 425, 374 (2003) (Cassini); Will, "The Confrontation between General Relativity and Experiment", Living Rev. Relativ. 17, 4 (2014); Rainville et al., Nature 438, 1096 (2005).</li>
+</ol>
+<p style="font-size:13.5px">Numbers computed with CODATA 2018 constants: h = 6.62607015×10⁻³⁴ J·s, c = 299,792,458 m/s, g = 9.80665 m/s².</p>
+</div></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>{
+const g=document.getElementById('waves');
+const rows=[{y:90,k:0.17,c:'#ffffff'},{y:190,k:0.11,c:'#cfe6e8'},{y:290,k:0.07,c:'#8fbfc6'}];
+g.innerHTML=rows.map(r=>{let d='';for(let x=20;x<=400;x+=2){const y=r.y+18*Math.sin(r.k*x);d+=(x===20?'M':'L')+x+' '+y.toFixed(1)}return `<path d="${d}" stroke="${r.c}"/>`}).join('');
+try{renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true}],throwOnError:false})}catch(e){}
+}</script>
+</body>
+</html>

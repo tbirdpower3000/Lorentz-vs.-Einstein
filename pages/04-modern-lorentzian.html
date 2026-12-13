@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modern Lorentzian aether</title>
+<meta name="claude:search" content="A companion research page on modern neo-Lorentzian and preferred-frame physics: Bell's Lorentzian pedagogy, Brown's dynamical relativity, Craig's absolute simultaneity, Einstein-aether and Hořava gravity, the Standard-Model Extension, superfluid vacuum and analogue gravity. Compares how each handles gravity, the CMB rest frame and quantum nonlocality, with current experimental bounds. Set like a journal article with a spectrum chart and comparison table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5b5f6b,#a3a6b8);--ac:light-dark(#1d2bd8,#8d97ff);--line:light-dark(#dfe1e8,#262838);--soft:light-dark(#f2f3fa,#161828);--ok:light-dark(#0b7a43,#5fd39a);--no:light-dark(#b3261e,#ff8a80);--open:light-dark(#8a5a00,#f2c14e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.col{max-width:720px}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.2vw,36px);margin-top:.2em}
+h3{font-size:22px;margin-top:1.4em}
+p{margin:0 0 1em}
+a{color:var(--ac)}
+.lede{font-family:Spectral,Georgia,serif;font-size:clamp(19px,2vw,22px);line-height:1.45}
+.mute{color:var(--mute)}
+small,.small{font-size:14px}
+nav.scroll{display:flex;gap:6px 18px;white-space:nowrap;padding:12px max(5vw,16px);border-block:1px solid var(--line);font-size:14px;background:var(--bg)}
+nav a{text-decoration:none;color:var(--ink)}nav a:hover{color:var(--ac)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+pre,.scroll{overflow-x:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.verdict{display:grid;gap:10px;margin-top:22px}
+.v{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.v b{font-weight:600}
+.tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;align-self:start;justify-self:start}
+.t-no{background:color-mix(in srgb,var(--no) 15%,transparent);color:var(--no)}
+.t-ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.t-open{background:color-mix(in srgb,var(--open) 18%,transparent);color:var(--open)}
+.fig{background:var(--soft);border-radius:14px;padding:clamp(14px,2vw,22px)}
+.fig svg{width:100%;height:auto;display:block}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 20px;margin-top:12px}
+label{font-size:14px;display:block}
+input[type=range]{display:block;width:100%;height:44px;accent-color:var(--ac)}
+input[type=range]:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:10px}
+.out div{border-top:2px solid var(--line);padding-top:6px}
+.out strong{display:block;font-family:Spectral,serif;font-size:30px;font-weight:500;line-height:1.1}
+.out .hit strong{color:var(--ac)}
+.eq{font-family:Spectral,Georgia,serif;font-size:19px;background:var(--soft);border-left:3px solid var(--ac);padding:12px 16px;margin:0 0 1em;overflow-x:auto;white-space:nowrap}
+.eq i{font-style:italic}
+.check{font-size:14.5px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 1.2em;background:var(--bg)}
+.check b{color:var(--open)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.alt{background:var(--soft)}
+.steps{display:grid;gap:0;margin:8px 0 0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+.steps li span{font-family:Spectral,serif;font-size:20px;color:var(--ac)}
+.bars{display:grid;gap:10px;margin:14px 0}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px}
+.bar .tr{background:var(--line);height:12px;border-radius:6px;overflow:hidden}
+.bar .fl{background:var(--ac);height:100%}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 5.5em}.bar .tr{grid-column:1/-1;grid-row:2}}
+ol.src{font-size:14.5px;padding-left:1.4em}ol.src li{margin-bottom:6px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.v{grid-template-columns:minmax(0,1fr)}}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+@media(max-width:980px){.three{grid-template-columns:minmax(0,1fr)}}
+.lr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.lt{display:grid;font-size:14px;line-height:1.3}.lt span{color:var(--mute);font-size:13px}
+.lr .tr{position:relative;height:4px;background:linear-gradient(90deg,var(--line),var(--ac));border-radius:2px}
+.lr .tr i{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--ac);border:3px solid var(--soft)}
+.lx{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);padding-top:8px;border-top:1px solid var(--line)}
+@media(max-width:600px){.lr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band"><div class="wrap hero">
+<div>
+<p class="small"><a href="https://claude.ai/artifact/K3FcJqkR3CiWQg8a4ceXPW">← Aether hypothesis notes</a></p>
+<h1>Lorentz’s aether can be held today. It only becomes science again when the aether does something.</h1>
+<p class="lede">Modern neo-Lorentzian views split in two. Some keep Lorentz’s hidden rest frame as an interpretation: consistent, but by design untestable. Others give the aether real dynamics in gravity or at high energy, which makes predictions. Those predictions are now bounded from about parts in 10⁵ (some gravity couplings) to far below parts in 10¹⁸ (the photon sector), depending on the effect.</p>
+<div class="verdict">
+<div class="v"><span class="tag t-ok">Consistent</span><span><b>Hidden preferred frame</b> (Bell’s pedagogy, Craig’s absolute simultaneity). Same predictions as relativity; a choice of interpretation.</span></div>
+<div class="v"><span class="tag t-open">Testable, bounded</span><span><b>Dynamical aether</b> (Einstein-aether, Hořava gravity, the SME). No effect found yet; parameter space shrinking.</span></div>
+<div class="v"><span class="tag t-open">Speculative</span><span><b>Vacuum as a medium</b> (superfluid vacuum, emergent gravity). Analogue experiments work; the full theory doesn’t exist yet.</span></div>
+</div>
+</div>
+<div class="fig">
+<p class="small mute" style="margin:0 0 10px">From pure interpretation to testable new physics</p>
+<div id="ladder"></div>
+<p class="small mute" style="margin:10px 0 0">Position shows how much each view adds beyond special and general relativity. Further right means more testable, and more exposed to being ruled out.</p>
+</div>
+</div></section>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#split">Two kinds</a><a href="#interp">Bell, Brown, Craig</a><a href="#grav">Gravity</a><a href="#cosmo">The CMB frame</a><a href="#quant">Quantum nonlocality</a><a href="#vac">Vacuum as a medium</a><a href="#map">Comparison</a><a href="#build">Building on Lorentz</a><a href="#src2">Sources</a>
+</nav>
+
+<section class="band" id="split"><div class="wrap two">
+<div>
+<h2>The key choice: does the aether act on anything?</h2>
+<p>In the Lorentz–Poincaré theory (Lorentz 1904 as corrected by Poincaré 1905) the aether defines what is “really” at rest, but every physical law is arranged so you can never find it. That is the version that matches special relativity prediction for prediction.</p>
+<p>A modern Lorentzian has to pick:</p>
+<p><b>Hidden frame.</b> Keep Lorentz symmetry exact in every law. The preferred frame is extra structure that no experiment touches. You get a philosophical picture (absolute time, real contraction) at no experimental cost, and no experimental support either.</p>
+<p><b>Dynamical aether.</b> Make the preferred frame a physical field that obeys equations and couples, however weakly, to matter or gravity. Now it can be measured, and every null result constrains it.</p>
+</div>
+<div>
+<div class="check" style="margin-top:.4em"><b>Why this matters for your approach.</b> Most debates about “Lorentz vs Einstein” mix these two up. Arguments that the aether is “refuted” only hit the dynamical version, and only above the bounds below. Arguments that the aether “explains” something only count if it is the dynamical version, because the hidden version explains exactly what relativity explains.</div>
+<h3>One framework to keep score: the Standard-Model Extension</h3>
+<p>The SME (Colladay & Kostelecký, 1997–98; gravity sector Kostelecký 2004) writes down every term that could break Lorentz symmetry in known physics. Each term has a coefficient, effectively a component of some background “aether” field, and experiments set limits on each one. Any dynamical-aether proposal can be translated into SME coefficients and checked against the Kostelecký–Russell data tables, which list thousands of bounds and are updated every year (2026 edition: arXiv:0801.0287v19).</p>
+<p>Two reference figures: photon-sector coefficients are bounded near 10⁻¹⁸ by resonator experiments (Nagel et al., 2015) and far below that by astrophysical polarisation tests. Neutron spin couplings are bounded below about 10⁻³³–10⁻³⁴ GeV by comagnetometers (see the 2026 tables for current values).</p>
+</div>
+</div></section>
+
+<section class="band alt" id="interp"><div class="wrap">
+<h2>Bell, Brown and Craig defend different things</h2>
+<div class="three">
+<div>
+<h3 style="margin-top:.3em">John Bell: teach it Lorentz’s way</h3>
+<p>In “How to teach special relativity” (1976), Bell computed how an electron’s orbit around a nucleus changes when the atom is accelerated, using Maxwell’s equations and the relativistic law of motion for the electron, in one frame. The orbit flattens and slows by exactly the Lorentz factors. His point: contraction and dilation can be derived as real dynamical effects, and he thought that understanding a sounder footing for students than starting from postulates alone.</p>
+<p>Bell did not claim experiment favours Lorentz. In a 1986 BBC interview (in <i>The Ghost in the Atom</i>) he said that quantum nonlocality made him think “the cheapest resolution” might be going back to relativity as Lorentz and Poincaré understood it, with an undetectable preferred frame.</p>
+<div class="check"><b>Status.</b> Bell’s calculation is correct and standard. His preference for a preferred frame was a judgment, which he stated as such.</div>
+</div>
+<div>
+<h3 style="margin-top:.3em">Harvey Brown: dynamics comes first</h3>
+<p>In <i>Physical Relativity</i> (2005), Brown argues that Minkowski spacetime does not explain why rods contract. Instead the laws of matter happen to be Lorentz symmetric, and spacetime geometry is a summary of that symmetry. With Pooley he called Minkowski spacetime “a glorious non-entity.”</p>
+<p>Brown is often cited by neo-Lorentzians, but he is <b>not</b> an aether advocate. He rejects a hidden preferred frame. What he shares with Lorentz is the order of explanation: forces explain geometry, not the reverse.</p>
+<div class="check"><b>Status.</b> Purely interpretive and actively debated. Janssen (2009) and others argue Minkowski geometry still does explanatory work. No experiment distinguishes the views.</div>
+</div>
+<div>
+<h3 style="margin-top:.3em">William Lane Craig: absolute simultaneity</h3>
+<p>Craig (<i>Time and the Metaphysics of Relativity</i>, 2001; with Smith, <i>Einstein, Relativity and Absolute Simultaneity</i>, 2008) argues for a real, universal “now”. Motivations are metaphysical: the A-theory of time, in which the present is objectively special, and in Craig’s case theological ones. He proposes that cosmic time in an expanding universe, the CMB rest frame, marks absolute simultaneity.</p>
+<p>Contributors to the 2008 volume include Valentini, Maudlin, Tooley, Swinburne, Lucas and Callender, writing from a range of positions, not all of them sympathetic. Smith’s own essay combines Bohmian mechanics with absolute time.</p>
+<div class="check"><b>Status.</b> Consistent with all data, because the frame stays hidden from local physics. It is a metaphysical position, not a physical prediction. Most philosophers of physics remain unpersuaded, but it is not refuted.</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="grav"><div class="wrap">
+<h2>Gravity is where a preferred frame either earns its keep or gets caught</h2>
+<div class="two">
+<div>
+<p>Lorentz’s theory was about electromagnetism in flat space. General relativity has no preferred frame at all, and it passes every test. So any aether theory of gravity has to reproduce GR where it is tested and differ only where it isn’t.</p>
+<h3>Einstein-aether theory</h3>
+<p>Jacobson and Mattingly (2001) added to GR a unit timelike vector field u<sup>μ</sup>, a literal aether that points “forward in time” at every point and bends with spacetime. It has four couplings c₁…c₄. It is the most direct modern version of Lorentz’s idea in gravity.</p>
+<h3>Hořava gravity and its khronometric form</h3>
+<p>Hořava (2009) broke Lorentz symmetry at very high energy so that gravity becomes better behaved quantum mechanically. It needs a preferred time slicing of spacetime, a field called the “khronon.” Blas, Pujolàs and Sibiryakov (2010) found the version that avoids early instabilities. At low energy it looks like Einstein-aether with the aether forced to be the normal to the time slices.</p>
+<h3>Shape dynamics</h3>
+<p>Barbour, Gomes, Gryb and Koslowski (2011 onward) reformulate gravity with a preferred slicing of space (constant mean curvature) and local scale invariance instead of time-slicing freedom. It reproduces GR’s predictions for spacetimes that can be sliced at constant mean curvature, which covers the situations tested so far, so there, like Lorentz’s ether theory, it is mainly a different picture of the same physics. The match is not complete: some solutions differ from GR, for example inside black holes.</p>
+</div>
+<div>
+<h3 style="margin-top:.3em">Current bounds on a gravitational aether</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Test</th><th>What it constrains</th><th>Bound</th></tr></thead>
+<tbody>
+<tr><td>GW170817 (2017)</td><td>Speed of gravitational waves vs light; in Einstein-aether, c₁ + c₃</td><td>|c<sub>gw</sub> − c|/c ≲ 10⁻¹⁵, so |c₁₃| ≲ 10⁻¹⁵</td></tr>
+<tr><td>Binary pulsar timing</td><td>Extra radiation from aether waves; c₁₄ in Einstein-aether</td><td>α₁ &gt; −2.4 × 10⁻⁵ (95%), so |c₁₄| ≲ 10⁻⁵ (Gupta et al., 2021); PSR J1738+0333 alone gives α₁ &gt; −7.2 × 10⁻⁵ at 90% (Vaglio et al., 2026)</td></tr>
+<tr><td>Pulsar orbits (PPN α₁)</td><td>Orbit changes from motion relative to a preferred frame</td><td>|α₁| ≲ 4 × 10⁻⁵ (Shao & Wex, 2012)</td></tr>
+<tr><td>Pulsar spin alignment (PPN α₂)</td><td>Spin precession from motion relative to a preferred frame</td><td>|α₂| ≲ 1.6 × 10⁻⁹ (Shao et al., 2013)</td></tr>
+<tr><td>Hořava, after GW170817</td><td>Its matching couplings</td><td>One forced to ≲ 10⁻¹⁵; the rest squeezed into a narrow window (Gümrükçüoğlu et al., 2018)</td></tr>
+</tbody></table></div>
+<div class="check"><b>Reading these.</b> Einstein-aether and Hořava gravity are still alive, but only where their aether barely affects anything we can measure. The pulsar PPN bounds are notable because they are computed for motion relative to the CMB frame: they test exactly the “cosmic aether” many Lorentzians propose.</div>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="cosmo"><div class="wrap two">
+<div>
+<h2>The CMB rest frame is the natural candidate, and it is real</h2>
+<p>An expanding universe has a natural “cosmic time”: the time kept by observers who see the universe looking the same in every direction. The cosmic microwave background picks out that frame observationally. The Sun moves through it at 369.82 ± 0.11 km/s toward galactic longitude 264.021°, latitude 48.253°, in the constellation Crater near the Leo border (Planck 2018). Earth’s own speed varies by about ±30 km/s over the year.</p>
+<p>Most neo-Lorentzians, including Craig, identify the aether frame with this one. In Einstein-aether and khronometric cosmology the aether also naturally lines up with cosmic time.</p>
+<div class="check"><b>Careful distinction.</b> The CMB frame being special is a fact about how matter and radiation are distributed, like the rest frame of the air in a room. It does not mean the laws of physics prefer it. Tests such as α₁, α₂ and the SME’s Sun-centred frame look for the laws themselves changing with motion relative to it, and find nothing at the levels above.</div>
+</div>
+<div>
+<h3 style="margin-top:.3em">An open tension worth watching</h3>
+<p>If the CMB dipole is purely our motion, distant galaxies and quasars should show the same dipole, set by the same 370 km/s. Secrest et al. (2021) counted about 1.36 million quasars and found a dipole in roughly the same direction (about 28° away) but about twice as large, at 4.9σ. Later work splits on how strong the excess is. A 2025 review by the same group puts the combined radio and quasar discrepancy above 5σ. A 2025–26 reanalysis of the same quasar catalogue finds about 3.3–3.6σ once clustering is modelled (Bashir et al.). Another finds 5.1σ for the quasars, 3.4–4.0σ for one radio survey and 2.0–2.6σ for another (Land-Strykowski et al.). So it is reported at 3–5σ, depending on catalogue and analysis.</p>
+<p>If it holds up, it would mean the matter rest frame and the CMB rest frame differ, or that the universe is less uniform on large scales than standard cosmology assumes. For a Lorentzian this matters: it would challenge the idea that there is one clean cosmic frame to identify with the aether.</p>
+<div class="check"><b>Status.</b> Unresolved, at 3–5σ depending on analysis. Not evidence for or against an aether yet. Upcoming surveys (Euclid, SKA, Rubin LSST) should settle it; none had reported a definitive dipole as of December 2026.</div>
+</div>
+</div></section>
+
+<section class="band" id="quant"><div class="wrap two">
+<div>
+<h2>Quantum nonlocality is the strongest modern motive</h2>
+<p>Bell’s theorem (1964) and loophole-free experiments (Hensen et al., Giustina et al., Shalm et al., 2015) show that measurement results on entangled particles are correlated in ways no local theory can reproduce. Something about nature is nonlocal, though it cannot be used to send signals.</p>
+<p>“Nonlocal” sits awkwardly with relativity: if one measurement influences another, which happened first depends on the frame. A preferred frame answers that cleanly. This was Bell’s motivation.</p>
+<h3>Bohmian mechanics</h3>
+<p>In Bohm’s theory particles have definite positions guided by the wavefunction, and that guidance is instantaneous. The relativistic version needs a preferred foliation, a way of slicing spacetime into “nows.” Dürr, Goldstein, Norsen, Struyve and Zanghì (2014) showed the foliation can be generated from the wavefunction itself, so it does not have to be added by hand, though it is still there.</p>
+</div>
+<div>
+<h3 style="margin-top:.3em">Tests of a preferred-frame influence</h3>
+<p>If entangled correlations come from an influence travelling at a finite speed in some preferred frame, distant measurements done close enough together should stop being correlated. Experiments over 18 km in Geneva (Salart et al., 2008) and 16 km in China (Yin et al., 2013) saw no such break. Any such influence must travel at least about 10⁴ times the speed of light in any frame moving slowly relative to Earth.</p>
+<p>Bancal et al. (2012) proved that, assuming quantum predictions hold exactly, any finite-speed influence of this kind would allow faster-than-light signalling. So a hidden influence that forbids signalling has to be truly instantaneous in its frame, which is what Bohmian mechanics assumes.</p>
+<div class="check"><b>Counterpoint.</b> A preferred frame is one way to handle nonlocality, not the only one. Tumulka (2006) built a relativistic collapse model (GRW “flash” theory) with no preferred frame. Many-worlds and relational views avoid the issue differently. Nonlocality motivates a preferred frame but does not prove one.</div>
+</div>
+</div></section>
+
+<section class="band alt" id="vac"><div class="wrap two">
+<div>
+<h2>The vacuum as a medium: superfluid vacuum and analogue gravity</h2>
+<p>This is the closest modern relative of the 19th-century mechanical aether.</p>
+<p><b>Superfluid vacuum.</b> Volovik (<i>The Universe in a Helium Droplet</i>, 2003) showed that in superfluid helium-3, low-energy excitations behave like relativistic particles: they have a maximum speed, obey Lorentz-like equations, and some act like gauge fields. Lorentz symmetry emerges at low energy and breaks at high energy, where the underlying atoms show through. The proposal is that our vacuum might work the same way.</p>
+<p><b>Analogue gravity.</b> Unruh (1981) showed that sound in a flowing fluid obeys the same equations as light in curved spacetime. A fluid flowing faster than sound forms a “dumb hole,” a sonic black hole. Steinhauer’s group (2016, 2019) observed spontaneous Hawking-like radiation, with its predicted thermal spectrum and temperature, in a flowing Bose–Einstein condensate.</p>
+</div>
+<div>
+<div class="check" style="margin-top:.4em"><b>What is tested.</b> The mathematics of fields in effective curved spacetimes, and that Hawking radiation arises from it. These experiments are lab tests of the analogy, not of our universe’s vacuum.</div>
+<div class="check"><b>What breaks.</b> (1) In helium-3 different excitations have different “light speeds”; our universe needs every particle to share one c to between about 10⁻¹⁵ and 10⁻²³ depending on the particle, which these models can’t yet explain without fine-tuning. (2) Analogue models give a metric that waves follow, but not Einstein’s equations for how matter curves it. (3) Emergent Lorentz symmetry predicts violation at some high energy, which runs into the Planck-scale bounds and the Collins et al. fine-tuning problem on the main page.</div>
+<p class="small mute">Separate idea, similar name: “superfluid dark matter” (Berezhiani & Khoury, 2015) proposes dark matter forms a superfluid in galaxies. It is not a theory of the vacuum or a preferred frame.</p>
+</div>
+</div></section>
+
+<section class="band" id="map"><div class="wrap">
+<h2>How each approach handles gravity, cosmology and nonlocality</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Approach</th><th>Gravity</th><th>Cosmology / CMB frame</th><th>Quantum nonlocality</th><th>Testable?</th><th>Status</th></tr></thead>
+<tbody id="mt"></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="build"><div class="wrap two">
+<div>
+<h2>If you build on Lorentz, these are the decisions in front of you</h2>
+<ol class="steps">
+<li><span>1</span><div><b>Hidden or dynamical?</b> Hidden gives a consistent picture with no new predictions. Dynamical gives predictions but has to clear every bound here.</div></li>
+<li><span>2</span><div><b>Which frame?</b> The CMB frame is the obvious choice. It is already constrained by α₁, α₂ and SME tests, and the quasar-dipole tension may complicate it.</div></li>
+<li><span>3</span><div><b>What about gravity?</b> Einstein-aether is the most direct route. Its free parameters are already small; GW and pulsar data set the window.</div></li>
+<li><span>4</span><div><b>What does the aether explain that relativity doesn’t?</b> Nonlocality and absolute time are the usual answers. Neither currently gives a measurable difference.</div></li>
+</ol>
+</div>
+<div>
+<h3 style="margin-top:.3em">Where a Lorentzian approach could still find evidence</h3>
+<ul>
+<li>Energy-dependent light or gravity speed at quadratic order in E/E<sub>Planck</sub>, beyond today’s gamma-ray limits.</li>
+<li>Lorentz violation in neutrinos or dark matter, where bounds are weaker.</li>
+<li>Gravitational-wave polarisations beyond GR’s two, which Einstein-aether and Hořava predict at small amplitude.</li>
+<li>The matter-vs-CMB dipole question, which tests whether there is a single cosmic rest frame.</li>
+</ul>
+<div class="check"><b>Fair summary.</b> Relativity is not proven “true” in a way that rules Lorentz out. What experiment says is that any preferred frame has, so far, had no detectable effect. A neo-Lorentzian position is scientifically respectable as long as it is clear which of those two claims it is making.</div>
+</div>
+</div></section>
+
+<section class="band" id="src2"><div class="wrap two">
+<div>
+<h3 style="margin-top:.3em">Interpretation and philosophy</h3>
+<ol class="src">
+<li>Bell, J. S. (1976). How to teach special relativity. <i>Progress in Scientific Culture</i> 1(2). Reprinted in <i>Speakable and Unspeakable in Quantum Mechanics</i> (CUP, 1987).</li>
+<li>Davies, P. C. W. & Brown, J. R. (eds.) (1986). <i>The Ghost in the Atom</i>. CUP. (Bell interview.)</li>
+<li>Brown, H. R. (2005). <i>Physical Relativity: Space-time Structure from a Dynamical Perspective</i>. OUP.</li>
+<li>Brown, H. R. & Pooley, O. (2006). Minkowski space-time: a glorious non-entity. In <i>The Ontology of Spacetime</i>, Elsevier.</li>
+<li>Janssen, M. (2009). Drawing the line between kinematics and dynamics in special relativity. <i>Stud. Hist. Phil. Mod. Phys.</i> 40, 26–52.</li>
+<li>Craig, W. L. (2001). <i>Time and the Metaphysics of Relativity</i>. Kluwer.</li>
+<li>Craig, W. L. & Smith, Q. (eds.) (2008). <i>Einstein, Relativity and Absolute Simultaneity</i>. Routledge.</li>
+</ol>
+<h3>Quantum nonlocality</h3>
+<ol class="src" start="8">
+<li>Hensen, B. et al. (2015). Loophole-free Bell inequality violation. <i>Nature</i> 526, 682.</li>
+<li>Salart, D. et al. (2008). Testing the speed of “spooky action at a distance.” <i>Nature</i> 454, 861.</li>
+<li>Yin, J. et al. (2013). Lower bound on the speed of nonlocal correlations. <i>Phys. Rev. Lett.</i> 110, 260407.</li>
+<li>Bancal, J.-D. et al. (2012). Quantum non-locality based on finite-speed causal influences leads to superluminal signalling. <i>Nature Phys.</i> 8, 867.</li>
+<li>Dürr, D. et al. (2014). Can Bohmian mechanics be made relativistic? <i>Proc. R. Soc. A</i> 470, 20130699. <a href="https://arxiv.org/abs/1307.1714">arXiv:1307.1714</a></li>
+<li>Tumulka, R. (2006). A relativistic version of the Ghirardi–Rimini–Weber model. <i>J. Stat. Phys.</i> 125, 821.</li>
+</ol>
+</div>
+<div>
+<h3 style="margin-top:.3em">Gravity, cosmology, tests</h3>
+<ol class="src" start="14">
+<li>Jacobson, T. & Mattingly, D. (2001). Gravity with a dynamical preferred frame. <i>Phys. Rev. D</i> 64, 024028.</li>
+<li>Hořava, P. (2009). Quantum gravity at a Lifshitz point. <i>Phys. Rev. D</i> 79, 084008.</li>
+<li>Blas, D., Pujolàs, O. & Sibiryakov, S. (2010). Consistent extension of Hořava gravity. <i>Phys. Rev. Lett.</i> 104, 181302.</li>
+<li>Gomes, H., Gryb, S. & Koslowski, T. (2011). Einstein gravity as a 3D conformally invariant theory. <i>Class. Quantum Grav.</i> 28, 045005.</li>
+<li>Kostelecký, V. A. (2004). Gravity, Lorentz violation, and the Standard Model. <i>Phys. Rev. D</i> 69, 105009.</li>
+<li>Kostelecký, V. A. & Russell, N. Data tables for Lorentz and CPT violation. <a href="https://arxiv.org/abs/0801.0287">arXiv:0801.0287</a> (updated yearly; 2026 edition v19).</li>
+<li>Oost, J., Mukohyama, S. & Wang, A. (2018). Constraints on Einstein-aether theory after GW170817. <a href="https://arxiv.org/abs/1802.04303">arXiv:1802.04303</a></li>
+<li>Gupta, T. et al. (2021). New binary pulsar constraints on Einstein-æther theory after GW170817. <i>Class. Quantum Grav.</i> 38, 195003. <a href="https://arxiv.org/abs/2104.04596">arXiv:2104.04596</a></li>
+<li>Gümrükçüoğlu, A. E., Saravani, M. & Sotiriou, T. P. (2018). Hořava gravity after GW170817. <i>Phys. Rev. D</i> 97, 024032. <a href="https://arxiv.org/abs/1711.08845">arXiv:1711.08845</a></li>
+<li>Shao, L. & Wex, N. (2012). New tests of local Lorentz invariance of gravity with small-eccentricity binary pulsars. <i>Class. Quantum Grav.</i> 29, 215018.</li>
+<li>Shao, L. et al. (2013). New limits on the violation of local position and Lorentz invariance of gravity with binary pulsars. <i>Class. Quantum Grav.</i> 30, 165019.</li>
+<li>Secrest, N. J. et al. (2021). A test of the cosmological principle with quasars. <i>ApJL</i> 908, L51.</li>
+<li>Secrest, N. J., von Hausegger, S., Rameez, M., Mohayaee, R. & Sarkar, S. (2025). [Colloquium on the matter-dipole anomaly in radio and quasar catalogues.] <i>Rev. Mod. Phys.</i>, doi:10.1103/9ygx-z2yq. <a href="https://arxiv.org/abs/2505.23526">arXiv:2505.23526</a></li>
+<li>Bashir, Chingangbam & Appleby (2026). [Reanalysis of the CatWISE2020 quasar dipole with clustering.] <i>ApJ</i>. <a href="https://arxiv.org/abs/2511.00822">arXiv:2511.00822</a></li>
+<li>Land-Strykowski, Lewis & Murphy (2026). [Dipole tension with Planck in CatWISE, RACS-low and NVSS.] <i>MNRAS</i>. <a href="https://arxiv.org/abs/2509.18689">arXiv:2509.18689</a></li>
+<li>Planck Collaboration (2020). Planck 2018 results. I. Overview and the cosmological legacy of Planck. <i>A&amp;A</i> 641, A1 (CMB dipole: Table 3). <a href="https://arxiv.org/abs/1807.06205">arXiv:1807.06205</a></li>
+<li>Vaglio, Carleo, Susobhanan, Barausse et al. (2026). [Einstein-æther bounds from PSR J1738+0333 timing.] <a href="https://arxiv.org/abs/2605.01436">arXiv:2605.01436</a></li>
+<li>Volovik, G. E. (2003). <i>The Universe in a Helium Droplet</i>. OUP.</li>
+<li>Unruh, W. G. (1981). Experimental black-hole evaporation? <i>Phys. Rev. Lett.</i> 46, 1351.</li>
+<li>Barceló, C., Liberati, S. & Visser, M. (2011). Analogue gravity. <i>Living Rev. Relativ.</i> 14, 3.</li>
+<li>Muñoz de Nova, J. R. et al. (2019). Observation of thermal Hawking radiation and its temperature in an analogue black hole. <i>Nature</i> 569, 688.</li>
+</ol>
+</div>
+</div>
+<p class="wrap small mute">Bounds are quoted at the levels the cited papers report, at roughly 95% confidence where stated. Pulsar and gravitational-wave constraints depend on modelling assumptions; read each as “in this theory, at this level.”</p>
+</section>
+
+<script>
+{
+const L=[['Bell’s Lorentzian teaching',4,'Interpretation'],['Brown’s dynamical relativity',8,'Interpretation (no aether)'],['Craig’s absolute simultaneity',14,'Hidden frame'],['Shape dynamics',30,'Preferred slicing, largely GR-equivalent'],['Bohmian foliation',38,'Hidden frame from quantum theory'],['Superfluid vacuum',62,'Emergent Lorentz symmetry'],['Hořava gravity',76,'Dynamical, bounded'],['Einstein-aether',84,'Dynamical, bounded'],['SME coefficients',94,'Direct test parameters']];
+document.getElementById('ladder').innerHTML=L.map(([t,p,s])=>`<div class="lr"><div class="lt"><b>${t}</b><span>${s}</span></div><div class="tr"><i style="left:${p}%"></i></div></div>`).join('')+'<div class="lx"><span>Same predictions as relativity</span><span>New, testable predictions</span></div>';
+const M=[
+['Lorentz ether theory (hidden)','Not included; flat space only','Usually CMB frame, by choice','Gives nonlocality a frame','No','Consistent'],
+['Bell’s Lorentzian pedagogy','Not addressed','Not addressed','Bell’s main motive for a frame','No','Consistent'],
+['Brown’s dynamical relativity','Extends to GR, no preferred frame','No preferred frame','Not addressed','No','Interpretive debate'],
+['Craig’s neo-Lorentzianism','Uses GR’s cosmic time','CMB frame = absolute now','Cited in support','No','Consistent, metaphysical'],
+['Bohmian mechanics + foliation','Open problem','Foliation could match cosmic time','Built in: instantaneous guidance','Same predictions as QM so far','Consistent'],
+['Shape dynamics','Reformulates GR','Preferred slicing fits cosmology','Not addressed','Mostly GR-equivalent','Active research'],
+['Einstein-aether','GR plus aether field','Aether aligns with cosmic time','Not addressed','Yes','Bounded: c₁₃ ≲ 10⁻¹⁵, |c₁₄| ≲ 10⁻⁵'],
+['Hořava / khronometric','Modified at high energy','Preferred time = cosmic time','Not addressed','Yes','Bounded, narrow window'],
+['Standard-Model Extension','Gravity sector included','Tests in Sun-centred frame','Not addressed','Yes, thousands of bounds','No violation found'],
+['Superfluid vacuum','Emergent; Einstein dynamics not yet derived','Medium’s rest frame','Not addressed','In principle, at high energy','Speculative']];
+document.getElementById('mt').innerHTML=M.map(r=>'<tr>'+r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')+'</tr>').join('');
+}
+</script>
+</body>
+</html>

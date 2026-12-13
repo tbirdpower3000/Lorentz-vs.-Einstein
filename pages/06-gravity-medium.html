@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity as a medium</title>
+<meta name="claude:search" content="An interactive model of gravity as an optical medium whose refractive index rises near mass, with a light-ray simulator, clock-rate calculator and a live scorecard against redshift, light bending, Shapiro delay, Mercury's perihelion, Gravity Probe B and gravitational-wave tests. Compares Nordström scalar gravity, linear and self-coupled refractive vacuums, a flowing spin-2 medium and general relativity. Dark lab-notebook look with equations and a prior-art table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:dark;--bg:#071618;--bg2:#0c2124;--line:#1d3a3e;--ink:#e8f1ef;--mute:#9fb7b4;--ray:#6fe3d6;--hot:#ff6b4a;--ok:#7be08f;--bad:#ff7a6b;--warn:#f2c94c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(24px,3.2vw,34px);font-weight:800}
+h3{font-size:19px;font-weight:500}
+a{color:var(--ray)}
+p{max-width:70ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band>*{max-width:1240px;margin-inline:auto}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.lede{font-size:18px;color:var(--ink);max-width:78ch}
+.mute{color:var(--mute)}
+.small{font-size:14px;color:var(--mute)}
+nav.scroll{display:flex;gap:18px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);white-space:nowrap;font-size:15px}
+nav.scroll a{flex:none;text-decoration:none;color:var(--mute)}nav.scroll a:hover{color:var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:5}}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+#lab{width:100%;aspect-ratio:4/3;display:block;background:#041011;border:1px solid var(--line);border-radius:10px}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:16px}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+select,input[type=number]{width:100%;font:16px Inter,sans-serif;background:#051113;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:44px}
+input[type=range]{width:100%;min-height:32px;accent-color:var(--ray)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;min-height:44px;font:600 14px Inter,sans-serif;background:#051113;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ray);color:#04201d;border-color:var(--ray)}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.read div{background:#051113;border-radius:8px;padding:10px}
+.read b{display:block;font:800 20px Archivo,sans-serif;color:var(--ink)}
+.read span{font-size:13px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.p{color:var(--ok)}td.f{color:var(--bad)}td.w{color:var(--warn)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.step{border-left:3px solid var(--ray);padding-left:16px}
+.step.hot{border-color:var(--hot)}
+.big{font:800 clamp(28px,4vw,40px) Archivo,sans-serif;color:var(--ray)}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:0 14px}
+svg text{fill:var(--mute);font:13px Inter,sans-serif}
+#clk{width:100%;height:280px;display:block}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px}
+.katex{font-size:1.05em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band" style="padding-bottom:12px">
+<div>
+<h1>Gravity as a medium</h1>
+<p class="lede">A vacuum whose refractive index rises near mass, \(n=e^{2GM/rc^2}\), matches GR's \(\gamma\) and \(\beta\), so it passes the static weak-field tests: redshift, light bending, Shapiro delay, perihelion and geodetic precession. Because a still medium has no \(g_{0i}\) terms, it fails frame dragging and every preferred-frame test (PPN \(\alpha_1=-8\), against \(|\alpha_1|\lesssim10^{-4}\) from lunar laser ranging and binary pulsars; Watt &amp; Misner 1999 reach the same verdict for this metric), and its waves are scalar. Giving the medium flow and shear fixes these. At that point the medium's equations are GR's equations in flat-space (field-theory) form. That flat background has no preferred rest frame and cannot be observed, so it supports a flat-space reading of gravity, not a detectable aether frame.</p>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#lab-sec">Ray lab</a><a href="#calc">Clock calculator</a><a href="#score">Scorecard</a><a href="#mech">Mechanism</a><a href="#strong">Strong field</a><a href="#prior">Prior art</a><a href="#next">Open problems</a>
+</nav>
+
+<section class="band" id="lab-sec">
+<div class="hero">
+<div>
+<canvas id="lab" aria-label="Light rays bending through a refractive medium around a mass"></canvas>
+<p class="small">Parallel light rays enter from the left and follow \(\tfrac{d}{ds}\!\left(n\,\tfrac{d\mathbf{x}}{ds}\right)=\nabla n\). Background shade is the local clock rate (darker = slower). Distances in units of \(GM/c^2\) (1.48 km for the Sun). Dashed ring: photon sphere. Red disc: captured region or GR horizon.</p>
+</div>
+<div class="panel">
+<h3>Medium model</h3>
+<div class="seg" id="mseg"></div>
+<label for="view">View half-width: <output id="viewo"></output> GM/c²</label>
+<input type="range" id="view" min="8" max="120" step="1" value="24">
+<label for="rays">Rays: <output id="rayso"></output></label>
+<input type="range" id="rays" min="8" max="60" step="1" value="30">
+<label for="rad">Body surface radius: <output id="rado"></output> GM/c² (0 = point mass)</label>
+<input type="range" id="rad" min="0" max="12" step="0.1" value="0">
+<div class="read" id="labread"></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="calc">
+<div>
+<h2>Clock calculator: how much slower does time run here?</h2>
+<p class="mute">Compare two clocks at distances \(r_1\) and \(r_2\) from a body's center, each with a speed through the medium. In the medium model a clock's rate is \(e^{-GM/rc^2}\sqrt{1-v^2/c^2}\); GR gives \(\sqrt{1-2GM/Rc^2}\,\sqrt{1-v^2/c^2}\), where \(R\) is the circumference radius. The medium's radius \(r\) is GR's isotropic radius, \(R=r(1+GM/2rc^2)^2\), and the calculator converts it so both models describe the same clock. Matched this way, they differ by \(u^3/12\) in the log of the rate (\(u=GM/rc^2\)): \(8\times10^{-19}\) at the Sun's surface, about \(10^{-12}\) on a white dwarf, and \(4\times10^{-4}\) on a neutron star. The GPS preset reproduces the ≈38.5 µs/day offset built into the satellites (45.7 gravitational, −7.2 speed).</p>
+<div class="grid2">
+<div class="panel">
+<label for="body">Body</label>
+<select id="body"></select>
+<div class="inputs">
+<div><label for="mass">Mass (kg)</label><input type="number" id="mass" step="any"></div>
+<div><label for="r1">Clock 1 radius (km)</label><input type="number" id="r1" step="any"></div>
+<div><label for="v1">Clock 1 speed (m/s)</label><input type="number" id="v1" step="any"></div>
+<div><label for="r2">Clock 2 radius (km)</label><input type="number" id="r2" step="any"></div>
+<div><label for="v2">Clock 2 speed (m/s)</label><input type="number" id="v2" step="any"></div>
+<div><label for="orb">Clock 2 speed</label><select id="orb"><option value="1">Circular orbit</option><option value="0">As typed</option></select></div>
+</div>
+</div>
+<div>
+<div class="read" id="calcread" style="margin-top:0"></div>
+<p class="small">Speeds are local speeds, as a stationary observer at that radius would measure them. Clock 1 speed defaults to 0. Typing Earth's equatorial rotation speed (465 m/s) adds about +0.10 µs/day to the net at fixed radius, but on the real rotating geoid the equatorial bulge cancels most of that; the geoid-referenced value is about 38.57 µs/day (GPS design value 4.465×10⁻¹⁰ ≈ 38.6 µs/day, Ashby 2003). Radii are the medium's flat coordinate, which is GR's isotropic radius; the circumference radius is larger by about GM/c² (4.4 mm for Earth). Feeding the same number into both formulas without that conversion would create a spurious difference of order u² (0.39 µs/day at the Sun's surface): a coordinate offset, not physics.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="score">
+<div>
+<h2>Scorecard: six models against nine tests</h2>
+<p class="mute">Every metric-type model here can be summarised in the weak field by two numbers: \(\gamma\) (how much space is affected per unit of time-slowing) and \(\beta\) (how nonlinear the field is). Predictions scale as \(\tfrac{1+\gamma}{2}\) for light, \(\tfrac{2+2\gamma-\beta}{3}\) for perihelion and \(\tfrac{1+2\gamma}{3}\) for geodetic precession. A third number, \(\alpha_1\), measures preferred-frame effects (forces that depend on velocity through a cosmic rest frame). A model with no \(g_{0i}\) terms in that frame has \(\alpha_1=-4(1+\gamma)\), and frame dragging scales as \(\tfrac{1}{2}(1+\gamma+\alpha_1/4)\), which is zero for a still medium. Edit the inputs; the table recomputes.</p>
+<div class="inputs">
+<div><label for="h">Tower height (m)</label><input type="number" id="h" value="22.5" step="any"></div>
+<div><label for="bb">Ray impact (solar radii)</label><input type="number" id="bb" value="1" step="any"></div>
+<div><label for="sb">Shapiro: closest approach (solar radii)</label><input type="number" id="sb" value="1.6" step="any"></div>
+<div><label for="sr2">Shapiro: probe distance (AU)</label><input type="number" id="sr2" value="7.4" step="any"></div>
+<div><label for="pa">Orbit a (AU)</label><input type="number" id="pa" value="0.387098" step="any"></div>
+<div><label for="pe">Orbit e</label><input type="number" id="pe" value="0.205630" step="any"></div>
+<div><label for="alt">Gyroscope altitude (km)</label><input type="number" id="alt" value="649" step="any"></div>
+</div>
+<div class="scroll" style="margin-top:18px"><table id="tab"></table></div>
+<p class="small">Green: within the measurement's error. Red: excluded. Observed values: Pound–Rebka/Snider 1965 and Galileo satellites 2018 (redshift to 2.5×10⁻⁵); VLBI deflection, γ−1 = (−0.8±1.2)×10⁻⁴ (Lambert &amp; Le Poncin-Lafitte 2011); Cassini, γ−1 = (2.1±2.3)×10⁻⁵ (Bertotti et al. 2003); Mercury's anomalous advance ≈ 43″/century; Gravity Probe B geodetic 6601.8±18.3 and frame dragging 37.2±7.2 mas/yr (Everitt et al. 2011); GW170817, −3×10⁻¹⁵ &lt; Δc/c &lt; 7×10⁻¹⁶; Hulse–Taylor decay 0.9983±0.0016 of the quadrupole value (Weisberg &amp; Huang 2016); preferred-frame α₁ = (−7±9)×10⁻⁵ from lunar laser ranging (Müller, Williams &amp; Turyshev 2008) and |α₁| ≲ 4×10⁻⁵ from binary pulsars (Shao &amp; Wex 2012). The deflection band is the VLBI 1σ error (±6×10⁻⁵ on (1+γ)/2). Redshift is green for every model because it tests only the equivalence principle, which all of them build in. Computed GP-B values use a simple circular-orbit average, so they run about 0.2–4% from the mission's quoted predictions. Solar and Earth values use GM☉ = 1.32712440018×10²⁰ and GM⊕ = 3.986004418×10¹⁴ m³/s² directly.</p>
+</div>
+</section>
+
+<section class="band alt" id="mech">
+<div>
+<h2>The mechanism, in four steps</h2>
+<div class="grid2">
+<div class="step">
+<h3>1. A medium property that depends on mass</h3>
+<p>Give the vacuum a dielectric factor \(K(\mathbf{x})\) with \(\varepsilon=K\varepsilon_0\) and \(\mu=K\mu_0\) (Dicke 1957, Puthoff 2002). Light then moves at \(c/K\), so \(n=K\). Mass raises \(K\). Far away \(K\to1\).</p>
+\[ ds^2 = -\frac{c^2dt^2}{K} + K\,(dx^2+dy^2+dz^2) \]
+<p class="small">This line element is not an assumption about curved space. It is just a bookkeeping of how fast light and clocks run in the medium, written in flat coordinates.</p>
+</div>
+<div class="step">
+<h3>2. Why every clock slows by the same factor</h3>
+<p>Like Heaviside's squashed field, matter rebuilds its equilibrium in the medium. If mass scales as \(m=m_0K^{3/2}\) and \(\hbar\), \(e\) stay fixed, the fine-structure constant is untouched,</p>
+\[ \alpha=\frac{e^2}{4\pi\varepsilon\hbar c_{\text{loc}}}=\frac{e^2}{4\pi(K\varepsilon_0)\hbar(c/K)}=\frac{e^2}{4\pi\varepsilon_0\hbar c} \]
+<p>and the size and tick rate of an atom follow:</p>
+\[ a_{\text{Bohr}}=\frac{\hbar}{m\,c_{\text{loc}}\,\alpha}=a_0K^{-1/2},\qquad \omega_{\text{Ryd}}=\frac{m\,c_{\text{loc}}^2\alpha^2}{2\hbar}=\omega_0K^{-1/2} \]
+<p>Rulers shrink and clocks slow by \(K^{-1/2}\). Because every dimensionless ratio is unchanged, pendulums, nuclei and cells slow by the same factor. That universality is the equivalence principle, measured to \(|\eta|\lesssim3\times10^{-15}\) (MICROSCOPE final result, 2022). The medium model must <em>impose</em> it, as GR does.</p>
+</div>
+<div class="step">
+<h3>3. What sets \(K\): the field equation</h3>
+<p>If \(K\) obeys a plain Poisson equation, \(K=1+2GM/rc^2\). Then \(\gamma=1\) but \(\beta=2\), and Mercury comes out at 28.7″/century: wrong. If instead the field equation is chosen so that its vacuum solution is \(\ln K=2GM/rc^2\) (Puthoff's choice, with the medium's own energy feeding back on \(K\)), it becomes</p>
+\[ \nabla^2\ln K = -\frac{8\pi G}{c^2}\rho \;\Rightarrow\; K=e^{2GM/rc^2} \]
+<p>Expanding \(1/K=1-2u+2u^2-\dots\) with \(u=GM/rc^2\) gives \(\beta=1\), \(\gamma=1\): 1.75″ deflection, 43.0″ perihelion, the full Shapiro delay. The nonlinearity is what gets Mercury right.</p>
+<p class="small">Caution: this is not Feynman-style self-coupling. The standard self-consistently coupled scalar (Freund–Nambu; Deser–Halpern 1970) gives Nordström's conformally flat theory, with γ = −1 and no light bending. Here γ = 1 comes from the ansatz that ε and μ both scale with K (so time and space factors are inverse), and β = 1 from choosing the exponential form. Puthoff's full equation also has K-weighted source and electromagnetic terms; the line above is its simplest static form.</p>
+</div>
+<div class="step hot">
+<h3>4. What a still, scalar medium cannot do</h3>
+<p>A static \(K\) has no direction, so a spinning Earth cannot twist it: frame dragging = 0, against 37.2 ± 7.2 mas/yr measured. It has no \(g_{0i}\) terms at all, so a body moving through the medium's rest frame would feel preferred-frame effects: PPN \(\alpha_1=-8\), where lunar laser ranging and binary pulsars require \(|\alpha_1|\lesssim10^{-4}\). Watt &amp; Misner (1999) say of exactly this metric that it "will necessarily fail" for that reason. And its waves are compressions (scalar), which radiate through monopole and dipole channels; for Puthoff's version Ibison (2003) finds binaries radiate 2/3 of GR's power, against Hulse–Taylor's 0.9983 ± 0.0016. LIGO–Virgo polarization tests also favour transverse tensor waves.</p>
+<p>The fix is a medium that also <em>flows</em> (a velocity field \(\mathbf{v}\), giving gravitomagnetism as in the river model of Hamilton &amp; Lisle 2008) and <em>shears</em> (a strain tensor \(h_{\mu\nu}\), giving two transverse polarizations at speed \(c\)); "flow plus shear" is a heuristic picture of \(h_{\mu\nu}\), not a literal decomposition. A self-coupled spin-2 field on flat space is exactly what Feynman (1962) and Deser (1970) showed reproduces Einstein's equations. Its gauge invariance makes the flat background unobservable, so this is GR in flat-space form, with no detectable rest frame.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="strong">
+<div>
+<h2>Strong field: where the scalar medium and GR part ways</h2>
+<div class="grid2">
+<div>
+<svg id="clk" role="img" aria-label="Clock rate against distance for three models"></svg>
+<p class="small">Clock rate versus distance, in units of GM/c² (isotropic radius for GR, so all three share the same flat coordinate). GR's rate reaches zero at the horizon, r = 0.5. The self-coupled medium never reaches zero: it has no horizon.</p>
+</div>
+<div>
+<p>Written as exponents, the two time factors differ only at third order:</p>
+\[ g_{00}^{\text{medium}}=e^{-2u},\qquad g_{00}^{\text{GR}}=e^{-2u-u^3/6-\dots} \]
+\[ n^{\text{medium}}=e^{2u},\qquad n^{\text{GR}}=e^{2u-u^2/4+u^3/6-\dots} \]
+<div class="grid3" style="margin-top:12px">
+<div><div class="big">0.73 µas</div><p class="small">Second-order light bending at the Sun's limb: medium \(4\pi(M/b)^2\) vs GR \(\tfrac{15\pi}{4}(M/b)^2\), with \(b\) the invariant impact parameter. GR's own second-order term is 10.95 µas. Computed by numerical quadrature (the canvas tracer above is far too coarse for a 10⁻¹² effect). Far beyond Gaia; it would need a LATOR-class laser mission (proposed, not funded) measuring the second-order term to about 5%.</p></div>
+<div><div class="big">+4.6%</div><p class="small">Black-hole shadow: the medium's photon sphere sits where \(d(nr)/dr=0\), giving a shadow of \(2e=5.44\,GM/c^2\) against GR's \(3\sqrt3=5.20\). Current limits: M87* agrees with GR to about 17%, Sgr A* to about 10% (δ = −0.04 +0.09/−0.10 with the Keck mass, −0.08 ± 0.09 with VLTI), so +4.6% is not yet excluded. Next-generation VLBI at the ~2% level would test it. (A non-rotating comparison: the scalar medium has no spinning analogue, because it has no \(g_{0i}\).)</p></div>
+<div><div class="big">No horizon</div><p class="small">No event horizon means no one-way absorbing surface: a merger remnant would be a compact horizonless object. Its early ringdown (photon-sphere modes) could look Kerr-like, but late echoes or reflections are expected. GW250114 (2025) matches Kerr's quadrupolar frequency to within a few percent and its first overtone to tens of percent. A full horizonless exponential-metric merger has never been computed.</p></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="prior">
+<div>
+<h2>Prior art: who tried this, and where each breaks</h2>
+<table class="stack">
+<thead><tr><th>Approach</th><th>Medium property</th><th>What works</th><th>Where it fails</th></tr></thead>
+<tbody id="prow"></tbody>
+</table>
+</div>
+</section>
+
+<section class="band" id="next">
+<div>
+<h2>Open problems worth working on</h2>
+<div class="grid3" id="open"></div>
+<h3 style="margin-top:28px">Related pages</h3>
+<div class="links">
+<a href="https://claude.ai/artifact/Rt5ve3YBidnT13eQyeQFja">Derivation and limits flow chart</a>
+<a href="https://claude.ai/artifact/HxEbqhKbtRmZW5GnVhWNib">Near-light bodies and space</a>
+<a href="https://claude.ai/artifact/K3FcJqkR3CiWQg8a4ceXPW">Aether hypothesis notes</a>
+<a href="https://claude.ai/artifact/PbUyPzmX28LwtbJ9CNJcoF">Modern Lorentzian aether</a>
+</div>
+<p class="small" style="margin-top:20px">Observed results and model predictions are kept separate here: the tests are measurements; each model either predicts them or does not. Units: G = 6.6743×10⁻¹¹ (CODATA 2018), c = 299 792 458 m/s; solar and Earth masses are set from GM☉ and GM⊕ so G·M is exact.</p>
+</div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const G=6.6743e-11,GMS=1.32712440018e20,GME=3.986004418e14,C=299792458,C2=C*C,AU=1.495978707e11,RS=6.957e8,MS=GMS/G,ME=GME/G,JE=5.86e33,YR=3.15576e7,MAS=180/Math.PI*3600e3,ARC=180/Math.PI*3600;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(x,d=3)=>{if(!isFinite(x))return '—';const a=Math.abs(x);if(a===0)return '0';if(a>=1e5||a<1e-3)return x.toExponential(d-1).replace('e','×10^').replace(/\^\+?(-?\d+)/,(m,e)=>sup(e));return Number(x.toPrecision(d)).toLocaleString('en-US',{maximumFractionDigits:6})};
+const sup=e=>String(e).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)]||(c==='-'?'⁻':c)).join('');
+
+/* ---------- ray lab ---------- */
+const MODELS=[
+ {id:'nord',name:'Nordström scalar',n:r=>1,rate:r=>Math.exp(-1/r),ps:null,sh:0},
+ {id:'lin',name:'Linear medium',n:r=>1+2/r,rate:r=>1/Math.sqrt(1+2/r),ps:null,sh:2},
+ {id:'pv',name:'Self-coupled medium',n:r=>Math.exp(2/r),rate:r=>Math.exp(-1/r),ps:2,sh:2*Math.E},
+ {id:'gr',name:'GR (isotropic)',n:r=>r<=0.5?1e12:(1+0.5/r)**3/(1-0.5/r),rate:r=>r<=0.5?0:(1-0.5/r)/(1+0.5/r),ps:(2+Math.sqrt(3))/2,sh:3*Math.sqrt(3),hz:0.5}
+];
+let mi=2;
+$('mseg').innerHTML=MODELS.map((m,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===mi}">${m.name}</button>`).join('');
+$('mseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mi=+b.dataset.i;for(const x of $('mseg').children)x.setAttribute('aria-pressed',x===b);drawLab()});
+
+function trace(nf,b,X,R,cap){
+ let x=-X,y=b,px=nf(Math.hypot(x,y)),py=0;const pts=[[x,y]];
+ const f=(x,y,px,py)=>{const r=Math.hypot(x,y),h=1e-4*r,dn2=(nf(r+h)**2-nf(r-h)**2)/(2*h);return[px,py,dn2*x/r/2,dn2*y/r/2]};
+ for(let i=0;i<6000;i++){
+  const r=Math.hypot(x,y);
+  if(r<Math.max(R,cap))return{pts,hit:true};
+  if(x>X*1.05||Math.abs(y)>X*1.4)break;
+  const n=nf(r),dl=Math.min(0.03*r,X/80)/(n*n);
+  const k1=f(x,y,px,py),k2=f(x+dl/2*k1[0],y+dl/2*k1[1],px+dl/2*k1[2],py+dl/2*k1[3]),k3=f(x+dl/2*k2[0],y+dl/2*k2[1],px+dl/2*k2[2],py+dl/2*k2[3]),k4=f(x+dl*k3[0],y+dl*k3[1],px+dl*k3[2],py+dl*k3[3]);
+  x+=dl/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);y+=dl/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);
+  px+=dl/6*(k1[2]+2*k2[2]+2*k3[2]+k4[2]);py+=dl/6*(k1[3]+2*k2[3]+2*k3[3]+k4[3]);
+  if(i%2===0)pts.push([x,y]);
+ }
+ pts.push([x,y]);return{pts,hit:false,ang:Math.atan2(py,px)};
+}
+const cv=$('lab'),ctx=cv.getContext('2d');
+function drawLab(){
+ const W=+$('view').value,NR=+$('rays').value,R=+$('rad').value,m=MODELS[mi];
+ $('viewo').textContent=W;$('rayso').textContent=NR;$('rado').textContent=R.toFixed(1);
+ const dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
+ cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const s=w/(2*W),cx=w/2,cy=h/2,H=h/(2*s);
+ // clock-rate shading
+ const step=6;
+ for(let py=0;py<h;py+=step)for(let px=0;px<w;px+=step){
+  const X=(px-cx)/s,Y=(cy-py)/s,r=Math.hypot(X,Y);const k=m.rate(Math.max(r,1e-3));
+  const t=Math.max(0,Math.min(1,k));ctx.fillStyle=`rgb(${4+12*t|0},${16+30*t|0},${17+30*t|0})`;ctx.fillRect(px,py,step,step);
+ }
+ // capture radius
+ const cap=m.hz?0.55:(m.id==='lin'?0.05:(m.id==='pv'?0.35:0));
+ // rays
+ ctx.lineWidth=1.4;ctx.strokeStyle='#6fe3d6';
+ const X0=Math.max(W*1.1,H*1.1);
+ for(let i=0;i<NR;i++){
+  const b=-H+(i+0.5)*(2*H/NR);
+  const t=trace(m.n,b,X0,R,cap);
+  ctx.globalAlpha=t.hit?0.45:0.9;ctx.strokeStyle=t.hit?'#ff6b4a':'#6fe3d6';
+  ctx.beginPath();t.pts.forEach(([x,y],j)=>{const X=cx+x*s,Y=cy-y*s;j?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.stroke();
+ }
+ ctx.globalAlpha=1;
+ if(m.hz){ctx.fillStyle='#ff6b4a';ctx.beginPath();ctx.arc(cx,cy,m.hz*s,0,7);ctx.fill()}
+ if(R>0){ctx.fillStyle='#2a4a4d';ctx.beginPath();ctx.arc(cx,cy,R*s,0,7);ctx.fill()}
+ if(m.ps&&m.ps>R){ctx.setLineDash([5,5]);ctx.strokeStyle='#e8f1ef';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,m.ps*s,0,7);ctx.stroke();ctx.setLineDash([])}
+ ctx.fillStyle='#e8f1ef';ctx.beginPath();ctx.arc(cx,cy,2.5,0,7);ctx.fill();
+ ctx.font='13px Inter,sans-serif';ctx.fillStyle='#9fb7b4';ctx.fillText(m.name,12,22);
+ // readouts
+ const rr=R>0?R:(m.ps||3);
+ const items=[
+  [fmt(m.n(Math.max(rr,0.51)),4),`Refractive index at r = ${fmt(rr,3)}`],
+  [fmt(m.rate(Math.max(rr,0.51)),4),`Clock rate there (1 = far away)`],
+  [m.ps?fmt(m.ps,4):'none','Photon sphere radius (GM/c²)'],
+  [m.sh?fmt(m.sh,4):'none','Shadow / capture impact parameter (GM/c²)']
+ ];
+ $('labread').innerHTML=items.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+}
+['view','rays','rad'].forEach(id=>$(id).addEventListener('input',drawLab));
+const roLab=new ResizeObserver(drawLab);roLab.observe(cv);
+
+/* ---------- clock calculator ---------- */
+const BODIES=[
+ {n:'Earth: ground vs GPS satellite',m:ME,r1:6371,r2:26561.75},
+ {n:'Earth: Pound–Rebka tower (22.5 m)',m:ME,r1:6371,r2:6371.0225},
+ {n:'Sun: surface vs far away',m:MS,r1:695700,r2:1e12},
+ {n:'Sirius B white dwarf: surface vs far away',m:1.018*MS,r1:5840,r2:1e12},
+ {n:'Neutron star (1.4 M☉, 12 km) vs far away',m:1.4*MS,r1:12,r2:1e12}
+];
+$('body').innerHTML=BODIES.map((b,i)=>`<option value="${i}">${esc(b.n)}</option>`).join('');
+function loadBody(){const b=BODIES[+$('body').value];$('mass').value=+b.m.toPrecision(7);$('r1').value=b.r1;$('r2').value=b.r2;$('v1').value=0;$('orb').value=b.r2<1e9&&b.r2-b.r1>100?'1':'0';$('v2').value=0;calc()}
+function calc(){
+ const M=+$('mass').value,r1=+$('r1').value*1e3,r2=+$('r2').value*1e3,v1=+$('v1').value;
+ let v2=+$('v2').value;if($('orb').value==='1'){v2=Math.sqrt(G*M/r2);$('v2').value=v2.toFixed(1)}
+ const u1=G*M/(C2*r1),u2=G*M/(C2*r2);
+ const lm=(u,v)=>-u+0.5*Math.log1p(-v*v/C2);
+ // r is the medium's flat coordinate = GR's isotropic radius; sqrt(1-2GM/Rc^2) with R=r(1+u/2)^2 equals (1-u/2)/(1+u/2)
+ const lg=(u,v)=>Math.log1p(-u/2)-Math.log1p(u/2)+0.5*Math.log1p(-v*v/C2);
+ const dd=u=>u<1e-3?u**3/12+u**5/80+u**7/448:(-u-Math.log1p(-u/2)+Math.log1p(u/2)); // ln rate: medium minus GR, cancellation-free
+ const day=86400e6;
+ const dGrav=Math.expm1(u1-u2)*day;
+ const dTotM=Math.expm1(lm(u2,v2)-lm(u1,v1))*day;
+ const dTotG=Math.expm1(lg(u2,v2)-lg(u1,v1))*day;
+ const dMod=Math.exp(lg(u2,v2)-lg(u1,v1))*Math.expm1(dd(u2)-dd(u1))*day;
+ const items=[
+  [fmt(u1,4),'GM/rc² at clock 1'],
+  [fmt(-Math.expm1(-u1),4),'Clock 1 slowdown vs far away, medium (1 − rate)'],
+  [fmt(dGrav,4)+' µs','Gravity part: clock 2 gains per day'],
+  [fmt(dTotM-dGrav,4)+' µs','Speed part per day'],
+  [fmt(dTotM,4)+' µs','Net, medium model, per day'],
+  [fmt(dTotG,4)+' µs','Net, GR (same clocks, R = r(1+GM/2rc²)²), per day'],
+  [fmt(C*-Math.expm1(-2*u1),4)+' m/s','How much slower light runs at clock 1, timed from far away (medium)'],
+  [fmt(Math.abs(dMod),2)+' µs','Model difference per day (matched coordinates)']
+ ];
+ $('calcread').innerHTML=items.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+}
+$('body').addEventListener('change',loadBody);
+['mass','r1','r2','v1','v2'].forEach(id=>$(id).addEventListener('input',calc));
+$('orb').addEventListener('change',calc);
+loadBody();
+
+/* ---------- scorecard ---------- */
+const SM=[
+ {n:'Newton, light as particles',g:0,b:null,a1:null,fd:0,geo:0,gw:'Instant',gwOK:false,rad:'No waves',radOK:false,shap:false,peri0:true},
+ {n:'Nordström scalar (1913)',g:-1,b:0.5,fd:0,gw:'c',gwOK:true,rad:'Scalar, dipole',radOK:false},
+ {n:'Linear medium, K = 1+2u',g:1,b:2,fd:0,gw:'c',gwOK:true,rad:'Scalar compressions',radOK:false},
+ {n:'Self-coupled medium, K = e^(2u)',g:1,b:1,fd:0,gw:'c',gwOK:true,rad:'Scalar compressions',radOK:false},
+ {n:'Flowing, shearing medium (spin-2)',g:1,b:1,fd:1,gw:'c',gwOK:true,rad:'Transverse quadrupole',radOK:true},
+ {n:'GR',g:1,b:1,fd:1,gw:'c',gwOK:true,rad:'Transverse quadrupole',radOK:true}
+];
+function score(){
+ const h=+$('h').value,bb=+$('bb').value*RS,sb=+$('sb').value*RS,sr2=+$('sr2').value*AU,a=+$('pa').value*AU,e=+$('pe').value,alt=+$('alt').value*1e3;
+ const gE=GME/6.371e6**2,red=gE*h/C2;
+ const bend=4*GMS/(C2*bb)*ARC;
+ const shap=2*GMS/(C*C2)*2*Math.log(4*AU*sr2/(sb*sb))*1e6; // GR round trip, µs
+ const P=2*Math.PI*Math.sqrt(a**3/GMS),peri=6*Math.PI*GMS/(C2*a*(1-e*e))*(100*YR/P)*ARC;
+ const rg=6.378137e6+alt,geo=1.5*GME**1.5/(C2*rg**2.5)*YR*MAS,fd=G*JE/(2*C2*rg**3)*YR*MAS;
+ const cell=(v,ok,txt)=>`<td class="${ok?'p':'f'}">${txt??v}</td>`;
+ const near=(f,tol)=>Math.abs(f-1)<=tol;
+ const head=`<thead><tr><th>Model</th><th>γ, β</th><th>Redshift Δf/f</th><th>Deflection</th><th>Shapiro (round trip)</th><th>Perihelion /century</th><th>GP-B geodetic</th><th>GP-B frame drag</th><th>Preferred frame α₁</th><th>GW speed</th><th>Wave type</th></tr></thead>`;
+ const obs=`<tr><td><b>Observed</b></td><td>≈1, ≈1</td><td>${fmt(red,3)}</td><td>${fmt(bend,4)}″</td><td>${fmt(shap,3)} µs</td><td>≈${fmt(peri,4)}″</td><td>6602±18 mas/yr</td><td>37±7 mas/yr</td><td>|α₁| ≲ 10⁻⁴</td><td>c to 10⁻¹⁵</td><td>Quadrupole, tensor</td></tr>`;
+ const rows=SM.map(m=>{
+  const fl=m.b===null?0.5:(1+m.g)/2,fp=m.peri0?0:(2+2*m.g-m.b)/3,fg=m.geo===0?0:(1+2*m.g)/3;
+  const fs=m.shap===false?0:fl;
+  const a1=m.a1===null?null:(m.fd?0:-4*(1+m.g)); // no g0i in the medium frame => alpha1 = -4(1+gamma)
+  return `<tr><td>${esc(m.n)}</td><td>${m.b===null?'—':m.g+', '+m.b}</td>`+
+  cell(0,true,fmt(red,3))+
+  cell(0,near(fl,6e-5),fmt(bend*fl,4)+'″')+
+  cell(0,near(fs,6e-5),fs?fmt(shap*fs,3)+' µs':'none')+
+  cell(0,near(fp,2e-3),fmt(peri*fp,4)+'″')+
+  cell(0,near(fg,0.004),fmt(geo*fg,4)+' mas/yr')+
+  cell(0,near(m.fd,0.2),fmt(fd*m.fd,3)+' mas/yr')+
+  (a1===null?'<td>— (not a metric theory)</td>':cell(0,Math.abs(a1)<=1e-4,a1===0?'0':String(a1).replace('-','−')))+
+  cell(0,m.gwOK,m.gw)+cell(0,m.radOK,m.rad)+'</tr>';
+ }).join('');
+ $('tab').innerHTML=head+'<tbody>'+obs+rows+'</tbody>';
+}
+['h','bb','sb','sr2','pa','pe','alt'].forEach(id=>$(id).addEventListener('input',score));
+score();
+
+/* ---------- clock-rate chart ---------- */
+const svg=$('clk');
+function drawClk(){
+ const w=svg.clientWidth,h=svg.clientHeight;if(!w)return;
+ const L=44,Rr=12,T=14,B=36,x0=Math.log10(0.3),x1=Math.log10(30);
+ const X=r=>L+(Math.log10(r)-x0)/(x1-x0)*(w-L-Rr),Y=v=>T+(1-v)*(h-T-B);
+ const lines=[[MODELS[1],'#f2c94c','Linear medium'],[MODELS[2],'#6fe3d6','Self-coupled medium'],[MODELS[3],'#ff6b4a','GR']];
+ let g='';
+ [0,0.25,0.5,0.75,1].forEach(v=>{g+=`<line x1="${L}" x2="${w-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#1d3a3e"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`});
+ [0.3,1,3,10,30].forEach(r=>{g+=`<text x="${X(r)}" y="${h-14}" text-anchor="middle">${r}</text>`});
+ g+=`<text x="${w-Rr}" y="${h-1}" text-anchor="end">r (GM/c²)</text>`;
+ lines.forEach(([m,col,lab],k)=>{let d='';for(let i=0;i<=200;i++){const r=10**(x0+(x1-x0)*i/200);d+=(i?'L':'M')+X(r).toFixed(1)+','+Y(Math.max(0,m.rate(r))).toFixed(1)}
+  g+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="2.4"/>`;
+  const r0=[1.2,0.55,0.75][k];g+=`<text x="${X(r0)+6}" y="${Y(m.rate(r0))+[16,-8,16][k]}" style="fill:${col}">${lab}</text>`});
+ svg.innerHTML=g;
+}
+const roClk=new ResizeObserver(drawClk);roClk.observe(svg);
+
+/* ---------- prior art ---------- */
+const PRIOR=[
+ ['Nordström scalar gravity (1913)','Scalar potential changing clock rates only','Redshift; was a consistent relativistic field theory','No light bending (γ = −1); perihelion −7″. Ruled out by the 1919 eclipse.'],
+ ['Dicke variable refractive index (1957), Rev. Mod. Phys. 29, 363','n = 1 + 2GM/rc²','Redshift, bending, Shapiro at first order','Linear index gives β = 2 if pushed to second order; no frame dragging; no dynamics for waves'],
+ ['Yilmaz exponential metric (1958), Phys. Rev. 111, 1417','Exponential metric from a tensor theory with a gravitational stress-energy term','γ = β = 1 in the one-body field','Misner (1995, “Yilmaz cancels Newton”, gr-qc/9504050) showed the many-body version removes the Newtonian attraction between bodies; Yilmaz’s group disputed this, but the mainstream view sides with Misner'],
+ ['Puthoff polarizable vacuum (2002), Found. Phys. 32, 927','K = e^(2GM/rc²), ε and μ scale with K','All static first-order tests (γ = β = 1); clean universal clock scaling','Puthoff states frame dragging and gravitational radiation were “not addressed”. Ibison (2003, astro-ph/0302273) finds PV binaries radiate 2/3 of GR’s power, excluded by Hulse–Taylor (0.9983 ± 0.0016); no big-bang cosmology; no horizons'],
+ ['Watt & Misner (1999), gr-qc/9910032','The same exponential scalar metric, used as a test theory','γ = β = 1; ISCO within about 6% of GR','No g₀ᵢ, so it “will necessarily fail”: no frame dragging and large preferred-frame effects (α₁ = −8 vs |α₁| ≲ 10⁻⁴)'],
+ ['Rosen bimetric theory (1940, 1973)','Physical metric plus a fixed flat background metric','Passes solar-system tests (γ = β = 1)','The background acts as a prior geometry; predicts dipole gravitational radiation, excluded by binary pulsars (Will & Eardley 1977)'],
+ ['Gordon optical metric (1923); analogue gravity: Unruh (1981), Barceló–Liberati–Visser (Living Rev. Rel. 2011)','Flowing fluid or dielectric gives an effective metric for waves in it','Horizons and Hawking-like radiation reproduced in lab BECs (Steinhauer 2016, 2019)','Kinematics only: the analogue metric does not obey Einstein-type field equations, so it gives no law for how mass sources the medium'],
+ ['River model of black holes, Hamilton & Lisle (2008), Am. J. Phys. 76, 519','Space flowing inward at escape speed, rotating flow for Kerr','Exact rewrite of Schwarzschild and Kerr; gives frame dragging as flow twist','A description of GR solutions, not a new theory; flow is defined only up to a coordinate choice'],
+ ['Feynman lectures on gravitation (1962–63); Deser (1970), Gen. Rel. Grav. 1, 9','Spin-2 field h_μν on flat spacetime, coupled to all energy including its own','Reproduces Einstein\'s equations fully, so passes every test GR passes','Gauge invariance makes the flat background unobservable: this supports a flat-space reading of GR (as LET reads special relativity) but supplies no detectable rest frame; topology and horizons are awkward'],
+ ['Sakharov induced gravity (1967); Visser review (2002)','G arises from the elasticity of vacuum fluctuations','Explains why a medium could have a stiffness 1/G','Gives the size of G only with a cutoff near the Planck scale; no unique prediction yet'],
+ ['Einstein-aether: Jacobson & Mattingly (2001)','Unit timelike vector field: a dynamical preferred frame','Keeps a real aether frame within a GR-like theory; testable','GW170817 forced c₁₃ below about 10⁻¹⁵; remaining parameters bounded by binary pulsars and solar-system tests'],
+ ['Superfluid vacuum: Volovik, The Universe in a Helium Droplet (2003)','Vacuum as a quantum fluid; gravity and Lorentz symmetry emerge at low energy','Explains emergent Lorentz invariance and effective metrics','Effective gravity in known superfluids is not Einstein gravity; no full derivation of GR yet']
+];
+$('prow').innerHTML=PRIOR.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('');
+
+const OPEN=[
+ ['Frame dragging from flow','Derive the flow field v(r) that a spinning mass induces in the medium from a field equation, and check it gives 39 mas/yr for GP-B without inserting GR by hand.'],
+ ['Wave type','Find the medium’s elastic constants that suppress the scalar (compression) mode, as GW polarization tests demand, while keeping two shear modes at speed c.'],
+ ['Strong-field choice','Decide whether the medium has horizons (then it matches GR there) or not (then it predicts a 4.6% larger shadow and different late ringdowns). Current EHT and LIGO–Virgo–KAGRA data do not yet decide the no-horizon option; next-generation VLBI and louder ringdowns could.'],
+ ['A detectable aether frame','If the background is real, something must couple to it. A moving-medium version must also bring the preferred-frame parameter α₁ from −8 down below about 10⁻⁴. Einstein-aether, khronometric theories and the Standard-Model Extension give the bounds a new model must respect.'],
+ ['Where the mass scaling comes from','Step 2 assumes m ∝ K^(3/2). A deeper medium model should derive that from how particles are built, as Lorentz and Bell derived contraction from forces.'],
+ ['Cosmology','A medium with energy should affect expansion. What does K do on cosmic scales, and does it give dark energy or forbid it?']
+];
+$('open').innerHTML=OPEN.map(([t,d])=>`<div class="panel"><h3>${esc(t)}</h3><p class="small" style="color:var(--ink)">${esc(d)}</p></div>`).join('');
+
+/* math */
+function km(){if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}
+if(document.readyState==='complete')km();else window.addEventListener('load',km);
+}
+</script>
+</body>
+</html>

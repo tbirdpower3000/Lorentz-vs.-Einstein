@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home cloud chamber</title>
+<meta name="claude:search" content="A build guide and lab manual for a home diffusion cloud chamber that shows cosmic-ray muon tracks. Covers parts, costs and safety, the vapor physics, how to tell particle tracks apart, measurements of muon rate, angle and magnetic curvature, and a data sheet. Dark page with a drawn chamber full of glowing tracks, plus small calculators.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0e13;--bg2:#121922;--ink:#e8eef4;--mut:#9fb0c0;--ac:#7fe3ff;--warn:#ff8a4c;--line:#25313d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:700;margin-top:.2em}
+h3{font-size:20px;font-weight:700;margin-top:1.4em}
+p,li{max-width:70ch}
+a{color:var(--ac)}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lede{font-size:19px;color:var(--ink)}
+.mut{color:var(--mut)}
+.small{font-size:14px;color:var(--mut)}
+.nav{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600}
+.nav a:hover{color:var(--ac)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px 40px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.card{background:#0f151c;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.alt .card{background:var(--bg)}
+.card svg{display:block;width:100%;height:auto;margin-bottom:8px;border-radius:8px;background:#05080b}
+.big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(34px,4.5vw,48px);color:var(--ac);line-height:1}
+.warn{border:2px solid var(--warn);border-radius:12px;padding:16px 20px;background:rgba(255,138,76,.07)}
+.warn h3{color:var(--warn);margin-top:0}
+.eq{font-family:"Source Sans 3",serif;font-size:19px;background:#05080b;border-left:3px solid var(--ac);padding:10px 14px;margin:12px 0;overflow-x:auto;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-family:Archivo,sans-serif;font-weight:700;color:var(--mut);font-size:14px}
+td.n{text-align:right;white-space:nowrap}
+pre,.scroll{overflow-x:auto}
+pre{background:#05080b;border:1px solid var(--line);border-radius:8px;padding:14px;font-size:14px;line-height:1.45}
+code{overflow-wrap:anywhere}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+input,select{font:16px "Source Sans 3",sans-serif;width:100%;min-height:44px;padding:8px 10px;background:#05080b;color:var(--ink);border:1px solid #3a4a59;border-radius:8px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:0;background:var(--ac);color:#03222b;cursor:pointer}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px;margin:10px 0}
+.out{font-size:18px;margin-top:10px;padding:10px 14px;background:#05080b;border-radius:8px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.bar i{display:block;height:16px;border-radius:4px;background:var(--ac)}
+.bar i.o{background:#5d6f80}
+ol li,ul li{margin:4px 0}
+.steps li{margin:8px 0}
+.foot{border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+
+<header class="band"><div class="wrap hero">
+<div>
+<h1>A home cloud chamber that counts cosmic muons</h1>
+<p class="lede">For about $70 to $130 and an afternoon, you can watch particles from the upper atmosphere cross your kitchen table, and measure them. A muon count is a direct, home-made look at the time-dilation result in the <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m#muon">simulator's muon tab</a>.</p>
+<p>What you should expect at sea level: about <b>1 muon per cm² per minute</b> through a flat surface, so roughly <b>8 to 10 per second</b> through a 30 × 30 cm plate. You will see fewer than that as clean tracks; the ratio of seen to expected is your chamber's efficiency and is itself a measurement.</p>
+<p class="small">Numbers on this page are worked out from standard values (Particle Data Group); costs are typical US retail in late 2026 and will vary.</p>
+</div>
+<svg viewBox="0 0 560 400" role="img" aria-label="Drawing of a cloud chamber: a clear tank on a black plate over dry ice, lit from the side, with labeled muon, alpha and electron tracks">
+<defs>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2a37"/><stop offset="1" stop-color="#0c141b"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eaf9ff" stop-opacity=".55"/><stop offset="1" stop-color="#eaf9ff" stop-opacity="0"/></linearGradient>
+<linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f3f8"/><stop offset="1" stop-color="#9fb5c3"/></linearGradient>
+</defs>
+<rect width="560" height="400" fill="#05080b" rx="14"/>
+<!-- cooler -->
+<path d="M70 318 h420 l-18 62 h-384z" fill="#d9dee2"/><path d="M70 318 h420 v10 h-420z" fill="#b9c1c8"/>
+<g fill="url(#ice)"><rect x="100" y="300" width="70" height="20" rx="3"/><rect x="176" y="300" width="70" height="20" rx="3"/><rect x="252" y="300" width="70" height="20" rx="3"/><rect x="328" y="300" width="70" height="20" rx="3"/><rect x="404" y="300" width="60" height="20" rx="3"/></g>
+<text x="280" y="362" fill="#3a4651" font-size="15" text-anchor="middle" font-family="Archivo">dry ice in a foam cooler, −78.5 °C</text>
+<!-- plate -->
+<rect x="84" y="290" width="392" height="10" fill="#111" stroke="#333"/>
+<!-- tank -->
+<rect x="104" y="70" width="352" height="220" fill="url(#gl)" stroke="#6f8797" stroke-width="2" opacity=".95"/>
+<rect x="104" y="70" width="352" height="16" fill="#2c3c49"/>
+<rect x="104" y="86" width="352" height="8" fill="#6b5a7a" opacity=".8"/>
+<text x="280" y="62" fill="#9fb0c0" font-size="14" text-anchor="middle" font-family="Archivo">felt soaked in 99% isopropyl alcohol</text>
+<!-- beam -->
+<path d="M104 236 L456 220 L456 286 L104 286z" fill="url(#beam)" opacity=".35"/>
+<rect x="20" y="246" width="70" height="24" rx="6" fill="#3d4954"/><rect x="84" y="243" width="12" height="30" rx="3" fill="#cfd8de"/>
+<text x="55" y="236" fill="#9fb0c0" font-size="13" text-anchor="middle" font-family="Archivo">LED</text>
+<!-- sensitive layer label -->
+<text x="448" y="214" fill="#7fe3ff" font-size="13" text-anchor="end" font-family="Archivo">sensitive layer, about 1 cm</text>
+<!-- falling drizzle -->
+<g fill="#8fa3b2" opacity=".5"><circle cx="150" cy="140" r="1.2"/><circle cx="210" cy="170" r="1.2"/><circle cx="330" cy="120" r="1.2"/><circle cx="400" cy="160" r="1.2"/><circle cx="260" cy="200" r="1.2"/><circle cx="180" cy="110" r="1.2"/><circle cx="370" cy="190" r="1.2"/></g>
+<!-- tracks -->
+<path d="M126 282 L300 240" stroke="#f4fbff" stroke-width="2" stroke-linecap="round"/>
+<text x="122" y="234" fill="#f4fbff" font-size="13" font-family="Archivo">muon: long, thin, straight</text>
+<path d="M330 276 L372 262" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+<text x="340" y="252" fill="#ffd2b8" font-size="13" font-family="Archivo">alpha: short, fat</text>
+<path d="M392 284 q8 -14 18 -6 t14 -10 q6 -10 14 -2" stroke="#cfe9f5" stroke-width="1.6" fill="none"/>
+<text x="398" y="236" fill="#cfe9f5" font-size="13" font-family="Archivo">electron: curly</text>
+</svg>
+</div></header>
+
+<nav class="nav" aria-label="Sections"><a href="#build">Build it</a><a href="#safety">Safety</a><a href="#physics">Why tracks form</a><a href="#tracks">Reading tracks</a><a href="#measure">Measurements</a><a href="#dilation">Time dilation</a><a href="#upgrades">Upgrades</a><a href="#sheet">Data sheet</a></nav>
+
+<section class="band" id="build"><div class="wrap">
+<h2>Build it in an afternoon with grocery and hardware store parts</h2>
+<p>A diffusion chamber is a clear box with warm alcohol at the top and a very cold black plate at the bottom. Alcohol evaporates at the top, sinks, and gets so cold near the plate that the air holds more vapor than it "should". A charged particle passing through leaves a line of ions, and droplets grow on them like dew on a spider web.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>Amount</th><th>Typical cost</th><th>Notes</th></tr></thead><tbody id="parts"></tbody>
+<tfoot><tr><td><b>Total</b></td><td></td><td class="n"><b>$71 to $128</b></td><td>Magnet and thermometer extra</td></tr></tfoot></table></div>
+
+<h3>Steps</h3>
+<ol class="steps">
+<li><b>Paint the plate.</b> Flat black spray paint on an aluminum sheet or baking tray at least as big as the tank opening. Use aluminum, not steel, if you plan to use the magnet: steel would soak up the magnet's field.</li>
+<li><b>Fix the felt.</b> Glue or clip a strip of felt around the inside of the tank's bottom (which becomes the top once you flip it), 3 to 5 cm wide, all the way round.</li>
+<li><b>Soak the felt</b> with alcohol until it is wet but not dripping, about 20 to 40 mL for a 10-gallon tank. Pour another 5 to 10 mL onto the plate.</li>
+<li><b>Lay the dry ice</b> flat in the foam cooler, about 2 to 3 cm deep, as level as you can. Set the plate on it so it touches everywhere. A thin layer of rubbing alcohol on the ice improves contact.</li>
+<li><b>Invert the tank</b> onto the plate, felt side up. Seal the bottom edge with a strip of tape or modeling clay so room air cannot leak in.</li>
+<li><b>Darken the room</b> and shine the LED flat across the plate from one side, low, about 1 to 3 cm up. Look from above or at a shallow angle against the black plate.</li>
+<li><b>Wait 5 to 15 minutes.</b> First you see a falling drizzle. Then, in the layer just above the plate, thin white lines start popping into view and fading after about a second. Those are your tracks.</li>
+</ol>
+<p class="mut">If you see only fog: wait longer, add a little alcohol, check that the plate is touching the ice everywhere, and kill air leaks. If you see nothing: the plate is not cold enough (it should be below about −30 °C) or the felt is dry.</p>
+</div></section>
+
+<section class="band alt" id="safety"><div class="wrap">
+<h2>Three hazards: frostbite, carbon dioxide, and flammable vapor</h2>
+<div class="grid2">
+<div class="warn"><h3>Dry ice burns like a hot stove</h3>
+<p>It is −78.5 °C. Handle it only with insulated gloves or tongs, never bare hands, and wear safety glasses when breaking it. <b>Never seal dry ice in an airtight container</b> (a closed cooler latch, a jar, a bottle): the gas has nowhere to go and the container can burst.</p></div>
+<div class="warn"><h3>CO₂ builds up in closed rooms</h3>
+<p>One pound of dry ice turns into about <b>250 litres</b> of CO₂ gas. Five pounds in a sealed 30 m³ bedroom with no air exchange would reach about <b>4%</b>, which is the level treated as immediately dangerous to life (the US workplace short-term limit is 3%). Real rooms leak air, but work in a ventilated room or open garage, never a closet or car, and keep pets and children away from the floor where CO₂ pools.</p></div>
+<div class="warn"><h3>Isopropyl alcohol vapor ignites easily</h3>
+<p>Its flash point is about 12 °C, so it gives off burnable vapor at room temperature, and the vapor is heavier than air. <b>No open flames, candles, smoking, or nearby gas pilot lights</b> (furnace, water heater, stove). Use only the 20 to 40 mL a run needs, cap the bottle, and wipe spills.</p></div>
+<div class="card"><h3 style="margin-top:0">Other small things</h3>
+<ul><li>Strong neodymium magnets snap together hard enough to pinch skin and shatter; keep them away from phones, cards and pacemakers.</li>
+<li>Don't open smoke detectors for their americium source. Radon in the room's air already gives you alpha tracks for free.</li>
+<li>Let leftover dry ice sublime outdoors. Do not put it in a sink or toilet.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="physics"><div class="wrap">
+<h2>Why tracks form: a vapor layer that is waiting for a nudge</h2>
+<div class="grid2">
+<div>
+<h3 style="margin-top:0">Supersaturation in plain words</h3>
+<p>Cold air can hold only a little vapor. The vapor pressure of isopropyl alcohol drops from about 33 mmHg at 20 °C to about 0.6 mmHg at −30 °C (Antoine equation, extrapolated below 0 °C, so treat the cold value as about). Vapor drifting down from the warm felt reaches the cold layer carrying more alcohol than that layer can hold. The ratio of the vapor actually present to what the air can hold at that temperature is the <b>supersaturation</b>, S. Above S = 1, vapor "wants" to condense but has nothing to start on.</p>
+<p>A clean drop has to beat surface tension to grow. The smallest drop that grows instead of evaporating has the Kelvin radius:</p>
+<div class="eq">r* = 2σv / (kT ln S)</div>
+<p class="small">σ = surface tension (about 0.026 N/m), v = volume of one molecule (1.27 × 10⁻²⁸ m³), k = Boltzmann constant, T = temperature (about 243 K).</p>
+<p>That gives r* ≈ 2.8 nm at S = 2, 1.8 nm at S = 3 and 1.4 nm at S = 4. An ion lowers this barrier because its charge pulls polar alcohol molecules in. So there is a window of S where droplets form on ions but not by themselves. That window is the sensitive layer, roughly a centimetre thick just above the plate. Higher up S is too low; right at the plate vapor has already rained out.</p>
+</div>
+<div>
+<h3 style="margin-top:0">How much a muon ionizes</h3>
+<p>A fast charged particle knocks electrons off the molecules it passes. The energy it loses per distance, dE/dx, is lowest when its speed is around 0.95c to 0.97c (βγ ≈ 3 to 4). Particles near that minimum are called <b>minimum ionizing</b>. Sea-level muons average about 4 GeV, which puts most of them close to it.</p>
+<div class="eq">dE/dx ≈ 1.8 to 2 MeV per g/cm² × density</div>
+<p>In air at 1.2 × 10⁻³ g/cm³, that is about <b>2.2 keV per cm</b>. It takes about 34 eV to make one ion pair in air, so a muon leaves roughly <b>60 to 70 ion pairs per centimetre</b>, a droplet every 150 µm or so. That reads as a thin, even line.</p>
+<p>Slow particles ionize much more. An alpha particle loses on the order of 100 times as much per cm, so its trail is dense and fat and stops within about 4 cm. A slow electron is light, so every collision knocks it sideways, and its trail wanders.</p>
+<p class="small">Observed: these dE/dx values come from the Bethe formula and are measured to a few percent. They follow from electromagnetism plus special-relativistic kinematics; they don't depend on how you interpret the medium.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="tracks"><div class="wrap">
+<h2>Reading tracks: thickness, length and straightness tell you the particle</h2>
+<div class="grid4" id="ids"></div>
+<p class="mut" style="margin-top:16px">One honest limit: a high-energy cosmic electron also leaves a thin straight line, so a single photo can't prove a given line is a muon. At sea level muons are most of the charged particles that get through, so treat "thin, straight, longer than about 5 cm" as muon-like and count them that way. The magnet test below separates the low-momentum electrons.</p>
+</div></section>
+
+<section class="band" id="measure"><div class="wrap">
+<h2>Five measurements you can actually make</h2>
+
+<h3>1. Muon rate, with an error bar</h3>
+<p>Count muon-like tracks for a fixed time. Rate = count ÷ (area × minutes). Counts follow Poisson statistics, so the uncertainty on N counts is √N: 100 counts gives ±10%, 400 gives ±5%. The expected flux through a horizontal surface is about 0.66 to 1 per cm² per minute at sea level (0.66 is what you get from the vertical intensity of about 70 per m² per second per steradian with the cos²θ law; the commonly quoted round figure is 1).</p>
+<div class="card">
+<div class="row">
+<div><label for="ar">Active area of plate (cm²)</label><input id="ar" type="number" value="600" min="1"></div>
+<div><label for="mn">Minutes counted</label><input id="mn" type="number" value="10" min="0.1" step="0.1"></div>
+<div><label for="ct">Muon-like tracks counted</label><input id="ct" type="number" value="1450" min="0"></div>
+</div>
+<div class="out" id="rateOut"></div>
+<p class="small">Example values are made up for illustration; type in your own.</p>
+</div>
+
+<h3>2. The cos²θ angular law, from track lengths</h3>
+<p>Muons arrive mostly from overhead: intensity falls as cos²θ, where θ is the angle from vertical. In a diffusion chamber the sensitive layer is thin (thickness h, about 1 cm), and that turns out to be useful. A muon tilted at angle θ crosses the layer over a horizontal distance <b>ℓ = h tan θ</b>. Near-vertical muons make dots and short dashes; long tracks are muons coming in at a slant.</p>
+<p>If the intensity goes as cosⁿθ, the fraction of tracks longer than ℓ is</p>
+<div class="eq">f(ℓ) = (1 + (ℓ/h)²)<sup>−(n+2)/2</sup></div>
+<p>For n = 2 (the cos² law) that predicts:</p>
+<div id="lenbars"></div>
+<p>So: measure h from a side photo (with a ruler in the frame), then count how many tracks are longer than h and how many are longer than 2h. The calculator turns your fraction into n.</p>
+<div class="card">
+<div class="row">
+<div><label for="tt">Total tracks measured</label><input id="tt" type="number" value="200" min="1"></div>
+<div><label for="tl">Tracks longer than ℓ</label><input id="tl" type="number" value="52" min="0"></div>
+<div><label for="lh">ℓ ÷ h</label><input id="lh" type="number" value="1" min="0.1" step="0.1"></div>
+</div>
+<div class="out" id="nOut"></div>
+<p class="small">Caveats: count only tracks fully inside the lit, in-focus area (long ones get cut by the edges, which biases n upward); the layer's edges are fuzzy, so h is good to maybe 30%; stray electrons add short tracks. Tilting the whole chamber is a poor way to do this test, because tilting disturbs the vapor layer. A tilted pair of scintillators (see Upgrades) does it cleanly: for a flat detector, the rate drops to 0.88 at 30° tilt, 0.75 at 45°, 0.63 at 60° and 0.50 on its side, relative to flat.</p>
+
+<h3>3. Altitude</h3>
+<p>Muons are made 10 to 20 km up, mostly around 15 km. Lower down, more of them have decayed or been absorbed, so the rate rises as you go up. In the lower atmosphere the muon rate climbs modestly, roughly tens of percent per kilometre (about; it depends on latitude, the solar cycle and what energy your detector sees). The total rate of all charged particles rises faster, because electrons and protons from the shower die out quickly with depth. Take the chamber, or better a scintillator counter, on a mountain drive, and log rate against altitude. Correct for air pressure on the day, since a few percent of pressure changes the rate by a few percent.</p>
+
+<h3>4. Bending electrons with a neodymium magnet</h3>
+<p>A charged particle in a magnetic field moves in a circle of radius</p>
+<div class="eq">r = p / (qB) &nbsp; → &nbsp; r [m] = p [GeV/c] / (0.3 × B [T])</div>
+<p class="small">p = momentum, q = charge, B = field. For an electron with kinetic energy T, p = √(T² + 2T·0.511 MeV) / c.</p>
+<p>Put a large N52 block magnet (say 50 × 50 × 25 mm) directly under the aluminum plate. Expect roughly 0.05 to 0.15 T in the sensitive layer, falling off quickly with height (about; measure it with a phone magnetometer app far from the magnet and scale, or with a cheap Hall probe).</p>
+<div class="card">
+<div class="row">
+<div><label for="ke">Electron kinetic energy (MeV)</label><input id="ke" type="number" value="0.5" min="0.001" step="0.1"></div>
+<div><label for="bf">Field B (tesla)</label><input id="bf" type="number" value="0.1" min="0.001" step="0.01"></div>
+</div>
+<div class="out" id="rOut"></div>
+</div>
+<div class="scroll"><table style="margin-top:12px"><thead><tr><th>Particle</th><th>Momentum</th><th class="n">r at 0.1 T</th><th class="n">r at 0.3 T</th></tr></thead><tbody id="rtab"></tbody></table></div>
+<p>The point: electrons of a few hundred keV curl into visible arcs of a few centimetres, while a 4 GeV muon bends on a 44 m radius at 0.3 T. Over a 10 cm track that bow is only about 30 µm, invisible. <b>A track that stays straight next to the magnet has high momentum.</b> That is the best home test for "muon, not a low-energy electron". Earth's own field (about 50 µT) bends a 1 MeV electron on a 95 m radius, so you can ignore it.</p>
+
+<h3>5. Logging with a phone at 60 frames per second</h3>
+<p>A track stays visible for about 0.5 to 2 seconds before the drops fall away, so at 60 fps each one sits in 30 to 120 frames. You count new appearances, not frames.</p>
+<ul>
+<li>Phone on a clamp looking straight down, with a ruler on the plate edge in view for scale.</li>
+<li>Lock focus and exposure (long-press in most camera apps) on the lit layer. Turn off HDR and night mode.</li>
+<li>Record 5 to 10 minute clips. Note start time, plate temperature and room conditions on the data sheet.</li>
+<li>Count by eye at half speed, or use a frame-difference script (below). Check the script against a minute of hand counting before trusting it.</li>
+</ul>
+<button id="cp1" type="button">Copy script</button>
+<pre id="code1">import cv2, numpy as np, sys
+# usage: python count_tracks.py clip.mp4   (needs: pip install opencv-python)
+cap = cv2.VideoCapture(sys.argv[1]); fps = cap.get(cv2.CAP_PROP_FPS)
+bg = None; prev = None; events = 0; n = 0
+while True:
+    ok, f = cap.read()
+    if not ok: break
+    g = cv2.GaussianBlur(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), (5, 5), 0).astype(np.float32)
+    bg = g if bg is None else 0.98 * bg + 0.02 * g      # slow background
+    mask = ((g - bg) > 25).astype(np.uint8)              # new bright pixels
+    k, lab, st, _ = cv2.connectedComponentsWithStats(mask)
+    long_now = [i for i in range(1, k) if max(st[i, 2], st[i, 3]) > 40]  # longer than ~40 px
+    if prev is not None:
+        for i in long_now:
+            if prev[lab == i].sum() == 0: events += 1     # blob not there last frame = new track
+    prev = mask; n += 1
+print(f"{events} new long tracks in {n / fps / 60:.1f} min")</pre>
+<p class="small">Tune the brightness threshold (25) and the length cut (40 px, set from your ruler) to your setup.</p>
+</div></section>
+
+<section class="band alt" id="dilation"><div class="wrap">
+<h2>Why your count is a time-dilation measurement</h2>
+<div class="grid2">
+<div>
+<p><b>Observed:</b> a muon at rest lives on average τ = 2.197 µs. Even at nearly the speed of light, that is cτ = 659 m of travel. Muons are made around 15 km up, yet you count about one per cm² per minute at the ground.</p>
+<p><b>Without slowed clocks</b>, the surviving fraction over 15 km would be e<sup>−15000/659</sup> ≈ 10<sup>−10</sup>. Essentially none would arrive.</p>
+<p><b>With slowed clocks:</b> a 4 GeV muon has γ = E/mc² ≈ 38, so its mean decay length is γβcτ ≈ 25 km, and about 55% survive 15 km. Special relativity predicts this γ; Lorentz ether theory predicts the identical γ and reads it as the muon's internal clock running slow while it moves through the medium. Your chamber can't tell those readings apart, and neither can any experiment done so far.</p>
+</div>
+<div>
+<h3 style="margin-top:0">A home version of the altitude test</h3>
+<p>The clean comparison is two altitudes. Over a 1,900 m drop, the fraction expected to survive is:</p>
+<div id="survbars"></div>
+<p>If clocks did not slow, the rate at the top of a 1,900 m mountain would be at least 18 times the sea-level rate. Measured rates go up by tens of percent, not 18 times. Even rough chamber counts rule out the no-dilation case by a wide margin. A precise test needs one energy band (the 1963 Frisch–Smith experiment selected 0.995c muons), which a chamber can't do; the <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m#muon">simulator's muon tab</a> works that version, with and without energy loss. How this fits the wider medium hypothesis is on the <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">combined big-picture page</a>.</p>
+<p class="small">Caveat: this toy ignores energy loss on the way down (about 2 MeV per g/cm², so muons lose about 2 GeV crossing the atmosphere) and the spread of energies; those shift the numbers but not the 18× versus tens-of-percent gap.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="upgrades"><div class="wrap">
+<h2>Upgrades: run without dry ice, then count electronically</h2>
+<div class="grid2">
+<div class="card"><h3 style="margin-top:0">Peltier cooling</h3>
+<p>A two-stage thermoelectric cooler stack (for example a TEC2-25408) on a computer water-cooling block can hold a small plate at roughly −30 to −40 °C indefinitely. You need a 12 V supply of 15 to 20 A and good heat removal from the hot side; without it the stack overheats in seconds. The cold area is smaller (about 10 × 10 cm), so expect a lower count, but you can log for hours and repeat runs at identical settings. Budget about $80 to $150.</p></div>
+<div class="card"><h3 style="margin-top:0">CosmicWatch scintillator counter</h3>
+<p>MIT's open-source desktop muon detector: a small block of plastic scintillator (about 5 × 5 × 1 cm) that flashes when a particle crosses it, read by a silicon photomultiplier (SiPM) and a microcontroller that logs time-stamped events to an SD card or computer. Parts run about $100 per unit (about). A 5 × 5 cm face sees about 25 muons per minute. Two stacked units counting only coincidences reject most background, and tilting the pair measures cos²θ directly; one in a car or plane maps altitude. Design and papers: <a href="http://www.cosmicwatch.lns.mit.edu/">cosmicwatch.lns.mit.edu</a>, <a href="https://ar5iv.arxiv.org/html/1606.01196">original paper</a>, <a href="https://arxiv.org/html/2508.12111v1">v3X paper (2025)</a>.</p></div>
+</div>
+<p class="mut" style="margin-top:16px">A further step: a larger scintillator block can catch muons that stop inside it and decay. Timing the gap between the stop and the decay flash measures the 2.2 µs rest lifetime yourself, which closes the loop on the time-dilation argument above.</p>
+</div></section>
+
+<section class="band alt" id="sheet"><div class="wrap">
+<h2>Data sheet for each run</h2>
+<p>One row per counting period. Keep periods the same length (5 or 10 minutes) so rates compare directly. Print this page, or copy the column headings into a spreadsheet.</p>
+<button id="cp2" type="button">Copy headings as CSV</button>
+<div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr id="sheetHead"></tr></thead><tbody id="sheetBody"></tbody></table></div>
+<p class="small" style="margin-top:12px">Also record once per session: tank size, plate material and size, measured layer thickness h, magnet position and field estimate, camera model and settings, and anything odd (a leak, a bump, someone walking past with a flashlight).</p>
+</div></section>
+
+<footer class="band foot"><div class="wrap small">
+Related pages: <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m#muon">simulator, muon tab</a> · <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">combined big-picture page</a>. Standard values from the Particle Data Group review of cosmic rays and passage of particles through matter.
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const parts=[
+["99% isopropyl alcohol","1 pint to 1 quart","$8–15","Hardware store or online. 91% works poorly; 70% doesn't work."],
+["Dry ice","5–10 lb, pellets or slab","$10–25","About $1.50–3 per lb at many grocery stores. Buy the day of the run; 5 lb gives 1–2 hours."],
+["Clear tank","5- or 10-gallon aquarium, or acrylic box about 30 × 20 × 20 cm","$15–30","Glass or acrylic. Used aquariums are cheap."],
+["Felt","1 strip, 3–5 cm wide","$3","Craft felt plus binder clips or hot glue."],
+["Black plate","Aluminum sheet or tray bigger than the tank opening, plus flat black spray paint","$10–15","Aluminum, so a magnet works through it."],
+["Foam cooler or tray","1, wider than the plate","$5","Holds the dry ice, insulated."],
+["LED flashlight","1, bright and narrow (300 lumens or more)","$10–20","A slot of light from the side, not from above."],
+["Insulated gloves and safety glasses","1 pair each","$10–15","Required for dry ice."],
+["Optional: N52 magnet","50 × 50 × 25 mm block","$20–30","For the curvature test."],
+["Optional: thermometer","Probe or IR, reads to −50 °C","$15","Check the plate is below about −30 °C."]];
+$('parts').innerHTML=parts.map(p=>`<tr>${p.map((c,i)=>`<td${i==2?' class="n"':''}>${c}</td>`).join('')}</tr>`).join('');
+
+const ids=[
+["Muon",'<path d="M10 70 L190 20" stroke="#f4fbff" stroke-width="2"/>',"Thin, even, dead straight, often crossing the whole view. Short dashes and dots are steep muons crossing the thin layer."],
+["Alpha particle",'<path d="M70 52 L118 40" stroke="#fff" stroke-width="9" stroke-linecap="round"/>',"Thick, bright and short, 2–5 cm, ending abruptly. Mostly from radon in room air and from the plate's surface."],
+["Electron (beta or Compton)",'<path d="M30 60 q15 -25 30 -8 t30 -14 q10 -22 26 -6 t28 -4" stroke="#cfe9f5" stroke-width="1.6" fill="none"/>',"Faint and wandering, often curly, sometimes thicker at the end where it slows down."],
+["Delta ray",'<path d="M10 70 L190 20" stroke="#f4fbff" stroke-width="2"/><path d="M100 45 q10 8 6 18 t10 10" stroke="#cfe9f5" stroke-width="1.4" fill="none"/>',"A short curly side branch on a muon track: an electron the muon knocked loose."],
+["V shape: pair or decay",'<path d="M100 75 L60 20 M100 75 L150 25" stroke="#b6f0c8" stroke-width="1.8"/>',"Two tracks from one point. With no incoming track, a gamma ray (over 1.02 MeV) made an electron–positron pair. A muon track ending in a kink with a curly electron is a muon decay. Both are rare; photograph them."],
+["Shower",'<path d="M20 70 L180 30 M25 78 L185 38 M15 62 L175 22" stroke="#f4fbff" stroke-width="1.6"/>',"Several parallel tracks appearing together: pieces of one air shower arriving at once."]];
+$('ids').innerHTML=ids.map(d=>`<div class="card"><svg viewBox="0 0 200 90" aria-hidden="true">${d[1]}</svg><h3 style="margin-top:4px">${d[0]}</h3><p style="margin:0">${d[2]}</p></div>`).join('');
+
+const f=(x,n)=>Math.pow(1+x*x,-(n+2)/2);
+const bars=(rows,max)=>rows.map(r=>`<div class="bar"><span>${r[0]}</span><i class="${r[2]||''}" style="width:${Math.max(.5,r[1]/max*100)}%"></i><b>${r[3]}</b></div>`).join('');
+$('lenbars').innerHTML=bars([1,2,3].map(x=>[`longer than ${x}h`,f(x,2),'',(f(x,2)*100).toFixed(x==3?1:0)+'%']),1)+'<p class="small">Compare: if muons came equally from all directions above (n = 0), 50% would be longer than h, not 25%.</p>';
+$('survbars').innerHTML=bars([["no slowing",.056,'o',"5.6%"],["γ = 5",.56,'',"56%"],["γ = 10",.75,'',"75%"],["γ = 20",.87,'',"87%"]],1);
+
+const rate=()=>{const A=+$('ar').value,m=+$('mn').value,N=+$('ct').value;if(!(A>0&&m>0&&N>=0)){$('rateOut').textContent='Enter a positive area and time.';return}
+const r=N/(A*m),e=Math.sqrt(N)/(A*m);
+$('rateOut').innerHTML=`Rate = <b>${r.toFixed(3)} ± ${e.toFixed(3)}</b> per cm² per minute (±${N?(100/Math.sqrt(N)).toFixed(1):'–'}%). Expected at sea level: 0.66–1. Your efficiency ≈ ${(r/0.66*100).toFixed(0)}% of 0.66, or ${(r*100).toFixed(0)}% of 1.0. That is ${(N/m/60).toFixed(2)} tracks per second.`};
+const nfit=()=>{const T=+$('tt').value,L=+$('tl').value,x=+$('lh').value;if(!(T>0&&L>0&&L<T&&x>0)){$('nOut').textContent='Need 0 < tracks longer than ℓ < total.';return}
+const fr=L/T,n=-2*Math.log(fr)/Math.log(1+x*x)-2,sf=Math.sqrt(fr*(1-fr)/T),dn=2*sf/fr/Math.log(1+x*x);
+$('nOut').innerHTML=`Fraction = ${fr.toFixed(3)} ± ${sf.toFixed(3)} → <b>n = ${n.toFixed(2)} ± ${dn.toFixed(2)}</b> (statistical only). The cos² law predicts n = 2; ${f(x,2).toFixed(3)} of tracks should be longer than ${x}h.`};
+const rad=()=>{const T=+$('ke').value,B=+$('bf').value;if(!(T>0&&B>0)){$('rOut').textContent='Enter positive values.';return}
+const p=Math.sqrt(T*T+2*T*0.511),r=p/1000/(0.2998*B)*100;
+$('rOut').innerHTML=`p = ${p.toFixed(3)} MeV/c → radius <b>${r<100?r.toFixed(2)+' cm':(r/100).toFixed(2)+' m'}</b>`};
+const rt=[["Electron, 100 keV",0.335],["Electron, 500 keV",0.872],["Electron, 1 MeV",1.422],["Electron, 2 MeV",2.458],["Muon, 1 GeV/c",1000],["Muon, 4 GeV/c",4000]];
+const fmt=c=>c<100?c.toFixed(1)+' cm':(c/100).toFixed(0)+' m';
+$('rtab').innerHTML=rt.map(([nm,p])=>`<tr><td>${nm}</td><td>${p<10?p.toFixed(2)+' MeV/c':(p/1000)+' GeV/c'}</td><td class="n">${fmt(p/1000/(0.2998*0.1)*100)}</td><td class="n">${fmt(p/1000/(0.2998*0.3)*100)}</td></tr>`).join('');
+['ar','mn','ct'].forEach(i=>$(i).addEventListener('input',rate));
+['tt','tl','lh'].forEach(i=>$(i).addEventListener('input',nfit));
+['ke','bf'].forEach(i=>$(i).addEventListener('input',rad));
+rate();nfit();rad();
+
+const cols=["Date","Start time","Minutes","Location","Altitude (m)","Pressure (hPa)","Plate temp (°C)","Active area (cm²)","Muon-like","Electron","Alpha","V / kink / shower","Magnet (T)","Notes"];
+$('sheetHead').innerHTML=cols.map(c=>`<th>${c}</th>`).join('');
+$('sheetBody').innerHTML=Array.from({length:6},()=>`<tr>${cols.map(()=>'<td>&nbsp;</td>').join('')}</tr>`).join('');
+const copy=(btn,txt)=>{btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(txt());btn.textContent='Copied'}catch(e){btn.textContent='Copy failed: select the text by hand'}setTimeout(()=>btn.textContent=btn.dataset.t,2000)});btn.dataset.t=btn.textContent};
+copy($('cp1'),()=>$('code1').textContent);
+copy($('cp2'),()=>cols.map(c=>`"${c}"`).join(','));
+}
+</script>
+</body></html>
