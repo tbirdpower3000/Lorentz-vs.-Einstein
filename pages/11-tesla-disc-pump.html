@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesla disc pump study</title>
+<meta name="claude:search" content="A study page on the Tesla bladeless disc pump and turbine: its 1909 to 1913 patents, how viscous drag between closely spaced spinning discs moves fluid, the theory of flow between co-rotating discs, and how it compares with centrifugal, axial, gear, piston, peristaltic and jet pumps. It has a live calculator with sliders that draws the spiral path of the fluid and a head and efficiency curve, a home build plan with measurements, and a section on what the device says about whether space acts like a material medium.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#4a505c,#a4abb8);--line:light-dark(#d9dce2,#2a303a);--red:light-dark(#c1121f,#ff6b6b);--blue:light-dark(#0b4f8a,#7cb8ee);--soft:light-dark(#f3f6fa,#161b23);--warn:light-dark(#fff4e5,#2a2114);--ok:light-dark(#1d6b3a,#7fd39b);--amber:light-dark(#8a5a00,#f0c060)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 24px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 14px}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 10px}
+h3{font-size:21px;line-height:1.25;margin:22px 0 6px}
+p{max-width:72ch}
+.lead{font-size:18.5px}
+.mute{color:var(--mute)}.small{font-size:14px}
+nav.scroll{display:flex;gap:6px;white-space:nowrap;padding:10px 0;border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{padding:8px 12px;border-radius:6px;text-decoration:none;font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+.tag{display:inline-block;font:600 12.5px/1 system-ui,sans-serif;padding:4px 7px;border-radius:4px;vertical-align:2px;margin-right:4px;white-space:nowrap}
+.m{background:light-dark(#e3f3e8,#173322);color:var(--ok)}
+.c{background:light-dark(#fff1d6,#33280f);color:var(--amber)}
+.mo{background:light-dark(#e3eefa,#14263a);color:var(--blue)}
+.sp{background:light-dark(#fde6e8,#3a1619);color:var(--red)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:22px}
+.fig{border-top:3px solid var(--blue);padding-top:8px}
+.fig b{display:block;font-size:30px;line-height:1.1}
+.calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;margin-top:18px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.ctl label{display:flex;justify-content:space-between;font:600 14.5px/1.3 system-ui,sans-serif;margin-top:14px}
+.ctl output{font-weight:400;color:var(--mute)}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
+select,button{font:16px system-ui,sans-serif;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+button{width:auto;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 18px;margin:0 0 16px}
+.out div{border-left:3px solid var(--line);padding-left:10px}
+.out b{display:block;font-size:22px;line-height:1.2}
+.out span{font:13.5px system-ui,sans-serif;color:var(--mute)}
+.out .key{border-color:var(--red)}
+.pics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:600px){.pics{grid-template-columns:minmax(0,1fr)}}
+svg{display:block;width:100%;height:auto}
+svg text{font:12.5px system-ui,sans-serif;fill:var(--mute)}
+.cap{font:13.5px/1.45 system-ui,sans-serif;color:var(--mute);margin-top:6px}
+.formula{background:var(--soft);border-radius:8px;padding:14px 16px;margin:14px 0;font-size:15.5px;overflow-x:auto}
+.formula div{margin:4px 0;white-space:nowrap}
+.box{background:var(--soft);border-radius:10px;padding:18px 20px;margin:18px 0}
+.warn{background:var(--warn);border-radius:10px;padding:18px 20px;margin:18px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:14px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 14px system-ui,sans-serif}
+.bars .row{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 72px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.track{position:relative;height:16px;background:var(--soft);border-radius:3px}
+.track i{position:absolute;top:0;bottom:0;background:var(--blue);border-radius:3px;opacity:.85}
+.track i.dp{background:var(--red)}
+.axis{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 72px;gap:10px;font:12.5px system-ui,sans-serif;color:var(--mute)}
+.axis div:nth-child(2){display:flex;justify-content:space-between}
+.zoo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:16px}
+.zoo figure{margin:0;border:1px solid var(--line);border-radius:8px;padding:10px}
+.zoo figcaption{font:600 14px/1.3 system-ui,sans-serif;margin-top:6px}
+.zoo figcaption span{display:block;font-weight:400;color:var(--mute)}
+ol li,ul li{margin:6px 0;max-width:72ch}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;padding-left:40px;position:relative;margin:12px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--blue);color:var(--bg);font:600 14px/28px system-ui,sans-serif;text-align:center}
+footer{padding:30px 0 50px;font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.bars .row,.axis{grid-template-columns:minmax(0,96px) minmax(0,1fr) 62px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+<h1>The Tesla disc pump moves fluid with viscosity alone, and that is both its gift and its limit</h1>
+<p class="lead">Nikola Tesla's 1913 pump and turbine has no blades. A stack of flat discs spins, and the fluid's own stickiness (viscosity) drags it into a spiral that leaves at the rim. The rotor can be very efficient. The whole machine usually reaches only about 25–40%, because the losses sit outside the discs. It is a clean, working example of a material medium passing force through viscosity, which makes it a useful contrast with empty space.</p>
+<p class="small mute">Tags used throughout: <span class="tag m">Measured</span> a published measurement · <span class="tag c">Claimed</span> stated by an inventor or maker, not independently checked · <span class="tag mo">Model</span> a calculation from accepted physics, checked by hand · <span class="tag sp">Speculative</span> an idea, not established.</p>
+<div class="figs">
+<div class="fig"><b>56 µm</b><span class="small">boundary layer δ in water at 3,000 rpm <span class="tag mo">Model</span></span></div>
+<div class="fig"><b>0.22 mm</b><span class="small">δ in air at 3,000 rpm <span class="tag mo">Model</span></span></div>
+<div class="fig"><b>95%</b><span class="small">Tesla's efficiency claim (1911) <span class="tag c">Claimed</span></span></div>
+<div class="fig"><b>~25%</b><span class="small">small turbine, Lemma et al. 2008 <span class="tag m">Measured</span></span></div>
+<div class="fig"><b>36–41%</b><span class="small">air turbines, Rice 1965 <span class="tag m">Measured</span></span></div>
+</div>
+</div></header>
+<nav class="scroll wrap" aria-label="Sections">
+<a href="#calc">Calculator</a><a href="#plain">Plain version</a><a href="#history">History</a><a href="#theory">Theory</a><a href="#compare">Versus other pumps</a><a href="#perf">Performance</a><a href="#build">Home build</a><a href="#safety">Safety</a><a href="#medium">Medium vs vacuum</a><a href="#sources">Sources</a>
+</nav>
+<main class="wrap">
+
+<section id="calc">
+<h2>Calculator: spin the discs and watch the fluid's path</h2>
+<p>Move the sliders. The left picture shows the path one bit of fluid takes, seen from above, in the lab (blue) and as seen riding on the disc (red). The right picture shows a cross-section of one gap with the boundary layers. The curve below shows head and efficiency against flow, with your operating point marked. <span class="tag mo">Model</span> The formulas are listed under the outputs and derived in the Theory section.</p>
+<div class="calc">
+<div class="ctl">
+<label for="fl">Fluid <output id="flo"></output></label>
+<select id="fl"></select>
+<label for="r2">Disc radius R₂ <output id="r2o"></output></label>
+<input type="range" id="r2" min="1" max="15" step="0.5" value="5">
+<label for="gp">Gap between discs h <output id="gpo"></output></label>
+<input type="range" id="gp" min="0" max="1000" value="500">
+<label for="rp">Speed <output id="rpo"></output></label>
+<input type="range" id="rp" min="300" max="20000" step="100" value="3000">
+<label for="nd">Number of discs <output id="ndo"></output></label>
+<input type="range" id="nd" min="2" max="40" step="1" value="11">
+<label for="qf">Flow Q <output id="qfo"></output></label>
+<input type="range" id="qf" min="0" max="1000" value="500">
+<div class="presets" role="group" aria-label="Presets">
+<button type="button" data-p="water">Water bench pump</button>
+<button type="button" data-p="air">CD-stack air blower</button>
+<button type="button" data-p="blood">Small blood pump</button>
+<button type="button" data-p="glyc">Home build, glycerin mix</button>
+</div>
+<p class="small mute">Inner (inlet) radius is fixed at 0.3 R₂. Volute recovers 50% of exit kinetic energy; bearings and seal take 5%. Your last settings are remembered in this browser.</p>
+</div>
+<div>
+<div class="out" id="out"></div>
+<div class="pics">
+<figure><svg id="spiral" viewBox="0 0 300 300" role="img" aria-label="Top view of a disc with the fluid's spiral path"></svg><figcaption class="cap" id="spcap"></figcaption></figure>
+<figure><svg id="gap" viewBox="0 0 300 300" role="img" aria-label="Cross-section of one gap showing velocity profiles and boundary layers"></svg><figcaption class="cap">One gap, side view (profiles schematic, δ to scale). Grey bands are the boundary layers δ = √(ν/ω) growing from each disc. Blue: radial outflow (parabolic). Red: how far the fluid lags the disc's spin. When the bands overlap, the whole gap is dragged.</figcaption></figure>
+</div>
+<figure style="margin-top:14px"><svg id="curve" viewBox="0 0 640 260" role="img" aria-label="Head and efficiency against flow"></svg><figcaption class="cap">Head (blue, left scale) and overall efficiency (red, right scale) against flow. The dot is your setting; the ring is the best-efficiency point.</figcaption></figure>
+</div>
+</div>
+<div class="formula" id="fx">
+<div>δ = √(ν/ω) &nbsp; boundary-layer thickness &nbsp;·&nbsp; L = 1/√((6/h)² + (1/δ)²) &nbsp; effective shear length</div>
+<div>q = Q/(N−1) &nbsp; flow per gap &nbsp;·&nbsp; s(r) = qL/(2πνr²) &nbsp; slip: how far fluid lags the disc, as a fraction of ωr</div>
+<div>V<sub>θ2</sub> = ωR₂(1 − s₂) &nbsp;·&nbsp; work per kg W = ωR₂·V<sub>θ2</sub> &nbsp; (Euler's turbomachine equation, no inlet swirl)</div>
+<div>Rotor loss fraction s̄ = 2K ln(R₂/R₁)/(R₂² − R₁²), K = qL/(2πν)</div>
+<div>Useful energy e = W(1 − s̄) − ½·½V₂² − ½(ωR₁)² &nbsp; → &nbsp; head H = e/g, pressure Δp = ρe</div>
+<div>Torque T = ρQR₂V<sub>θ2</sub> + 2·½C<sub>m</sub>ρω²R₂⁵ (outer faces), C<sub>m</sub> = 3.87/√Re or 0.146 Re<sup>−0.2</sup>, Re = ωR₂²/ν</div>
+<div>Efficiency η = ρQe / (Tω/0.95) &nbsp;·&nbsp; spiral turns ≈ ωh(R₂² − R₁²)/(2q) &nbsp;·&nbsp; specific speed Ω<sub>s</sub> = ω√Q/(gH)<sup>3/4</sup></div>
+</div>
+<p class="small mute">What the model leaves out: radial inertia, turbulence inside the gap (it assumes laminar flow, fine when ωh²/ν is below a few hundred), leakage past the discs, entry shock at the eye, and real volute losses. It is a teaching model accurate to perhaps a factor of 1.5, not a design code. It does reproduce the measured pattern: a high rotor efficiency, a low overall efficiency, and a peak in the 20–40% range for small water pumps.</p>
+</section>
+
+<section id="plain">
+<h2>The plain version: why sticky fluid can be a pump</h2>
+<div class="two">
+<div>
+<p><b>Stir a cup of coffee with a flat spoon held sideways.</b> The coffee touching the spoon is carried along, and the next layer is pulled by the first. That pull between layers is viscosity. Honey has a lot; air has very little.</p>
+<p><b>Now stack discs a hair apart and spin them.</b> The fluid in each narrow gap is dragged around with the discs. Anything going in a circle wants to fly outward (centrifugal effect), so the fluid spirals out to the rim, where a casing collects it. New fluid is sucked in at the centre. That is the whole pump.</p>
+<p><b>Why the gap must be tiny.</b> The drag only reaches a short distance from each disc, a distance called the boundary layer, δ. In water spinning at 3,000 rpm it is about 56 µm, less than the width of a hair. If the gap is much wider than about 2δ, the fluid in the middle of the gap just sits there and leaks back. That is why Tesla's discs were thin and closely spaced.</p>
+</div>
+<div>
+<p><b>Symbols used on this page</b></p>
+<ul class="small">
+<li><b>ω</b> (omega): spin rate in radians per second. rpm × 2π/60. 3,000 rpm = 314 rad/s.</li>
+<li><b>ν</b> (nu): kinematic viscosity, how sticky a fluid is per unit density, in m²/s. Water 1.0×10⁻⁶, air 1.5×10⁻⁵.</li>
+<li><b>μ</b> (mu): dynamic viscosity, μ = ρν. <b>ρ</b> (rho): density.</li>
+<li><b>δ</b> (delta): boundary-layer thickness, √(ν/ω).</li>
+<li><b>h</b>: gap between neighbouring discs. <b>R₁, R₂</b>: inner and outer radius.</li>
+<li><b>V<sub>θ</sub></b>: the fluid's speed around the circle. <b>u</b>: its speed outward.</li>
+<li><b>Head H</b>: the height of fluid column the pump can push up, in metres. Pressure Δp = ρgH.</li>
+<li><b>Efficiency</b>: useful fluid power out ÷ shaft power in.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="history">
+<h2>History: from a 1909 filing to a power-station test</h2>
+<div class="bars" style="margin:16px 0 22px">
+<div class="row"><b>1909</b><div>Oct 21: Tesla files "Fluid Propulsion", the pump patent.</div><span></span></div>
+<div class="row"><b>1911</b><div>Months of steam-turbine tests at the New York Edison Company's Waterside Station. Scientific American (Sept 30) prints Tesla's account.</div><span></span></div>
+<div class="row"><b>1913</b><div>May 6: US 1,061,142 (Fluid Propulsion) and US 1,061,206 (Turbine) are granted.</div><span></span></div>
+<div class="row"><b>1950s–60s</b><div>Academic study begins; Warren Rice's group at Arizona State measures real performance (1965).</div><span></span></div>
+<div class="row"><b>1982</b><div>Discflo begins selling disc pumps for hard-to-pump fluids.</div><span></span></div>
+<div class="row"><b>2008–09</b><div>Lemma et al. characterise a small turbine; Hoya &amp; Guha build a precision test rig; Izraelev et al. test a Tesla blood pump in a calf.</div><span></span></div>
+</div>
+<h3>What Tesla claimed</h3>
+<p><span class="tag c">Claimed</span> In Scientific American (1911) Tesla described a turbine of 25 steel discs, 1/32 inch thick and 18 inches across, in a rotor about 3½ inches wide. At 9,000 rpm on 125 psi saturated steam with free exhaust, it gave 200 brake horsepower, using 38 lb of steam per horsepower-hour over a heat drop of 130 BTU per lb. Popular Mechanics (Dec 1911) reported his estimate that a steam version could reach about 95% efficiency.</p>
+<div class="box">
+<p><b>Checking Tesla's own numbers.</b> <span class="tag mo">Model</span> One horsepower-hour is 2,545 BTU. If each pound of steam gives up 130 BTU, a perfect engine would need 2,545/130 = 19.6 lb per hp-h. Tesla's 38 lb means 19.6/38 = <b>52%</b> of that available energy. Using the full ideal expansion from 140 psia saturated steam to atmosphere (about 165 BTU/lb, from steam tables) gives 2,545/165 = 15.4 lb per hp-h and an efficiency of <b>41%</b>. Either way, his own data show roughly 40–50%, not 95%. That is respectable for 1911 and in line with later measurements.</p>
+<p><b>The pump demo does not add up.</b> <span class="tag mo">Model</span> The same article says a pump driven by a 1/12 hp motor moved 40 US gallons a minute against 9 feet of head. That water power is ρgQH = 1000 × 9.81 × 0.00252 m³/s × 2.74 m = <b>68 W</b>. A 1/12 hp motor is rated at <b>62 W</b>. The pump would have to be over 100% efficient, so either the motor was run well above its rating or a figure is wrong. Treat it as a demonstration, not a measurement.</p>
+</div>
+<p>Why it lost out: at high speed the thin discs stretched and warped, and the losses in the nozzles and exit (below) kept overall efficiency well below the bladed steam turbines of the time, which were already being built in large sizes. <span class="tag c">Claimed</span> Tesla's surviving accounts are his own; no independent Waterside test report gives an efficiency figure.</p>
+</section>
+
+<section id="theory">
+<h2>Theory: how the gap turns spin into pressure</h2>
+<h3>1. The equations in the gap</h3>
+<p>Take one gap of width h between discs spinning at ω. Use cylinder coordinates: r outward, θ around, z across the gap. In the narrow gap the velocity changes much faster across the gap (z) than along it (r), so the Navier–Stokes equations shrink to a "thin-film" form, the same simplification used for oil films in bearings:</p>
+<div class="formula">
+<div>Outward (r):&nbsp; −V<sub>θ</sub>²/r = −(1/ρ) ∂p/∂r + ν ∂²u/∂z²</div>
+<div>Around (θ):&nbsp; (u/r) ∂(rV<sub>θ</sub>)/∂r = ν ∂²V<sub>θ</sub>/∂z²</div>
+<div>Mass:&nbsp; 2πr ∫ u dz = q &nbsp; (flow per gap)</div>
+<div>Walls (z = ±h/2):&nbsp; u = 0, V<sub>θ</sub> = ωr</div>
+</div>
+<p>In words: the outward push of the circling fluid is balanced by the pressure rise and by friction on the outward flow. The fluid's angular momentum grows as it moves out, and the only thing feeding it is viscous drag from the walls. <span class="tag mo">Model</span></p>
+<h3>2. The approximate solution</h3>
+<p>Write the swirl as V<sub>θ</sub> = ωr − w, where w is the small lag behind the discs. With a parabolic outflow and a matching lag profile, each wall exerts a drag stress μw/L on the fluid. For a narrow gap L = h/6 (the Poiseuille value). For a wide gap the drag reaches only a boundary layer and L → δ. The calculator blends the two: L = 1/√((6/h)² + (1/δ)²).</p>
+<p>The angular-momentum balance on a ring of radius r and width dr, with the fluid already close to rigid rotation, gives</p>
+<div class="formula">
+<div>ρq · 2ωr = 4πr²μw/L &nbsp; → &nbsp; <b>s(r) = w/(ωr) = qL/(2πνr²)</b></div>
+<div>Narrow gap (L = h/6): &nbsp; s = qh/(12πνr²) = (uh/ν)·(h/6r) &nbsp; where u = q/(2πrh)</div>
+</div>
+<p>The slip s says how well the discs grip the fluid. Small s means nearly rigid rotation and little loss. Three things follow at once:</p>
+<ul>
+<li>Slip grows with flow q. More flow per gap means a worse grip, so head falls as flow rises. That is the disc pump's falling head curve.</li>
+<li>Slip grows as h² in narrow gaps (h in u and again in h/6r). Halving the gap cuts slip by four at the same flow per gap.</li>
+<li>Slip is largest at the inlet radius (1/r²), so the inner part of the disc does the least useful work and is where entry losses pile up.</li>
+</ul>
+<h3>3. The spiral streamline</h3>
+<p>A bit of fluid moves outward at u and around at V<sub>θ</sub>, so its path angle obeys dθ/dr = V<sub>θ</sub>/(ru). Integrating from R₁ to R₂ gives about πωh(R₂² − R₁²)/q radians, or ωh(R₂² − R₁²)/(2q) full turns, in the lab view. Seen riding on the disc the fluid only lags backward slightly, by θ = (ωhL/ν) ln(r/R₁) radians. Example: water, R₂ = 5 cm, h = 0.2 mm, 3,000 rpm, 10 gaps, 5 L/min: about 8.6 turns in the lab, about a third of a turn backward relative to the disc. <span class="tag mo">Model</span></p>
+<h3>4. Torque, head and power</h3>
+<div class="formula">
+<div>Torque on the fluid: T = ρQ(R₂V<sub>θ2</sub> − R₁V<sub>θ1</sub>) &nbsp; (no swirl at the inlet: V<sub>θ1</sub> = 0)</div>
+<div>Ideal head: H<sub>Euler</sub> = ωR₂V<sub>θ2</sub>/g = (ωR₂)²(1 − s₂)/g</div>
+<div>At zero flow: Δp<sub>static</sub> = ½ρω²(R₂² − R₁²) plus whatever the volute recovers of ½ρ(ωR₂)²</div>
+<div>Shaft power: P = Tω; useful power ρgQH; efficiency = ρgQH/P</div>
+</div>
+<p>This is the same Euler turbomachine equation that governs every centrifugal pump. The only difference is <i>what sets V<sub>θ2</sub></i>: blade angle in a centrifugal pump, viscous grip (1 − s₂) in a disc pump.</p>
+<h3>5. The Ekman-layer analogy and the dimensionless numbers</h3>
+<p>The boundary layer on a spinning disc is the same physics as the Ekman layer in oceans and the atmosphere, found by V. W. Ekman in 1905: a thin layer where friction and rotation balance. Its thickness scales as √(ν/Ω) (oceanographers often write √(2ν/Ω), the same physics with a factor √2). Von Kármán solved the single free disc exactly in 1921. Three numbers describe a disc pump:</p>
+<table class="stack">
+<thead><tr><th>Number</th><th>Formula</th><th>Meaning</th><th>Good range</th></tr></thead>
+<tbody>
+<tr><td>Gap ratio</td><td>h/δ = h√(ω/ν)</td><td>Gap measured in boundary-layer thicknesses</td><td>about 2–4 <span class="tag mo">Model</span></td></tr>
+<tr><td>Ekman number</td><td>E = ν/(ωh²) = (δ/h)²</td><td>Friction compared with rotation across the gap</td><td>0.06–0.25</td></tr>
+<tr><td>Gap Reynolds number</td><td>Re<sub>h</sub> = ωh²/ν = 1/E</td><td>Inertia compared with viscosity across the gap</td><td>4–16 (laminar)</td></tr>
+<tr><td>Radial Reynolds number</td><td>Re<sub>r</sub> = uh/ν</td><td>Strength of the outward flow</td><td>Keep Re<sub>r</sub>·h/(6r) ≪ 1 (this is the slip s)</td></tr>
+</tbody></table>
+<h3>6. Why the narrow gap matters, in one line</h3>
+<p>The grip on the fluid goes as 1/L. If h ≫ δ, L stays near δ no matter how wide you make the gap, so extra width adds flow area that is not gripped: the middle of the gap slides back and slip rises. If h ≪ δ, the grip is excellent but the gap passes little flow and the friction of the radial flow (6μu/h per wall) rises. The best trade sits near h ≈ 2δ, the rule of thumb in the Tesla literature, and the calculator's efficiency peak moves with it.</p>
+<h3>7. The turbine (running it backward)</h3>
+<p>Feed high-pressure fluid through nozzles at the rim, nearly tangent to the discs. The fluid spirals inward, slowing as it gives up angular momentum through the same viscous drag, and leaves through holes near the shaft. Torque T = ṁ(R₂V<sub>θ2</sub> − R₁V<sub>θ1</sub>). Where the energy goes:</p>
+<ul>
+<li><b>Nozzles.</b> The jet must hit the gaps at nearly disc speed. A mismatch, or a jet that spreads over the disc edges, wastes much of the energy. Studies since Rice point to nozzles and inlet as the largest loss. <span class="tag m">Measured</span></li>
+<li><b>Exit.</b> Fluid leaving near the shaft still swirls and carries kinetic energy away.</li>
+<li><b>Leakage.</b> Fluid that passes around the outside of the stack, or between the end discs and casing, does no work.</li>
+<li><b>End-wall and bearing friction.</b> Lemma et al. found bearing, end-wall and plenum losses large in a small machine. <span class="tag m">Measured</span></li>
+</ul>
+</section>
+
+<section id="compare">
+<h2>How it differs from other pumps: shear instead of pushing</h2>
+<p>Every other common pump pushes on the fluid with a surface: a blade, a gear tooth, a piston or a squeezed tube. The disc pump never pushes. It only rubs. The pictures below show each type, then a table and an efficiency chart.</p>
+<div class="zoo" id="zoo"></div>
+<div class="scroll">
+<table>
+<thead><tr><th>Pump</th><th>How force reaches the fluid</th><th>Governing equation</th><th>Specific speed Ω<sub>s</sub></th><th>Shear on fluid</th><th>Solids, slurry</th><th>Cavitation</th><th>Cost</th></tr></thead>
+<tbody id="ctab"></tbody>
+</table>
+</div>
+<p class="small mute">Ω<sub>s</sub> = ω√Q/(gH)<sup>3/4</sup> (dimensionless, at best efficiency). Low Ω<sub>s</sub> means high head and low flow; high means the reverse. Ranges are typical handbook values for each family, not limits.</p>
+<h3>Typical best efficiency by pump type</h3>
+<div class="bars" id="effbars"></div>
+<div class="axis"><div></div><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><div></div></div>
+<p class="small mute">Typical ranges for medium-size pumps on water-like fluids, from pump handbooks and manufacturers; all fall at small sizes. Disc pump range covers measured Tesla-type machines (Rice; Lemma) and the calculator's model. <span class="tag mo">Model</span> for the ranges; individual pumps vary.</p>
+<h3>What the comparison means</h3>
+<div class="two">
+<div>
+<p><b>Same energy law, different grip.</b> A centrifugal pump and a disc pump both obey Euler's equation, H = U₂V<sub>θ2</sub>/g. Blades set V<sub>θ2</sub> geometrically, so they grip firmly at high flow. Discs set it through slip, which worsens with flow. That is why disc pumps live at low specific speed: modest flow, decent head.</p>
+<p><b>Where blades lose.</b> In thick fluid, blade pumps lose efficiency fast because friction grows. In a disc pump friction <i>is</i> the drive, so thick fluid helps: δ grows as √ν, wider gaps work, and slip drops.</p>
+</div>
+<div>
+<p><b>Gentle on what it carries.</b> With no blade edges there are no impact points. Shear is spread smoothly over the disc faces. That is why disc pumps handle slurries, crude oil with sand, and blood. <span class="tag c">Claimed</span> Discflo markets its pumps for abrasive, viscous, solids-laden and shear-sensitive fluids. <span class="tag m">Measured</span> Izraelev et al. (2009) found low red-cell damage (normalised index of haemolysis 0.010–0.040 mg/dL) in a Tesla blood pump.</p>
+<p><b>Cavitation.</b> Cavitation happens where local pressure drops below vapour pressure, usually at a blade's leading edge. Disc pumps have no leading edges, and makers report good suction behaviour. <span class="tag c">Claimed</span></p>
+</div>
+</div>
+</section>
+
+<section id="perf">
+<h2>Measured performance against the claims</h2>
+<div class="bars" id="perfbars"></div>
+<div class="axis"><div></div><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><div></div></div>
+<table class="stack">
+<thead><tr><th>Source</th><th>Machine</th><th>Result</th><th>Tag</th></tr></thead>
+<tbody>
+<tr><td>Tesla, 1911</td><td>18 in, 25 discs, steam, 9,000 rpm</td><td>200 bhp; 38 lb steam per hp-h; ~95% claimed for a steam version</td><td><span class="tag c">Claimed</span></td></tr>
+<tr><td>This page</td><td>Tesla's own 1911 numbers</td><td>Implies 41–52% of available steam energy</td><td><span class="tag mo">Model</span></td></tr>
+<tr><td>Rice, 1965</td><td>Single-stage air turbines</td><td>36–41% overall; rotor alone can be far higher</td><td><span class="tag m">Measured</span></td></tr>
+<tr><td>Lemma et al., 2008</td><td>Small viscous-flow turbine</td><td>About 25% adiabatic; about 40% judged possible if parasitic losses are cut</td><td><span class="tag m">Measured</span></td></tr>
+<tr><td>Hoya &amp; Guha, 2009</td><td>Test rig with torque from spin-up and run-down</td><td>Precision method for small turbines; shows loss split between rotor, nozzle and bearings</td><td><span class="tag m">Measured</span></td></tr>
+<tr><td>Izraelev et al., 2009</td><td>50 mm Tesla LVAD blood pump</td><td>Up to 10 L/min at 70 mmHg, 8,000 rpm; low haemolysis; 5-hour calf test</td><td><span class="tag m">Measured</span></td></tr>
+<tr><td>Discflo</td><td>Industrial disc pumps since 1982</td><td>Used for abrasive, viscous, solids-laden, shear-sensitive fluids</td><td><span class="tag c">Claimed</span></td></tr>
+</tbody></table>
+<p><b>A reality check on head.</b> <span class="tag mo">Model</span> The Izraelev pump made 70 mmHg (about 0.9 m of blood) at 8,000 rpm. The calculator's ideal formulas give several times that for a rotor of similar size, because they leave out volute, leakage and entry losses and assume laminar grip everywhere. Treat calculator heads as upper limits.</p>
+<p><b>The pattern.</b> The rotor itself can be very efficient: Rice's analyses put laminar rotor efficiency well above 90%, matching the calculator's small rotor loss s̄. The total machine is limited by what surrounds the rotor: nozzles, exit swirl, leakage and disc friction on the outer faces. In the calculator's water example the two outer faces alone take more power than the fluid at low flow.</p>
+</section>
+
+<section id="build">
+<h2>Home build: test δ = √(ν/ω) on your bench</h2>
+<p>The goal is not a good pump. It is a measurement: does the gap that works best scale with √(ν/ω)? The trick is to change ν with a glycerin–water mix, so the boundary layer grows to a size you can actually build (about 0.5–2 mm), instead of the 40–60 µm of plain water.</p>
+<div class="two">
+<div>
+<h3>Parts (about $40–80)</h3>
+<ul>
+<li>5–9 discs: 3D-printed PLA or PETG, 80 mm across, 1.5–2 mm thick, with three spoke holes near the centre for inflow. Old CDs (120 mm, 15 mm hole) also work for air.</li>
+<li>Printed spacer washers in sets of 0.4, 0.6, 1.0, 1.5 and 2.0 mm, or nylon washers.</li>
+<li>6 mm steel shaft or M6 threaded rod, two nuts, two skateboard bearings (608).</li>
+<li>A 12 V brushed DC motor (e.g. 775 size) and a 12 V supply, or a cordless drill in a stand.</li>
+<li>A printed or cut-acrylic casing with a central inlet and a rim outlet; silicone sealant.</li>
+<li>Clear vinyl tube about 3 m (head gauge), measuring jug, stopwatch, phone tachometer or strobe app.</li>
+<li>Food-grade glycerin (vegetable glycerin, from a pharmacy or online).</li>
+</ul>
+</div>
+<div>
+<h3>Fluids to mix <span class="tag mo">Model</span></h3>
+<table class="stack">
+<thead><tr><th>Mix (by mass)</th><th>ν at 20 °C</th><th>δ at 1,500 rpm</th><th>Best gap ≈ 2δ</th></tr></thead>
+<tbody id="mixtab"></tbody>
+</table>
+<p class="small mute">Glycerin viscosity rises steeply with concentration and falls about 6–8% per °C near room temperature, so measure temperature each run. Viscosities are rounded handbook values; check yours with a falling-ball test (time a steel ball through 20 cm).</p>
+</div>
+</div>
+<h3>Measurements</h3>
+<ol class="steps">
+<li><b>Shutoff head versus speed.</b> Close the outlet with the tube held vertical. Read the column height at 3–5 speeds. Prediction: H<sub>0</sub> ≈ [½ω²(R₂² − R₁²) + ½·½(ωR₂)²]/g, so doubling rpm should quadruple it. With 80 mm discs this is about 2.8 m at 1,500 rpm and 0.8 m at 800 rpm, so start slow, use a 3 m tube taped up a wall, or fit a cheap low-pressure gauge. This checks the rotation physics before the gap test.</li>
+<li><b>Flow at a fixed back-pressure.</b> Set the outlet tube to 25% of shutoff height. Time how long it takes to fill 500 mL. Repeat for each spacer size.</li>
+<li><b>Repeat in three fluids.</b> Water, 70% glycerin, 85% glycerin. Each fluid has a different δ.</li>
+<li><b>Collapse the data.</b> Plot flow against h/δ for all fluids on one graph. If δ = √(ν/ω) is right, the three peaks line up near h/δ ≈ 2–4. If the peaks line up in plain h instead, the boundary-layer picture is wrong for your rig. That is a real test with a real chance of failure.</li>
+<li><b>Bonus: slip.</b> Drop a tiny bead or glitter at the inlet with a clear lid and film at 240 fps. Count turns before exit and compare with ωh(R₂² − R₁²)/(2q) from the calculator.</li>
+</ol>
+<p><b>Estimated precision:</b> rpm ±3% with a strobe app, head ±5 mm, flow ±3% by stopwatch over 20+ seconds. Temperature drift is the largest error in glycerin; a 2 °C change shifts ν by roughly 15%. <span class="tag mo">Model</span></p>
+</section>
+
+<section id="safety">
+<h2>Safety: spinning parts and water near power</h2>
+<div class="warn">
+<ul>
+<li><b>Discs can burst.</b> Printed plastic discs are weak at layer lines. Keep rim speed under about 20 m/s (under 4,500 rpm for 80 mm discs) and never run a printed disc you have dropped or cracked. CDs have been shown to shatter at very high speeds (above about 20,000 rpm): never mount one on a high-speed tool.</li>
+<li><b>Always run inside a closed casing</b>, with a shield in front, and wear safety glasses. Stand out of the plane of the discs.</li>
+<li><b>Water and electricity.</b> Use a 12 V supply, not mains. Keep the motor above and away from the fluid line, and use a GFCI outlet for the supply.</li>
+<li><b>Entanglement.</b> Tie back hair, no loose sleeves, no gloves near the shaft. Let the rotor stop before touching anything.</li>
+<li><b>Glycerin is slippery when spilled</b> and attracts water from the air; wipe up spills and keep it covered.</li>
+</ul>
+</div>
+</section>
+
+<section id="medium">
+<h2>What the disc pump says about space as a medium</h2>
+<div class="two">
+<div>
+<p><b>A material medium drags.</b> <span class="tag m">Measured</span> The disc pump works only because the fluid resists sliding past the discs. That resistance is viscosity, and the drag force at steady speed is proportional to it: the slip s depends on ν, and a disc in honey grips harder than a disc in air. Any ordinary material medium does this to anything moving through it at constant speed.</p>
+<p><b>Empty space does not, at constant speed.</b> <span class="tag m">Measured</span> No velocity-dependent drag has been found on bodies moving steadily through vacuum. Planetary orbits do not decay from it, and the one hint of an extra force on spacecraft (the Pioneer anomaly, about 8.7×10⁻¹⁰ m/s²) was traced to heat radiating from the craft itself (Turyshev et al. 2012). In medium language: the vacuum's equivalent viscosity for uniform motion is zero within those limits.</p>
+<p><b>What vacuum does respond to.</b> <span class="tag m">Measured</span> Acceleration is a different story. In 2011 Wilson et al. made a mirror (a superconducting circuit) change position electrically at gigahertz rates and saw pairs of microwave photons emitted: the dynamical Casimir effect. A vacuum that ignores steady motion but answers to acceleration is exactly what Lorentz-invariant quantum fields predict.</p>
+</div>
+<div>
+<div class="box">
+<p><b>A medium with zero viscosity already exists.</b> <span class="tag m">Measured</span> Below 2.17 K liquid helium becomes partly superfluid. In 1946 Andronikashvili hung a stack of thin, closely spaced discs (a Tesla rotor, in effect) on a torsion fibre in the helium and twisted it back and forth. Only the normal, viscous part of the liquid was dragged along; the superfluid part was not. So "no drag" does not by itself prove "no medium". Below a critical speed (Landau's criterion) a superfluid lets objects pass without drag.</p>
+</div>
+<p><b>How this fits your locked hypothesis.</b> <span class="tag sp">Speculative</span> Lorentz ether theory already needs a medium that gives no drag at any constant speed. The superfluid is a partial analogy: it is drag-free only below a critical speed and has a preferred rest frame you can detect, while the vacuum shows no critical speed (none seen up to the highest cosmic-ray energies) and no detectable rest frame so far. A disc-pump rotor in a superfluid shows what "medium without viscosity" looks like in a lab. It does not show that space is such a medium.</p>
+<p class="small mute">Keep the line clear: observed, no drag on uniform motion through vacuum; Lorentz invariance (in either Einstein's or Lorentz's reading) predicts it; the superfluid analogy is a picture, not evidence.</p>
+</div>
+</div>
+</section>
+
+<section id="sources">
+<h2>Sources</h2>
+<ul class="small">
+<li>Tesla, N. US Patent 1,061,142, "Fluid Propulsion" (filed Oct 21, 1909; granted May 6, 1913). <a href="https://patents.google.com/patent/US1061142A/en">Google Patents</a></li>
+<li>Tesla, N. US Patent 1,061,206, "Turbine" (granted May 6, 1913). <a href="https://patents.google.com/patent/US1061206A/en">Google Patents</a></li>
+<li>"The Tesla Steam Turbine", Scientific American 105(14), 296–297, Sept 30, 1911. <a href="https://www.scientificamerican.com/article/the-tesla-steam-turbine/">scientificamerican.com</a></li>
+<li>Tesla Universe, "Extensive steam turbine tests" (1911 timeline). <a href="https://teslauniverse.com/nikola-tesla/timeline/1911/extensive-steam-turbine-tests">teslauniverse.com</a></li>
+<li>Rice, W. (1965). "An analytical and experimental investigation of multiple-disk turbines." Journal of Engineering for Power 87(1), 29–36.</li>
+<li>Lemma, E., Deam, R. T., Toncich, D., Collins, R. (2008). "Characterisation of a small viscous flow turbine." Experimental Thermal and Fluid Science 33(1), 96–105. <a href="https://www.osti.gov/biblio/21116088">OSTI record</a></li>
+<li>Hoya, G. P., Guha, A. (2009). "The design of a test rig and study of the performance and efficiency of a Tesla disc turbine." Proc. IMechE Part A: J. Power and Energy 223(4), 451–465.</li>
+<li>Izraelev, V. et al. (2009). "A passively-suspended Tesla pump left ventricular assist device." ASAIO Journal 55(6), 556–561. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2789418">PMC2789418</a></li>
+<li>Discflo disc pump technology, product literature. <a href="https://www.wateronline.com/doc/disc-pump-0001">Water Online overview</a></li>
+<li>"Tesla turbine", Wikipedia (for Rice figures and claim citations). <a href="https://en.wikipedia.org/wiki/Tesla_turbine">wikipedia.org</a></li>
+<li>Ekman, V. W. (1905). "On the influence of the earth's rotation on ocean currents." Arkiv för Matematik, Astronomi och Fysik 2(11). Von Kármán, T. (1921). ZAMM 1, 233–252 (the rotating disc).</li>
+<li>Andronikashvili, E. L. (1946). J. Phys. USSR 10, 201 (rotating disc stack in helium II).</li>
+<li>Wilson, C. M. et al. (2011). "Observation of the dynamical Casimir effect in a superconducting circuit." Nature 479, 376–379.</li>
+<li>Turyshev, S. G. et al. (2012). "Support for the thermal origin of the Pioneer anomaly." Phys. Rev. Lett. 108, 241101.</li>
+</ul>
+<p class="small mute">Related pages: <a href="https://claude.ai/artifact/NwjPx6nEzG5hLiziP89WsV">Experiments: home and Stony Brook</a> · <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">How objects interact with space</a></p>
+</section>
+</main>
+<footer class="wrap">Worked numbers on this page were computed from the formulas shown and checked by hand. December 2026.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const FL={water:{n:'Water, 20 °C',rho:998,nu:1.0e-6},air:{n:'Air, 20 °C',rho:1.2,nu:1.5e-5},blood:{n:'Blood, 37 °C',rho:1060,nu:3.3e-6},oil:{n:'Light oil (SAE 10), 20 °C',rho:870,nu:1.0e-4},g70:{n:'70% glycerin, 20 °C',rho:1180,nu:1.9e-5},g85:{n:'85% glycerin, 20 °C',rho:1220,nu:8.5e-5},glyc:{n:'Pure glycerin, 20 °C',rho:1260,nu:1.12e-3}};
+$('fl').innerHTML=Object.entries(FL).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+const gapOf=v=>0.02*Math.pow(150,v/1000); // mm, 0.02–3 mm
+const gapTo=mm=>Math.round(1000*Math.log(mm/0.02)/Math.log(150));
+const qOf=v=>0.01*Math.pow(1e5,v/1000); // L/min, 0.01–1000
+const qTo=l=>Math.round(1000*Math.log(l/0.01)/Math.log(1e5));
+const fmt=(x,d=3)=>{if(!isFinite(x))return '–';const a=Math.abs(x);if(a!==0&&(a<1e-3||a>=1e5))return x.toExponential(2).replace('e','×10^');return (+x.toPrecision(d)).toLocaleString()};
+function model(p,Ql){
+ const f=FL[p.fl],w=2*Math.PI*p.rpm/60,R2=p.r2/100,R1=0.3*R2,h=p.h/1000,G=p.n-1,Q=Ql/60000,q=Q/G;
+ const d=Math.sqrt(f.nu/w),L=1/Math.sqrt((6/h)**2+(1/d)**2),K=q*L/(2*Math.PI*f.nu);
+ const s2=Math.min(K/R2**2,.95),sb=Math.min(2*K*Math.log(R2/R1)/(R2**2-R1**2),.95);
+ const U2=w*R2,Vt=U2*(1-s2),W=U2*Vt,u2=q/(2*Math.PI*R2*h),KE=.5*(Vt**2+u2**2);
+ const e=Math.max(W*(1-sb)-.5*KE-.5*(w*R1)**2,0);
+ const Re=w*R2**2/f.nu,Cm=Re<3e5?3.87/Math.sqrt(Re):.146*Math.pow(Re,-.2);
+ const Tdf=Cm*f.rho*w*w*R2**5,Tf=f.rho*Q*R2*Vt,T=Tf+Tdf,P=T*w/.95,Ph=f.rho*Q*e;
+ const H=e/9.81,u1=q/(2*Math.PI*R1*h),tau=f.rho*f.nu*(6*u1/h);
+ return {f,w,R1,R2,h,q,d,L,K,s2,sb,Vt,H,dp:f.rho*e,T,Tdf,P,Ph,eta:P>0?Ph/P:0,turns:w*h*(R2**2-R1**2)/(2*q),rel:(w*h*L/f.nu)*Math.log(R2/R1)/(2*Math.PI),Ns:H>0?w*Math.sqrt(Q)/Math.pow(9.81*H,.75):0,Re,Reh:w*h*h/f.nu,tau,Q};
+}
+const P0={fl:'water',r2:5,h:0.2,rpm:3000,n:11,q:20};
+const PRE={water:{fl:'water',r2:5,h:0.2,rpm:3000,n:11,q:20},air:{fl:'air',r2:6,h:0.4,rpm:3000,n:11,q:100},blood:{fl:'blood',r2:1.5,h:0.15,rpm:6000,n:12,q:5},glyc:{fl:'g85',r2:4,h:1.0,rpm:1500,n:7,q:2}};
+let st={...P0};
+try{const s=JSON.parse(localStorage.getItem('teslaPump')||'null');if(s&&FL[s.fl])st={...P0,...s}}catch(e){}
+function toUI(){$('fl').value=st.fl;$('r2').value=st.r2;$('gp').value=gapTo(st.h);$('rp').value=st.rpm;$('nd').value=st.n;$('qf').value=qTo(st.q)}
+function fromUI(){st={fl:$('fl').value,r2:+$('r2').value,h:gapOf(+$('gp').value),rpm:+$('rp').value,n:+$('nd').value,q:qOf(+$('qf').value)};try{localStorage.setItem('teslaPump',JSON.stringify(st))}catch(e){}}
+const NS='http://www.w3.org/2000/svg';
+function draw(){
+ const m=model(st,st.q);
+ $('flo').textContent='ν = '+fmt(m.f.nu)+' m²/s';$('r2o').textContent=st.r2+' cm';$('gpo').textContent=(st.h<1?Math.round(st.h*1000)+' µm':fmt(st.h)+' mm');$('rpo').textContent=st.rpm.toLocaleString()+' rpm';$('ndo').textContent=st.n+' ('+(st.n-1)+' gaps)';$('qfo').textContent=fmt(st.q)+' L/min';
+ const pr=m.dp>=1000?fmt(m.dp/1000)+' kPa':fmt(m.dp)+' Pa';
+ const O=[['key','δ = √(ν/ω)',m.d<1e-3?fmt(m.d*1e6)+' µm':fmt(m.d*1000)+' mm','boundary layer'],['key','Gap ÷ δ',fmt(m.h/m.d,2),m.h/m.d<1.5?'very tight: good grip, high friction':m.h/m.d<=4?'near the sweet spot (2–4)':'too wide: middle of gap slips'],['','Exit slip s₂',fmt(m.s2*100,2)+'%','lag behind disc at rim'],['','Rotor loss s̄',fmt(m.sb*100,2)+'%','rotor efficiency ≈ '+fmt((1-m.sb)*100,2)+'%'],['key','Head',fmt(m.H)+' m',pr+' of '+m.f.n.split(',')[0].toLowerCase()],['','Torque',fmt(m.T)+' N·m',fmt(m.Tdf/m.T*100,2)+'% is outer-face friction'],['','Shaft power',fmt(m.P)+' W','useful: '+fmt(m.Ph)+' W'],['key','Overall efficiency',fmt(m.eta*100,2)+'%','model estimate'],['','Ekman no. (δ/h)²',fmt((m.d/m.h)**2,2),'gap Reynolds ωh²/ν = '+fmt(m.Reh,3)],['','Specific speed Ω<sub>s</sub>',fmt(m.Ns,2),'disc pumps: low'],['','Spiral turns (lab)',fmt(m.turns,2),'relative to disc: '+fmt(m.rel,2)+' back'],['','Peak wall shear',fmt(m.tau)+' Pa','at inlet; blood damage risk rises above ~150 Pa']];
+ $('out').innerHTML=O.map(o=>`<div class="${o[0]}"><span>${o[1]}</span><b>${o[2]}</b><span>${o[3]}</span></div>`).join('');
+ if(m.Reh>300)$('out').insertAdjacentHTML('beforeend','<div class="key"><span>Warning</span><b>Gap flow may be turbulent</b><span>ωh²/ν > 300: the laminar model overstates grip</span></div>');
+ drawSpiral(m);drawGap(m);drawCurve();
+}
+function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+function drawSpiral(m){
+ const s=$('spiral');s.textContent='';const c=150,Rp=130,r1=Rp*0.3;
+ s.append(el('circle',{cx:c,cy:c,r:Rp,fill:'none',stroke:'currentColor','stroke-opacity':.35,'stroke-width':2}),el('circle',{cx:c,cy:c,r:r1,fill:'none',stroke:'currentColor','stroke-opacity':.35,'stroke-dasharray':'4 4'}));
+ const A=2*Math.PI*m.w*m.h/m.q,shown=Math.min(m.turns,12),scale=m.turns>0?shown/m.turns:1;
+ let d='',dr='';const N=400;
+ for(let i=0;i<=N;i++){const r=m.R1+(m.R2-m.R1)*i/N;const th=A*(((r*r-m.R1*m.R1)/2)-m.K*Math.log(r/m.R1))*scale;const rp=Rp*r/m.R2;d+=(i?'L':'M')+(c+rp*Math.cos(th)).toFixed(1)+','+(c-rp*Math.sin(th)).toFixed(1);
+  const tr=-(m.w*m.h*m.L/m.f.nu)*Math.log(r/m.R1);dr+=(i?'L':'M')+(c+rp*Math.cos(tr)).toFixed(1)+','+(c-rp*Math.sin(tr)).toFixed(1)}
+ s.append(el('path',{d,fill:'none',stroke:'var(--blue)','stroke-width':1.6}),el('path',{d:dr,fill:'none',stroke:'var(--red)','stroke-width':2.4}));
+ s.append(el('text',{x:c,y:c+4,'text-anchor':'middle'},'inlet'),el('text',{x:6,y:16},'disc spins anticlockwise'));
+ $('spcap').textContent=`Top view. Blue: the lab-frame path, ${fmt(m.turns,2)} turns from inlet to rim${m.turns>12?' (drawn as 12 for clarity)':''}. Red: the path seen riding on the disc, lagging ${fmt(m.rel*360,2)}° backward.`;
+}
+function drawGap(m){
+ const s=$('gap');s.textContent='';const x0=40,x1=260,yT=40,yB=260,H=yB-yT;
+ const dpx=Math.min(m.d/m.h,1)*H;
+ s.append(el('rect',{x:x0,y:yT,width:x1-x0,height:Math.min(dpx,H),fill:'currentColor','fill-opacity':.12}),el('rect',{x:x0,y:yB-Math.min(dpx,H),width:x1-x0,height:Math.min(dpx,H),fill:'currentColor','fill-opacity':.12}));
+ s.append(el('rect',{x:x0-10,y:yT-14,width:x1-x0+20,height:14,fill:'currentColor','fill-opacity':.55}),el('rect',{x:x0-10,y:yB,width:x1-x0+20,height:14,fill:'currentColor','fill-opacity':.55}));
+ let p='',t='';const N=60,hd=m.h/m.d;
+ for(let i=0;i<=N;i++){const z=i/N,y=yT+z*H;const u=6*z*(1-z);p+=(i?'L':'M')+(x0+u/1.5*90).toFixed(1)+','+y.toFixed(1);
+  const zz=Math.min(z,1-z)*hd;const lag=Math.min(1,Math.max(m.s2*4,0.04))*(1-Math.exp(-zz*1.6))*(hd>4?1:hd/4)*Math.min(1,hd/2+.2);t+=(i?'L':'M')+(x1-lag*120).toFixed(1)+','+y.toFixed(1)}
+ s.append(el('path',{d:p,fill:'none',stroke:'var(--blue)','stroke-width':2.4}),el('path',{d:t,fill:'none',stroke:'var(--red)','stroke-width':2.4}),el('line',{x1:x0,y1:yT,x2:x0,y2:yB,stroke:'var(--blue)','stroke-opacity':.4}),el('line',{x1:x1,y1:yT,x2:x1,y2:yB,stroke:'var(--red)','stroke-opacity':.4}));
+ s.append(el('text',{x:x0,y:yT-20},'disc'),el('text',{x:x0,y:yB+30},'disc'),el('text',{x:x0+6,y:yT+H/2},'outflow u'),el('text',{x:x1-6,y:yT+H/2,'text-anchor':'end'},'lag w'),el('text',{x:x1+6,y:yT+Math.min(dpx,H)/2+4},'δ'));
+ s.append(el('text',{x:150,y:yB+30,'text-anchor':'middle'},'h = '+(m.h<1e-3?Math.round(m.h*1e6)+' µm':fmt(m.h*1000)+' mm')+',  h/δ = '+fmt(m.h/m.d,2)));
+}
+function drawCurve(){
+ const s=$('curve');s.textContent='';const W=640,Hh=260,l=50,r=50,t=14,b=36;
+ const m0=model(st,st.q);
+ const Qz=0.95*m0.R2**2*2*Math.PI*m0.f.nu/m0.L*(st.n-1)*60000;
+ let Qmax=Qz;const pts=[];for(let i=0;i<=120;i++){const Q=Qz*i/120;const mm=model(st,Math.max(Q,1e-9));pts.push([Q,mm.H,mm.eta]);}
+ let last=pts.findIndex((p,i)=>i>0&&p[1]<=0);if(last>0)Qmax=pts[last][0];
+ const P=pts.filter(p=>p[0]<=Qmax),Hm=Math.max(...P.map(p=>p[1]))*1.08||1,Em=Math.max(.05,Math.max(...P.map(p=>p[2]))*1.15);
+ const X=q=>l+(W-l-r)*q/Qmax,Y=h=>t+(Hh-t-b)*(1-h/Hm),YE=e=>t+(Hh-t-b)*(1-e/Em);
+ s.append(el('line',{x1:l,y1:Hh-b,x2:W-r,y2:Hh-b,stroke:'currentColor','stroke-opacity':.4}));
+ for(let i=0;i<=4;i++){const q=Qmax*i/4;s.append(el('text',{x:X(q),y:Hh-b+16,'text-anchor':'middle'},fmt(q,2)));const h=Hm*i/4;s.append(el('text',{x:l-6,y:Y(h)+4,'text-anchor':'end'},fmt(h,2)));const e=Em*i/4;s.append(el('text',{x:W-r+6,y:YE(e)+4},Math.round(e*100)+'%'))}
+ s.append(el('text',{x:(W)/2,y:Hh-4,'text-anchor':'middle'},'flow (L/min)'),el('text',{x:l,y:t-2},'head (m)'),el('text',{x:W-r,y:t-2,'text-anchor':'end'},'efficiency'));
+ s.append(el('path',{d:P.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(''),fill:'none',stroke:'var(--blue)','stroke-width':2.4}),el('path',{d:P.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+YE(p[2]).toFixed(1)).join(''),fill:'none',stroke:'var(--red)','stroke-width':2.4}));
+ const best=P.reduce((a,p)=>p[2]>a[2]?p:a,P[0]);
+ s.append(el('circle',{cx:X(best[0]),cy:YE(best[2]),r:7,fill:'none',stroke:'var(--red)','stroke-width':2}),el('text',{x:X(best[0])+10,y:YE(best[2])-8},'best '+Math.round(best[2]*100)+'% at '+fmt(best[0],2)+' L/min'));
+ if(st.q<=Qmax){s.append(el('circle',{cx:X(st.q),cy:Y(m0.H),r:5,fill:'var(--blue)'}),el('circle',{cx:X(st.q),cy:YE(m0.eta),r:5,fill:'var(--red)'}))}
+ else s.append(el('text',{x:W-r,y:t+14,'text-anchor':'end'},'your flow is past where head reaches zero'));
+}
+for(const id of ['fl','r2','gp','rp','nd','qf'])$(id).addEventListener('input',()=>{fromUI();draw()});
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{st={...PRE[b.dataset.p]};try{localStorage.setItem('teslaPump',JSON.stringify(st))}catch(e){}toUI();draw()}));
+toUI();draw();
+
+// mixes table
+const MIX=[['Water','w',1.0e-6],['50% glycerin','g50',5.1e-6],['70% glycerin','g70',1.9e-5],['85% glycerin','g85',8.5e-5],['Pure glycerin','gp',1.12e-3]];
+const w15=2*Math.PI*1500/60;
+$('mixtab').innerHTML=MIX.map(([n,,nu])=>{const d=Math.sqrt(nu/w15);return `<tr><td>${n}</td><td>${nu.toExponential(1).replace('e','×10^')} m²/s</td><td>${d<1e-3?Math.round(d*1e6)+' µm':(d*1000).toFixed(2)+' mm'}</td><td>${(2*d*1000).toFixed(2)} mm</td></tr>`}).join('');
+
+// pump zoo drawings
+const st2='fill="none" stroke="currentColor" stroke-width="2"';
+const Z=[
+['Tesla disc','viscous shear between discs',`<circle cx="60" cy="50" r="40" ${st2}/><circle cx="60" cy="50" r="12" ${st2} stroke-dasharray="3 3"/><path d="M60 50 m12 0 a14 14 0 0 1 -8 18 a20 20 0 0 1 -24 -12 a26 26 0 0 1 14 -30 a32 32 0 0 1 36 10 a38 38 0 0 1 -2 40" fill="none" stroke="var(--red)" stroke-width="2"/>`],
+['Centrifugal','curved blades fling fluid',`<circle cx="60" cy="50" r="40" ${st2}/><circle cx="60" cy="50" r="10" ${st2}/>${[0,60,120,180,240,300].map(a=>`<path d="M${60+10*Math.cos(a*Math.PI/180)} ${50+10*Math.sin(a*Math.PI/180)} Q${60+28*Math.cos((a+30)*Math.PI/180)} ${50+28*Math.sin((a+30)*Math.PI/180)} ${60+38*Math.cos((a+55)*Math.PI/180)} ${50+38*Math.sin((a+55)*Math.PI/180)}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>`).join('')}`],
+['Axial','propeller pushes along the pipe',`<rect x="8" y="22" width="104" height="56" ${st2}/><line x1="20" y1="50" x2="100" y2="50" ${st2}/><ellipse cx="60" cy="38" rx="6" ry="14" fill="var(--blue)" transform="rotate(25 60 38)"/><ellipse cx="60" cy="62" rx="6" ry="14" fill="var(--blue)" transform="rotate(-25 60 62)"/><path d="M85 35 l15 0 m-5 -4 l5 4 l-5 4" ${st2}/>`],
+['Gear','teeth trap and carry pockets',`<circle cx="42" cy="50" r="24" ${st2}/><circle cx="80" cy="50" r="24" ${st2}/>${[0,45,90,135,180,225,270,315].map(a=>`<rect x="${42+24*Math.cos(a*Math.PI/180)-3}" y="${50+24*Math.sin(a*Math.PI/180)-3}" width="6" height="6" fill="var(--blue)"/><rect x="${80+24*Math.cos((a+22)*Math.PI/180)-3}" y="${50+24*Math.sin((a+22)*Math.PI/180)-3}" width="6" height="6" fill="var(--blue)"/>`).join('')}`],
+['Piston','a piston pushes a fixed volume',`<rect x="20" y="28" width="70" height="44" ${st2}/><rect x="30" y="31" width="12" height="38" fill="var(--blue)"/><line x1="10" y1="50" x2="30" y2="50" ${st2}/><path d="M90 38 l18 0 M90 62 l18 0" ${st2}/><circle cx="96" cy="38" r="3" fill="currentColor"/><circle cx="96" cy="62" r="3" fill="currentColor"/>`],
+['Peristaltic','rollers squeeze a tube',`<path d="M20 85 L20 50 A40 40 0 0 1 100 50 L100 85" fill="none" stroke="currentColor" stroke-width="6" stroke-opacity=".5"/><circle cx="60" cy="50" r="6" ${st2}/>${[200,270,340].map(a=>`<circle cx="${60+34*Math.cos(a*Math.PI/180)}" cy="${50+34*Math.sin(a*Math.PI/180)}" r="8" fill="var(--blue)"/>`).join('')}`],
+['Jet / ejector','fast jet entrains slow fluid',`<path d="M10 30 L50 30 L70 42 L110 42 M10 70 L50 70 L70 58 L110 58" ${st2}/><path d="M10 50 L45 50" stroke="var(--blue)" stroke-width="5"/><path d="M45 50 L58 46 L58 54 Z" fill="var(--blue)"/><path d="M30 36 q15 6 30 10 M30 64 q15 -6 30 -10" fill="none" stroke="var(--red)" stroke-width="1.5"/>`]];
+$('zoo').innerHTML=Z.map(([n,d,svg])=>`<figure><svg viewBox="0 0 120 100" role="img" aria-label="${n} pump schematic">${svg}</svg><figcaption>${n}<span>${d}</span></figcaption></figure>`).join('');
+
+const CT=[
+['Tesla disc','Viscous shear on smooth disc faces','Euler; V<sub>θ2</sub> set by slip (1 − s₂)','≈0.05–0.5','Low, spread evenly','Very good','Good (no leading edges) — maker claim','Low–moderate'],
+['Centrifugal','Pressure on curved blades','Euler; V<sub>θ2</sub> set by blade angle','≈0.2–1.5','High at blade tips','Fair; erodes','Sensitive at blade inlet','Low'],
+['Axial','Lift on propeller blades','Euler with swirl, U₁ = U₂','≈3–6','High','Poor','Sensitive','Moderate'],
+['Gear','Teeth carry trapped pockets','Q = displacement × speed','not used (positive displacement)','High in mesh','Poor; abrasives wear teeth','Needs flooded inlet','Moderate'],
+['Piston','Piston pushes a fixed volume','Q = swept volume × strokes','not used (positive displacement)','Moderate, at valves','Poor at valves','Needs good suction head','High'],
+['Peristaltic','Rollers squeeze a flexible tube','Q = tube volume per turn × speed','not used (positive displacement)','Very low, fluid touches only tube','Good','Self-priming','Moderate; tubes wear'],
+['Jet / ejector','Fast jet drags slow fluid by mixing','Momentum balance of mixing jets','n/a','Very high in mixing zone','Good (no moving parts)','Can cavitate at throat','Very low']];
+$('ctab').innerHTML=CT.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')}</tr>`).join('');
+
+const EB=[['Tesla disc',20,45,1],['Centrifugal',60,90],['Axial',75,92],['Gear',60,85],['Piston',80,95],['Peristaltic',30,60],['Jet / ejector',15,35]];
+$('effbars').innerHTML=EB.map(([n,a,b,dp])=>`<div class="row"><span>${n}</span><div class="track"><i class="${dp?'dp':''}" style="left:${a}%;width:${b-a}%"></i></div><span class="small">${a}–${b}%</span></div>`).join('');
+const PB=[['Tesla claim',95,95.8,'95%','c'],['From Tesla’s 1911 data',41,52,'41–52%'],['Rice 1965 (air)',36,41,'36–41%'],['Lemma 2008',24,26,'~25%'],['Lemma, if losses cut',39,41,'~40%']];
+$('perfbars').innerHTML=PB.map(([n,a,b,t,c])=>`<div class="row"><span>${n}</span><div class="track"><i class="${c?'dp':''}" style="left:${a}%;width:${Math.max(b-a,1.2)}%"></i></div><span class="small">${t}</span></div>`).join('');
+}
+</script>
+</body>
+</html>

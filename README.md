@@ -43,6 +43,21 @@ Motion effects (shorter rulers, slower clocks) and gravity effects (clocks runni
 | **Strong gravity (black-hole shadow)** | The exponential medium predicts Sgr A*'s shadow at **52.7 µas** versus **50.4 µas** in general relativity (+4.6%), and no event horizon. | *Open.* Today's errors are about 10%; about 1.5% precision would decide it, if mass and distance are known to 0.5%. |
 | **Energy-dependent light speed** | A grainy medium would make high-energy photons arrive late. | *Linear version ruled out* by gamma-ray burst GRB 090510 up to the Planck energy. A quadratic effect is still allowed. |
 
+### Kill criteria
+
+A kill criterion is a result, decided in advance, that would make us drop a part of the model. Writing them down now keeps the hypothesis honest: if one is met, that part goes, and we say so.
+
+| # | Part at risk | It is out if... | Status now |
+|---|--------------|-----------------|------------|
+| K1 | Static scalar gravity medium (part 2) | The Sgr A* or M87* shadow matches general relativity and rules out the medium's +4.6% larger size at 3σ. | *Open.* Needs about 1.5% precision, with mass and distance known independently to about 0.5%. |
+| K2 | Any gravity version of the medium (part 2) | It cannot reproduce the frame dragging measured by Gravity Probe B (37.2 ± 7.2 mas/yr, GR predicts 39.2) or the tensor-type gravitational-wave polarization that LIGO/Virgo data favor. | *The still (static scalar) medium already fails.* A flowing medium with shear has to pass this to stay in. |
+| K3 | A frame that does something (part 3) | Once the theory's equations (its Lagrangian) fix the size of the direction signal ε, experiments push the bound below that value. If ε must be below about 10⁻³⁰ with no reason why, this part shrinks to hidden Lorentz ether theory, which cannot be tested. | *Null so far*, bound about 10⁻³⁰. No Lagrangian yet fixes ε. |
+| K4 | A grainy medium (light speed depends on energy) | Any first-order effect, scaling as E/E_Planck, is already out. | *Excluded* by GRB 090510. Only a second-order (E/E_Planck)² effect is still allowed. |
+| K5 | A preferred "now" for quantum mechanics (part 4) | Bounds on the speed of the entanglement "influence" exceed what the model allows, or "before-before" experiments rule out its frame. | *Open.* Current bound: faster than about 10⁴ c (Yin et al. 2013). |
+| K6 | The CMB frame as the rest frame (part 5) | A preferred-frame signal is found but points away from the CMB dipole. Then we drop only the CMB part, not the medium. | *No signal found yet.* |
+
+**Overall rule.** If the finished theory reproduces general relativity plus the Standard Model exactly, with no free parameter that experiments could measure, we label it an *interpretation* of physics, not a competing theory.
+
 ### Scope and limits
 
 - Pure Lorentz ether theory gives exactly the same predictions as special relativity, so no experiment can separate them. This project tests only the versions of the medium that have physical effects (parts 2 and 3).
@@ -68,6 +83,8 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 | 10 | Space physics simulator | [open](https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m) | [pages/10-simulator.html](pages/10-simulator.html) | Interactive calculator: relativistic motion, thin-sheet limits, light clock and Sagnac, spinning disk, gravity index, muons, aether direction test, black-hole shadow. |
 | 11 | Home cloud chamber | [open](https://claude.ai/artifact/Sg48myVX1iA1VsqNRXHRBC) | [experiments/cloud-chamber.html](experiments/cloud-chamber.html) | Build a $70 to $130 chamber, read particle tracks, and count muons as a home-made time-dilation measurement. Includes safety and a data sheet. |
 | 12 | Experiments: home and Stony Brook | [open](https://claude.ai/artifact/NwjPx6nEzG5hLiziP89WsV) | [experiments/home-and-stony-brook.html](experiments/home-and-stony-brook.html) | Ten home builds (Michelson, cosmic-ray counter, Foucault, Cavendish, fiber Sagnac and more) plus the Stony Brook PHY 445/515 lab and Brookhaven programs. |
+| 13 | Tesla disc pump study | [open](https://claude.ai/artifact/HmPK5D7r4q2UKHcAM8oosJ) | [pages/11-tesla-disc-pump.html](pages/11-tesla-disc-pump.html) | Tesla's bladeless pump moves fluid by viscosity alone. Includes a calculator, measured efficiency against the claims (rotor high, whole machine about 25 to 40%), a bench test of the boundary layer δ = √(ν/ω), and what it says by contrast about empty space. |
+| 14 | **Deriving the medium** (workbook) | [open](https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF) | [pages/12-deriving-the-medium.html](pages/12-deriving-the-medium.html) | Start from one springy wave field and derive contraction, slower clocks, E = γmc², an effective geometry and gravity-like attraction. Ends with the three free parameters that make it your theory, mapped onto the kill criteria. |
 
 ---
 
@@ -79,7 +96,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 | [reports/audit-notes/](reports/audit-notes/) | The audit's detailed notes, one file per page. |
 | [calculations/](calculations/) | Per-page fix logs and worked-calculation checks, plus [worked-calculations-summary.md](calculations/worked-calculations-summary.md) and the Python script used for the gravity-medium numbers. |
 | [experiments/](experiments/) | Experiment plans and build guides (pages 11 and 12 above). |
-| [pages/](pages/) | Snapshot copies of the theory pages and the simulator. |
+| [pages/](pages/) | Snapshot copies of the theory pages, studies, workbook and simulator. |
 
 **Reference values used across the project (from the audit):** Sun's speed relative to the CMB 369.82 ± 0.11 km/s toward galactic l = 264.021°, b = 48.253° (Planck 2018); GPS clock offset about 38.5 to 38.6 µs/day (45.7 from gravity, −7.2 from speed); vacuum tension −5.25×10⁻¹⁰ Pa; n = 1 + 2GM/rc² is the first-order form only.
 
@@ -89,17 +106,24 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 
 **Open questions**
 
-1. **Frame dragging and gravitational waves.** A still medium cannot produce frame dragging (measured by Gravity Probe B and LAGEOS) or the right type of gravitational waves. What flow or shear must the medium have to fix this?
-2. **Which rest frame?** The CMB frame is the natural candidate, but the matter (quasar) dipole disagrees with it at 3 to 5σ. Is there one cosmic rest frame?
-3. **Preferred-frame tests.** A static scalar gravity medium also fails the α₁ preferred-frame tests. Which version of the medium survives them?
-4. **What does the medium explain that relativity doesn't?** Nonlocality and absolute time are the usual answers; neither gives a measurable difference yet.
-5. **Strong gravity.** Does the black-hole shadow come out at 52.7 µas (medium) or 50.4 µas (GR) as precision improves?
+1. **Frame dragging and gravitational waves (K2).** A still medium cannot produce frame dragging (measured by Gravity Probe B and LAGEOS) or the tensor-type gravitational waves. The workbook shows a flowing, swirling medium reproduces the Schwarzschild black hole exactly, so it passes the motion part of K2. What is missing is the *tensor step*: a law for how the medium flows that also produces tensor waves (two polarizations) and frame dragging around spinning bodies.
+2. **The three free parameters.** The workbook leaves three numbers or laws that decide whether the medium is a new theory or an interpretation:
+   - **Grain size ξ** (K4). A linear grain is already excluded. A quadratic, superfluid-like grain is still allowed if it is smaller than about 10⁻²⁶ m (a rough estimate from GRB 090510).
+   - **Detectable frame ε** (K3). Bounds put it below about 10⁻³⁰. The model has to predict a value for this to be a test.
+   - **Flow law** (K2). How the medium's flow responds to mass and spin. Without it, the flowing version is identical to GR.
+3. **Which rest frame?** The CMB frame is the natural candidate, but the matter (quasar) dipole disagrees with it at 3 to 5σ. Is there one cosmic rest frame?
+4. **Preferred-frame tests.** A static scalar gravity medium also fails the α₁ preferred-frame tests. Which version of the medium survives them?
+5. **What does the medium explain that relativity doesn't?** Nonlocality and absolute time are the usual answers; neither gives a measurable difference yet.
+6. **Strong gravity.** Does the black-hole shadow come out at 52.7 µas (medium) or 50.4 µas (GR) as precision improves?
 
 **Next steps**
 
-- [ ] Run the first home experiments: cloud chamber muon counts, microwave speed of light, sound Doppler, phone magnetometer log.
+- [ ] **Do your own muon measurement.** Count cosmic-ray muons with the cloud chamber (or a CosmicWatch counter) and compare the rate with what you'd expect with and without time dilation, using the simulator's muon tab and the cloud chamber data sheet.
+- [ ] Run the other first home experiments: microwave speed of light, sound Doppler, phone magnetometer log.
+- [ ] **Tensor step for K2:** write a flow law for the medium that gives tensor gravitational waves and frame dragging (Einstein-aether is the starting point), then check it against Gravity Probe B and LIGO/Virgo.
+- [ ] Pin down the three free parameters: predict ε from the model's equations, tighten the grain-size bound ξ, and state the flow law.
+- [ ] Optional next workbook: the 3D version of the medium (MacCullagh's 1839 elastic solid, which gives Maxwell's equations for light).
 - [ ] Look into access to the Stony Brook PHY 445/515 muon lifetime setup and Brookhaven programs.
-- [ ] Work out the flowing (spin-2) medium needed for frame dragging; compare with Einstein-aether bounds.
 - [ ] Follow Event Horizon Telescope results on the Sgr A* shadow size.
 - [ ] Keep the live pages and these copies in sync; log each change below.
 
@@ -109,6 +133,8 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 
 | Date | Change |
 |------|--------|
+| 2026-12-13 | Added the Tesla disc pump study and the Deriving the medium workbook. Re-snapshotted the combined page and the experiments page. Updated open questions (tensor step for K2, the three free parameters) and next steps (your own muon measurement). |
+| 2026-12-13 | Added kill criteria (K1 to K6 and the overall rule) after the testable predictions. |
 | 2026-12-13 | Repository created. Added this index, snapshot copies of all 12 pages, the audit report and notes, and the worked calculations. |
 | 2026-12-13 | Hypothesis locked: "Space is a physical medium, described by Lorentz ether theory extended with modern quantum-field and gravitational additions." Experiments page (home and Stony Brook) and cloud chamber page finished. |
 | 2026-12-13 | Audit of the first seven pages completed; fixes applied to every page. |
