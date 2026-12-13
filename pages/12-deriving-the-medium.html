@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deriving the medium</title>
+<meta name="claude:search" content="A guided derivation workbook that builds a model of space as a physical medium, starting from a one-dimensional elastic string and the sine-Gordon equation. It shows how length contraction, slower clocks, E = γmc², an effective curved geometry and gravity can be derived from one wave field, with exercises, hidden answers and a live simulation of a moving kink and breather. Dark navy pages with teal and coral accents, like a physics lab notebook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#0b0e1a);--bg2:light-dark(#e9edf8,#121730);--card:light-dark(#ffffff,#161c38);--line:light-dark(#cdd4ea,#2a3157);--ink:light-dark(#141a33,#e9ecf5);--mut:light-dark(#4a5375,#a7afc9);--acc:light-dark(#d4492a,#ff7a59);--sup:light-dark(#0f8a80,#4fd1c5);--spe:light-dark(#c2336a,#ff8fb1);--pre:light-dark(#3657c9,#9db7ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+a{color:var(--sup)}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,5.4vw,52px)}h2{font-size:clamp(26px,3.6vw,38px)}h3{font-size:19px;margin-top:1.5em}
+p,li{max-width:72ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.band{padding:52px 0;border-top:1px solid var(--line)}
+.band.alt{background:var(--bg2)}
+.mut{color:var(--mut)}
+header{padding:40px 0 28px}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:32px;align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:19px}
+nav.scroll{display:flex;gap:6px;padding:10px 20px;background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;justify-content:safe center}}
+nav a{flex:none;color:var(--mut);text-decoration:none;padding:8px 10px;border-radius:6px;font-size:14px}
+nav a:hover{color:var(--ink);background:var(--bg2)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:99px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.m{background:color-mix(in srgb,var(--sup) 18%,transparent);color:var(--sup)}
+.d{background:color-mix(in srgb,var(--pre) 18%,transparent);color:var(--pre)}
+.s{background:color-mix(in srgb,var(--spe) 18%,transparent);color:var(--spe)}
+.eq{display:block;font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:19px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--pre);border-radius:8px;padding:12px 16px;margin:12px 0;overflow-x:auto;white-space:nowrap}
+.eq small{font-family:Inter,sans-serif;font-size:13px;color:var(--mut);margin-left:12px}
+.plain{background:color-mix(in srgb,var(--sup) 10%,var(--card));border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:14px 0}
+.plain b:first-child{color:var(--sup)}
+.warn{background:color-mix(in srgb,var(--spe) 9%,var(--card));border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:14px 0}
+.key{background:color-mix(in srgb,var(--acc) 10%,var(--card));border:1px solid var(--acc);border-radius:12px;padding:16px 20px;margin:18px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.steps a{text-decoration:none;color:var(--ink)}
+.steps b{display:block;font-family:Sora,sans-serif;color:var(--acc);font-size:15px}
+details.ex{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0}
+details.ex summary{cursor:pointer;font-weight:600;min-height:28px}
+details.ex .ans{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+details.ex .q{margin:6px 0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600}
+.sim{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.sim canvas{width:100%;height:auto;display:block;border-radius:8px;background:light-dark(#eef1fa,#0e1328)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) 4.5em;gap:8px 12px;align-items:center;margin:10px 0}
+.ctl label{font-size:14.5px;color:var(--mut)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--acc)}
+input[type=number]{font:16px Inter,sans-serif;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.read div{background:var(--bg2);border-radius:8px;padding:8px 10px;font-size:13.5px;color:var(--mut)}
+.read b{display:block;font-size:19px;color:var(--ink);font-family:Sora,sans-serif;font-variant-numeric:tabular-nums}
+.bars div.r{display:grid;grid-template-columns:9em minmax(0,1fr) 5em;gap:10px;align-items:center;margin:6px 0;font-size:14.5px}
+.bar{height:16px;border-radius:4px;background:var(--pre)}
+.bar.o{background:var(--acc)}.bar.t{background:var(--sup)}.bar.p{background:var(--spe)}
+.num{font-variant-numeric:tabular-nums;text-align:right}
+footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.bars div.r{grid-template-columns:7em minmax(0,1fr) 4em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header>
+ <div class="wrap hero">
+  <div>
+   <h1>Deriving the medium: from one wave field to rulers, clocks and gravity</h1>
+   <p class="lead">Start with nothing but a stretched, springy medium. Write down its energy, turn the crank of the Euler–Lagrange equation, and contraction, slower clocks, E = γmc², a curved-looking geometry and an attraction between lumps of energy all come out. You don't put them in.</p>
+   <p>What's left over is what makes it <i>your</i> theory: the medium's grain size, whether its frame can be detected, and how it flows. Those are the free parameters that Step 5 maps onto the kill criteria.</p>
+   <p class="mut">Tags: <span class="tag m">measured</span> seen in experiments · <span class="tag d">derived</span> follows by math from the stated model, checked with sympy · <span class="tag s">speculative</span> your extension, not established physics.</p>
+  </div>
+  <div class="sim" id="sim">
+   <div class="tabs" role="group" aria-label="Simulation">
+    <button id="tK" aria-pressed="true">Kink (a ruler)</button>
+    <button id="tB" aria-pressed="false">Breather (a clock)</button>
+    <button id="pp" aria-pressed="false">Pause</button>
+   </div>
+   <canvas id="cv" width="900" height="420" aria-label="Simulation of the sine-Gordon medium"></canvas>
+   <div class="ctl">
+    <label for="vs">Speed v / c<sub>s</sub></label><input id="vs" type="range" min="0" max="0.95" step="0.01" value="0.80"><span id="vv" class="num">0.80</span>
+    <label for="ws" id="wl">Breather ω</label><input id="ws" type="range" min="0.2" max="0.9" step="0.01" value="0.5"><span id="wv" class="num">0.50</span>
+   </div>
+   <div class="read" id="rd"></div>
+   <p class="mut" style="font-size:13.5px;margin:8px 0 0">The field is solved step by step on a grid of 2,000 points (leapfrog, Δx = 0.04, Δt = 0.02, units ℓ = τ = c<sub>s</sub> = 1). The numbers are measured from that solution, not drawn from the formula. Small differences from the prediction come from the grid.</p>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#q">Waves or particles?</a><a href="#s1">1 String</a><a href="#s2">2 Kinks</a><a href="#emc">2b E = m/μ₀ε₀</a><a href="#s3">3 Clocks</a><a href="#s4">4 Geometry</a><a href="#s5">5 Where it differs</a><a href="#s6">6 Gravity from energy</a><a href="#sum">Summary</a><a href="#refs">Sources</a>
+</nav>
+
+<section class="band" id="q">
+ <div class="wrap">
+  <h2>First question: is nature kinematic or wave-like?</h2>
+  <div class="grid2">
+   <div>
+    <p><b>Underneath, it behaves like waves; particle-like motion shows up on top.</b> Electrons, neutrons, atoms, C₆₀ molecules (1999) and molecules of about 2,000 atoms (2019) all make double-slit interference patterns. <span class="tag m">measured</span> But each detection is one dot: energy arrives in lumps, E = hf. <span class="tag m">measured</span></p>
+    <p>Quantum field theory joins the two: the basic objects are fields, and a particle is a localized, quantized ripple. Trajectories, F = ma and γ are what waves look like when the wavelength is far smaller than the object (a baseball's λ ≈ 10⁻³⁴ m).</p>
+   </div>
+   <div>
+    <p>So if space is a medium, kinematics should be <i>derived</i> from its wave equation, not assumed. That is the plan of this workbook:</p>
+    <ol class="steps">
+     <li><a href="#s1"><b>1 · String</b>energy → wave equation, speed c<sub>s</sub></a></li>
+     <li><a href="#s2"><b>2 · Kinks</b>particles that contract, E = γE₀</a></li>
+     <li><a href="#emc"><b>2b · ε₀, μ₀</b>E = m/(μ₀ε₀)</a></li>
+     <li><a href="#s3"><b>3 · Clocks</b>breathers slow by γ</a></li>
+     <li><a href="#s4"><b>4 · Geometry</b>a metric emerges</a></li>
+     <li><a href="#s5"><b>5 · Differences</b>grain, frame, strong field</a></li>
+     <li><a href="#s6"><b>6 · Gravity</b>energy coupled to n(r)</a></li>
+    </ol>
+   </div>
+  </div>
+  <p class="mut">Math you'll need, in this order: partial derivatives (Calc 3), the Euler–Lagrange equation, simple PDEs, then tensors when you go to 3D. How to use this page: try each exercise on paper first, then open the answer.</p>
+ </div>
+</section>
+
+<section class="band alt" id="s1">
+ <div class="wrap">
+  <h2>Step 1 · A medium in one dimension</h2>
+  <div class="plain"><b>Plain version.</b> Picture a long guitar string. Each bit of string has mass (it resists being moved) and the string is under tension (it resists being bent). Those two numbers alone decide how fast a wiggle runs along it. Space-as-medium starts the same way: one quantity for inertia, one for stiffness.</div>
+  <p>Let φ(x, t) be how far the medium is displaced at position x and time t. Symbols: ρ = mass per length (kg/m), T = tension (N), φ<sub>t</sub> = ∂φ/∂t, φ<sub>x</sub> = ∂φ/∂x.</p>
+  <h3>The energy bookkeeping (the Lagrangian)</h3>
+  <p>Kinetic energy per length minus stored (potential) energy per length:</p>
+  <span class="eq">ℒ = ½ ρ φ<sub>t</sub>² − ½ T φ<sub>x</sub>²</span>
+  <h3>Turn the crank: Euler–Lagrange for a field</h3>
+  <span class="eq">∂<sub>t</sub>(∂ℒ/∂φ<sub>t</sub>) + ∂<sub>x</sub>(∂ℒ/∂φ<sub>x</sub>) − ∂ℒ/∂φ = 0</span>
+  <p>Here ∂ℒ/∂φ<sub>t</sub> = ρφ<sub>t</sub>, ∂ℒ/∂φ<sub>x</sub> = −Tφ<sub>x</sub>, ∂ℒ/∂φ = 0. So ρφ<sub>tt</sub> − Tφ<sub>xx</sub> = 0, which is the wave equation: <span class="tag d">derived</span></p>
+  <span class="eq">φ<sub>tt</sub> = c<sub>s</sub>² φ<sub>xx</sub>,  c<sub>s</sub> = √(T/ρ)<small>the medium's own "light speed"</small></span>
+  <p>Any shape f(x − c<sub>s</sub>t) + g(x + c<sub>s</sub>t) solves it (d'Alembert): shapes slide left or right at c<sub>s</sub> without changing.</p>
+  <h3>Where the continuum comes from: a chain of beads</h3>
+  <p>Beads of mass m on springs of stiffness k, spacing a: m ü<sub>j</sub> = k(u<sub>j+1</sub> − 2u<sub>j</sub> + u<sub>j−1</sub>). When a wiggle is much longer than a, the right side becomes k a² u<sub>xx</sub>, giving ρ = m/a and T = ka. Keep this in mind: at wavelengths near a the chain stops behaving like a smooth string. That is Step 5's "grain".</p>
+  <h3>Exercises</h3>
+  <details class="ex"><summary>1.1 A guitar string has T = 70 N and ρ = 5.0 g/m. What is c<sub>s</sub>?</summary><div class="ans">c<sub>s</sub> = √(70 / 0.005) = √14,000 ≈ <b>118 m/s</b>.</div></details>
+  <details class="ex"><summary>1.2 Check the units: why is √(T/ρ) a speed?</summary><div class="ans">T is N = kg·m/s², ρ is kg/m. T/ρ = (kg·m/s²)/(kg/m) = m²/s². Its square root is m/s.</div></details>
+  <details class="ex"><summary>1.3 Show that φ = f(x − c<sub>s</sub>t) solves the wave equation.</summary><div class="ans">Let s = x − c<sub>s</sub>t. Chain rule: φ<sub>t</sub> = −c<sub>s</sub>f′(s), φ<sub>tt</sub> = c<sub>s</sub>²f″(s); φ<sub>x</sub> = f′(s), φ<sub>xx</sub> = f″(s). So φ<sub>tt</sub> = c<sub>s</sub>²φ<sub>xx</sub>. ✓</div></details>
+  <details class="ex"><summary>1.4 Write the energy density (Hamiltonian) of the string.</summary><div class="ans">ℋ = φ<sub>t</sub> ∂ℒ/∂φ<sub>t</sub> − ℒ = ½ρφ<sub>t</sub>² + ½Tφ<sub>x</sub>². Kinetic plus stored energy, both positive. Total E = ∫ℋ dx stays constant in time.</div></details>
+ </div>
+</section>
+
+<section class="band" id="s2">
+ <div class="wrap">
+  <h2>Step 2 · Put a particle in it: the sine-Gordon kink</h2>
+  <div class="plain"><b>Plain version.</b> Hang a row of pendulums from a twisted rubber band, each one connected to its neighbours. Give one end a full 360° flip. That twist can't untwist on its own: it's a stable, localized lump that can travel along the band like a particle. Physicists call it a kink (or soliton). Make it move fast and it gets <i>physically shorter</i>.</div>
+  <p>Add a term V(1 − cos φ) that lets each bit of medium prefer φ = 0, 2π, 4π… (V is energy per length):</p>
+  <span class="eq">ℒ = ½ρφ<sub>t</sub>² − ½Tφ<sub>x</sub>² − V(1 − cos φ)   ⟹   ρφ<sub>tt</sub> − Tφ<sub>xx</sub> + V sin φ = 0</span>
+  <p>Three natural scales come out: a length ℓ = √(T/V), a time τ = √(ρ/V), and their ratio c<sub>s</sub> = ℓ/τ = √(T/ρ). <span class="tag d">derived</span></p>
+  <h3>The kink at rest</h3>
+  <p>For a static solution, multiply Tφ″ = V sin φ by φ′ and integrate once: ½Tφ′² = V(1 − cos φ) = 2V sin²(φ/2). So φ′ = (2/ℓ) sin(φ/2), which integrates to</p>
+  <span class="eq">φ₀(x) = 4 arctan(e<sup>x/ℓ</sup>)<small>goes from 0 to 2π over a width of about ℓ</small></span>
+  <p>Its energy: E₀ = ∫[½Tφ′² + V(1 − cos φ)]dx = ∫Tφ′² dx = <b>8√(TV)</b>. <span class="tag d">derived</span></p>
+  <h3>The medium's own Lorentz group</h3>
+  <p>The equation ρφ<sub>tt</sub> − Tφ<sub>xx</sub> + V sin φ = 0 keeps exactly the same form if you change variables to</p>
+  <span class="eq">x′ = γ(x − vt),  t′ = γ(t − vx/c<sub>s</sub>²),  γ = 1/√(1 − v²/c<sub>s</sub>²)</span>
+  <p>That is the Lorentz transformation, with c<sub>s</sub> in place of c. Nobody imposed it: it's a symmetry of the medium's equation. <span class="tag d">derived</span> So a moving kink is just the resting one with x replaced by x′:</p>
+  <span class="eq">φ<sub>v</sub>(x,t) = 4 arctan(exp[γ(x − vt)/ℓ])<small>width ℓ/γ: physically contracted</small></span>
+  <div class="grid2">
+   <div>
+    <p>Put φ<sub>v</sub> into the energy integral and the momentum integral P = −∫ρφ<sub>t</sub>φ<sub>x</sub>dx:</p>
+    <span class="eq">E = γE₀,  P = γM₀v,  M₀ = E₀/c<sub>s</sub>²</span>
+    <span class="eq">E² = P²c<sub>s</sub>² + E₀²</span>
+    <p>Checked numerically at v = 0, 0.6 and 0.9 c<sub>s</sub>: E and P match γE₀ and γM₀v to 12 digits. <span class="tag d">derived</span> And no kink can reach c<sub>s</sub>, since its energy would be infinite.</p>
+   </div>
+   <div>
+    <div class="key"><b>This has been seen in a lab.</b> In a long Josephson junction (two superconductors separated by a thin insulator), the quantum phase difference obeys the sine-Gordon equation, and a kink is one trapped quantum of magnetic flux, a "fluxon". In ring-shaped junctions, Laub et al. (Phys. Rev. Lett. 75, 1372, 1995) imaged fluxons and saw them shrink as their speed approached the junction's own wave speed (the Swihart velocity, a few percent of c). <span class="tag m">measured</span></div>
+   </div>
+  </div>
+  <h3>Exercises</h3>
+  <details class="ex"><summary>2.1 Use the first integral to show that φ′ = (2/ℓ) sin(φ/2).</summary><div class="ans">½Tφ′² = V(1 − cos φ) = 2V sin²(φ/2). So φ′² = (4V/T)sin²(φ/2) = (4/ℓ²) sin²(φ/2). Taking the root: φ′ = (2/ℓ) sin(φ/2). Separate: dφ/sin(φ/2) = 2dx/ℓ → 2 ln tan(φ/4) = 2x/ℓ → φ = 4 arctan e<sup>x/ℓ</sup>.</div></details>
+  <details class="ex"><summary>2.2 Compute E₀ = ∫Tφ′² dx.</summary><div class="ans">Change variable to φ: dx = dφ/φ′. Then E₀ = ∫₀^{2π} Tφ′ dφ = (2T/ℓ)∫₀^{2π} sin(φ/2)dφ = (2T/ℓ)(4) = 8T/ℓ = 8T√(V/T) = <b>8√(TV)</b>.</div></details>
+  <details class="ex"><summary>2.3 A kink moves at 0.8 c<sub>s</sub>. By what factor is it shorter, and what is its energy?</summary><div class="ans">γ = 1/√(1 − 0.64) = 1/0.6 = 1.667. Width is ℓ/γ = <b>0.6 ℓ</b>. Energy is <b>1.667 E₀</b>. Set the simulation to 0.80 to see it measured.</div></details>
+  <details class="ex"><summary>2.4 Show that φ<sub>tt</sub> − φ<sub>xx</sub> keeps its form under x′ = γ(x − vt), t′ = γ(t − vx) (units where c<sub>s</sub> = 1).</summary><div class="ans">∂<sub>t</sub> = γ(∂<sub>t′</sub> − v∂<sub>x′</sub>), ∂<sub>x</sub> = γ(∂<sub>x′</sub> − v∂<sub>t′</sub>). Square and subtract: ∂<sub>t</sub>² − ∂<sub>x</sub>² = γ²(1 − v²)(∂<sub>t′</sub>² − ∂<sub>x′</sub>²) = ∂<sub>t′</sub>² − ∂<sub>x′</sub>². The cross terms cancel. The sin φ term doesn't involve derivatives, so it is unchanged. ✓</div></details>
+ </div>
+</section>
+
+<section class="band alt" id="emc">
+ <div class="wrap">
+  <h2>Step 2b · E = mc², written with ε₀ and μ₀</h2>
+  <div class="plain"><b>Plain version.</b> In the string, c<sub>s</sub>² = stiffness ÷ inertia, and a kink's rest energy is its mass times c<sub>s</sub>². The vacuum has its own inertia and stiffness constants for electromagnetic waves: ε₀ and μ₀. So the same formula reads E = m/(μ₀ε₀).</div>
+  <div class="grid2">
+   <div>
+    <h3>The match, term by term</h3>
+    <p>Write Maxwell's theory with the vector potential A (E = −∂A/∂t, B = ∇×A). Its Lagrangian is ℒ = ½ε₀(∂A/∂t)² − (1/2μ₀)(∇×A)². Compare with the string:</p>
+    <table class="stack">
+     <thead><tr><th>String medium</th><th>Vacuum (EM)</th><th>Role</th></tr></thead>
+     <tbody>
+      <tr><td>φ</td><td>A</td><td>what is displaced</td></tr>
+      <tr><td>ρ</td><td>ε₀</td><td>inertia</td></tr>
+      <tr><td>T</td><td>1/μ₀</td><td>stiffness</td></tr>
+      <tr><td>c<sub>s</sub>² = T/ρ</td><td>c² = 1/(μ₀ε₀)</td><td>wave speed</td></tr>
+      <tr><td>√(ρT)</td><td>√(ε₀/μ₀) = 1/Z₀</td><td>impedance</td></tr>
+      <tr><td>E₀ = M₀c<sub>s</sub>²</td><td>E = m/(μ₀ε₀)</td><td>rest energy</td></tr>
+     </tbody>
+    </table>
+    <p class="mut">Maxwell's 1861 vortex model used the opposite pairing (μ as the density). Electric–magnetic duality allows either; the A-potential pairing above is the standard Lagrangian one.</p>
+   </div>
+   <div>
+    <h3>Numbers (CODATA 2022)</h3>
+    <p>μ₀ = 1.25663706127 × 10⁻⁶ N/A², ε₀ = 8.8541878188 × 10⁻¹² F/m. Then 1/√(μ₀ε₀) = 299,792,458 m/s and Z₀ = √(μ₀/ε₀) = 376.730 Ω. <span class="tag m">measured</span></p>
+    <p>Since the 2019 SI redefinition, c is <i>exact by definition</i> and μ₀ and ε₀ are <i>measured</i> (through the fine-structure constant). μ₀ is no longer exactly 4π × 10⁻⁷.</p>
+    <div class="ctl" style="grid-template-columns:auto minmax(0,1fr)">
+     <label for="mkg">Mass m (kg)</label><input id="mkg" type="number" value="1" min="0" step="any">
+    </div>
+    <p>E = m/(μ₀ε₀) = <b id="eout">8.988 × 10¹⁶ J</b> <span class="mut" id="eout2"></span></p>
+   </div>
+  </div>
+  <h3>Near a mass: ε and μ both scale by n</h3>
+  <p>Step 4 shows that the only way to get the measured light bending, with rods and clocks made of the medium, is to raise the inertia and lower the stiffness by the same factor n: ρ → nρ, T → T/n. In EM language that is <b>ε → nε₀ and μ → nμ₀</b>, the Plebanski rule for light in a gravitational field. Then:</p>
+  <span class="eq">c<sub>local</sub> = c/n,  Z = Z₀ (unchanged),  E<sub>far</sub> = E₀/√n</span>
+  <p>With n = e<sup>2GM/rc²</sup>, a body's rest energy as counted from far away is E<sub>far</sub> = mc²·e<sup>−GM/rc²</sup> ≈ mc²(1 − GM/rc²). That is the gravitational redshift, and the energy it loses on the way down, mc² · GM/rc² = GMm/r, is Newton's potential energy. <span class="tag d">derived in the toy model</span> <span class="tag s">speculative for the real vacuum</span></p>
+  <div class="read" id="zred"></div>
+  <p class="mut" style="font-size:14px">The neutron-star line shows where this static-medium rule (e<sup>−u</sup>) and general relativity (√(1 − 2u)) part ways: 0.842 vs 0.810. Neither has been measured cleanly for a neutron star yet.</p>
+  <h3>Exercises</h3>
+  <details class="ex"><summary>2b.1 Why does the vacuum impedance Z₀ not change near a mass under this rule? Why does that matter?</summary><div class="ans">Z = √(μ/ε) = √(nμ₀/nε₀) = Z₀. The n cancels. A wave crossing a region where the impedance changes partly reflects, like light off glass. Equal scaling means gravity bends light without reflecting it, which is what we see.</div></details>
+  <details class="ex"><summary>2b.2 Show that E<sub>far</sub> = E₀/√n follows from E₀ = 8√(TV) with T → T/n and V fixed.</summary><div class="ans">8√((T/n)V) = 8√(TV)/√n = E₀/√n. With n = e<sup>2u</sup>, 1/√n = e<sup>−u</sup> ≈ 1 − u, u = GM/rc².</div></details>
+ </div>
+</section>
+
+<section class="band" id="s3">
+ <div class="wrap">
+  <h2>Step 3 · Build a clock: the breather</h2>
+  <div class="plain"><b>Plain version.</b> A kink and an anti-kink (a twist the other way) attract. They can bind into a pair that swings in and out forever: a "breather". That swinging is a clock built from nothing but the medium. Send the clock moving and it ticks slower, because the medium itself is what carries each swing from one side to the other.</div>
+  <p>In units ℓ = τ = c<sub>s</sub> = 1, with internal frequency 0 &lt; ω &lt; 1 (in units of 1/τ):</p>
+  <span class="eq">φ<sub>B</sub>(x,t) = 4 arctan[ (√(1−ω²)/ω) · sin(ωt) / cosh(√(1−ω²) x) ]</span>
+  <p>It solves the equation exactly (sympy residual 0 to rounding) and has energy E<sub>B</sub> = 2E₀√(1 − ω²), less than two free kinks: it is a bound state. <span class="tag d">derived</span></p>
+  <h3>The moving clock</h3>
+  <p>Use the medium's Lorentz group again: replace x → γ(x − vt), t → γ(t − vx). Follow the clock's centre, x = vt. The internal phase is ωt′ with</p>
+  <span class="eq">t′ = γ(t − v·vt) = γ(1 − v²)t = t/γ<small>period in the medium's frame: γ · 2π/ω</small></span>
+  <p>The clock runs slow by exactly γ. <span class="tag d">derived</span> This is the same γ as the kink's contraction, from the same equation. Real clocks do this too: muons, and optical atomic clocks at walking speeds (Chou et al. 2010). <span class="tag m">measured</span> In Josephson junctions, slowed internal oscillation of bound fluxon pairs has been proposed as a lab test (arXiv:0710.0947).</p>
+  <div class="key"><b>The Bell–Lorentz point, now derived.</b> An observer whose rulers are kinks and whose clocks are breathers measures the medium's wave speed with their own ruler and clock. Moving rulers shrink by γ, moving clocks slow by γ, and their synchronization shifts by vx/c<sub>s</sub>². Result: every observer measures exactly c<sub>s</sub> and can't tell how fast they move through the medium. The medium exists in the equations but its rest frame is hidden. That is Lorentz ether theory, and it comes out of the Lagrangian rather than being assumed. <span class="tag d">derived</span></div>
+  <h3>Exercises</h3>
+  <details class="ex"><summary>3.1 A breather with ω = 0.5 moves at v = 0.6. What are its rest period and its period measured in the medium's frame?</summary><div class="ans">Rest period 2π/0.5 = 12.57 τ. γ = 1/√(1 − 0.36) = 1.25, so the moving period is 1.25 × 12.57 = <b>15.71 τ</b>.</div></details>
+  <details class="ex"><summary>3.2 How much energy holds a breather with ω = 0.5 together?</summary><div class="ans">E<sub>B</sub> = 2E₀√(1 − 0.25) = 1.732 E₀. Two free kinks have 2E₀. Binding energy = 0.268 E₀. (Numerical check: 13.856 vs 16√0.75 = 13.856 in units where E₀ = 8.)</div></details>
+  <details class="ex"><summary>3.3 What happens as ω → 1? And as ω → 0?</summary><div class="ans">ω → 1: the amplitude √(1−ω²)/ω → 0, a tiny ripple, a small-amplitude wave of the medium. ω → 0: it slows and widens into a kink and anti-kink nearly flying apart, energy → 2E₀.</div></details>
+ </div>
+</section>
+
+<section class="band alt" id="s4">
+ <div class="wrap">
+  <h2>Step 4 · Let the medium vary, and geometry appears</h2>
+  <div class="plain"><b>Plain version.</b> If the medium is denser or slacker in some places, waves slow down there and bend toward the slow side, like light in water. Write the wave equation for such a medium and it turns out to be the same equation as waves in a <i>curved spacetime</i>. The "geometry of space" is how the medium's properties look to anything made of the medium.</div>
+  <h3>4a · The effective metric</h3>
+  <p>With ρ(x) and T(x) depending on position, Euler–Lagrange gives ∂<sub>t</sub>(ρφ<sub>t</sub>) = ∇·(T∇φ). The wave equation in a curved spacetime is ∂<sub>μ</sub>(√−g g<sup>μν</sup>∂<sub>ν</sub>φ) = 0. In 3D, match them with g = Ω² diag(−c², 1, 1, 1). Then √−g g<sup>tt</sup> = −Ω²/c and √−g g<sup>xx</sup> = Ω²c, so</p>
+  <span class="eq">c² = T/ρ,  Ω² = √(ρT)<small>wave speed sets the light cones; impedance sets the overall scale</small></span>
+  <p>Geometry is <i>read off</i> the medium. <span class="tag d">derived</span> (In one space dimension Ω drops out completely, so only c matters.) For a medium that also flows with velocity <b>v</b>, Unruh (1981) found the "acoustic metric":</p>
+  <span class="eq">ds² ∝ −(c² − v²)dt² − 2<b>v</b>·d<b>x</b> dt + d<b>x</b>²</span>
+  <h3>4b · Rulers and clocks made of the medium</h3>
+  <p>Scale the three medium constants: ρ → Aρ, T → BT, V → CV. From Step 2:</p>
+  <table class="stack">
+   <thead><tr><th>Quantity</th><th>Formula</th><th>Scales as</th><th>Impedance-matched (A = n, B = 1/n, C = 1)</th></tr></thead>
+   <tbody>
+    <tr><td>Wave speed</td><td>√(T/ρ)</td><td>√(B/A)</td><td>1/n</td></tr>
+    <tr><td>Ruler (kink width)</td><td>√(T/V)</td><td>√(B/C)</td><td>1/√n</td></tr>
+    <tr><td>Clock tick</td><td>√(ρ/V)</td><td>√(A/C)</td><td>√n</td></tr>
+    <tr><td>Rest energy</td><td>8√(TV)</td><td>√(BC)</td><td>1/√n</td></tr>
+    <tr><td>Impedance</td><td>√(ρT)</td><td>√(AB)</td><td>1 (unchanged)</td></tr>
+   </tbody>
+  </table>
+  <p>Local observers always measure ruler ÷ tick = c<sub>s</sub>, so local physics looks the same everywhere. <span class="tag d">derived</span> But compared from far away, rulers shrink by 1/√n and clocks slow by 1/√n. The geometry those rulers and clocks map out is</p>
+  <span class="eq">ds² = −(c²/n) dt² + n (dx² + dy² + dz²)</span>
+  <div class="bars" id="bars"></div>
+  <div class="ctl"><label for="ns">Index n</label><input id="ns" type="range" min="1" max="3" step="0.01" value="1.5"><span id="nv" class="num">1.50</span></div>
+  <h3>4c · Choose n(r) = e<sup>2GM/rc²</sup> and check against measurements</h3>
+  <table class="stack">
+   <thead><tr><th>Test</th><th>Medium prediction</th><th>Observed</th></tr></thead>
+   <tbody>
+    <tr><td>Clock rate with height</td><td>Δf/f = gh/c²; 22.5 m tower: 2.46 × 10⁻¹⁵</td><td>Pound–Rebka 1960, Pound–Snider 1965 to 1% <span class="tag m">measured</span></td></tr>
+    <tr><td>GPS satellite clocks</td><td>+45.7 µs/day from gravity</td><td>built into GPS <span class="tag m">measured</span></td></tr>
+    <tr><td>Light bending at the Sun</td><td>∫∂n/∂b dz = 4GM/bc² = 1.75″</td><td>VLBI agrees to about 0.01% <span class="tag m">measured</span></td></tr>
+    <tr><td>Only ρ changes (rulers fixed)</td><td>half bending, 0.875″</td><td>ruled out</td></tr>
+   </tbody>
+  </table>
+  <p>The last row is the point: <b>measurements force the impedance-matched rule</b> (ε = μ = n). A medium that only got denser near the Sun would bend starlight half as much as seen. <span class="tag d">derived</span> This static version is the "self-coupled" model on your <a href="https://claude.ai/artifact/WQyHzycXzAYnuDoAKF82zB">gravity-as-medium page</a>: it passes every first-order solar-system test.</p>
+  <h3>4d · The flowing version gives general relativity exactly</h3>
+  <p>Now keep c fixed and let the medium flow inward at v(r) = √(2GM/r), the Newtonian escape speed. Put that into Unruh's acoustic metric and you get the Schwarzschild black hole in Painlevé–Gullstrand coordinates. Sympy confirms all ten Ricci components are zero, so it is an exact vacuum solution of Einstein's equations. <span class="tag d">derived</span> The horizon is where the inflow reaches c: r = 2GM/c² (2.95 km for the Sun). Hamilton and Lisle call this the "river model". A swirling flow gives the rotating (Kerr) black hole, which is how a medium can produce frame dragging.</p>
+  <div class="warn"><b>What this does not yet give you.</b> The acoustic metric tells you how waves move <i>given</i> the flow. It doesn't say what equation the flow itself obeys. Writing a law for the medium's flow that reproduces Einstein's field equations, and nothing else, is the open problem. Einstein-aether theory (Jacobson and Mattingly, 2001) is the best-studied attempt. <span class="tag s">speculative</span></div>
+  <h3>Exercises</h3>
+  <details class="ex"><summary>4.1 Compute gh/c² for Pound and Rebka's 22.5 m tower.</summary><div class="ans">9.81 × 22.5 / (2.998 × 10⁸)² = 220.7 / 8.988 × 10¹⁶ = <b>2.46 × 10⁻¹⁵</b>.</div></details>
+  <details class="ex"><summary>4.2 Why does n = 1 + 2GM/rc² bend light by 4GM/bc²?</summary><div class="ans">A ray bends toward higher n by ∫∂n/∂b dz along its path. With n − 1 = 2k/√(b² + z²), ∂n/∂b = −2kb/(b² + z²)^{3/2}, and ∫ over all z gives −4k/b. Magnitude 4k/b with k = GM/c². Sympy gives the same.</div></details>
+  <details class="ex"><summary>4.3 Why do fixed rulers give only half the bending?</summary><div class="ans">If only the clock rate changes, the metric is −(c²/n)dt² + dx². Light's coordinate speed is c/√n ≈ c(1 − GM/rc²), an effective index of 1 + GM/rc². That's half of the 2GM/rc² needed, so half the bending (PPN γ = 0 instead of 1).</div></details>
+  <details class="ex"><summary>4.4 At what radius does a river of speed √(2GM/r) reach c?</summary><div class="ans">√(2GM/r) = c → r = 2GM/c². For the Sun, 2 × 6.674 × 10⁻¹¹ × 1.989 × 10³⁰ / (2.998 × 10⁸)² = <b>2.95 km</b>.</div></details>
+ </div>
+</section>
+
+<section class="band" id="s5">
+ <div class="wrap">
+  <h2>Step 5 · Where a medium can differ from Einstein</h2>
+  <p>Steps 1–4 reproduce special relativity and the weak-field tests. A medium model becomes a <i>different theory</i> only where it adds something. There are three places, each a free parameter you would have to measure:</p>
+  <div class="grid2">
+   <div>
+    <h3>5a · Grain (dispersion)</h3>
+    <p>The bead chain's exact dispersion is ω = (2c/a) sin(ka/2), so its group speed c·cos(ka/2) drops at short wavelengths. A Bogoliubov-type medium (like a superfluid) has the opposite sign: ω² = c²k²(1 + ξ²k²), group speed ≈ c(1 + 3ξ²k²/2). <span class="tag d">derived</span></p>
+    <ul>
+     <li><b>Linear in energy</b> (speed change ∝ E/E<sub>Planck</sub>): excluded by the 31 GeV photon from GRB 090510, which needs E<sub>QG</sub> &gt; 1.2 E<sub>Planck</sub> (Fermi, 2009). <span class="tag m">measured</span></li>
+     <li><b>Quadratic</b> (Bogoliubov): the same burst's |Δv/c| ≲ 4 × 10⁻¹⁸ at k = 1.57 × 10¹⁷ m⁻¹ gives ξ ≲ 10⁻²⁶ m. That is my rough estimate, far weaker than the Planck length (1.6 × 10⁻³⁵ m), so this window is still open. <span class="tag s">speculative</span></li>
+    </ul>
+   </div>
+   <div>
+    <canvas id="disp" width="600" height="340" aria-label="Dispersion curves" style="width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:10px"></canvas>
+    <p class="mut" style="font-size:14px">Group speed against wavenumber: smooth medium (flat at c), bead chain (slower), Bogoliubov medium (faster). Wavenumber in units of 1/grain size.</p>
+   </div>
+  </div>
+  <h3>5b · A frame that does something</h3>
+  <p>If any matter couples to motion through the medium with strength ε, clock-comparison experiments see a sidereal signal. The tightest bounds (neutron spin, Hughes–Drever type) push ε below about 10⁻³⁰. <span class="tag m">measured</span> Your model has to <i>predict</i> ε for this to be a test.</p>
+  <h3>5c · Strong field</h3>
+  <p>The static index (4c) and the flowing river (4d) agree with each other and with GR in the solar system but differ near compact objects: the static medium's black-hole shadow is 4.6% larger (Sgr A* 52.7 vs 50.4 µas) and its neutron-star redshift factor is 0.842 vs 0.810. The flowing version is identical to GR.</p>
+  <h3>How the steps map onto your kill criteria</h3>
+  <table class="stack">
+   <thead><tr><th>Kill criterion</th><th>Workbook step</th><th>Status</th></tr></thead>
+   <tbody>
+    <tr><td>K1 Scalar gravity medium (shadow +4.6%)</td><td>4c static index</td><td>open; needs ~1.5% shadow precision</td></tr>
+    <tr><td>K2 Frame dragging and tensor waves</td><td>4d flowing, swirling medium</td><td>static version fails; flow version passes kinematically, flow law missing</td></tr>
+    <tr><td>K3 Frame coupling ε</td><td>5b</td><td>open; model must predict ε</td></tr>
+    <tr><td>K4 Grainy medium</td><td>5a dispersion</td><td>linear grain excluded; quadratic ξ ≲ 10⁻²⁶ m allowed</td></tr>
+    <tr><td>K5 Preferred "now"</td><td>3 (hidden frame)</td><td>untouched by this workbook</td></tr>
+    <tr><td>K6 CMB frame</td><td>5b direction of any signal</td><td>open</td></tr>
+   </tbody>
+  </table>
+  <p class="mut">Overall rule (from the combined page): if the finished medium reproduces GR and the Standard Model with no parameter left to measure, it's an interpretation, not a competing theory. Step 4d is that case for black holes.</p>
+ </div>
+</section>
+
+<section class="band alt" id="s6">
+ <div class="wrap">
+  <h2>Step 6 · Gravity from energy interacting with the medium</h2>
+  <div class="plain"><b>Your idea, made precise.</b> "Massive objects interact with themselves, and that creates gravity, like Earth." Two parts of this are solid physics and one part needs a new ingredient. Most of a body's mass really is self-interaction energy. And that self-energy really does gravitate. But self-interaction alone doesn't make something pull on its neighbours: you also need a rule for how energy couples to the medium. That coupling is the core of your Lagrangian.</div>
+  <div class="grid2">
+   <div>
+    <h3>What is established</h3>
+    <ul>
+     <li><b>Mass is mostly interaction energy.</b> A proton is 938.3 MeV; its three quarks' rest masses add up to about 9 MeV (≈1%). The other 99% is field energy of the strong interaction (QCD), confirmed by lattice calculations. <span class="tag m">measured</span></li>
+     <li><b>Self-energy gravitates the same way.</b> Earth's gravitational binding energy is about 4.6 × 10⁻¹⁰ of its mass-energy (4.2 × 10⁻¹⁰ for a uniform ball). Lunar laser ranging finds Earth and Moon fall toward the Sun identically: the Nordtvedt parameter |η| ≲ 10⁻⁴. <span class="tag m">measured</span></li>
+    </ul>
+   </div>
+   <div>
+    <h3>The missing coupling, derived from Step 4</h3>
+    <p>Every lump of the medium has far-away energy E = E₀/√n. Write n = e<sup>−2Φ/c²</sup>, where Φ is a potential (Φ = −GM/r outside a mass). Then</p>
+    <span class="eq">E = E₀ e<sup>Φ/c²</sup> ≈ E₀ + mΦ,  F = −∇E ≈ −m∇Φ</span>
+    <p>Lumps are pushed toward higher n: attraction. Every kind of energy scales the same way, so everything falls alike. <span class="tag d">derived in the toy model</span></p>
+   </div>
+  </div>
+  <h3>The core of your Lagrangian</h3>
+  <p>Add a field for the index and let all energy feed it:</p>
+  <span class="eq">ℒ = ℒ<sub>matter</sub>(ρ → nρ, T → T/n) − (1/8πG)(∇Φ)²,  n = e<sup>−2Φ/c²</sup></span>
+  <span class="eq">∇²Φ = 4πG ρ<sub>E</sub>/c²<small>ρ<sub>E</sub> = energy density of everything, including the field's own</small></span>
+  <p>Because ρ<sub>E</sub> includes gluon field energy, electromagnetic energy and Φ's own energy, a body's self-interaction both makes up its mass and sources its pull. That's your sentence turned into an equation. <span class="tag s">speculative</span></p>
+  <table class="stack">
+   <thead><tr><th>Check</th><th>Result</th><th>Kill criterion</th></tr></thead>
+   <tbody>
+    <tr><td>PPN γ = β = 1 (bending, Mercury, Shapiro delay)</td><td>passes, from the exponential index</td><td>—</td></tr>
+    <tr><td>Nordtvedt η = 4β − γ − 3</td><td>η = 0, passes lunar ranging (a linear medium, β = 2, gives η = 4 and fails)</td><td>—</td></tr>
+    <tr><td>Grain</td><td>smooth, passes</td><td>K4</td></tr>
+    <tr><td>Frame dragging (GP-B 37.2 mas/yr), tensor waves (LIGO)</td><td>a static scalar has neither: <b>fails</b></td><td>K2</td></tr>
+    <tr><td>Black-hole shadow</td><td>+4.6% vs GR, untested</td><td>K1</td></tr>
+   </tbody>
+  </table>
+  <div class="warn"><b>What to do next.</b> To survive K2, Φ alone isn't enough. The medium needs a flow velocity (a vector, giving frame dragging, as in 4d) and a shear (a tensor, giving gravitational waves with LIGO's two polarizations). Carrying that through is known to lead back to GR on a flat background (Feynman, Deser). The real question for your model is then whether anything is left over, such as grain (5a) or a frame coupling (5b), that makes it testably different.</div>
+ </div>
+</section>
+
+<section class="band" id="sum">
+ <div class="wrap">
+  <h2>Summary: what you've derived and what's still yours to decide</h2>
+  <table class="stack">
+   <thead><tr><th>Result</th><th>Status</th><th>Where</th></tr></thead>
+   <tbody>
+    <tr><td>Wave equation, wave speed √(T/ρ)</td><td><span class="tag d">derived</span></td><td>Step 1</td></tr>
+    <tr><td>Particle-like kinks that contract by γ, E = γE₀, E² = P²c² + E₀²</td><td><span class="tag d">derived</span> <span class="tag m">measured in Josephson junctions</span></td><td>Step 2</td></tr>
+    <tr><td>E = m/(μ₀ε₀); ε = μ = n near mass gives redshift</td><td><span class="tag d">derived (toy)</span> <span class="tag s">speculative (vacuum)</span></td><td>Step 2b</td></tr>
+    <tr><td>Clocks slow by γ; the medium's frame is hidden from its own observers</td><td><span class="tag d">derived</span></td><td>Step 3</td></tr>
+    <tr><td>Effective metric from c and impedance; impedance-matched rule forced by light bending</td><td><span class="tag d">derived</span></td><td>Step 4</td></tr>
+    <tr><td>Flowing medium = Schwarzschild exactly</td><td><span class="tag d">derived</span>; flow law <span class="tag s">open</span></td><td>Step 4d</td></tr>
+    <tr><td>Gravity as energy coupling to n</td><td><span class="tag s">speculative</span>; fails K2 as a pure scalar</td><td>Step 6</td></tr>
+   </tbody>
+  </table>
+  <p><b>Your free parameters:</b> the grain size ξ (or a), the frame coupling ε, and the law the medium's flow obeys. <b>Next workbook, if you want it:</b> go to 3D. MacCullagh (1839) showed that an elastic solid that resists <i>twisting</i> rather than compression gives Maxwell's equations for light exactly. That is the natural 3D version of this string.</p>
+  <p>Related pages: <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">combined big-picture page</a> (kill criteria) · <a href="https://claude.ai/artifact/WQyHzycXzAYnuDoAKF82zB">gravity as a medium</a> · <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m">physics simulator</a></p>
+ </div>
+</section>
+
+<section class="band alt" id="refs">
+ <div class="wrap">
+  <h2>Sources</h2>
+  <ul>
+   <li>A. Laub, T. Doderer, S. G. Lachenmann, R. P. Huebener, V. A. Oboznov, "Lorentz contraction of flux quanta observed in experiments with annular Josephson tunnel junctions," Phys. Rev. Lett. 75, 1372 (1995).</li>
+   <li>A. C. Scott, mechanical sine-Gordon model (pendulums on a band), Am. J. Phys. 37, 52 (1969); J. Frenkel and T. Kontorova (1938) on kink contraction.</li>
+   <li>W. G. Unruh, "Experimental black-hole evaporation?", Phys. Rev. Lett. 46, 1351 (1981); M. Visser, "Acoustic black holes," Class. Quantum Grav. 15, 1767 (1998); C. Barceló, S. Liberati, M. Visser, "Analogue gravity," Living Reviews in Relativity (2005, updated 2011).</li>
+   <li>W. Gordon, optical metric, Ann. Phys. 72, 421 (1923); J. Plebanski, Phys. Rev. 118, 1396 (1960).</li>
+   <li>A. J. S. Hamilton and J. P. Lisle, "The river model of black holes," Am. J. Phys. 76, 519 (2008).</li>
+   <li>T. Jacobson and D. Mattingly, "Gravity with a dynamical preferred frame," Phys. Rev. D 64, 024028 (2001).</li>
+   <li>Fermi LAT/GBM, A. A. Abdo et al., "A limit on the variation of the speed of light arising from quantum gravity effects," Nature 462, 331 (2009).</li>
+   <li>C. W. Chou et al., "Optical clocks and relativity," Science 329, 1630 (2010); R. V. Pound and G. A. Rebka, Phys. Rev. Lett. 4, 337 (1960).</li>
+   <li>CODATA 2022 recommended values (μ₀, ε₀); 2019 SI redefinition.</li>
+   <li>Time dilation of a bound half-fluxon pair, arXiv:0710.0947.</li>
+  </ul>
+  <p class="mut">All derivations on this page were checked with sympy and numerical integration: Euler–Lagrange equations, moving-kink and breather residuals (≈10⁻¹⁶), E = γE₀ and P = γM₀v at three speeds, breather energy, the effective-metric match, the scaling table, the light-bending integral, and Ricci-flatness of the river metric.</p>
+ </div>
+</section>
+
+<footer><div class="wrap">Workbook for the hypothesis "Space is a physical medium, described by Lorentz ether theory extended with modern quantum-field and gravitational additions." Tested results are kept separate from the extension throughout.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=(x,d=3)=>{if(x===0)return'0';const e=Math.floor(Math.log10(Math.abs(x)));if(e>=-2&&e<5)return x.toFixed(d);const m=x/10**e;const sup='⁰¹²³⁴⁵⁶⁷⁸⁹';const s=String(e).replace('-','⁻').replace(/\d/g,c=>sup[c]);return m.toFixed(d)+' × 10'+s};
+
+/* ---------- sine-Gordon solver ---------- */
+const N=2000,dx=0.04,dt=0.02,L=N*dx,X0=-L/2;
+const xs=new Float64Array(N);for(let i=0;i<N;i++)xs[i]=X0+i*dx;
+function field(){return{a:new Float64Array(N),b:new Float64Array(N),t:0}}
+function step(f){const a=f.a,b=f.b,r=(dt/dx)**2;const n=new Float64Array(N);
+ const per=mode==='B';for(let i=0;i<N;i++){const l=per?a[(i-1+N)%N]:a[i>0?i-1:1],R=per?a[(i+1)%N]:a[i<N-1?i+1:N-2];n[i]=2*a[i]-b[i]+r*(R-2*a[i]+l)-dt*dt*Math.sin(a[i]);}
+ f.b=a;f.a=n;f.t+=dt;}
+const kink=(x,t,v,x0)=>{const g=1/Math.sqrt(1-v*v);return 4*Math.atan(Math.exp(g*(x-x0-v*t)))};
+const breather=(x,t,v,w,x0)=>{const g=1/Math.sqrt(1-v*v),s=Math.sqrt(1-w*w),X=g*(x-x0-v*t),T=g*(t-v*(x-x0));return 4*Math.atan(s/w*Math.sin(w*T)/Math.cosh(s*X))};
+let mode='K',v=0.8,w=0.5,paused=false,F0,F1,ticks;
+function init(){
+ const x0K=mode==='K'&&v>0?-L/2+12:0;
+ F0=field();F1=field();
+ for(let i=0;i<N;i++){const x=xs[i];
+  if(mode==='K'){F0.a[i]=kink(x,0,0,0);F0.b[i]=F0.a[i];F1.a[i]=kink(x,0,v,x0K);F1.b[i]=kink(x,-dt,v,x0K);}
+  else{F0.a[i]=breather(x,0,0,w,0);F0.b[i]=breather(x,-dt,0,w,0);F1.a[i]=breather(x,0,v,w,x0K);F1.b[i]=breather(x,-dt,v,w,x0K);}}
+ F1.x0=x0K;ticks={s:0,m:0,ps:0,pm:0,ts:[],tm:[]};
+}
+function maxSlope(f){let m=0,k=0;for(let i=1;i<N-1;i++){const s=Math.abs(f.a[i+1]-f.a[i-1])/(2*dx);if(s>m){m=s;k=i}}return[m,k]}
+function energy(f){let E=0;for(let i=0;i<N-1;i++){const pt=(f.a[i]-f.b[i])/dt,px=(f.a[i+1]-f.a[i])/dx;E+=(.5*pt*pt+.5*px*px+1-Math.cos(f.a[i]))*dx}return E}
+function centreVal(f,xc){const i=((Math.round((xc-X0)/dx))%N+N)%N;return f.a[i]}
+const cv=$('cv'),cx=cv.getContext('2d');
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const col=n=>{probe.style.color=`var(${n})`;return getComputedStyle(probe).color};
+const idx=x=>{const i=Math.round((x-X0)/dx);return mode==='B'?((i%N)+N)%N:Math.max(0,Math.min(N-1,i))};
+function lane(f,y0,h,label,cl,ghost,xc,span){
+ const W=cv.width,left=xc-span/2,px=x=>(x-left)/span*W;
+ cx.fillStyle=col('--mut');cx.font='600 22px Inter,sans-serif';cx.fillText(label,14,y0+28);
+ const sc=mode==='K'?h*.36/(2*Math.PI):h*.17/Math.PI, base=mode==='K'?y0+h*.9:y0+h*.58;
+ // pendulums fixed in the medium (they scroll past when the camera follows)
+ const i0=Math.ceil(left/dx/6)*6;
+ cx.strokeStyle=cl;cx.globalAlpha=.5;cx.lineWidth=2.5;
+ for(let k=i0;k*dx<left+span;k+=6){const x=k*dx,p=f.a[idx(x)],X=px(x),Y=y0+h*.5;cx.beginPath();cx.moveTo(X,Y);cx.lineTo(X+20*Math.sin(p),Y+20*Math.cos(p));cx.stroke();}
+ cx.globalAlpha=1;
+ const M=300;
+ if(ghost){cx.setLineDash([8,6]);cx.strokeStyle=col('--mut');cx.lineWidth=2.5;cx.beginPath();for(let j=0;j<=M;j++){const x=left+j/M*span,Y=base-ghost(x)*sc;j?cx.lineTo(px(x),Y):cx.moveTo(px(x),Y)}cx.stroke();cx.setLineDash([])}
+ cx.strokeStyle=cl;cx.lineWidth=4;cx.beginPath();for(let j=0;j<=M;j++){const x=left+j/M*span,Y=base-f.a[idx(x)]*sc;j?cx.lineTo(px(x),Y):cx.moveTo(px(x),Y)}cx.stroke();
+}
+function dial(X,Y,r,ph,dc2,n){cx.strokeStyle=col('--line');cx.lineWidth=3;cx.beginPath();cx.arc(X,Y,r,0,7);cx.stroke();cx.strokeStyle=dc2;cx.lineWidth=4;cx.beginPath();cx.moveTo(X,Y);cx.lineTo(X+r*.85*Math.sin(ph),Y-r*.85*Math.cos(ph));cx.stroke();cx.fillStyle=col('--ink');cx.font='600 20px Inter,sans-serif';cx.textAlign='center';cx.fillText(n.toFixed(0)+' ticks',X,Y+r+24);cx.textAlign='left'}
+function readouts(){
+ const g=1/Math.sqrt(1-v*v);let h='';
+ if(mode==='K'){const [m0]=maxSlope(F0),[m1]=maxSlope(F1);const r=m0/m1;const E=energy(F1);
+  h=`<div>Width ratio measured<b>${r.toFixed(3)}</b></div><div>Predicted √(1−v²)<b>${(1/g).toFixed(3)}</b></div><div>Energy measured / E₀<b>${(E/8).toFixed(3)}</b></div><div>Predicted γ<b>${g.toFixed(3)}</b></div>`;}
+ else{const per=a=>a.length>1?(a[a.length-1]-a[0])/(a.length-1):null;const ps=per(ticks.ts),pm=per(ticks.tm);
+  h=`<div>Rest period, measured<b>${ps?ps.toFixed(2):'…'}</b></div><div>Moving period, measured<b>${pm?pm.toFixed(2):'…'}</b></div><div>Ratio measured<b>${ps&&pm?(pm/ps).toFixed(3):'…'}</b></div><div>Predicted γ<b>${g.toFixed(3)}</b></div>`;}
+ $('rd').innerHTML=h;
+}
+let fr=0;
+function frame(){
+ if(!paused){for(let k=0;k<8;k++){step(F0);step(F1);
+   if(mode==='B'){const xc=((F1.x0+v*F1.t-X0)%L+L)%L+X0;const s0=centreVal(F0,0),s1=centreVal(F1,xc);
+    if(s0<-0.05)ticks.ps=1;if(ticks.ps&&s0>=0){ticks.s++;ticks.ts.push(F0.t);ticks.ps=0}
+    if(s1<-0.05)ticks.pm=1;if(ticks.pm&&s1>=0){ticks.m++;ticks.tm.push(F1.t);ticks.pm=0}}}
+  if(mode==='K'&&F1.x0+v*F1.t>L/2-10)init();}
+ const W=cv.width,H=cv.height;cx.clearRect(0,0,W,H);
+ const acc=col('--acc'),sup=col('--sup');
+ if(mode==='K'){const [,k1]=maxSlope(F1);const xc=xs[k1];
+  lane(F0,0,H/2,'At rest: width ℓ',sup,null,0,16);
+  lane(F1,H/2,H/2,`Moving at ${v.toFixed(2)} cₛ, camera follows: width ℓ/γ (dashed = rest shape)`,acc,x=>kink(x,0,0,xc),xc,16);
+ }else{const xc=F1.x0+v*F1.t;lane(F0,0,H/2,'Clock at rest',sup,null,0,30);lane(F1,H/2,H/2,`Clock moving at ${v.toFixed(2)} cₛ, camera follows`,acc,null,xc,30);
+  const ph0=w*F0.t,g=1/Math.sqrt(1-v*v);dial(W-70,H*.25,38,ph0,sup,ticks.s);dial(W-70,H*.75,38,w*F1.t/g,acc,ticks.m);}
+ if(++fr%10===0||paused)readouts();
+ requestAnimationFrame(frame);
+}
+function setMode(m){mode=m;$('tK').setAttribute('aria-pressed',m==='K');$('tB').setAttribute('aria-pressed',m==='B');$('ws').disabled=m==='K';$('wl').style.opacity=m==='K'?.5:1;init();readouts()}
+$('tK').onclick=()=>setMode('K');$('tB').onclick=()=>setMode('B');
+$('pp').onclick=()=>{paused=!paused;$('pp').setAttribute('aria-pressed',paused);$('pp').textContent=paused?'Play':'Pause'};
+$('vs').oninput=e=>{v=+e.target.value;$('vv').textContent=v.toFixed(2);init()};
+$('ws').oninput=e=>{w=+e.target.value;$('wv').textContent=w.toFixed(2);init()};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){paused=true;$('pp').textContent='Play';$('pp').setAttribute('aria-pressed',true)}
+setMode('K');requestAnimationFrame(frame);
+
+/* ---------- E = m/(mu0 eps0) ---------- */
+const mu0=1.25663706127e-6,eps0=8.8541878188e-12,c=299792458,G=6.6743e-11;
+function emc(){const m=+$('mkg').value||0;const E=m/(mu0*eps0);$('eout').textContent=fmt(E)+' J';$('eout2').textContent='≈ '+fmt(E/4.184e15,2)+' megatons of TNT';}
+$('mkg').oninput=emc;emc();
+const bodies=[['Earth surface',5.972e24,6.371e6],['Sun surface',1.989e30,6.957e8],['White dwarf (0.6 M☉, 8,700 km)',0.6*1.989e30,8.7e6],['Neutron star (1.4 M☉, 12 km)',1.4*1.989e30,1.2e4]];
+$('zred').innerHTML=bodies.map(([n,M,R])=>{const u=G*M/(R*c*c);return`<div>${n}<b>${u<1e-3?'1 − '+fmt(u,2):Math.exp(-u).toFixed(3)}</b>E<sub>far</sub>/mc² (GR: ${u<1e-3?'same':Math.sqrt(1-2*u).toFixed(3)})</div>`}).join('');
+
+/* ---------- scaling bars ---------- */
+function bars(){const n=+$('ns').value;$('nv').textContent=n.toFixed(2);
+ const rows=[['Wave speed',1/n,'o'],['Ruler length',1/Math.sqrt(n),'t'],['Clock tick',Math.sqrt(n),''],['Rest energy',1/Math.sqrt(n),'p'],['Impedance',1,'t']];
+ $('bars').innerHTML=rows.map(([l,x,c])=>`<div class="r"><span>${l}</span><div class="bar ${c}" style="width:${Math.min(100,x/Math.sqrt(3)*100)}%"></div><span class="num">× ${x.toFixed(3)}</span></div>`).join('');}
+$('ns').oninput=bars;bars();
+
+/* ---------- dispersion ---------- */
+const dc=$('disp'),dg=dc.getContext('2d');
+function drawDisp(){const W=dc.width,H=dc.height,p=46;dg.clearRect(0,0,W,H);
+ const kx=k=>p+k/Math.PI*(W-p-14),vy=g=>H-p-(g-0)/1.6*(H-p-14);
+ dg.strokeStyle=col('--line');dg.lineWidth=1;dg.beginPath();dg.moveTo(p,14);dg.lineTo(p,H-p);dg.lineTo(W-10,H-p);dg.stroke();
+ dg.fillStyle=col('--mut');dg.font='14px Inter,sans-serif';dg.fillText('group speed / c',p+6,24);dg.fillText('wavenumber × grain',W-150,H-p+30);
+ [0,0.5,1,1.5].forEach(g=>{dg.fillText(g.toFixed(1),8,vy(g)+5)});
+ const curves=[[k=>1,col('--sup'),'smooth'],[k=>Math.cos(k/2),col('--acc'),'bead chain'],[k=>(1+2*k*k*0.04)/Math.sqrt(1+k*k*0.04),col('--pre'),'Bogoliubov']];
+ curves.forEach(([f,col,lab],j)=>{dg.strokeStyle=col;dg.lineWidth=3;dg.beginPath();for(let i=0;i<=200;i++){const k=i/200*Math.PI;const y=vy(f(k));i?dg.lineTo(kx(k),y):dg.moveTo(kx(k),y)}dg.stroke();
+  const k=Math.PI*.78;dg.fillStyle=col;dg.font='600 15px Inter,sans-serif';dg.fillText(lab,kx(k)-20,vy(f(k))+(j===1?22:-10))});}
+const ro=new ResizeObserver(drawDisp);ro.observe(dc);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawDisp);
+}
+</script>
+</body>
+</html>
