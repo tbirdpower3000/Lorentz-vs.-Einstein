@@ -129,3 +129,59 @@ mu0=1.25663706127e-6;eps0=8.8541878188e-12
 print('mu0eps0 c:',1/math.sqrt(mu0*eps0),' Z0',math.sqrt(mu0/eps0),' 1kg E',1/(mu0*eps0))
 print('Earth u',G_*5.972e24/(6.371e6*C**2),' Sun u',G_*1.989e30/(6.957e8*C**2))
 print('Sun horizon r',2*G_*1.989e30/C**2)
+import sympy as sp
+# 7a index identity: (curl curl u)_i = d_i d_j u_j - d_j d_j u_i
+x,y,z,t=sp.symbols('x y z t');X=[x,y,z]
+u=[sp.Function(f'u{i}')(x,y,z,t) for i in range(3)]
+def curl(F): return [sp.diff(F[2],y)-sp.diff(F[1],z),sp.diff(F[0],z)-sp.diff(F[2],x),sp.diff(F[1],x)-sp.diff(F[0],y)]
+cc=curl(curl(u)); div=sum(sp.diff(u[i],X[i]) for i in range(3))
+print('7a curlcurl identity:',[sp.simplify(cc[i]-(sp.diff(div,X[i])-sum(sp.diff(u[i],X[j],2) for j in range(3)))) for i in range(3)])
+eps=sp.LeviCivita
+print('7a eps eps identity holds:',all(sum(eps(i,j,k)*eps(i,m,n) for i in range(3))==(int(j==m)*int(k==n)-int(j==n)*int(k==m)) for j in range(3) for k in range(3) for m in range(3) for n in range(3)))
+# 7b elastic waves: rho u_tt = (lam+2mu) grad div u - mu curl curl u
+rho,lam,mu,k,w=sp.symbols('rho lambda mu k omega',positive=True)
+for name,vec in [('long',[0,0,1]),('trans',[1,0,0])]:
+    U=[a*sp.cos(k*z-w*t) for a in vec]
+    d=sum(sp.diff(U[i],X[i]) for i in range(3)); c2=curl(curl(U))
+    eq=[rho*sp.diff(U[i],t,2)-((lam+2*mu)*sp.diff(d,X[i])-mu*c2[i]) for i in range(3)]
+    sol=sp.solve(eq[2] if name=='long' else eq[0],w)
+    print('7b',name,'speed w/k =',[sp.simplify(s/k) for s in sol])
+# strain tensor of pure rotation is zero
+th=sp.symbols('theta');Ur=[-th*y,th*x,0]
+strain=[[sp.Rational(1,2)*(sp.diff(Ur[j],X[i])+sp.diff(Ur[i],X[j])) for j in range(3)] for i in range(3)]
+print('7b strain of rigid rotation:',strain)
+# 7c MacCullagh: rho A_tt = -K curl curl A ; E=-A_t, B=curl A => eps dE/dt = (1/mu) curl B with eps=rho, 1/mu=K
+K=sp.symbols('K',positive=True)
+A=u; E=[-sp.diff(a,t) for a in A]; B=curl(A)
+far=[sp.simplify(c+sp.diff(b,t)) for c,b in zip(curl(E),B)]
+print('7c Faraday curlE+dB/dt:',far,' divB:',sp.simplify(sum(sp.diff(B[i],X[i]) for i in range(3))))
+amp=[sp.simplify(rho*sp.diff(E[i],t) - K*curl(B)[i]) for i in range(3)]
+eom=[rho*sp.diff(A[i],t,2)+K*curl(curl(A))[i] for i in range(3)]
+print('7c Ampere residual = -(EOM):',[sp.simplify(amp[i]+eom[i]) for i in range(3)])
+# 7d linearized gravity plane wave h_mn(t-z): Riemann depends only on combos
+T,Z=sp.symbols('T Z');co=[t,x,y,z]
+H=[[None]*4 for _ in range(4)]
+for m in range(4):
+    for n in range(m,4):
+        H[m][n]=H[n][m]=sp.Function(f'h{m}{n}')(t-z)
+def R(a,b,c,d):
+    D=lambda f,i,j: sp.diff(f,co[i],co[j])
+    return sp.Rational(1,2)*(D(H[a][d],b,c)+D(H[b][c],a,d)-D(H[a][c],b,d)-D(H[b][d],a,c))
+eta=sp.diag(-1,1,1,1)
+comps=set()
+for a in range(4):
+    for b in range(a+1,4):
+        for c in range(4):
+            for d in range(c+1,4):
+                r=sp.simplify(R(a,b,c,d))
+                if r!=0: comps.add(r)
+print('7d distinct nonzero Riemann comps:',comps)
+Ric=lambda b,d: sp.simplify(sum(eta[a,a]*R(a,b,a,d) for a in range(4)))
+print('7d Ricci components nonzero:',{(b,d):Ric(b,d) for b in range(4) for d in range(b,4) if Ric(b,d)!=0})
+# 7d GP-B frame dragging (polar orbit average): Omega = G I w /(2 c^2 a^3)
+G=6.6743e-11;c=2.99792458e8;I=8.034e37;we=7.2921e-5;a=7027.4e3
+Om=G*I*we/(2*c**2*a**3);mas=Om*3.15576e7*206264806.2
+print('7d GP-B frame dragging mas/yr:',mas)
+# geodetic check 3/2 (GM)^{3/2}/(c^2 a^{5/2})
+GM=3.986004e14;geo=1.5*GM**1.5/(c**2*a**2.5)*3.15576e7*206264806.2
+print('7d GP-B geodetic mas/yr:',geo)
