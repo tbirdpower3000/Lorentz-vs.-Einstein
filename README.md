@@ -136,6 +136,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 
 | Date | Change |
 |------|--------|
+| 2026-12-14 | Added interactive 3D figures to 17 pages (three.js, with a flat 2D fallback) and re-snapshotted the 14 changed pages on main. Fixed the Alaska page's power bars: the aurora energy fluxes were shown 1000 times too high (100 erg/cm²/s is 0.1 W/m²). The figure kit is in tools/3d-kit. |
 | 2026-12-14 | Added the Competing theories of space comparison page (row 17). |
 | 2026-12-14 | Added the Free-thinker research path page (page 16). |
 | 2026-12-13 | Revised the Seismograph of the forces page after an independent review: nine corrections (gravity's strength with energy, strong coupling at 1 GeV, mass-radius attribution, clock tests), W, Z and Higgs decay added to the seismogram, and new material on contraction, bag pressure, shear and kill criteria. |
