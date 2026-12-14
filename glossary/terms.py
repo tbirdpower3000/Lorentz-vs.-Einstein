@@ -23,7 +23,6 @@ PAGES = [
  ("ct",  "Competing theories of space",        "https://claude.ai/artifact/Tm7kgVaVB1H85eNWRRebc4", "pages/15-competing-theories.html"),
  ("bl",  "Bell tests and a preferred now",     "https://claude.ai/artifact/27hwK9c6sE9hQPJu7trBn9", "pages/16-bell-preferred-now.html"),
  ("gp",  "Grain-size prediction",              "https://claude.ai/artifact/Hn1YEKSAKnA2c341r2pmYx", "pages/17-grain-size-prediction.html"),
- ("cs",  "Circle and square of c",             "https://claude.ai/artifact/9tWF7CBqQ4JS4mUuAR222t", "pages/20-circle-and-square.html"),
 ]
 
 S, M, G, T, Q, E, F, X, L, A = ("Constants and symbols", "Motion and relativity", "Gravity",
@@ -49,10 +48,6 @@ TERMS = [
 ("Lorentz factor", "γ", M, "The stretch factor of motion. It is 1 at rest and grows without limit as speed nears c. Moving clocks tick slower by γ and moving rods are shorter by γ.", "γ = 1/√(1 − v²/c²); γ = 7.09 at 0.99c", r"γ|lorentz factor"),
 ("Speed as a fraction of c", "β", M, "Speed written as a fraction of light speed, so 0.5c is β = 0.5.", "β = v/c", r"β|beta\b|v\s*/\s*c"),
 ("Rapidity", "η or φ", M, "A way of measuring speed that adds simply: two boosts add their rapidities, while ordinary speeds do not add past c.", "tanh(rapidity) = v/c", r"rapidit"),
-("Speed circle", "v² + (c/γ)² = c²", M, "A circle of radius c with speed through space across and clock rate (times c) up. Every moving thing sits on it: at rest at the top, light at the right-hand end. It is the light-clock triangle, and scaled by γmc it becomes the energy triangle.", "sin θ = v/c, cos θ = 1/γ, tan θ = βγ", r"speed circle"),
-("Gudermannian function", "gd", X, "The exact link between an angle on a circle and a rapidity on a hyperbola. It squeezes all rapidities, from zero to infinity, onto a quarter turn, which is why the whole of possible motion fits on the speed circle's quarter arc.", "θ = gd(φ): sin θ = tanh φ, tan θ = sinh φ", r"gudermann"),
-("Energy-momentum triangle", "E² = (pc)² + (mc²)²", M, "A right triangle whose legs are the rest energy mc² and the momentum energy pc, and whose long side is the total energy E. For light the mc² leg is zero and E = pc.", "sin θ = pc/E = v/c", r"\(pc\)²|energy.momentum (triangle|relation)|energy triangle"),
-("Light cone", "", M, "On a spacetime chart with distance across and time × c up, the 45° lines that light travels along. Nothing with mass can reach them; a clock's path bends toward them like a hyperbola.", "x = ±ct", r"light.cone|light line"),
 ("Rest mass", "m₀ or m", M, "The mass an object has when measured at rest. It does not change with speed; what grows is momentum and energy.", "", r"rest mass|m₀|m0"),
 ("Momentum", "p", M, "Mass in motion. At low speed p = mv; near c it grows much faster, without limit, so no finite push reaches c.", "p = γm₀v; slope dp/dv = γ³m₀", r"momentum"),
 ("Energy-mass relation", "E = mc²", M, "Rest mass is a store of energy. The full energy of a moving body is γ times its rest energy, and the extra is its kinetic energy.", "E = γmc²; KE = (γ − 1)mc²", r"mc²|mc\^2|mc2"),
