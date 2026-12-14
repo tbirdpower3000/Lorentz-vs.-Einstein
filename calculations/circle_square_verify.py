@@ -61,3 +61,33 @@ for name, M, R in [("Earth surface", 5.9722e24, 6.371e6), ("Sun surface", 1.9884
                    ("neutron star 1.4 Msun, 12 km", 1.4*1.98847e30, 12e3)]:
     x = 2*G*M/(R*c*c); n = math.exp(x)
     print(f"{name}: 2GM/rc^2={x:.4e} n={n:.10g} local c/n={c/n:.6e} m/s  slowdown {1-1/n:.4e}")
+
+# ---- Section additions (connections to other pages) ----
+hbar = 1.054571817e-34; eV = 1.602176634e-19; lP = 1.616255e-35
+print("\n# 7. Grain lifts light off the 'light' point")
+for E_TeV, l in [(10, lP), (10, 9.3e-28), (1, 9.3e-28), (100, 9.3e-28)]:
+    k = E_TeV*1e12*eV/(hbar*c); dv = (k*l)**2/8          # A = 1 (axis)
+    lift = math.sqrt(2*dv)                               # cos(theta) for v = c(1-dv)
+    print(f"E={E_TeV} TeV l={l:.3g}: kl={k*l:.3e} dv/c={dv:.3e} cos(theta)={lift:.3e} gap from 90 deg={math.degrees(lift):.3e} deg")
+ok("grain dv/c at 10 TeV, Planck = 8.4e-32", abs((10e12*eV/(hbar*c)*lP)**2/8/8.4e-32-1) < 0.01)
+
+print("\n# 8. Gravity map: static index vs flowing medium (units GM/c^2)")
+for x in [20, 10, 6, 4, 3, 2, 1.5]:
+    n = math.exp(2/x); u = math.sqrt(2/x)
+    print(f"r={x}: radius c/n={1/n:.4f}c  flow u={u:.4f}c  outward light c-u={1-u:+.4f}c inward {-(1+u):.4f}c")
+ok("flow reaches c at r = 2GM/c^2", abs(math.sqrt(2/2)-1) < 1e-12)
+
+print("\n# 9. Muon decay length -> tan(theta) = beta*gamma")
+ctau = 2.1969811e-6*c; print("c*tau_mu =", ctau, "m")
+mmu = 105.6583755  # MeV
+for L in [ctau, 6.6e3, 25e3]:
+    bg = L/ctau; g = math.sqrt(1+bg*bg)
+    print(f"L={L:.0f} m: beta*gamma={bg:.3f} gamma={g:.3f} theta={math.degrees(math.atan(bg)):.2f} deg  E={g*mmu/1000:.3f} GeV")
+g4 = 4000/mmu; print("4 GeV muon: gamma", g4, "theta", math.degrees(math.acos(1/g4)), "L", math.sqrt(g4**2-1)*ctau/1e3, "km")
+
+print("\n# 10. Force carriers at pc = 100 GeV: tan(theta) = pc/mc^2, range = hbar c / mc^2")
+hbarc = 197.3269804  # MeV fm
+for name, m in [("photon", 0), ("pion", 139.57039), ("W", 80369.2), ("Z", 91188.0), ("Higgs", 125200.0)]:
+    th = 90 if m == 0 else math.degrees(math.atan(100e3/m))
+    rng = float('inf') if m == 0 else hbarc/m
+    print(f"{name}: theta={th:.2f} deg  range={rng:.4g} fm")

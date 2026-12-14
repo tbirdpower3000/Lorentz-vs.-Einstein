@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Circle and square of c</title>
-<meta name="claude:search" content="An interactive explainer built from a pencil sketch of a circle of radius c inside a square, with E = mc² and 1/c² = μ0ε0. Drag a speed slider to see the circle work as the speed circle of special relativity, the energy-momentum triangle, and the hyperbola of rapidity in a spacetime diagram. Each label on the sketch is checked against geometry and units.">
+<meta name="claude:search" content="An interactive explainer built from a pencil sketch of a circle of radius c inside a square, with E = mc² and 1/c² = μ0ε0. Drag a speed slider to see the circle work as the speed circle of special relativity, the energy-momentum triangle, and the hyperbola of rapidity in a spacetime diagram. A further section reads the circle as the wave rule of a medium and lets you test how a grainy space would nudge light off its point.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Inter:wght@400;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -48,7 +48,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
 .eq{font:600 clamp(18px,2.4vw,24px) "Inter Tight",sans-serif;background:var(--fill);border-radius:10px;padding:12px 16px;margin:10px 0 14px;overflow-x:auto}
 .plain{border-left:4px solid var(--blue);padding:4px 0 4px 14px;margin:0 0 16px}
 .flag{border-left:4px solid var(--red);padding:4px 0 4px 14px;margin:0 0 16px;font-size:15.5px}
-.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr) var(--w,5.5em);gap:10px;align-items:center;margin:6px 0;font-size:15px}
 .bars i{display:block;height:16px;border-radius:4px;background:var(--blue)}
 .bars i.r{background:var(--red)}
 .scroll{overflow-x:auto}
@@ -64,7 +64,7 @@ footer{font-size:14px;color:var(--soft)}
 </head>
 <body>
 <nav class="scroll" aria-label="Sections">
-<a href="#sketch">The sketch</a><a href="#labels">Equations</a><a href="#speed">Speed circle</a><a href="#energy">Energy triangle</a><a href="#hyperbola">The true geometry</a><a href="#square">The square and π/4</a><a href="#medium">μ0ε0 as the medium</a><a href="#next">What it can become</a><a href="#checks">Checks</a>
+<a href="#sketch">The sketch</a><a href="#labels">Equations</a><a href="#speed">Speed circle</a><a href="#energy">Energy triangle</a><a href="#hyperbola">The true geometry</a><a href="#square">The square and π/4</a><a href="#medium">μ0ε0 as the medium</a><a href="#waves">Wave rule and grain</a><a href="#next">Next</a><a href="#checks">Checks</a>
 </nav>
 
 <header class="band" id="sketch">
@@ -189,13 +189,38 @@ footer{font-size:14px;color:var(--soft)}
 </div>
 </section>
 
+<section class="band" id="waves">
+<div class="wrap two">
+<div>
+<h2>The circle is the medium's own wave rule</h2>
+<p class="plain"><b>In plain words:</b> any wave in a springy medium has a rule linking how fast it wiggles to how short its wavelength is. For the medium in our workbook, that rule is your circle.</p>
+<p>The <a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">Deriving the medium</a> workbook builds matter from one wave field. Its waves obey</p>
+<div class="eq">ω² = c²k² + (mc²/ħ)²</div>
+<p>With E = ħω and p = ħk this is exactly (pc)² + (mc²)² = E², the energy triangle above. The wave packet's speed (group velocity) is v = c²k/ω = c·sin θ. So <b>a particle's place on the arc is set by its wavelength</b>: long waves sit near the top, short waves crowd toward the light point. The workbook's breather "clock" slows by γ, which is the vertical leg c/γ.</p>
+<h3>A grainy medium lifts light off the light point</h3>
+<p>If space has a grain of size ℓ, very short waves feel it. In the <a href="https://claude.ai/artifact/Hn1YEKSAKnA2c341r2pmYx">Grain-size prediction</a> model, light slows to v = c[1 − (kℓ)²/8] along a lattice axis. On the circle, the photon is no longer exactly at 90°: it gets a tiny vertical leg, cos θ = √(2Δv/c). Everything that tests the grain is a test of whether light sits exactly on that point.</p>
+<p class="flag"><b>Limit:</b> the sizes are real but far too small to draw. A first-order (linear) grain is already excluded (kill criterion K4). Only this second-order kind is still open, and only if matter does not feel the grain.</p>
+</div>
+<div class="fig">
+<label for="gE">Photon energy: <b id="gEo"></b></label>
+<input id="gE" type="range" min="-1" max="2" step="0.05" value="1">
+<label for="gL">Grain size ℓ: <b id="gLo"></b></label>
+<input id="gL" type="range" min="-36" max="-25" step="any" value="-34.7915">
+<div class="ctl"><button data-l="-34.7915">Planck length</button><button data-l="-27.0315">largest allowed for light</button><button data-l="-35.7447">largest if matter feels it</button></div>
+<div class="read" id="gread"></div>
+<div class="bars" id="gbar" style="margin-top:12px;--w:8.5em"></div>
+<p style="font-size:14px;color:var(--soft)">Bars on a log scale from 10⁻³⁶ m to 10⁻²⁵ m; the Planck length is 1.6 × 10⁻³⁵ m. Bounds from the grain page: light-only lattice below 9.3 × 10⁻²⁸ m (LHAASO), a lattice that matter also feels below 1.8 × 10⁻³⁶ m (cosmic-ray protons), so a Planck-size grain felt by matter is ruled out.</p>
+</div>
+</div>
+</section>
+
 <section class="band alt" id="next">
 <div class="wrap">
 <h2>What the sketch can become next</h2>
 <div class="verdict">
 <article><h3>A speed sphere</h3><p>Add a second space direction: (vx, vy, c/γ) on a sphere of radius c. Combining two boosts in different directions then shows Thomas–Wigner rotation, a measured effect (it sets the Thomas precession of atomic spin, a factor of ½ in fine structure).</p></article>
-<article><h3>A map of the medium</h3><p>Draw one circle per place, radius c/n(r), around a star. That is a picture of the gravity index you can check against light bending (1.75″ at the Sun's edge) and clock rates (GPS, 38 µs/day).</p></article>
-<article><h3>A tilted circle for flow</h3><p>If the medium flows at u, the circle's centre shifts by u (the "river" model of a black hole). That is how a medium picture can hope to pass the frame-dragging test K2, and it is a well-defined next workbook step.</p></article>
+<article><h3>A map of the medium</h3><p>Draw one circle per place, radius c/n(r), around a star. With a flowing medium the circle's centre shifts inward by u = √(2GM/r) instead, and where u reaches c the outward light stands still: the horizon. That is a concrete step toward the frame-dragging test K2.</p></article>
+<article><h3>Your muons on the arc</h3><p>A muon's decay length gives tan θ = L/659 m, so the cloud chamber logger's altitude fit becomes one point on this circle. Force carriers fit too: a heavy carrier's tall mc² leg is why its force is short-range.</p></article>
 </div>
 </div>
 </section>
@@ -203,7 +228,7 @@ footer{font-size:14px;color:var(--soft)}
 <section class="band" id="checks">
 <div class="wrap">
 <h2>How these numbers were checked</h2>
-<p>Every number on this page comes from one script, <code>verify_circle_square.py</code>, saved with the page. It uses c exact, μ0 = 1.25663706127 × 10⁻⁶ N/A² and ε0 = 8.8541878188 × 10⁻¹² F/m (CODATA 2022), and confirms: μ0ε0c² = 1 to 10⁻⁹; chord = centre-to-corner = c√2; β² + 1/γ² = 1, θ = gd(φ), γ = cosh φ, βγ = sinh φ at nine speeds; rapidities add (0.6c ⊕ 0.6c = 0.882c); the energy triangle for electron and proton; and the gravity-index radii.</p>
+<p>Every number on this page comes from one script, <code>verify_circle_square.py</code>, saved with the page. It uses c exact, μ0 = 1.25663706127 × 10⁻⁶ N/A² and ε0 = 8.8541878188 × 10⁻¹² F/m (CODATA 2022), and confirms: μ0ε0c² = 1 to 10⁻⁹; chord = centre-to-corner = c√2; β² + 1/γ² = 1, θ = gd(φ), γ = cosh φ, βγ = sinh φ at nine speeds; rapidities add (0.6c ⊕ 0.6c = 0.882c); the energy triangle for electron and proton; and the gravity-index radii. Added check: the grain slowdown (Δv/c = 8.4 × 10⁻³² at 10 TeV for a Planck grain).</p>
 <footer><p>Built from a pencil sketch: E = mc², m = E(μ0ε0), 1/c² = μ0ε0, r = c, a circle of radius c in a square of side 2c. Part of the "How objects interact with space" project.</p></footer>
 </div>
 </section>
@@ -293,6 +318,22 @@ $('grav').innerHTML=[['Earth surface','1.39 × 10⁻⁹','1.39 × 10⁻⁹','299
 $('beta').addEventListener('input',draw);
 $('part').addEventListener('change',draw);
 draw();
+const sup=n=>String(n).split('').map(ch=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(ch)]??'⁻').join('');
+const sci=(x,d=2)=>{if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x)));const m=x/10**e;return (Math.abs(e)<3?x.toPrecision(d+1):m.toFixed(d)+' × 10'+sup(e))};
+function grain(){
+  const E=10**+$('gE').value, l=10**+$('gL').value;
+  $('gEo').textContent=(E<1?(E*1000).toFixed(0)+' GeV':E.toPrecision(3)+' TeV');
+  $('gLo').textContent=sci(l)+' m ('+sci(l/1.616255e-35)+' Planck lengths)';
+  const k=E*1e12*1.602176634e-19/(1.054571817e-34*299792458), dv=(k*l)**2/8, lift=Math.sqrt(2*dv);
+  const st=l<=1.8e-36?'allowed even if matter feels it':l<=9.3e-28?'allowed only if matter does not feel the grain':'ruled out (LHAASO)';
+  $('gread').innerHTML=[['kℓ',sci(k*l)],['slowdown Δv/c',sci(dv)],['vertical leg cos θ',sci(lift)],['status',st]].map(([a,b])=>`<div><b style="font-size:17px">${b}</b><span>${a}</span></div>`).join('');
+  const pos=v=>Math.max(0,Math.min(100,(Math.log10(v)+36)/11*100));
+  $('gbar').innerHTML=[['this grain',l,''],['matter limit',1.8e-36,'r'],['light-only limit',9.3e-28,'r']].map(([a,v,c])=>`<div><span>${a}</span><i class="${c}" style="width:${pos(v).toFixed(1)}%"></i><span>${sci(v,1)} m</span></div>`).join('');
+}
+$('gE').addEventListener('input',grain);$('gL').addEventListener('input',grain);
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{$('gL').value=b.dataset.l;grain()}));
+grain();
+
 }
 </script>
 </body>
