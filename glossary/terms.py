@@ -22,6 +22,7 @@ PAGES = [
  ("rp",  "Free-thinker research path",         "https://claude.ai/artifact/W6Q57A57Limkd2ywTayci6", "pages/14-research-path.html"),
  ("ct",  "Competing theories of space",        "https://claude.ai/artifact/Tm7kgVaVB1H85eNWRRebc4", "pages/15-competing-theories.html"),
  ("bl",  "Bell tests and a preferred now",     "https://claude.ai/artifact/27hwK9c6sE9hQPJu7trBn9", "pages/16-bell-preferred-now.html"),
+ ("gp",  "Grain-size prediction",              "https://claude.ai/artifact/Hn1YEKSAKnA2c341r2pmYx", "pages/17-grain-size-prediction.html"),
 ]
 
 S, M, G, T, Q, E, F, X, L, A = ("Constants and symbols", "Motion and relativity", "Gravity",
@@ -97,10 +98,13 @@ TERMS = [
 ("Superfluid vacuum", "", T, "The idea that empty space is like superfluid helium, with particles as its excitations. Volovik's work shows such a medium can cancel its own vacuum energy.", "", r"superfluid"),
 ("Medium model (this project)", "", T, "The locked hypothesis: space is a physical medium, Lorentz ether theory plus modern quantum-field and gravity additions, in six parts.", "", r"medium model|locked hypothesis|working hypothesis"),
 ("Kill criteria", "K1–K6", T, "Results fixed in advance that would make the project drop a part of the model. K1 shadow, K2 frame dragging and waves, K3 direction signal, K4 grain, K5 'now', K6 CMB frame.", "", r"kill criteri|(?-i:\bK[1-6]\b)"),
-("Grain size", "ξ", T, "The smallest scale of a grainy medium. A grain would make high-energy light travel at a slightly different speed.", "linear grain < 2 × 10⁻³⁶ m; quadratic grain < 2.9 × 10⁻²⁸ m (LHAASO)", r"grain size|grainy|linear grain|quadratic grain"),
+("Grain size", "ξ", T, "The smallest scale of a grainy medium. A grain would make high-energy light travel at a slightly different speed.", "linear grain excluded; light-only quadratic lattice grain < 9.3 × 10⁻²⁸ m (LHAASO); grain that matter also feels < 1.8 × 10⁻³⁶ m", r"grain size|grainy|linear grain|quadratic grain"),
 ("Direction signal (detectable frame)", "ε", T, "How strongly a real preferred frame would affect lab experiments. Would show as a wobble repeating every sidereal day.", "ε below about 10⁻³⁰", r"direction (signal|test)|detectable frame|sidereal"),
 ("Flow law", "", T, "The missing rule for how the medium flows in response to mass and spin. Without it, the flowing medium is identical to GR.", "", r"flow law"),
 ("Interpretation (versus theory)", "", T, "A reading of the same equations that predicts nothing new. Pure Lorentz ether theory is an interpretation of special relativity.", "", r"interpretation"),
+("Lattice (grid) medium", "ℓ", T, "A medium built like a crystal, with a smallest spacing ℓ. Waves on a grid travel slightly slower at short wavelengths, which gives the grain-size prediction.", "v_g = c[1 − A(kℓ)²/8], A from 1/3 to 1 by direction", r"lattice|grid"),
+("Ultra-high-energy cosmic rays", "UHECR", A, "The most energetic particles known, above 10¹⁸ eV. They are far more sensitive to a grain in matter than light is, which rules out a Planck-size lattice that matter feels.", "", r"(?-i:UHECR)|ultra.high.energy"),
+("LHAASO", "", L, "A large gamma-ray and cosmic-ray observatory in China. Its timing of GRB 221009A sets today's tightest grain bounds from light.", "", r"(?-i:LHAASO)"),
 ("Dispersion", "", T, "When a wave's speed depends on its frequency. A grainy medium would make light disperse; gamma-ray bursts show it does not, to high precision.", "", r"dispers"),
 ("Phase and group velocity", "", T, "Phase speed is how fast wave crests move; group speed is how fast a wave packet (and its energy) moves. Only group speed carries signals.", "", r"group (velocity|speed|delay)|phase (velocity|speed)"),
 ("Foliation", "", T, "Slicing spacetime into a stack of 'now' surfaces. A preferred foliation is the medium's choice of which slices are real.", "", r"foliation|slicing|\bslices\b"),

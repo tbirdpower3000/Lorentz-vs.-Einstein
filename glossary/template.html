@@ -148,7 +148,7 @@ footer a{color:#ffb3a1}
 <script>
 {
 const DATA = __DATA__;
-const SHORT = {bl:"Bell tests",bp:"Big picture",fc:"Flow chart",ae:"Aether notes",ml:"Modern Lorentzian",nl:"Near-light",gm:"Gravity medium",tf:"Tesla frequency",hv:"High voltage",ak:"Alaska GI",sim:"Simulator",cc:"Cloud chamber",ex:"Experiments",tp:"Disc pump",wb:"Workbook",sg:"Seismograph",rp:"Research path",ct:"Competing theories"};
+const SHORT = {gp:"Grain size",bl:"Bell tests",bp:"Big picture",fc:"Flow chart",ae:"Aether notes",ml:"Modern Lorentzian",nl:"Near-light",gm:"Gravity medium",tf:"Tesla frequency",hv:"High voltage",ak:"Alaska GI",sim:"Simulator",cc:"Cloud chamber",ex:"Experiments",tp:"Disc pump",wb:"Workbook",sg:"Seismograph",rp:"Research path",ct:"Competing theories"};
 const PG = Object.fromEntries(DATA.pages.map(p => [p.k, p]));
 const LINES = [
  {id:"core", name:"Core line", sub:"the argument, start to finish", c:"var(--l1)", st:[
@@ -172,6 +172,7 @@ const LINES = [
  {id:"frontier", name:"Frontier line", sub:"where the open questions are", c:"var(--l4)", from:"Leaves the core line at station 7 (workbook).", st:[
   ["sg","Each force as its own channel of one medium, with the proton mapped layer by layer like Earth by seismology.",["Proton structure","Quarks and gluons (QCD)","Running coupling","Phase and group velocity"]],
   ["bl","How a medium with one real \"now\" reproduces Bell-test correlations, why the link cannot be a finite-speed wave, and a proposed fix to kill criterion K5.",["Bell test and nonlocality","CHSH inequality","No-signalling","Foliation"]],
+  ["gp","The project's first real prediction: pick a grain size, work out how much later high-energy light arrives, and see which grains the 2022 and 2024 data still allow.",["Grain size","Lattice (grid) medium","Gamma-ray burst timing","Ultra-high-energy cosmic rays"]],
   ["rp","Read last. Five directions a working physicist would push next, staged reading lists, and a 12-week plan ending in one testable prediction.",["Bell test and nonlocality","Cosmological constant and vacuum energy","Grain size","Einstein-aether theory"]]]}
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
