@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grain-size prediction</title>
+<meta name="claude:search" content="A worked prediction for a medium model of space with a finite grain size: the grain makes high-energy light travel slightly slower than low-energy light, unlike general relativity. The page derives the effect from a lattice wave equation, gives numbers for a Planck-length grain, and compares them with gamma-ray burst timing, PeV photon and cosmic-ray limits. A grain-size dial shows which sizes each experiment allows or rules out. Includes a 3D bead lattice with racing light waves.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120c1f);--ink:light-dark(#1a1428,#eee9f7);--soft:light-dark(#5b5470,#b3aac8);
+--field:#2b1d4e;--fieldink:#f3eefc;--lilac:light-dark(#efeafb,#1d1433);--rule:light-dark(#ddd6ee,#33284d);
+--acc:light-dark(#d9411e,#ff7a5c);--card:light-dark(#f8f6fd,#181029);
+--ok:light-dark(#d7f0df,#16382a);--okt:light-dark(#11552e,#8fe0ae);
+--bd:light-dark(#fdf0c9,#3a2f10);--bdt:light-dark(#6b4d00,#f2cf6b);
+--no:light-dark(#fbdcd6,#45161a);--not:light-dark(#8a1c0e,#ff9c8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:20px}
+a{color:var(--acc);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.6vw,50px)}h2{font-size:clamp(25px,3.2vw,36px)}h3{font-size:20px;margin:1.2em 0 .3em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding-block:clamp(28px,4vw,60px)}
+.alt{background:var(--lilac)}
+p{max-width:72ch}
+header{background:var(--field);color:var(--fieldink);padding:clamp(26px,4vw,50px) 0 clamp(24px,3vw,40px)}
+header p{color:#d9d0ef;margin:.35em 0}
+header a{color:#ffb3a1}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kicker{font-size:15px;color:#c8bde6;margin-bottom:10px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.fig{background:#22163f;border-radius:12px;padding:12px 14px}
+.fig b{display:block;font:700 clamp(22px,2.6vw,30px)/1.1 "Space Grotesk",sans-serif;color:#fff}
+.fig span{font-size:14px;color:#c8bde6}
+.fig.hot b{color:#ff9c84}
+.dial{background:#22163f;border-radius:14px;padding:18px}
+.dial h2{font-size:20px;color:#fff;margin:0 0 4px}
+.dial .sub{font-size:14px;color:#c8bde6;margin:0 0 12px}
+.ruler{position:relative;margin:4px 0 6px}
+.lane{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:8px;align-items:center;margin:6px 0;font-size:13.5px;color:#d9d0ef}
+.track{position:relative;height:22px;border-radius:6px;background:#3a2a62;overflow:hidden}
+.track i{position:absolute;top:0;bottom:0;background:#2f8f5b}
+.track i.x{background:#b8321c}
+.marker{position:absolute;top:-4px;bottom:-4px;width:3px;background:#fff;border-radius:2px;pointer-events:none}
+.ticks{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:8px;font-size:13px;color:#c8bde6}
+.ticks div:last-child{display:flex;justify-content:space-between}
+.ctl{display:grid;gap:10px;margin-top:14px}
+.ctl label{font-size:14px;color:#d9d0ef}
+input[type=range]{width:100%;height:44px;accent-color:#ff7a5c}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #6b5a99;background:transparent;color:#f3eefc;font:500 15px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:#ff7a5c;border-color:#ff7a5c;color:#1a0e08}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.out div{background:#2d1f50;border-radius:10px;padding:8px 10px;font-size:13.5px;color:#c8bde6}
+.out b{display:block;font:600 18px "Space Grotesk",sans-serif;color:#fff}
+.verd{margin:12px 0 0;padding:0;list-style:none;font-size:14px;color:#e6dff6}
+.verd li{display:flex;gap:8px;align-items:baseline;padding:3px 0}
+.tag{flex:none;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:10px}
+.tag.ok{background:#16382a;color:#8fe0ae}.tag.no{background:#45161a;color:#ff9c8a}.tag.na{background:#3a2f10;color:#f2cf6b}
+nav.scroll{display:flex;gap:18px;padding-block:12px;border-bottom:1px solid var(--rule);white-space:nowrap;font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(16px,2.4vw,32px)}
+.plain{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.plain h3{margin-top:0}
+.eq{background:var(--card);border-radius:10px;padding:10px 14px;font:15.5px/1.7 "Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto;white-space:nowrap;margin:.6em 0}
+.steps{counter-reset:s;display:grid;gap:14px;margin-top:10px}
+.step{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:12px}
+.step::before{counter-increment:s;content:counter(s);font:700 20px "Space Grotesk",sans-serif;color:#fff;background:var(--field);border-radius:50%;width:1.9em;height:1.9em;display:grid;place-items:center}
+.step h3{margin:.15em 0 .2em}
+.lbl{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:10px;margin-right:6px}
+.lbl.m{background:var(--ok);color:var(--okt)}.lbl.o{background:var(--bd);color:var(--bdt)}.lbl.f{background:var(--no);color:var(--not)}.lbl.d{background:var(--lilac);color:var(--soft);border:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--soft)}
+.bars{display:grid;gap:8px;margin-top:12px}
+.br{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:10px;align-items:center;font-size:14.5px}
+.br .t{position:relative;height:26px;background:var(--lilac);border-radius:6px}
+.br .t i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--field)}
+.br .t i.a{background:var(--acc)}
+.br .t em{position:absolute;right:8px;top:2px;font-style:normal;font-size:13.5px;color:var(--ink)}
+.br .t .pl{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--acc)}
+@media(max-width:600px){.br{grid-template-columns:minmax(0,1fr)}}
+.card{border:2px solid var(--field);border-radius:16px;padding:clamp(16px,2.5vw,28px);background:var(--card)}
+:root[data-theme=dark] .card{border-color:#6b5a99}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card{border-color:#6b5a99}}
+.card ol{padding-left:1.3em}.card li{margin:.35em 0}
+.big{font:700 clamp(26px,3.4vw,40px)/1.1 "Space Grotesk",sans-serif;color:var(--acc)}
+footer{background:var(--field);color:#d9d0ef;font-size:15px}
+footer a{color:#ffb3a1}
+small,.note{font-size:14px;color:var(--soft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+/*f3-css*/
+/* Fig3 3D figures: a dark "space" panel with HTML labels over the canvas (same look as the planetary atlas) */
+.f3{margin:18px 0 22px;padding:14px;border:1px solid var(--line,#2a3157);border-radius:14px;background:rgba(127,140,180,.06)}
+.f3>h3{margin:0 0 4px;font-size:1.06em}
+.f3>p{margin:4px 0 10px}
+.g3d{position:relative;border-radius:12px;overflow:hidden;background:#04060c;border:1px solid var(--line,#2a3157)}
+.g3d canvas{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab;background:#04060c;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.g3d canvas:active{cursor:grabbing}.g3d canvas:focus-visible{outline:3px solid #7fb0ff;outline-offset:-3px}
+.g3l{position:absolute;inset:0;pointer-events:none;overflow:hidden;font:500 12.5px/1.15 Inter,system-ui,sans-serif;color:#e9eef8;-webkit-user-select:none;user-select:none}
+.g3l>i{position:absolute;left:0;top:0;font-style:normal;white-space:nowrap}
+.g3l>i>span{position:absolute;transform:translate(-50%,-50%);padding:0 2px;text-shadow:0 0 2px #03050a,0 0 5px #03050a,0 0 9px #03050a,0 1px 2px #03050a}
+.g3l>i.l>span{transform:translate(0,-50%)}.g3l>i.r>span{transform:translate(-100%,-50%)}
+.g3l sub{font-size:.72em}
+.g3l .b>span{color:#9cc4ff;font-weight:600}.g3l .d>span{color:#ff8b97;font-weight:600}.g3l .w>span{color:#fff;font-weight:600}.g3l .t>span{color:#5ff0d6;font-weight:600}.g3l .a>span{color:#ffd071;font-weight:600}.g3l .g>span{color:#9be89b;font-weight:600}.g3l .m>span{color:#d7b4ff;font-weight:600}.g3l .s>span{color:#aab6cc}
+.g3l>b{position:absolute;font-weight:500;color:#aab6cc;white-space:nowrap;text-shadow:0 0 4px #03050a,0 0 8px #03050a}
+.g3l>b.n{left:50%;bottom:8px;transform:translateX(-50%)}.g3l>b.tr{right:10px;top:9px}.g3l>b.tl{left:10px;top:9px}
+.g3h{font-size:.8em;opacity:.72;margin:5px 2px 0}
+.f3c{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0 4px;font-size:.93em}
+.f3c label{display:flex;align-items:center;gap:6px}.f3c input[type=range]{width:min(220px,44vw)}
+.f3c button{font:inherit;padding:4px 10px;border-radius:8px;border:1px solid var(--line,#2a3157);background:transparent;color:inherit;cursor:pointer}
+.f3c button[aria-pressed=true]{background:rgba(127,176,255,.18);border-color:#7fb0ff}
+.f3o{font-variant-numeric:tabular-nums;font-size:.93em;margin:6px 0 0}
+.f3o b{font-weight:650}
+.f3n{font-size:.78em;opacity:.65;margin:8px 0 0}
+@media(max-width:600px){.g3l{font-size:11.5px}.f3{padding:10px}}
+/*/f3-css*/
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="wrap hero">
+  <div>
+   <div class="kicker">Medium model of space · one real prediction</div>
+   <h1>A Planck-size grain in space is already ruled out, if matter feels it</h1>
+   <p>Give the medium a grain of size ℓ and high-energy light must run slightly slow, with the lag growing as energy squared. General relativity predicts no lag at all. For a Planck-length grain the photon lag is far too small to see, but the same grain in protons would wreck the highest-energy cosmic rays, and we see those arrive intact.</p>
+   <div class="figs">
+    <div class="fig"><b>6.5×10⁻¹⁵ s</b><span>predicted lag, 10 TeV vs 0.3 TeV light, GRB 221009A, ℓ = ℓ<sub>P</sub></span></div>
+    <div class="fig hot"><b>0.083 vs ≤ 0.001</b><span>proton coefficient |η| from a Planck lattice vs cosmic-ray limit</span></div>
+    <div class="fig"><b>&lt; 9.3×10⁻²⁸ m</b><span>largest grain allowed if only light feels it (LHAASO burst timing)</span></div>
+    <div class="fig hot"><b>&lt; 1.8×10⁻³⁶ m</b><span>largest grain allowed if matter feels it too (about 0.11 ℓ<sub>P</sub>)</span></div>
+   </div>
+  </div>
+  <div class="dial" aria-labelledby="dialh">
+   <h2 id="dialh">Grain-size dial</h2>
+   <p class="sub">Green = sizes the experiment allows, red = ruled out. The white line is your grain.</p>
+   <div class="ruler" id="ruler"></div>
+   <div class="ctl">
+    <label for="ell">Grain size ℓ: <b id="ellv" style="color:#fff"></b></label>
+    <input type="range" id="ell" min="-40" max="-25" step="0.01" value="-34.79">
+    <div class="seg" role="group" aria-label="Grain type">
+     <button type="button" id="tLat" aria-pressed="true">Crystal lattice (slow)</button>
+     <button type="button" id="tSup" aria-pressed="false">Superfluid (fast)</button>
+    </div>
+    <div class="seg" role="group" aria-label="Who feels the grain">
+     <button type="button" id="cAll" aria-pressed="true">Light and matter</button>
+     <button type="button" id="cPh" aria-pressed="false">Light only</button>
+    </div>
+    <div class="seg" role="group" aria-label="Lattice direction">
+     <button type="button" id="dAx" aria-pressed="true">Along a lattice axis</button>
+     <button type="button" id="dDg" aria-pressed="false">Along a diagonal</button>
+    </div>
+   </div>
+   <div class="out">
+    <div><b id="oDv"></b>speed change at 10 TeV, Δv/c</div>
+    <div><b id="oDt"></b>arrival lag, 5 vs 0.3 TeV, GRB 221009A</div>
+   </div>
+   <ul class="verd" id="verd"></ul>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="gr3s"><div class="wrap"><div class="f3" data-f3="gr3"><h3>See it in 3D: two waves racing through the grain</h3><p class="note" style="margin-top:0">The beads stand for the grain of space, spaced ℓ apart. Two light pulses cross it side by side: a long, low-energy wave (orange) and a short, high-energy wave (blue). A long wave spans many beads and barely notices them. A short wave feels each bead. On a <b>crystal lattice</b> that slows it, so it falls behind, and less so along a diagonal. In a <b>superfluid</b> it runs ahead. The dial buttons above change the picture. The race is exaggerated enormously so you can see it; the real speed change and arrival lag for your dial setting are shown underneath.</p><div id="gr3"></div><p class="f3n">3D view: three.js r128 loaded from cdnjs and jsDelivr. If those can't load, or WebGL is off, a flat 2D drawing of the same scene appears instead.</p></div></div></section>
+<!--/f3fig-->
+<nav class="scroll wrap" aria-label="Sections">
+ <a href="#plain">Plain version</a><a href="#derive">Derivation</a><a href="#numbers">Planck grain</a><a href="#bounds">Against the data</a><a href="#ways">Ways out</a><a href="#card">Prediction card</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="plain">
+ <div class="wrap cols">
+  <div>
+   <h2>The plain version: beads on a string</h2>
+   <p>Pluck a smooth rope and every ripple, short or long, travels at the same speed. Now replace the rope with beads joined by springs. Long ripples still move at the full speed, because they span many beads and cannot tell the rope is lumpy. Ripples only a few beads long start to drag, because each bead has to pass the motion to the next one.</p>
+   <p>Your medium model says space works the same way. If space has a grain, light with very short wavelength (very high energy) should lag behind light of long wavelength. A gamma-ray burst billions of light-years away is the best race track we have: it sends out low- and high-energy light at once, so any lag piles up over the whole trip.</p>
+   <p><span class="lbl m">Measured</span>no lag has been seen. <span class="lbl d">Model</span>a lattice grain predicts a lag that grows with energy squared. <span class="lbl d">GR</span>predicts exactly zero lag.</p>
+  </div>
+  <div class="plain">
+   <h3>Symbols used on this page</h3>
+   <table><tbody>
+    <tr><td>ℓ</td><td>grain size: the spacing of the medium's "beads"</td></tr>
+    <tr><td>ℓ<sub>P</sub></td><td>Planck length, √(ħG/c³) = 1.617×10⁻³⁵ m</td></tr>
+    <tr><td>k, ω</td><td>wavenumber (2π / wavelength) and angular frequency of a wave</td></tr>
+    <tr><td>E = ħck</td><td>energy of a photon with wavenumber k</td></tr>
+    <tr><td>v<sub>g</sub></td><td>group velocity, the speed a pulse actually travels</td></tr>
+    <tr><td>A</td><td>direction factor of a cubic lattice: 1 along an axis, ⅓ along a body diagonal</td></tr>
+    <tr><td>E<sub>QG,2</sub></td><td>energy scale experiments quote for a lag growing as E²</td></tr>
+    <tr><td>η</td><td>size of the E⁴ correction for protons, in Planck units</td></tr>
+    <tr><td>z</td><td>redshift of the burst (0.151 for GRB 221009A)</td></tr>
+   </tbody></table>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="derive">
+ <div class="wrap">
+  <h2>Derivation: from a lattice to a lag</h2>
+  <p>This uses the same discrete wave equation as Step 1 of the <a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">Deriving the medium</a> workbook, extended to three dimensions.</p>
+  <div class="steps">
+   <div class="step"><div><h3>Wave equation on a grid</h3>
+    <p>Each node of a cubic grid of spacing ℓ pulls on its six neighbours. Put in a plane wave e<sup>i(k·x − ωt)</sup>:</p>
+    <div class="eq">ω² = (4c²/ℓ²) [ sin²(k<sub>x</sub>ℓ/2) + sin²(k<sub>y</sub>ℓ/2) + sin²(k<sub>z</sub>ℓ/2) ]</div>
+    <p>For long waves (kℓ → 0) this returns ω = ck, the ordinary vacuum.</p></div></div>
+   <div class="step"><div><h3>Expand for short grain</h3>
+    <p>Use 4 sin²(x/2) ≈ x² − x⁴/12:</p>
+    <div class="eq">ω² ≈ c²k² − (c²ℓ²/12) Σ k<sub>i</sub>⁴ = c²k² [ 1 − A (kℓ)²/12 ],   A = n<sub>x</sub>⁴ + n<sub>y</sub>⁴ + n<sub>z</sub>⁴</div>
+    <p>n is the travel direction. A runs from 1 (along an axis) to ⅓ (body diagonal).</p></div></div>
+   <div class="step"><div><h3>Group velocity</h3>
+    <div class="eq">ω ≈ ck − cAk³ℓ²/24  ⇒  v<sub>g</sub> = dω/dk ≈ c [ 1 − A (kℓ)²/8 ]</div>
+    <p>Checked numerically against the exact grid formula: at kℓ = 0.01 the two agree to 6 digits for all three directions (script, section 1).</p></div></div>
+   <div class="step"><div><h3>Delay across an expanding universe</h3>
+    <p>With E = ħck, sum the lag over the trip (Jacob–Piran form, as LHAASO and Fermi use):</p>
+    <div class="eq">Δt = A ℓ² (E<sub>h</sub>² − E<sub>l</sub>²) / (8 ħ²c²) × ∫₀<sup>z</sup> (1+z′)² dz′ / H(z′)</div>
+    <p>For GRB 221009A (z = 0.151, H₀ = 67.36 km/s/Mpc, Ω<sub>m</sub> = 0.315) the integral is 7.71×10¹⁶ s.</p></div></div>
+   <div class="step"><div><h3>Match to what experiments quote</h3>
+    <p>Experiments write v = c[1 − (3/2)(E/E<sub>QG,2</sub>)²]. Setting the two equal gives</p>
+    <div class="eq">E<sub>QG,2</sub> = √(12/A) · ħc/ℓ</div>
+    <p>For protons the same grid gives E² = p²c² + m²c⁴ − (A/12) ℓ²p⁴/ħ², so in the cosmic-ray convention η = −(A/12)(ℓ/ℓ<sub>P</sub>)².</p></div></div>
+   <div class="step"><div><h3>What the symmetry forbids</h3>
+    <p>A grid that looks the same in a mirror has no term linear in k, so there is <b>no lag growing as E</b>, and no twisting of polarization one way (no helicity birefringence). The burst limit of 2×10⁻³⁶ m quoted on the research-path page is for that linear lag, so it does not apply to a plain lattice. A chiral (handed) grain would bring it back and be ruled out at once. One honest leftover: like real cubic crystals, a cubic grain can give a tiny straight-line birefringence along off-axis directions at the same (kℓ)² order. That is as unmeasurable as the lag itself.</p></div></div>
+  </div>
+  <p class="note">Idealization flag: the grid is classical and static. A quantum medium can add loop corrections that change the coefficient, and the grid is assumed at rest in one frame (the CMB frame is the candidate). Earth's 370 km/s through that frame changes photon energies by about 0.1%, which does not matter here.</p>
+ </div>
+</section>
+
+<section class="band" id="numbers">
+ <div class="wrap">
+  <h2>The natural choice, ℓ = Planck length, gives these numbers</h2>
+  <div class="cols">
+   <div>
+    <table class="stack"><thead><tr><th>Quantity</th><th>Medium model</th><th>GR</th></tr></thead><tbody>
+     <tr><td>Photon speed deficit at 10 TeV</td><td>8.4×10⁻³²</td><td>0</td></tr>
+     <tr><td>Lag 10 vs 0.3 TeV, GRB 221009A</td><td>6.5×10⁻¹⁵ s along axis, 2.2×10⁻¹⁵ s diagonal</td><td>0</td></tr>
+     <tr><td>Lag 31 GeV vs 0.1 GeV, GRB 090510 (z = 0.903)</td><td>5×10⁻¹⁹ s</td><td>0</td></tr>
+     <tr><td>Equivalent E<sub>QG,2</sub></td><td>4.2×10¹⁹ GeV (A = 1)</td><td>∞</td></tr>
+     <tr><td>Proton |η|</td><td>0.083 (axis), 0.028 (diagonal)</td><td>0</td></tr>
+     <tr><td>Higher energy arrives</td><td>later, always</td><td>at the same time</td></tr>
+     <tr><td>Depends on sky direction</td><td>yes, up to ×3, fixed to the grid axes</td><td>no</td></tr>
+    </tbody></table>
+   </div>
+   <div class="plain">
+    <h3>Why cosmic rays are far more sensitive than light</h3>
+    <p>For a photon, the grain correction is compared with zero mass, and it is tiny. For a proton at 10²⁰ eV the correction (A/12)(pℓ/ħc)²p²c² is compared with the proton's own mass term m²c⁴. With ℓ = ℓ<sub>P</sub>:</p>
+    <p class="big">64,000 × m<sub>p</sub>²c⁴</p>
+    <p>The grain term would dominate the proton's energy. That shifts the energy at which protons are stopped by the cosmic microwave background (the GZK cut-off) and opens or closes pion decays. Maccione and colleagues fitted Auger data and found the coefficient must be below about 10⁻⁶, or 10⁻³ in the special case where proton and pion coefficients are both negative and nearly equal. A shared lattice gives exactly that case, so the looser 10⁻³ is the fair test. A Planck lattice gives 0.028 to 0.083: <b>ruled out by a factor of 28 to 83.</b></p>
+    <p class="note">Model-dependent: a proton is quarks and gluons sharing its momentum, and that can lower its effective η. How much is not settled, so treat the margin as "tens", not an exact number.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="bounds">
+ <div class="wrap">
+  <h2>Largest grain each measurement still allows</h2>
+  <p>Bars on a log scale from 10⁻³⁹ m (left) to 10⁻²⁶ m (right). Longer bar = larger grain allowed. The orange line marks the Planck length.</p>
+  <div class="bars" id="bars"></div>
+  <p class="note">Lattice values use A = 1 (worst case direction); along a diagonal they loosen by √3. Superfluid photon-decay limits assume electrons do not feel the grain.</p>
+  <h3>Reading the bars</h3>
+  <div class="cols">
+   <p><span class="lbl m">Measured</span>Photon timing (LHAASO 2024, Fermi 2013) only reaches grains about 6×10⁷ times the Planck length. It is the best "light only" test.</p>
+   <p><span class="lbl m">Measured</span>PeV photons from the Crab and LHAASO J2032+4102 rule out fast (superfluid-like) grains down to 10⁻³¹ to 10⁻³² m, because super-fast photons would decay into electron pairs.</p>
+   <p><span class="lbl f">Ruled out</span>Any grain that matter feels has to be below 0.11 ℓ<sub>P</sub> (lattice) or 0.0014 ℓ<sub>P</sub> (superfluid). Both sit below the Planck length.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="ways">
+ <div class="wrap">
+  <h2>Three ways the medium model can survive</h2>
+  <div class="cols">
+   <div class="plain"><h3>1. No regular grid</h3><p><span class="lbl o">Open</span>If the grain is random, like a "causal set" sprinkling, discreteness need not pick a frame and need not give any lag. Then the model makes no dispersion prediction, and the grain-size test is lost. Cost: the medium stops being a medium with a rest frame, which cuts against Lorentz ether theory.</p></div>
+   <div class="plain"><h3>2. A grain smaller than Planck</h3><p><span class="lbl o">Open</span>ℓ ≤ 1.8×10⁻³⁶ m fits every bound. Nothing forbids it, but the Planck length is where gravity and quantum effects meet, so a smaller grain needs its own reason. It also leaves no test in reach of today's telescopes.</p></div>
+   <div class="plain"><h3>3. Only light feels the grain</h3><p><span class="lbl f">Weak</span>A light-only grain up to 9.3×10⁻²⁸ m is allowed and testable. But a medium that light feels and matter does not breaks your "one medium for everything" idea, and Collins and colleagues (2004) showed quantum loops leak a broken symmetry from one particle type into all others, with large effects unless finely tuned.</p></div>
+  </div>
+  <p class="note">The critic's hole: once option 2 is chosen, the model and GR agree on every measurement in reach. It becomes an interpretation again (kill rule on the big-picture page), unless the gravity side makes a difference, such as the Sgr A* shadow 52.7 vs 50.4 µas.</p>
+ </div>
+</section>
+
+<section class="band alt" id="card">
+ <div class="wrap">
+  <h2>The prediction card</h2>
+  <div class="card">
+   <p><b>Claim.</b> Space is a medium with a cubic grain ℓ, at rest in the CMB frame, felt by light only (the one version still testable).</p>
+   <ol>
+    <li>Higher-energy photons from a burst arrive <b>later</b>, never earlier.</li>
+    <li>The lag grows as <b>E²</b> (doubling the energy gives 4× the lag), not as E.</li>
+    <li>The lag scales with distance as ∫(1+z)²/H dz, so far bursts show more.</li>
+    <li>The size depends on the burst's direction relative to the grain axes, by up to a factor 3, and the same direction always gives the same factor.</li>
+    <li>No polarization twist that grows with distance.</li>
+    <li>For ℓ = 5×10⁻²⁸ m: 5 TeV light from a GRB 221009A twin arrives 1.5 s after 0.3 TeV light. For ℓ = 1×10⁻²⁸ m: 0.06 s.</li>
+   </ol>
+   <p><b>Kills it.</b> A lag that grows as E, early high-energy photons, or a clean no-lag result from bursts at larger z and higher energy pushing ℓ well below 10⁻²⁸ m. <b>GR says:</b> zero lag at every energy.</p>
+   <p class="note">Status: a light-only grain survives today's data but has the loop-leak problem above. A grain shared with matter, the version that fits the locked hypothesis best, must be smaller than about 0.11 ℓ<sub>P</sub>.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="sources">
+ <div class="wrap">
+  <h2>Sources and checks</h2>
+  <ul>
+   <li>LHAASO Collaboration, <a href="https://arxiv.org/abs/2402.06009">Stringent tests of Lorentz invariance violation from LHAASO observations of GRB 221009A</a> (2024): E<sub>QG,1</sub> &gt; 10 E<sub>P</sub>, E<sub>QG,2</sub> &gt; 6×10⁻⁸ E<sub>P</sub>; z = 0.151.</li>
+   <li>Vasileiou et al., <a href="https://arxiv.org/abs/1305.3463">Constraints on Lorentz invariance violation from Fermi-LAT observations of GRBs</a> (2013): GRB 090510, E<sub>QG,2</sub> &gt; 1.3×10¹¹ GeV.</li>
+   <li>LHAASO Collaboration, <a href="https://arxiv.org/abs/2106.12350">Exploring Lorentz invariance violation from ultrahigh-energy γ rays</a> (2022): superluminal E<sub>LIV,2</sub> &gt; 1.27×10²⁴ eV (pair decay), 2.21×10²⁵ eV (photon splitting), photons to 1.42 PeV.</li>
+   <li>Maccione, Taylor, Mattingly, Liberati, <a href="https://arxiv.org/abs/0902.1756">Planck-scale Lorentz violation constrained by UHECR</a> (2009): proton dimension-6 coefficient below about 10⁻⁶, or 10⁻³ when proton and pion coefficients are negative and nearly equal.</li>
+   <li>Collins, Perez, Sudarsky, Urrutia, Vucetich (2004), loop leakage of Lorentz violation (see the research-path page).</li>
+  </ul>
+  <p>Every number here comes from <code>calculations/grain_prediction.py</code> in the project repo (numpy only). Related pages: <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">How objects interact with space</a>, <a href="https://claude.ai/artifact/Tm7kgVaVB1H85eNWRRebc4">Competing theories of space</a>, <a href="https://claude.ai/artifact/W6Q57A57Limkd2ywTayci6">Free-thinker research path</a>.</p>
+ </div>
+</section>
+<footer class="band"><div class="wrap">Correction to an earlier estimate: the workbook's rough quadratic grain bound (10⁻²⁶ m) and the research-path value (2.9×10⁻²⁸ m, which used ħc/E<sub>QG,2</sub> with no lattice factor) are replaced here by 9.3×10⁻²⁸ m for a cubic lattice along an axis.</div></footer>
+
+<script>
+{
+const hc=1.973269804e-16, lP=hc/1.22e19, D=7.7078e16, LO=-39, HI=-26;
+const S={t:'lat',c:'all',A:1};
+const $=id=>document.getElementById(id);
+const sup=n=>String(n).replace(/-/g,'⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const fmt=x=>{if(x===0)return'0';const e=Math.floor(Math.log10(Math.abs(x)));const m=x/10**e;return (m<0?'−':'')+Math.abs(m).toFixed(1)+'×10'+sup(e)};
+const pos=l=>Math.max(0,Math.min(100,(Math.log10(l)-LO)/(HI-LO)*100));
+function limits(){
+ const A=S.A, L=[];
+ if(S.t==='lat'){
+  L.push(['Burst timing (LHAASO)',Math.sqrt(12/A)*hc/7.32e11]);
+  L.push(['Burst timing (Fermi)',Math.sqrt(12/A)*hc/1.3e11]);
+  L.push(['Cosmic-ray protons',S.c==='all'?Math.sqrt(12e-3/A)*lP:null]);
+ }else{
+  L.push(['Burst timing (LHAASO)',Math.SQRT2*hc/7.32e11]);
+  L.push(['PeV photon decay',S.c==='ph'?Math.SQRT2*hc/1.27e15:null]);
+  L.push(['Cosmic-ray protons',S.c==='all'?Math.sqrt(2e-6)*lP:null]);
+ }
+ return L;
+}
+function draw(){
+ const l=10**(+$('ell').value);
+ $('ellv').textContent=fmt(l)+' m  ('+fmt(l/lP).replace(/^1\.0×10⁰$/,'1')+' ℓP)';
+ const L=limits();
+ $('ruler').innerHTML=L.map(([n,v])=>`<div class="lane"><span>${n}</span><div class="track">${v===null?'':`<i style="left:0;width:${pos(v)}%"></i><i class="x" style="left:${pos(v)}%;right:0"></i>`}<span class="marker" style="left:calc(${pos(l)}% - 1px)"></span></div></div>`).join('')+
+  `<div class="ticks"><span></span><div>${[-39,-36,-33,-30,-27].map(e=>'<span>10'+sup(e)+'</span>').join('')}</div></div>`;
+ const k=1e4/hc, sgn=S.t==='lat'?1:-1;
+ const dv=S.t==='lat'?S.A*(k*l)**2/8:0.75*(k*l)**2;
+ $('oDv').textContent=(sgn>0?'−':'+')+fmt(dv);
+ const dt=(S.t==='lat'?S.A*l*l/8:0.75*l*l)*((5e3)**2-(300)**2)/hc**2*D;
+ $('oDt').textContent=(sgn>0?'':'−')+fmt(dt)+' s';
+ $('verd').innerHTML=L.map(([n,v])=>v===null?`<li><span class="tag na">n/a</span>${n}: does not apply to this choice</li>`:
+  (l<=v?`<li><span class="tag ok">allowed</span>${n}: limit ${fmt(v)} m</li>`:`<li><span class="tag no">ruled out</span>${n}: grain must be below ${fmt(v)} m</li>`)).join('');
+}
+function seg(a,b,key,va,vb){
+ [[a,va],[b,vb]].forEach(([id,v])=>$(id).addEventListener('click',()=>{S[key]=v;$(a).setAttribute('aria-pressed',S[key]===va);$(b).setAttribute('aria-pressed',S[key]===vb);draw()}));
+}
+seg('tLat','tSup','t','lat','sup');seg('cAll','cPh','c','all','ph');seg('dAx','dDg','A',1,1/3);
+$('ell').addEventListener('input',draw);
+draw();
+const B=[
+ ['Light only, lattice: LHAASO GRB 221009A',Math.sqrt(12)*hc/7.32e11,0],
+ ['Light only, lattice: Fermi GRB 090510',Math.sqrt(12)*hc/1.3e11,0],
+ ['Light only, superfluid: PeV pair decay',Math.SQRT2*hc/1.27e15,0],
+ ['Light only, superfluid: photon splitting',Math.SQRT2*hc/2.21e16,0],
+ ['Light and matter, lattice: cosmic rays',Math.sqrt(12e-3)*lP,1],
+ ['Light and matter, superfluid: cosmic rays',Math.sqrt(2e-6)*lP,1]];
+$('bars').innerHTML=B.map(([n,v,a])=>`<div class="br"><span>${n}</span><div class="t"><i class="${a?'a':''}" style="width:${pos(v)}%"></i><span class="pl" style="left:${pos(lP)}%"></span><em>${fmt(v)} m</em></div></div>`).join('');
+}
+</script>
+<!--f3-js-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/* ── Fig3: 3D figures in the style of the planetary atlas (dark space, starfield, glowing lit objects, damped orbit).
+   three.js r128 + OrbitControls draw the scene; if either is missing, or WebGL is off, the same scene is drawn
+   in Canvas 2D (a simple perspective projection you can still drag). Figures describe their objects once and
+   then move them, so both renderers stay in step. ── */
+const Fig3=(()=>{
+ const T=window.THREE,HAS=!!(T&&T.WebGLRenderer&&T.OrbitControls&&T.ShaderMaterial);
+ const still=matchMedia('(prefers-reduced-motion: reduce)'),TAU=2*Math.PI,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ const strip=h=>String(h).replace(/<sub>(.*?)<\/sub>/g,'$1').replace(/<sup>(.*?)<\/sup>/g,'^$1').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ');
+ const hex=c=>typeof c==='number'?'#'+c.toString(16).padStart(6,'0'):c;
+ const rgba=(c,a)=>{c=hex(c);const n=parseInt(c.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
+ const LABC={b:'#9cc4ff',d:'#ff8b97',w:'#ffffff',t:'#5ff0d6',a:'#ffd071',g:'#9be89b',m:'#d7b4ff',s:'#aab6cc'};
+ // fixed-seed starfield, the same on every load
+ const starPts=(()=>{const n=520,p=[];let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<n;i++){const u=2*r()-1,ph=TAU*r(),q=Math.sqrt(1-u*u);p.push([q*Math.cos(ph),u,q*Math.sin(ph),Math.pow(r(),3)])}return p})();
+
+ // ───────────── three.js renderer ─────────────
+ let gtex=null,sg=null;
+ const glowTex=()=>{if(gtex)return gtex;const s=document.createElement('canvas');s.width=s.height=64;const x=s.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba(255,255,255,.75)');g.addColorStop(.42,'rgba(255,255,255,.2)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return gtex=new T.CanvasTexture(s)};
+ const RIMV='varying vec3 vN,vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vV=-mv.xyz;vN=normalMatrix*normal;gl_Position=projectionMatrix*mv;}';
+ const RIMF='uniform vec3 uCol,uRim;uniform float uFill,uK;varying vec3 vN,vV;void main(){vec3 n=normalize(vN),v=normalize(vV);float d=abs(dot(n,v)),fr=pow(1.-d,uK);vec3 L=normalize(vec3(-.4,.7,.6));float dif=max(dot(n,L),0.);gl_FragColor=vec4(uCol*(.35+.75*dif)+uRim*fr*1.3,clamp(uFill*(.5+.6*dif)+fr*.9,0.,1.));}';
+ function glView(host,cv,o){
+  let gl=null,R=null;const at={antialias:true,alpha:false,depth:true,stencil:false};
+  try{gl=cv.getContext('webgl2',at)||cv.getContext('webgl',at)}catch(_){}
+  if(gl){try{R=new T.WebGLRenderer({canvas:cv,context:gl})}catch(_){R=null}}
+  if(!R)return null;
+  const pr=Math.min(window.devicePixelRatio||1,2);R.setPixelRatio(pr);R.setClearColor(0x04060c,1);
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(o.fov||34,1,.02,400);cam.position.fromArray(o.pos);
+  scene.add(new T.AmbientLight(0x8090b0,.55));const sun=new T.DirectionalLight(0xffffff,.95);sun.position.set(-4,7,5);scene.add(sun);const fill=new T.DirectionalLight(0x6b8cff,.35);fill.position.set(5,-2,-4);scene.add(fill);
+  // starfield
+  {const n=starPts.length,p=new Float32Array(n*3),a=new Float32Array(n),D=o.starR||90;starPts.forEach((s,i)=>{p[i*3]=s[0]*D;p[i*3+1]=s[1]*D;p[i*3+2]=s[2]*D;a[i]=s[3]});
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('aS',new T.BufferAttribute(a,1));
+   const m=new T.ShaderMaterial({uniforms:{uPR:{value:pr}},transparent:true,depthWrite:false,
+    vertexShader:'attribute float aS;uniform float uPR;varying float vS;void main(){vS=aS;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=(1.5+aS*2.4)*uPR;}',
+    fragmentShader:'varying float vS;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(.74,.82,1.,(1.-smoothstep(.25,1.,r))*(.42+.58*vS));}'});
+   const pts=new T.Points(g,m);pts.frustumCulled=false;pts.renderOrder=-2;scene.add(pts)}
+  const lab=document.createElement('div');lab.className='g3l';lab.setAttribute('aria-hidden','true');host.appendChild(lab);
+  // touch never reaches OrbitControls (it would block page scrolling); the wheel reaches it only after a click on the picture
+  let armed=false;const hush=e=>e.stopImmediatePropagation();for(const n of ['touchstart','touchmove','touchend'])cv.addEventListener(n,hush,{capture:true,passive:true});
+  cv.addEventListener('wheel',e=>{if(!armed)e.stopImmediatePropagation()},{capture:true,passive:true});
+  const ctl=new T.OrbitControls(cam,cv);ctl.target.fromArray(o.target||[0,0,0]);ctl.enableDamping=!still.matches;ctl.dampingFactor=.09;ctl.enablePan=false;ctl.zoomSpeed=.7;ctl.rotateSpeed=.75;
+  ctl.minPolarAngle=o.minPolar??.05;ctl.maxPolarAngle=o.maxPolar??Math.PI-.05;const d0=cam.position.distanceTo(ctl.target);ctl.minDistance=o.minD??d0*.4;ctl.maxDistance=o.maxD??d0*2.2;ctl.update();
+  const off=new T.Vector3(),sp=new T.Spherical(),tmp=new T.Vector3(),labels=[];
+  const rot=(da,dp)=>{off.copy(cam.position).sub(ctl.target);sp.setFromVector3(off);sp.theta+=da;sp.phi=clamp(sp.phi+dp,Math.max(.01,ctl.minPolarAngle),Math.min(Math.PI-.01,ctl.maxPolarAngle));off.setFromSpherical(sp);cam.position.copy(ctl.target).add(off);cam.lookAt(ctl.target)};
+  const zoom=k=>{off.copy(cam.position).sub(ctl.target);off.setLength(clamp(off.length()*k,ctl.minDistance,ctl.maxDistance));cam.position.copy(ctl.target).add(off)};
+  let busy=false,again=false,raf=0,last=0,auto=!still.matches&&o.sway!==0,vis=false,ph=0,W=0,H=0;const sway=o.sway??.22;
+  const v={gl:true,scene,cam,ctl,anim:null,w:0,h:0};
+  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(w<10||h<10)return false;if(w!==W||h!==H){W=w;H=h;v.w=w;v.h=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}return true};
+  const place=()=>{for(const L of labels){tmp.copy(L.p).project(cam);let on=L.on&&tmp.z<1&&tmp.z>-1;const x=(tmp.x*.5+.5)*W+L.dx,y=(.5-tmp.y*.5)*H+L.dy;if(on&&(x<-30||x>W+30||y<-20||y>H+20))on=false;
+    if(on!==L._on){L._on=on;L.el.style.display=on?'':'none'}
+    if(on){const cx=clamp(x,L.pad,W-L.pad),cy=clamp(y,9,H-9);if(!(Math.abs(cx-L._x)<=.2&&Math.abs(cy-L._y)<=.2)){L._x=cx;L._y=cy;L.el.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px)'}}}};
+  const tick=t=>{raf=0;const dt=clamp((t-last)/1000,0,.05);last=t;if(!fit())return;let go=false;busy=true;again=false;
+   if(auto&&vis&&!document.hidden){const a0=sway*Math.sin(ph*.42);ph+=dt;rot(sway*Math.sin(ph*.42)-a0,0);go=true}
+   if(v.anim&&vis&&!document.hidden&&v.anim(dt))go=true;
+   if(ctl.update())go=true;R.render(scene,cam);place();busy=false;if(go||again)raf=requestAnimationFrame(tick)};
+  const kick=()=>{if(busy)again=true;else if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+  const stop=()=>{auto=false};
+  ctl.addEventListener('start',stop);ctl.addEventListener('change',kick);
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')armed=true});cv.addEventListener('pointerleave',()=>{armed=false});cv.addEventListener('blur',()=>{armed=false});
+  const tid=[-1,-1],tx=[0,0],ty=[0,0];let pinch=0;const tdist=()=>Math.hypot(tx[0]-tx[1],ty[0]-ty[1]);
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;stop();const k=tid[0]<0?0:tid[1]<0?1:-1;if(k<0)return;tid[k]=e.pointerId;tx[k]=e.clientX;ty[k]=e.clientY;if(tid[0]>=0&&tid[1]>=0)pinch=tdist();try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')return;const k=e.pointerId===tid[0]?0:e.pointerId===tid[1]?1:-1;if(k<0)return;const dx=e.clientX-tx[k],dy=e.clientY-ty[k];tx[k]=e.clientX;ty[k]=e.clientY;
+   if(tid[0]>=0&&tid[1]>=0){const d=tdist();if(pinch>8&&d>8)zoom(pinch/d);pinch=d}else rot(-dx*.009,-dy*.009);kick()});
+  const tend=e=>{const k=e.pointerId===tid[0]?0:e.pointerId===tid[1]?1:-1;if(k>=0){tid[k]=-1;pinch=0}};cv.addEventListener('pointerup',tend);cv.addEventListener('pointercancel',tend);
+  cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key],z=e.key==='+'||e.key==='='?1/1.12:e.key==='-'||e.key==='_'?1.12:0;if(!k&&!z)return;e.preventDefault();stop();if(k)rot(k[0],k[1]);else zoom(z);kick()});
+  host.addEventListener('input',stop);host.addEventListener('click',stop);
+  cv.addEventListener('webglcontextrestored',kick);
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis)kick()},{threshold:.1}).observe(cv);else vis=true;
+  if('ResizeObserver' in window)new ResizeObserver(kick).observe(cv);else addEventListener('resize',kick);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+  // ── objects ──
+  const col=c=>new T.Color(hex(c));
+  v.line=(n,c,op={})=>{const rs=op.rs||6,radius=op.w??.012,pos=new Float32Array(n*rs*3),idx=[];
+   for(let i=0;i<n-1;i++)for(let j=0;j<rs;j++){const a=i*rs+j,b=i*rs+(j+1)%rs,cc=a+rs,d=b+rs;idx.push(a,cc,b,b,cc,d)}
+   const g=new T.BufferGeometry(),atr=new T.BufferAttribute(pos,3);g.setAttribute('position',atr);g.setIndex(idx);
+   const mat=new T.MeshBasicMaterial({color:col(c),transparent:(op.op??1)<1||!!op.add,opacity:op.op??1,blending:op.add?T.AdditiveBlending:T.NormalBlending,depthWrite:!(op.add||(op.op??1)<1)});
+   const m=new T.Mesh(g,mat);m.frustumCulled=false;scene.add(m);
+   const cs=new Float32Array(rs),sn=new Float32Array(rs);for(let j=0;j<rs;j++){cs[j]=Math.cos(TAU*j/rs);sn[j]=Math.sin(TAU*j/rs)}
+   return {set(p,k=n){let tx=1,ty=0,tz=0,nx=0,ny=0,nz=0,have=false;
+     for(let i=0;i<n;i++){const ii=Math.min(i,k-1),a=Math.max(ii-1,0),b=Math.min(ii+1,k-1);let dx=p[b*3]-p[a*3],dy=p[b*3+1]-p[a*3+1],dz=p[b*3+2]-p[a*3+2];const l=Math.hypot(dx,dy,dz);if(l>1e-9){tx=dx/l;ty=dy/l;tz=dz/l}
+      if(!have){if(Math.abs(ty)<.9){nx=0;ny=1;nz=0}else{nx=1;ny=0;nz=0}have=true}
+      let d=nx*tx+ny*ty+nz*tz;nx-=d*tx;ny-=d*ty;nz-=d*tz;let nl=Math.hypot(nx,ny,nz);if(nl<1e-5){nx=Math.abs(ty)<.9?-ty*tx:1-tx*tx;ny=Math.abs(ty)<.9?1-ty*ty:-tx*ty;nz=Math.abs(ty)<.9?-ty*tz:-tx*tz;nl=Math.hypot(nx,ny,nz)||1}nx/=nl;ny/=nl;nz/=nl;
+      const bx=ty*nz-tz*ny,by=tz*nx-tx*nz,bz=tx*ny-ty*nx,x=p[ii*3],y=p[ii*3+1],z=p[ii*3+2],r=i<k?radius:0;
+      for(let j=0;j<rs;j++){const o3=(i*rs+j)*3;pos[o3]=x+r*(cs[j]*nx+sn[j]*bx);pos[o3+1]=y+r*(cs[j]*ny+sn[j]*by);pos[o3+2]=z+r*(cs[j]*nz+sn[j]*bz)}}
+     atr.needsUpdate=true;return this},
+    show(b){m.visible=b;return this},color(c){mat.color.set(hex(c));return this},opacity(a){mat.opacity=a;return this}}};
+  v.dot=(c,r=.03,op={})=>{sg=sg||new T.SphereGeometry(1,20,14);const g=new T.Group(),mat=new T.MeshBasicMaterial({color:col(c)}),m=new T.Mesh(sg,mat);m.scale.setScalar(r);g.add(m);
+   let s=null;if(op.halo!==0){s=new T.Sprite(new T.SpriteMaterial({map:glowTex(),color:col(c),blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:op.glow??1}));s.scale.setScalar(r*(op.halo||6));s.renderOrder=6;g.add(s)}
+   scene.add(g);return {at(x,y,z){g.position.set(x,y,z);return this},show(b){g.visible=b;return this},size(k){m.scale.setScalar(k);if(s)s.scale.setScalar(k*(op.halo||6));return this},color(c){mat.color.set(hex(c));if(s)s.material.color.set(hex(c));return this}}};
+  v.ball=(r,c,op={})=>{const m=new T.Mesh(new T.SphereGeometry(1,48,32),new T.ShaderMaterial({uniforms:{uCol:{value:col(c)},uRim:{value:col(op.rim||c)},uFill:{value:op.fill??.18},uK:{value:op.k??2.5}},vertexShader:RIMV,fragmentShader:RIMF,transparent:true,depthWrite:false,side:op.back?T.DoubleSide:T.FrontSide}));
+   m.scale.setScalar(r);m.renderOrder=op.order??1;scene.add(m);return {at(x,y,z){m.position.set(x,y,z);return this},scale(a,b=a,c2=a){m.scale.set(a,b,c2);return this},show(b){m.visible=b;return this},fill(f){m.material.uniforms.uFill.value=f;return this},color(c2){m.material.uniforms.uCol.value.set(hex(c2));m.material.uniforms.uRim.value.set(hex(c2));return this}}};
+  v.solid=(r,c,op={})=>{const m=new T.Mesh(new T.SphereGeometry(1,40,28),new T.MeshPhongMaterial({color:col(c),emissive:col(op.emis||c),emissiveIntensity:op.ei??.25,shininess:70}));m.scale.setScalar(r);scene.add(m);
+   return {at(x,y,z){m.position.set(x,y,z);return this},scale(a,b=a,c2=a){m.scale.set(a,b,c2);return this},show(b){m.visible=b;return this},color(c2){m.material.color.set(hex(c2));m.material.emissive.set(hex(c2));return this}}};
+  v.surf=(nu,nv,c,op={})=>{const n=nu*nv,pos=new Float32Array(n*3),cols=new Float32Array(n*3),idx=[];
+   for(let i=0;i<nu-1;i++)for(let j=0;j<nv-1;j++){const a=i*nv+j,b=a+1,cc=a+nv,d=cc+1;idx.push(a,cc,b,b,cc,d)}
+   const g=new T.BufferGeometry(),pa=new T.BufferAttribute(pos,3),ca=new T.BufferAttribute(cols,3);g.setAttribute('position',pa);g.setAttribute('color',ca);g.setIndex(idx);
+   const mat=new T.MeshPhongMaterial({color:op.vc?0xffffff:col(c),vertexColors:!!op.vc,transparent:(op.op??1)<1,opacity:op.op??1,side:T.DoubleSide,shininess:op.shine??55,emissive:col(op.emis||'#000000'),depthWrite:(op.op??1)>=.99});
+   const m=new T.Mesh(g,mat);m.frustumCulled=false;scene.add(m);let w=null;
+   if(op.wire){w=new T.Mesh(g,new T.MeshBasicMaterial({color:col(op.wire),wireframe:true,transparent:true,opacity:op.wireOp??.25,depthWrite:false}));w.frustumCulled=false;scene.add(w)}
+   const tc=new T.Color();
+   return {set(f,fc){let k=0;for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const p=f(i/(nu-1),j/(nv-1));pos[k*3]=p[0];pos[k*3+1]=p[1];pos[k*3+2]=p[2];if(fc){tc.set(hex(fc(i/(nu-1),j/(nv-1),p)));cols[k*3]=tc.r;cols[k*3+1]=tc.g;cols[k*3+2]=tc.b}k++}
+     pa.needsUpdate=true;if(fc)ca.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();return this},show(b){m.visible=b;if(w)w.visible=b;return this},opacity(a){mat.opacity=a;return this}}};
+  v.label=(html,cls,pad=30)=>{const el=document.createElement('i');if(cls)el.className=cls;const s=document.createElement('span');s.innerHTML=html;el.appendChild(s);lab.appendChild(el);
+   const L={el,p:new T.Vector3(),dx:0,dy:0,on:true,pad,_x:NaN,_y:NaN,_on:true,txt:html};labels.push(L);
+   return {at(x,y,z){L.p.set(x,y,z);return this},set(t){if(t!==L.txt){L.txt=t;s.innerHTML=t}return this},show(b){L.on=b;return this},off(dx,dy){L.dx=dx;L.dy=dy;return this}}};
+  v.note=(html,cls='n')=>{const el=document.createElement('b');el.className=cls;el.innerHTML=html;lab.appendChild(el);return {set(t){el.innerHTML=t}}};
+  v.kick=kick;v.stop=stop;return v}
+
+ // ───────────── Canvas 2D fallback: same objects, painted back to front ─────────────
+ function flatView(host,cv,o){
+  const c=cv.getContext('2d');if(!c)return null;
+  const tg=o.target||[0,0,0],p0=o.pos,dx=p0[0]-tg[0],dy=p0[1]-tg[1],dz=p0[2]-tg[2];
+  const st={dist:Math.hypot(dx,dy,dz),yaw:Math.atan2(dx,dz),pitch:Math.asin(clamp(dy/Math.hypot(dx,dy,dz),-1,1))},yaw0=st.yaw;
+  const minD=o.minD??st.dist*.4,maxD=o.maxD??st.dist*2.2,fov=(o.fov||34)*Math.PI/180,objs=[],labels=[],notes=[];
+  let W=0,H=0,raf=0,last=0,vis=false,auto=!still.matches&&o.sway!==0,ph=0,vy=0,vp=0,drag=null;const sway=o.sway??.22;
+  const v={gl:false,anim:null,w:0,h:0};
+  // camera basis
+  let cy,sy,cp,sp,ex,ey,ez,F;
+  const setCam=()=>{cy=Math.cos(st.yaw);sy=Math.sin(st.yaw);cp=Math.cos(st.pitch);sp=Math.sin(st.pitch);ex=tg[0]+st.dist*cp*sy;ey=tg[1]+st.dist*sp;ez=tg[2]+st.dist*cp*cy;F=H/2/Math.tan(fov/2)};
+  // world → screen: returns [sx,sy,depth] or null behind the eye
+  const P=(x,y,z)=>{const rx=x-ex,ry=y-ey,rz=z-ez;const X=rx*cy-rz*sy,Z0=rx*sy+rz*cy,Y=ry*cp-Z0*sp,Z=-(ry*sp+Z0*cp);if(Z<.02)return null;return [W/2+F*X/Z,H/2-F*Y/Z,Z]};
+  const draw=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(w<10||h<10)return;const d=Math.min(window.devicePixelRatio||1,2);
+   if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}W=w;H=h;v.w=w;v.h=h;c.setTransform(d,0,0,d,0,0);
+   c.fillStyle='#04060c';c.fillRect(0,0,w,h);setCam();
+   // stars: direction only (rotate with the view, never translate)
+   for(const s of starPts){const X=s[0]*cy-s[2]*sy,Z0=s[0]*sy+s[2]*cy,Y=s[1]*cp-Z0*sp,Z=-(s[1]*sp+Z0*cp);if(Z<.05)continue;const sx=W/2+F*X/Z,sY=H/2-F*Y/Z;if(sx<0||sx>W||sY<0||sY>H)continue;c.fillStyle=`rgba(190,210,255,${.35+.55*s[3]})`;c.fillRect(sx,sY,1+s[3]*1.6,1+s[3]*1.6)}
+   const items=[];for(const ob of objs)if(ob.vis)ob.paint(items);
+   items.sort((a,b)=>b.z-a.z);c.lineCap='round';c.lineJoin='round';for(const it of items)it.f();
+   c.textBaseline='middle';c.font='500 12.5px Inter,system-ui,sans-serif';
+   for(const L of labels){if(!L.on)continue;const q=P(L.p[0],L.p[1],L.p[2]);if(!q)continue;let x=q[0]+L.dx,y=q[1]+L.dy;const t=strip(L.txt),tw=c.measureText(t).width;
+    let al=L.cls&&L.cls.includes('l')?0:L.cls&&L.cls.includes('r')?1:.5;x=clamp(x-al*tw,2,W-tw-2);y=clamp(y,9,H-9);
+    c.lineWidth=3.5;c.strokeStyle='#03050a';c.strokeText(t,x,y);const k=(L.cls||'').split(' ').find(s=>LABC[s]);c.fillStyle=k?LABC[k]:'#e9eef8';c.fillText(t,x,y)}
+   for(const N of notes){const t=strip(N.txt);c.font='500 12px Inter,system-ui,sans-serif';const tw=c.measureText(t).width;c.fillStyle='#aab6cc';c.lineWidth=3;c.strokeStyle='#03050a';
+    const x=N.cls.includes('tr')?W-tw-10:N.cls.includes('tl')?10:(W-tw)/2,y=N.cls.includes('tr')||N.cls.includes('tl')?16:H-14;c.strokeText(t,x,y);c.fillText(t,x,y)}};
+  const tick=t=>{raf=0;const dt=clamp((t-last)/1000,0,.05);last=t;let go=false;
+   if(!drag&&(vy||vp)){st.yaw-=vy*dt;st.pitch=clamp(st.pitch+vp*dt,-1.45,1.45);const k=Math.exp(-dt*4.5);vy*=k;vp*=k;if(Math.hypot(vy,vp)<.03)vy=vp=0;else go=true}
+   if(auto&&vis&&!document.hidden){ph+=dt;st.yaw=yaw0+sway*Math.sin(ph*.42);go=true}
+   if(v.anim&&vis&&!document.hidden&&v.anim(dt))go=true;
+   draw();if(go)raf=requestAnimationFrame(tick)};
+  const kick=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+  const stop=()=>{auto=false};
+  cv.addEventListener('pointerdown',e=>{if(e.button)return;stop();vy=vp=0;drag={x:e.clientX,y:e.clientY,t:e.timeStamp};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const ddx=(e.clientX-drag.x)*.009,ddy=(e.clientY-drag.y)*.009,dt=Math.max(.004,(e.timeStamp-drag.t)/1000);
+   st.yaw-=ddx;st.pitch=clamp(st.pitch+ddy,-1.45,1.45);vy=.6*vy+.4*ddx/dt;vp=.6*vp+.4*ddy/dt;drag.x=e.clientX;drag.y=e.clientY;drag.t=e.timeStamp;kick()});
+  const end=e=>{if(!drag)return;if(still.matches||e.type==='pointercancel'||e.timeStamp-drag.t>90)vy=vp=0;vy=clamp(vy,-6,6);vp=clamp(vp,-6,6);drag=null;kick()};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  let armed=false;cv.addEventListener('pointerdown',()=>{armed=true});cv.addEventListener('pointerleave',()=>{armed=false});
+  cv.addEventListener('wheel',e=>{if(!armed)return;e.preventDefault();st.dist=clamp(st.dist*(e.deltaY>0?1.07:1/1.07),minD,maxD);kick()},{passive:false});
+  cv.addEventListener('keydown',e=>{const k={ArrowLeft:[.1,0],ArrowRight:[-.1,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key],z=e.key==='+'||e.key==='='?1/1.12:e.key==='-'||e.key==='_'?1.12:0;if(!k&&!z)return;e.preventDefault();stop();
+   if(k){st.yaw+=k[0];st.pitch=clamp(st.pitch+k[1],-1.45,1.45)}else st.dist=clamp(st.dist*z,minD,maxD);kick()});
+  host.addEventListener('input',stop);host.addEventListener('click',stop);
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis)kick()},{threshold:.1}).observe(cv);else vis=true;
+  if('ResizeObserver' in window)new ResizeObserver(kick).observe(cv);else addEventListener('resize',kick);
+  // ── objects ──
+  v.line=(n,col,op={})=>{const pts=new Float32Array(n*3);let k=n;const ob={vis:true,col:hex(col),a:op.op??1,
+   paint(items){const lw=Math.max(1.2,(op.w??.012)*F/st.dist*1.6);let seg=[];const flush=()=>{if(seg.length<2){seg=[];return}const s=seg;let zz=0;for(const q of s)zz+=q[2];zz/=s.length;
+     items.push({z:zz,f:()=>{c.globalAlpha=ob.a;if(op.add){c.strokeStyle=rgba(ob.col,.25);c.lineWidth=lw*3;c.beginPath();s.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}
+      c.strokeStyle=ob.col;c.lineWidth=lw;c.beginPath();s.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke();c.globalAlpha=1}});seg=[]};
+     // split long polylines so depth sorting stays sensible
+     for(let i=0;i<k;i++){const q=P(pts[i*3],pts[i*3+1],pts[i*3+2]);if(!q){flush();continue}seg.push(q);if(seg.length>=12){const lastq=seg[seg.length-1];flush();seg=[lastq]}}flush()}};
+   objs.push(ob);return {set(p,kk=n){k=Math.min(kk,n);for(let i=0;i<k*3;i++)pts[i]=p[i];return this},show(b){ob.vis=b;return this},color(cc){ob.col=hex(cc);return this},opacity(a){ob.a=a;return this}}};
+  v.dot=(col,r=.03,op={})=>{const ob={vis:true,p:[0,0,0],col:hex(col),r,
+   paint(items){const q=P(ob.p[0],ob.p[1],ob.p[2]);if(!q)return;const R=Math.max(1.5,ob.r*F/q[2]);items.push({z:q[2]-1e-3,f:()=>{if(op.halo!==0){const hR=R*(op.halo||6)/2,g=c.createRadialGradient(q[0],q[1],0,q[0],q[1],hR);g.addColorStop(0,rgba(ob.col,.6*(op.glow??1)));g.addColorStop(1,rgba(ob.col,0));c.fillStyle=g;c.beginPath();c.arc(q[0],q[1],hR,0,TAU);c.fill()}
+    c.fillStyle=ob.col;c.beginPath();c.arc(q[0],q[1],R,0,TAU);c.fill()}})}};
+   objs.push(ob);return {at(x,y,z){ob.p=[x,y,z];return this},show(b){ob.vis=b;return this},size(k){ob.r=k;return this},color(cc){ob.col=hex(cc);return this}}};
+  const ballOb=(r,col,op,solid)=>{const ob={vis:true,p:[0,0,0],s:[r,r,r],col:hex(col),
+   paint(items){const q=P(ob.p[0],ob.p[1],ob.p[2]);if(!q)return;const rx=ob.s[0]*F/q[2],ry=ob.s[1]*F/q[2],R=Math.max(rx,ry);items.push({z:q[2]+(solid?0:R*0),f:()=>{
+     const g=c.createRadialGradient(q[0]-R*.3,q[1]-R*.35,R*.1,q[0],q[1],R);
+     if(solid){g.addColorStop(0,'#ffffff');g.addColorStop(.25,ob.col);g.addColorStop(1,rgba(ob.col,.55))}else{g.addColorStop(0,rgba(ob.col,(op.fill??.18)*.6));g.addColorStop(.8,rgba(ob.col,(op.fill??.18)*.8));g.addColorStop(1,rgba(ob.col,.7))}
+     c.fillStyle=g;c.beginPath();c.ellipse(q[0],q[1],Math.max(.5,(ob.s[0]+ob.s[2])/2*F/q[2]),Math.max(.5,ry),0,0,TAU);c.fill()}})}};
+   objs.push(ob);return {at(x,y,z){ob.p=[x,y,z];return this},scale(a,b=a,cc=a){ob.s=[a,b,cc];return this},show(b){ob.vis=b;return this},fill(f){op.fill=f;return this},color(cc){ob.col=hex(cc);return this}}};
+  v.ball=(r,col,op={})=>ballOb(r,col,op,false);
+  v.solid=(r,col,op={})=>ballOb(r,col,op,true);
+  v.surf=(nu,nv,col,op={})=>{const pts=new Float32Array(nu*nv*3),cols=new Array(nu*nv).fill(hex(col));const ob={vis:true,a:op.op??1,
+   paint(items){const Q=new Array(nu*nv);for(let k=0;k<nu*nv;k++)Q[k]=P(pts[k*3],pts[k*3+1],pts[k*3+2]);const wc=op.wire?hex(op.wire):null;
+    for(let i=0;i<nu-1;i++)for(let j=0;j<nv-1;j++){const a=i*nv+j,b=a+1,cc=a+nv,d=cc+1,qa=Q[a],qb=Q[b],qc=Q[cc],qd=Q[d];if(!qa||!qb||!qc||!qd)continue;
+     // simple light: the face normal against a fixed sun
+     const ax=pts[cc*3]-pts[a*3],ay=pts[cc*3+1]-pts[a*3+1],az=pts[cc*3+2]-pts[a*3+2],bx=pts[b*3]-pts[a*3],by=pts[b*3+1]-pts[a*3+1],bz=pts[b*3+2]-pts[a*3+2];
+     let nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;const nl=Math.hypot(nx,ny,nz)||1;const sh=.45+.55*Math.abs((-.4*nx+.7*ny+.6*nz)/nl/1.02);
+     items.push({z:(qa[2]+qb[2]+qc[2]+qd[2])/4,f:()=>{c.globalAlpha=ob.a*.92;c.fillStyle=shade(cols[a],sh);c.beginPath();c.moveTo(qa[0],qa[1]);c.lineTo(qb[0],qb[1]);c.lineTo(qd[0],qd[1]);c.lineTo(qc[0],qc[1]);c.closePath();c.fill();
+      if(wc){c.globalAlpha=(op.wireOp??.25)*1.2;c.strokeStyle=wc;c.lineWidth=.7;c.stroke()}c.globalAlpha=1}})}}};
+   objs.push(ob);return {set(f,fc){let k=0;for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const p=f(i/(nu-1),j/(nv-1));pts[k*3]=p[0];pts[k*3+1]=p[1];pts[k*3+2]=p[2];if(fc)cols[k]=hex(fc(i/(nu-1),j/(nv-1),p));k++}return this},show(b){ob.vis=b;return this},opacity(a){ob.a=a;return this}}};
+  const shade=(h,k)=>{const n=parseInt(hex(h).slice(1),16);return `rgb(${Math.min(255,(n>>16&255)*k)|0},${Math.min(255,(n>>8&255)*k)|0},${Math.min(255,(n&255)*k)|0})`};
+  v.label=(html,cls)=>{const L={p:[0,0,0],txt:html,cls:cls||'',on:true,dx:0,dy:0};labels.push(L);return {at(x,y,z){L.p=[x,y,z];return this},set(t){L.txt=t;return this},show(b){L.on=b;return this},off(a,b){L.dx=a;L.dy=b;return this}}};
+  v.note=(html,cls='n')=>{const N={txt:html,cls};notes.push(N);return {set(t){N.txt=t}}};
+  v.kick=kick;v.stop=stop;return v}
+
+ // make(host, opts, setup): host is an empty element; opts: pos, target, ar (width/height), fov, minD, maxD, sway, minPolar, maxPolar, label
+ function make(host,o,setup){
+  if(typeof host==='string')host=document.getElementById(host);
+  host.classList.add('g3d');
+  const cv=document.createElement('canvas');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label',o.label||'3D figure: drag to turn');cv.style.aspectRatio=String(o.ar||16/9);
+  host.appendChild(cv);
+  let v=null;if(HAS&&!o.force2d){try{v=glView(host,cv,o)}catch(e){console.warn('Fig3: WebGL view failed, drawing in 2D',e);v=null}}
+  if(!v){const n=cv.cloneNode(false);cv.replaceWith(n);host.querySelector('.g3l')?.remove();v=flatView(host,n,o)}
+  const help=document.createElement('div');help.className='g3h';
+  help.textContent=v.gl?'Drag to turn · click then scroll (or pinch) to zoom · arrow keys work too':'Flat 2D drawing of the same scene (three.js or WebGL could not load) · drag to turn';
+  host.after(help);
+  try{setup(v)}catch(e){console.error('Fig3 setup failed',e)}
+  v.kick();return v}
+ return {make,gl:HAS,TAU};
+})();
+
+</script>
+<script>
+/* 3D grain: a cube of beads (the medium's grain) with two light packets racing through it, a low-energy (long wave) and a
+   high-energy (short wave) one. On a crystal lattice the short wave is slowed (v_g ≈ 1 − A(kℓ)²/8, A = 1 along an axis, 1/3 along
+   a diagonal); in a superfluid it is sped up (+0.75(kℓ)²). The race is drawn hugely exaggerated (Δv shown as 0.32·A or 0.32) so
+   it can be seen; the true sizes for the dial setting are read from the page's own outputs (#oDv, #oDt, #ellv). */
+(()=>{
+ const host=document.getElementById('gr3');if(!host)return;
+ Fig3.make(host,{pos:[.3,.9,4.6],target:[0,0,0],ar:16/9,fov:40,minD:2.4,maxD:10,label:'A cube of beads standing for the grain of space, with a long and a short light wave racing through it. Drag to turn.'},V=>{
+  const $=id=>document.getElementById(id),a=.21,G=4,still=matchMedia('(prefers-reduced-motion: reduce)').matches,NP=260,HALF=2.2;
+  const beads=[];for(let i=-G;i<=G;i++)for(let j=-G;j<=G;j++)for(let k=-G;k<=G;k++)beads.push({l:[i,j,k],d:V.dot('#7f8fb8',.016,{halo:2,glow:.25})});
+  const rows=[V.line(2,'#ff8a5c',{w:.004,op:.35}),V.line(2,'#6fd0ff',{w:.004,op:.35})];
+  const wav=[V.line(NP,'#ff8a5c',{w:.014}),V.line(NP,'#6fd0ff',{w:.014})],tag=[V.label('low energy','a').off(0,-16),V.label('high energy','t').off(0,-16)];
+  const fin=V.line(2,'#ffffff',{w:.006,op:.5}),hd=V.note('','tl'),nt=V.note('','n'),lag=V.label('','w r').off(-8,0);
+  let R=null,off=[],t=0,st={};
+  const rot=diag=>{if(!diag)return p=>p;const d=[1,1,1].map(x=>x/Math.sqrt(3)),ax=[0,d[2],-d[1]],s=Math.hypot(...ax),n=ax.map(x=>x/s),c=d[0],sn=s;
+   return p=>{const dot=n[0]*p[0]+n[1]*p[1]+n[2]*p[2],cr=[n[1]*p[2]-n[2]*p[1],n[2]*p[0]-n[0]*p[2],n[0]*p[1]-n[1]*p[0]];return [0,1,2].map(i=>p[i]*c+cr[i]*sn+n[i]*dot*(1-c))}};
+  const build=()=>{const lat=$('tLat')?.getAttribute('aria-pressed')==='true',diag=$('dDg')?.getAttribute('aria-pressed')==='true',ph=$('cPh')?.getAttribute('aria-pressed')==='true';
+   st={lat,diag,ph,dv:lat?-.32*(diag?1/3:1):.32};R=rot(diag);
+   for(const b of beads){const p=R(b.l.map(x=>x*a));b.d.at(...p)}
+   off=[[0,-.45,0],[0,.45,0]];
+   off.forEach((o,i)=>rows[i].set([-HALF,o[1],o[2],HALF,o[1],o[2]]));
+   hd.set(`${lat?'Crystal lattice':'Superfluid'} · ${lat?(diag?'along a diagonal (A = 1/3)':'along a lattice axis (A = 1)'):'same in every direction'} · ${ph?'light only':'light and matter'} · your dial: ℓ = ${$('ellv')?.textContent||''}`);
+   nt.set(`real size at your ℓ: Δv/c at 10 TeV ${$('oDv')?.textContent||''}, lag over GRB 221009A ${$('oDt')?.textContent||''} · race drawn exaggerated by many powers of ten`);
+   t=0;V.kick()};
+  V.anim=dt=>{if(!R)return false;if(!still)t+=dt*.45;const span=2*HALF,T=span/1+.8,tt=t%(T+.8);
+   const vs=[1,1+st.dv],ks=[7,26],w=[.36,.22];
+   wav.forEach((L,i)=>{const xc=-HALF-.3+vs[i]*tt,o=off[i],q=new Float32Array(NP*3);
+    let m=0;for(let n=0;n<NP;n++){const x=-HALF+span*n/(NP-1),u=(x-xc)/w[i];if(Math.abs(u)>2.4)continue;const env=Math.exp(-u*u),y=.16*env*Math.cos(ks[i]*(x-xc));q[m*3]=x;q[m*3+1]=o[1]+y;q[m*3+2]=o[2];m++}
+    L.set(q,m);L.show(m>1);tag[i].at(Math.min(HALF,Math.max(-HALF,xc)),o[1]+.2,o[2])});
+   fin.set([HALF,-.9,0,HALF,.9,0]);
+   const d=(vs[1]-vs[0])*tt;lag.at(HALF,1.0,0).set(Math.abs(d)<.02?'':(d<0?'short wave behind':'short wave ahead'));
+   return !still};
+  ['tLat','tSup','cAll','cPh','dAx','dDg'].forEach(id=>$(id)?.addEventListener('click',()=>setTimeout(build,0)));
+  $('ell')?.addEventListener('input',()=>setTimeout(build,0));
+  build();
+ });
+})();
+
+</script>
+<!--/f3-js-->
+</body>
+</html>

@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vacuum energy test</title>
+<meta name="claude:search" content="A worked test of whether space, treated as a physical medium made of grains, can cancel its own enormous zero-point energy the way Volovik's superfluid-vacuum argument says. Includes an interactive grain chain that shows the cancellation, a relaxation simulator, the numbers behind the 10^120 problem, and where the idea fails against measured dark energy. Also called the cosmological constant problem, q-theory, self-tuning vacuum. Includes a 3D energy valley where the grains settle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e4f3f8,#07202a);--ink:light-dark(#08222d,#e3f2f7);--soft:light-dark(#3d5a66,#a6c3ce);
+--card:light-dark(#ffffff,#0c2c38);--rule:light-dark(#bcd9e3,#1d4352);--blue:light-dark(#1479a8,#5cc3ea);
+--pink:#ff2e7e;--ok:light-dark(#11745a,#4fd1a5);--bad:light-dark(#b3261e,#ff7a70);--deep:#08222d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .45em}
+h1{font-size:clamp(30px,4.6vw,50px);font-weight:700}h2{font-size:clamp(25px,3.2vw,36px)}h3{font-size:19px;margin-top:1.3em}
+p{max-width:70ch}a{color:var(--blue);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere;font-size:.93em}html{scroll-padding-top:72px}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--deep);color:#e3f2f7}
+header p{color:#bfe0ec;font-size:18px}
+header .lead b{color:#ff8cb5}
+.hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:18px}
+@media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lab{background:#0e3442;border-radius:14px;padding:16px}
+#chain{width:100%;height:auto;display:block;background:#06202a;border-radius:10px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 18px;margin-top:12px}
+.ctl label{font-size:14px;color:#bfe0ec;display:block}
+.ctl output{font-weight:600;color:#fff}
+input[type=range]{width:100%;height:44px;accent-color:var(--pink)}
+.tog{display:flex;align-items:center;gap:10px;min-height:44px;color:#e3f2f7;font-size:15px}
+.tog input{width:22px;height:22px;accent-color:var(--pink)}
+.bars{margin-top:12px;display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 6.5em;gap:8px;align-items:center;font-size:14px;color:#cfe8f1}
+.bar i{display:block;height:14px;border-radius:3px;background:#5cc3ea;min-width:2px}
+.bar i.p{background:var(--pink)}.bar i.g{background:#4fd1a5}
+.bar b{text-align:right;font-variant-numeric:tabular-nums;color:#fff}
+.verdict{display:grid;gap:14px}
+.fig{border-top:1px solid #2a5566;padding-top:12px}
+.fig big{display:block;font:700 clamp(30px,4vw,44px)/1 "Space Grotesk",sans-serif;color:#fff}
+.fig big.pk{color:#ff8cb5}
+.fig span{font-size:15px;color:#bfe0ec}
+nav.scroll{display:flex;gap:4px;white-space:nowrap;background:var(--card);border-bottom:1px solid var(--rule);padding:4px max(5vw,16px)}
+nav.scroll a{padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;border-radius:8px;font-size:15px}
+nav.scroll a:hover{background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section:nth-of-type(even){background:var(--card)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.plain{background:var(--deep);color:#e3f2f7;border-radius:14px;padding:18px 20px}
+.plain h3{margin-top:0;color:#fff}.plain p{color:#d4ebf3}
+.sym{font-size:14.5px;color:var(--soft)}
+.plain .sym{color:#a6c3ce}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:99px;margin-right:6px;vertical-align:1px}
+.tm{background:#d7f3e9;color:#0b5a44}.to{background:#ffe0eb;color:#9b0d45}.tq{background:#dcebff;color:#103f7a}
+:root[data-theme=dark] .tm,:root:not([data-theme=light]) .tm{}
+.eq{background:var(--bg);border-left:3px solid var(--blue);padding:10px 14px;border-radius:0 8px 8px 0;font-family:"Space Grotesk",monospace;font-size:16px;overflow-x:auto;white-space:pre}
+section:nth-of-type(odd) .eq{background:var(--card)}
+.big{font:700 clamp(28px,3.4vw,40px)/1.05 "Space Grotesk",sans-serif;color:var(--pink)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:16px 0}
+.figs div{border-top:2px solid var(--ink);padding-top:8px}
+.figs span{display:block;font-size:14.5px;color:var(--soft)}
+.lb{display:grid;gap:9px;margin:14px 0}
+.lr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:14.5px}
+.lr i{display:block;height:16px;border-radius:3px;background:var(--blue)}
+.lr i.m{background:var(--ok)}.lr i.x{background:var(--pink)}
+.lr b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.lr,.bar{grid-template-columns:minmax(0,1fr) 6.5em}.lr i,.bar i{grid-column:1/-1;order:3}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:"Space Grotesk",sans-serif}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.hole{border:2px solid var(--pink);border-radius:12px;padding:14px 18px;margin:16px 0}
+.hole h3{margin-top:0;color:var(--pink)}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;padding-left:2.4em;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:1.7em;height:1.7em;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:600;font-size:14px}
+.sim{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.sim{grid-template-columns:minmax(0,1fr)}}
+#kv{width:100%;height:300px;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--rule)}
+select,button{font:inherit;font-size:16px;min-height:44px;padding:6px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+button{background:var(--ink);color:var(--bg);border:0;font-weight:600;cursor:pointer}
+.score td:last-child{font-weight:600}
+.pass{color:var(--ok)}.fail{color:var(--bad)}.open{color:var(--blue)}
+.refs li{margin:6px 0;font-size:15px}
+footer{background:var(--deep);color:#bfe0ec}
+footer a{color:#8fd6f2}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/*f3-css*/
+/* Fig3 3D figures: a dark "space" panel with HTML labels over the canvas (same look as the planetary atlas) */
+.f3{margin:18px 0 22px;padding:14px;border:1px solid var(--line,#2a3157);border-radius:14px;background:rgba(127,140,180,.06)}
+.f3>h3{margin:0 0 4px;font-size:1.06em}
+.f3>p{margin:4px 0 10px}
+.g3d{position:relative;border-radius:12px;overflow:hidden;background:#04060c;border:1px solid var(--line,#2a3157)}
+.g3d canvas{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab;background:#04060c;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.g3d canvas:active{cursor:grabbing}.g3d canvas:focus-visible{outline:3px solid #7fb0ff;outline-offset:-3px}
+.g3l{position:absolute;inset:0;pointer-events:none;overflow:hidden;font:500 12.5px/1.15 Inter,system-ui,sans-serif;color:#e9eef8;-webkit-user-select:none;user-select:none}
+.g3l>i{position:absolute;left:0;top:0;font-style:normal;white-space:nowrap}
+.g3l>i>span{position:absolute;transform:translate(-50%,-50%);padding:0 2px;text-shadow:0 0 2px #03050a,0 0 5px #03050a,0 0 9px #03050a,0 1px 2px #03050a}
+.g3l>i.l>span{transform:translate(0,-50%)}.g3l>i.r>span{transform:translate(-100%,-50%)}
+.g3l sub{font-size:.72em}
+.g3l .b>span{color:#9cc4ff;font-weight:600}.g3l .d>span{color:#ff8b97;font-weight:600}.g3l .w>span{color:#fff;font-weight:600}.g3l .t>span{color:#5ff0d6;font-weight:600}.g3l .a>span{color:#ffd071;font-weight:600}.g3l .g>span{color:#9be89b;font-weight:600}.g3l .m>span{color:#d7b4ff;font-weight:600}.g3l .s>span{color:#aab6cc}
+.g3l>b{position:absolute;font-weight:500;color:#aab6cc;white-space:nowrap;text-shadow:0 0 4px #03050a,0 0 8px #03050a}
+.g3l>b.n{left:50%;bottom:8px;transform:translateX(-50%)}.g3l>b.tr{right:10px;top:9px}.g3l>b.tl{left:10px;top:9px}
+.g3h{font-size:.8em;opacity:.72;margin:5px 2px 0}
+.f3c{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0 4px;font-size:.93em}
+.f3c label{display:flex;align-items:center;gap:6px}.f3c input[type=range]{width:min(220px,44vw)}
+.f3c button{font:inherit;padding:4px 10px;border-radius:8px;border:1px solid var(--line,#2a3157);background:transparent;color:inherit;cursor:pointer}
+.f3c button[aria-pressed=true]{background:rgba(127,176,255,.18);border-color:#7fb0ff}
+.f3o{font-variant-numeric:tabular-nums;font-size:.93em;margin:6px 0 0}
+.f3o b{font-weight:650}
+.f3n{font-size:.78em;opacity:.65;margin:8px 0 0}
+@media(max-width:600px){.g3l{font-size:11.5px}.f3{padding:10px}}
+/*/f3-css*/
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+<div class="in">
+<h1>The medium can cancel its own 10¹²⁰. It cannot yet make the leftover we measure.</h1>
+<p class="lead">Give your string medium grains, let it settle with nothing outside pushing on it, and its huge zero-point energy drops out of the one number gravity feels: exactly, with no tuning. That is Volovik's argument, and it works in your model. <b>What fails is the small remainder</b>: none of the known ways to disturb the medium gives 5.25×10⁻¹⁰ J/m³ that stays constant over time.</p>
+<div class="hero">
+<div class="lab">
+<svg id="chain" viewBox="0 0 640 170" role="img" aria-label="A row of grains joined by springs, jiggling with zero-point and thermal motion"></svg>
+<div class="ctl">
+<div><label for="lq">Zero-point strength λ: <output id="lqo"></output></label><input id="lq" type="range" min="0" max="0.10" step="0.005" value="0.05"></div>
+<div><label for="dl">Phase-transition energy Δ (per length): <output id="dlo"></output></label><input id="dl" type="range" min="0" max="0.6" step="0.02" value="0.3"></div>
+<div><label for="tt">Matter (phonon gas) temperature: <output id="tto"></output></label><input id="tt" type="range" min="0" max="0.3" step="0.01" value="0"></div>
+<div class="tog"><input id="rl" type="checkbox" checked><label for="rl">Let the medium readjust its spacing</label></div>
+</div>
+<div class="bars" id="bars"></div>
+<p style="font-size:13.5px;color:#a6c3ce;margin:10px 0 0">Units: grain mass, rest spacing and bond energy all set to 1. Same model as the checking script, run live.</p>
+</div>
+<div class="verdict">
+<div class="fig"><big>0</big><span>energy the free medium shows gravity, to rounding error (10⁻¹¹), even though its zero-point motion holds about a fifth of its internal energy</span></div>
+<div class="fig"><big class="pk">2.6×10⁻⁵</big><span>share of the measured dark energy you get from the settled medium plus today's light. Far too small.</span></div>
+<div class="fig"><big>0.36</big><span>share you get from Klinkhamer–Volovik relaxation from the Big Bang. The right size, but it thins out like matter instead of staying constant.</span></div>
+<div class="fig"><big class="pk">3.0σ</big><span>current hint (DES + DESI + CMB, 2026) that dark energy changes with time. A settling medium predicts change; the measured shape doesn't match the simple version.</span></div>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#plain">Plain version</a><a href="#numbers">The 10¹²⁰ in numbers</a><a href="#rule">Volovik's rule</a><a href="#chain-model">Your medium with grains</a><a href="#musts">What must be true</a><a href="#leftover">The leftover</a><a href="#relax">Relaxation simulator</a><a href="#holes">Critic's holes</a><a href="#verdict">Verdict</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="plain"><div class="in two">
+<div class="plain">
+<h3>Plain version</h3>
+<p>Quantum theory says empty space is never still: every possible wave in it jiggles a little, even at absolute zero, and each jiggle carries energy. Add them up down to the smallest scale and you get an energy so large it would have torn the universe apart. The measured dark energy is tiny. That gap, about 10¹²⁰, is the vacuum energy problem.</p>
+<p>Think of a drop of water floating in a space station. Its molecules have huge internal energy, yet the drop pushes on nothing. It settled until the pull between molecules balanced their jiggling. Its <em>net pressure is zero</em> however big the energy inside.</p>
+<p>If space is a medium that settled the same way, gravity only feels what is left after the balance, not the huge total. This page checks that idea in your own model and then asks the hard question: what is left over, and does it match the sky?</p>
+<p class="sym">Symbols: ε (epsilon) = energy per volume; n = grains per volume; μ (mu) = chemical potential, the energy it costs to add one more grain; P = pressure (negative P is tension); K = stiffness (how hard it is to squeeze, sets wave speed); ε̃ (epsilon-tilde) = ε − μn, the part gravity feels; ρ_Λ = measured dark-energy density; w = pressure ÷ energy density (w = −1 for a true constant).</p>
+</div>
+<div>
+<h3 style="margin-top:0">What is measured and what is model</h3>
+<p><span class="tag tm">Measured</span>The universe's expansion is speeding up. Read as a constant, the dark energy is ρ_Λ = 5.84×10⁻²⁷ kg/m³ = 5.25×10⁻¹⁰ J/m³ (Planck 2018: Ω_Λ = 0.685, H₀ = 67.4 km/s/Mpc). That is the same number as the "vacuum tension" on your combined page.</p>
+<p><span class="tag tm">Measured</span>Self-bound quantum liquids exist: helium stays liquid at absolute zero, held together against its own zero-point motion, and sits at zero pressure in free space.</p>
+<p><span class="tag tq">Model</span>Volovik's rule that gravity feels ε − μn rather than ε. True inside helium for the quasiparticles that play the role of "light" and "gravity". Assumed, not derived, for real gravity.</p>
+<p><span class="tag to">Open</span>Why the leftover is exactly 5.25×10⁻¹⁰ J/m³, and why it seems to stay nearly constant.</p>
+<p>Earlier context: your <a href="https://claude.ai/artifact/W6Q57A57Limkd2ywTayci6">research path</a> (direction 4) set this task; the <a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">Deriving the medium</a> workbook supplies the string medium used below.</p>
+</div>
+</div></section>
+
+<section class="band" id="numbers"><div class="in">
+<h2>The 10¹²⁰ depends on where the grain is</h2>
+<p>The zero-point estimate adds ½ħω for every wave mode down to a smallest length ξ (the grain). For one field that gives ε_zp = ħc / (16π² ξ⁴). In a medium the grain is a real physical size, so this cutoff is not a trick: your model has to face the full number. Drag the grain size and see the gap.</p>
+<div class="two">
+<div>
+<label for="xi" style="font-weight:600">Grain size ξ: <output id="xio"></output> m</label>
+<input id="xi" type="range" min="-36" max="-18" step="0.1" value="-34.79">
+<div class="figs">
+<div><b class="big" id="zpo"></b><span>zero-point energy density, J/m³</span></div>
+<div><b class="big" id="rto"></b><span>times bigger than measured dark energy</span></div>
+<div><b class="big" id="pko"></b><span>tension ÷ stiffness the medium needs (5.25×10⁻¹⁰ Pa over ħc/ξ⁴)</span></div>
+</div>
+<p class="sym">Presets: <button type="button" data-x="-34.79">Planck length</button> <button type="button" data-x="-27.03">Largest light-only grain</button> <button type="button" data-x="-35.74">Largest grain matter feels</button> <button type="button" data-x="-18.71">1 TeV (LHC)</button></p>
+</div>
+<div>
+<h3 style="margin-top:0">Every big energy the vacuum must hide (log scale, ÷ 5.25×10⁻¹⁰ J/m³)</h3>
+<div class="lb" id="lb"></div>
+<p class="sym">Grain limits from the <a href="https://claude.ai/artifact/Hn1YEKSAKnA2c341r2pmYx">Grain-size prediction</a> page: 9.3×10⁻²⁸ m if only light feels the grain, 1.8×10⁻³⁶ m if matter does. The electroweak and QCD rows are not cutoffs: they are real changes in vacuum energy that happened when the universe cooled. Each one had to be cancelled again.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="rule"><div class="in two">
+<div>
+<h2>Volovik's rule, derived in four lines</h2>
+<p>Take any medium of N grains in volume V, with energy E = V·ε(n) and n = N/V. Nothing else is assumed.</p>
+<ol class="steps">
+<li>Cost of one more grain: <code>μ = ∂E/∂N = dε/dn</code></li>
+<li>Push it exerts on its surroundings: <code>P = −∂E/∂V = n·dε/dn − ε</code></li>
+<li>Put them together (this identity is exact, checked symbolically in the script):<div class="eq">ε − μn = −P</div></li>
+<li>A medium with <em>nothing outside it</em> settles where its pressure is zero. So<div class="eq">ε̃ = ε − μn = 0      whatever the size of ε</div></li>
+</ol>
+<p>The vacuum's equation of state comes along for free: ε̃ = −P is exactly w = −1, the dark-energy signature.</p>
+</div>
+<div>
+<h3 style="margin-top:0">Why the subtraction μn is allowed</h3>
+<p><span class="tag tq">Model</span>In helium, sound and other ripples move through the liquid, and the "gravity" they feel is the liquid's own flow and density. The steady, uniform liquid is the stage, not a source. The energy that matters for those ripples is E − μN, because the liquid can trade grains without changing anything a ripple can see.</p>
+<p>In your medium this has a clean reading that fits part 2 of your hypothesis: <b>gravity is a disturbance of the medium, so the uniform medium cannot be a source of its own disturbance.</b> Only departures from the settled state gravitate.</p>
+<p><span class="tag to">Open</span>For real gravity this is an assumption. Klinkhamer and Volovik turned it into equations by giving the vacuum a conserved quantity q (they use a four-form field so it doesn't pick a frame) and showing that Einstein-type equations then contain ε(q) − μq, not ε(q).</p>
+<div class="hole"><h3>A medium has to be a liquid, not a gas</h3><p>A gas only sits still inside a container. Klinkhamer and Volovik note that a gas-like vacuum has no equilibrium at zero outside pressure. The medium must hold itself together, like the drop. Your grain chain below shows the limit: with too much zero-point motion (λ above about 0.1) the bonds can't hold and there is no settled state at all.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="chain-model"><div class="in">
+<h2>Your string medium with grains: the cancellation is exact</h2>
+<div class="two">
+<div>
+<p>Workbook Step 1 treats the medium as a smooth string, ℒ = ½ρφ_t² − ½Tφ_x². To give it a grain count, replace the string by a row of grains of mass m at spacing a = 1/n, joined by a bond U(a) (here the standard Lennard-Jones shape). Its sound waves have ω = 2√(κ/m)·|sin(ka/2)|, which is the workbook's c = √(T/ρ) at long wavelength and stops at the grain size.</p>
+<div class="eq">zero-point energy per grain = (2ħ/π)·√(U″(a)/m)
+energy per grain e(a) = U(a) + zero-point
+settled spacing a*:  de/da = 0  (P = 0)</div>
+<p>This is the 1D version of the ħc k⁴ sum: in one dimension it grows as ħc n², and it is a real share of the energy, not a small fix.</p>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>λ (zero-point)</th><th>spacing a*</th><th>energy ε</th><th>zero-point part</th><th>ε − μn</th><th>stiffness K</th></tr></thead>
+<tbody>
+<tr><td>0 (classical)</td><td class="n">1.0000</td><td class="n">−1.000</td><td class="n">0</td><td class="n">0 (10⁻¹¹)</td><td class="n">72.0</td></tr>
+<tr><td>0.02</td><td class="n">1.0167</td><td class="n">−0.886</td><td class="n">0.089</td><td class="n">0 (10⁻¹¹)</td><td class="n">57.7</td></tr>
+<tr><td>0.05</td><td class="n">1.0479</td><td class="n">−0.751</td><td class="n">0.146</td><td class="n">0 (10⁻¹⁶)</td><td class="n">34.3</td></tr>
+<tr><td>0.12</td><td colspan="5">no settled state: zero-point motion breaks the bonds</td></tr>
+</tbody></table>
+</div>
+</div>
+<div class="figs">
+<div><b class="big">0.146</b><span>zero-point energy per length at λ = 0.05: about a fifth of the medium's internal energy</span></div>
+<div><b class="big">0</b><span>what gravity feels, ε − μn, at every λ that holds together</span></div>
+<div><b class="big">+4.8%</b><span>how much the grains spread apart to absorb it (a* = 1.048). The zero-point energy doesn't vanish: the spacing adjusts.</span></div>
+</div>
+<div class="hole">
+<h3>A correction this forces on the workbook</h3>
+<p>Step 1 writes the wave speed as c = √(T/ρ) with T a tension, like a guitar string pulled tight. A free, settled medium has <b>zero net tension</b> (P = 0), and the measured value is only 5.25×10⁻¹⁰ Pa. So T cannot be a pre-tension. It has to be the medium's <b>stiffness</b> K (how hard it resists squeezing), which is a different number: in the chain, P = 0 while K = 34. Waves then run at c = a·√(e″(a)/m) = √(K/ρ_mass), which is 5.99 in chain units.</p>
+<p>Read this way, the vacuum energy problem becomes a question about your medium: <b>why is it so stiff and yet so slack?</b> With a Planck-size grain the stiffness is about ħc/ξ⁴ = 4.6×10¹¹³ Pa, while the slackness (tension) is 5.25×10⁻¹⁰ Pa: a ratio near 10⁻¹²³. The settling rule explains why the ratio is not of order 1. It does not by itself fix its exact value.</p>
+</div>
+</div></section>
+
+<section class="band" id="vb3s"><div class="in"><div class="f3" data-f3="vb3"><h3>See it in 3D: the medium settles into its valley</h3><p class="note" style="margin-top:0">Each slice across the valley is the energy per grain at one zero-point strength λ, plotted against the spacing between grains. The lowest point of each slice (gold line) is where the medium stops pushing outward or pulling inward: its own pressure is zero, and that is the state in which gravity feels ε − μn = 0. Move the sliders at the top of the page: the ball rolls to the new floor. More zero-point jiggle moves the floor to wider spacing; the energy does not disappear, the grains spread out to absorb it. Past about λ = 0.1 the valley floor runs off the edge, which is the “bonds broken” case. Heights are stretched ten times.</p><div id="vb3"></div><p class="f3n">3D view: three.js r128 loaded from cdnjs and jsDelivr. If those can't load, or WebGL is off, a flat 2D drawing of the same scene appears instead.</p></div></div></section>
+<!--/f3fig-->
+<section class="band" id="musts"><div class="in two">
+<div>
+<h2>What has to be true for this to work</h2>
+<ol class="steps">
+<li><b>Gravity sees only departures from the settled medium</b> (ε − μn, not ε). Natural in your picture, but assumed.</li>
+<li><b>The medium holds itself together</b>, like a liquid. A gas-like vacuum needs an outside container, and there is no outside.</li>
+<li><b>Grains are conserved.</b> n must be a real conserved count, or μ is not defined. In Lorentz ether theory this is fine: n is counted in the medium's rest frame, the frame you already accept as preferred. Volovik had to work harder (a four-form field) because he wanted no preferred frame.</li>
+<li><b>The medium had time to settle again after each phase transition</b> (next panel).</li>
+</ol>
+</div>
+<div>
+<h3 style="margin-top:0">Phase transitions: energy per grain vs energy per volume</h3>
+<p>When the universe cooled through the electroweak and QCD transitions, the vacuum energy dropped by 4.7×10⁵⁴ and 1.8×10⁴³ times today's dark energy. Two kinds of change behave differently, and the chain shows both (set Δ in the top panel):</p>
+<p><b>Energy added per grain</b>: absorbed into μ at once. Pressure doesn't change, nothing to fix.</p>
+<p><b>Energy added per volume</b> (a condensate filling space, like the Higgs field): before the grains move, gravity feels the whole Δ (Δ = 0.5 gives ε̃ = +0.500). After the spacing readjusts (1.048 → 1.035), ε̃ returns to 0. Untick "let the medium readjust" to see the before state.</p>
+<p><span class="tag to">Open</span>How fast it readjusts. If the QCD-scale vacuum energy were still there when helium was being made (about 1 second to a few minutes after the Big Bang), it would outweigh everything else and wreck the measured helium abundance. So the resettling must be finished well before then. The relaxation simulator below is the one worked example of how settling proceeds.</p>
+</div>
+</div></section>
+
+<section class="band" id="leftover"><div class="in">
+<h2>The leftover: three candidates, none match</h2>
+<p>A perfectly settled medium gives ε̃ = 0. The real universe has 5.25×10⁻¹⁰ J/m³. Whatever is left must come from something disturbing the medium. These are the three disturbances worked out in the literature, computed for today.</p>
+<div class="lb" id="lb2"></div>
+<div class="two">
+<div>
+<h3>1 · Settled medium with matter in it</h3>
+<p>With matter present, the medium settles where its pressure plus the matter's pressure is zero. So ε̃_vac = P_matter. In the chain: add a phonon gas at temperature T and the computed ε̃ equals the gas pressure to 4 decimals (T = 0.1: both 8.739×10⁻⁴).</p>
+<div class="eq">ε̃_vac = P_matter      (dust: 0,   light: ε/3)</div>
+<p>Today: CMB light ε = 4.17×10⁻¹⁴ J/m³, so ε̃ = 1.39×10⁻¹⁴ J/m³, which is <b>2.6×10⁻⁵</b> of what is measured. It also has the wrong timing: it falls as the universe expands (as a⁻⁴) instead of staying constant. <span class="fail">Fails.</span> It does get the sign right (positive, so expansion speeds up).</p>
+</div>
+<div>
+<h3>2 · A fixed share of the critical density</h3>
+<p>A common hope: the leftover is always some fraction α of the critical density 3H²/(8πG), because the expanding universe itself disturbs the medium. That gets today's size right by construction. But work out the slowing of the expansion, q = −1 − Ḣ/H², with Ḣ = −4πGρ_matter:</p>
+<div class="eq">q = 1/2 − 3α/2        (the same at every epoch)</div>
+<p>A constant q means the universe either always speeds up or always slows down. The data show it slowed until redshift about 0.63 and has sped up since (q today ≈ −0.53). With α = 0.685 the early universe would have been accelerating too. <span class="fail">Ruled out.</span></p>
+</div>
+</div>
+<h3>3 · Relaxation from the Big Bang (Klinkhamer–Volovik 2008)</h3>
+<div class="two">
+<div>
+<p>Start the medium far from its settled state at the Big Bang and let it relax. It overshoots and oscillates at a Planck-scale rate, and the average leftover falls as 1/t². In their model the average vacuum energy is half the critical density, with H = 2/(3t):</p>
+<div class="eq">⟨ρ_V⟩ = ρ_crit/2 = 1/(12πG t²)  →  1.9×10⁻¹⁰ J/m³ at t = 13.8 Gyr</div>
+<p>That is <b>0.36</b> of the measured value, from Planck-scale inputs with no tuning. Striking.</p>
+</div>
+<div>
+<p>But the same model says the oscillating vacuum thins out exactly like cold matter (w = 0, ∝ a⁻³), and the universe grows as t^(2/3) even when filled with radiation. The authors say plainly that this contradicts the observed acceleration and the radiation-era expansion that helium production needs. A tiny offset in the medium's μ makes it end in steady acceleration, but that offset is a tuned number. <span class="open">Right size, wrong behaviour.</span> It might instead be a dark-matter candidate.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="relax"><div class="in">
+<h2>Relaxation simulator: watch the vacuum settle</h2>
+<div class="sim">
+<div>
+<canvas id="kv" aria-label="Plot of the vacuum leftover times time squared, oscillating around a steady value as the vacuum settles"></canvas>
+<p class="sym">Solid line: τ²·ρ_V (leftover vacuum energy × time², in Planck-scale units). If it levels off, the leftover falls as 1/t². Dashed: the analytic value 2/9. Faint line: H·τ, which levels at 2/3 for matter-like expansion (a ∝ τ^(2/3)).</p>
+</div>
+<div>
+<p>These are equations 4.15 of Klinkhamer &amp; Volovik (PRD 78, 063528), solved here step by step. The vacuum variable starts at half its settled value at time τ = 1 (Planck units).</p>
+<label for="wm" style="font-weight:600">Matter in the universe</label><br>
+<select id="wm"><option value="0.3333333">Radiation (w = 1/3)</option><option value="1">Stiff matter (w = 1)</option><option value="0">Dust (w = 0)</option></select>
+<p><label for="tm" style="font-weight:600">Run to τ = <output id="tmo"></output></label><input id="tm" type="range" min="50" max="600" step="10" value="300"></p>
+<div class="figs" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div><b class="big" id="kva"></b><span>average τ²ρ_V over the last third (theory 2/9 = 0.222; a little less for dust)</span></div>
+<div><b class="big" id="kvs"></b><span>expansion exponent: a ∝ τ to this power (matter-like = 0.667)</span></div>
+</div>
+<p class="sym">The checking script runs the same equations to τ = 3000 and gets 0.2207 and 0.665, with the constraint held to 8×10⁻¹².</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="holes"><div class="in two">
+<div>
+<h2>Where a critic pokes</h2>
+<div class="hole"><h3>Weinberg's no-go theorem (1989)</h3><p>Weinberg proved that a field which adjusts itself to cancel the vacuum energy cannot do it without tuning, under general conditions. Klinkhamer and Volovik argue their variable escapes because it is a conserved quantity (like your grain count), not an ordinary field with its own kinetic energy. Whether that escape is airtight is still debated.</p></div>
+<div class="hole"><h3>The rule gravity follows is put in by hand</h3><p>Everything rests on gravity seeing ε − μn. In helium that is derived; for real gravity it is a choice. A medium theory has to write the Lagrangian in which it falls out (your research-path direction 5).</p></div>
+</div>
+<div>
+<div class="hole"><h3>The measured shape of dark energy</h3><p><span class="tag tm">Measured</span>DES final analysis plus DESI DR2 and CMB (2026): w₀ = −0.82 ± 0.05, w_a = −0.63 (+0.21/−0.18), 3.0σ from a constant; 2.3 to 3.2σ depending on which data are left out. DESI DR2 alone with other data (2025): 2.8 to 4.2σ. Best fits have w above −1 now and below −1 in the past. Neither candidate above gives that shape: relaxation gives w ≈ 0, the matter residue gives w = 1/3.</p></div>
+<div class="hole"><h3>Relaxation speed</h3><p>After each phase transition the medium has to resettle quickly enough not to spoil the radiation era. No model yet ties that rate to the grain size.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="verdict"><div class="in">
+<h2>Verdict: half a solution, and a clear next number</h2>
+<div class="scroll">
+<table class="stack score">
+<thead><tr><th>Question</th><th>Result</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Can a settled grain medium hide its zero-point energy from gravity?</td><td>Yes, exactly: ε − μn = −P = 0 in free equilibrium. Shown in your chain model at every quantum strength that holds together.</td><td class="pass">Works (given rule 1)</td></tr>
+<tr><td>Does it survive the electroweak and QCD transitions?</td><td>Yes, if the medium resettles; energy per volume forces a spacing change, energy per grain is absorbed into μ.</td><td class="open">Works if fast enough</td></tr>
+<tr><td>Does it explain 5.25×10⁻¹⁰ J/m³?</td><td>No. Matter residue: 2.6×10⁻⁵ of it. Fixed share: ruled out by the slow-to-fast switch at z ≈ 0.63. Relaxation: 0.36 of it, but behaves like matter.</td><td class="fail">Fails so far</td></tr>
+<tr><td>Is the result consistent with Lorentz ether theory?</td><td>Yes, and it helps: a conserved grain count needs a rest frame, which your hypothesis already has.</td><td class="pass">Consistent</td></tr>
+<tr><td>Does it make a test?</td><td>A settling medium predicts dark energy that changes with time. The 2.3–4.2σ hints of change are encouraging for the class, but not for either worked version.</td><td class="open">Open</td></tr>
+</tbody></table>
+</div>
+<div class="two" style="margin-top:18px">
+<div>
+<h3>Next steps that build on this page</h3>
+<ol class="steps">
+<li>Write a 3D ε(n) for the medium with one stiffness number (Klinkhamer–Volovik's compressibility χ ≈ 1/K) and fix it from the grain size.</li>
+<li>Rerun the relaxation with your grain count n in the medium's rest frame instead of the four-form q. Does the preferred frame change how it settles?</li>
+<li>Compute w(z) from that model and set it against the DES/DESI w₀ = −0.82, w_a = −0.63. This is a second entry for the prediction card.</li>
+</ol>
+</div>
+<div>
+<h3>Suggested kill criterion (not yet added)</h3>
+<p><b>K7, vacuum leftover:</b> the medium is in trouble if its settling law, once written down, cannot produce a leftover within a factor of 10 of 5.25×10⁻¹⁰ J/m³ that stays within the measured w range, without a tuned number. Say the word and it goes on the combined page with K1–K6.</p>
+<p>See how this sits beside the other frameworks on <a href="https://claude.ai/artifact/Tm7kgVaVB1H85eNWRRebc4">Competing theories of space</a> (Volovik's analogue gravity row) and on the <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">combined big-picture page</a>.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="sources"><div class="in">
+<h2>Sources and checks</h2>
+<ul class="refs">
+<li>G. E. Volovik, "Vacuum energy: myths and reality", Int. J. Mod. Phys. D 15, 1987 (2006). <a href="https://arxiv.org/abs/gr-qc/0604062">arXiv:gr-qc/0604062</a></li>
+<li>F. R. Klinkhamer &amp; G. E. Volovik, "Self-tuning vacuum variable and cosmological constant", Phys. Rev. D 77, 085015 (2008). <a href="https://arxiv.org/abs/0711.3170">arXiv:0711.3170</a></li>
+<li>F. R. Klinkhamer &amp; G. E. Volovik, "Dynamic vacuum variable and equilibrium approach in cosmology", Phys. Rev. D 78, 063528 (2008): equations 4.15, eq. 5.16–5.17 and their stated conflict with acceleration. <a href="https://arxiv.org/abs/0806.2805">arXiv:0806.2805</a></li>
+<li>S. Weinberg, "The cosmological constant problem", Rev. Mod. Phys. 61, 1 (1989).</li>
+<li>DES Collaboration, "Constraints on dynamical dark energy from multiple probes in the full Dark Energy Survey" (2026). <a href="https://arxiv.org/abs/2605.27221">arXiv:2605.27221</a></li>
+<li>DESI DR2 results, Berkeley Lab news release (19 March 2025). <a href="https://newscenter.lbl.gov/2025/03/19/new-desi-results-strengthen-hints-that-dark-energy-may-evolve/">newscenter.lbl.gov</a></li>
+<li>Planck 2018 cosmological parameters (Ω_Λ = 0.685, H₀ = 67.4); Higgs mass 125.25 GeV, v = 246.22 GeV; QCD bag pressure 9.2×10³³ Pa as on your Seismograph page.</li>
+</ul>
+<p>Every number on this page comes from <code>verify_vacuum_energy.py</code> (in the project files and in the repo's calculations folder): constants, the zero-point table, the symbolic Gibbs–Duhem identity, the grain chain (free, with matter, and with a phase transition), the fixed-share deceleration formula and a full run of the Klinkhamer–Volovik equations.</p>
+</div></section>
+
+<footer class="band"><div class="in"><p>Part of the "space" project: space as a physical medium, described by Lorentz ether theory extended with modern quantum-field and gravitational additions. Observations and models are kept separate throughout: "observed X; the model predicts X".</p></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=(x,d=2)=>{if(x===0)return'0';const e=Math.floor(Math.log10(Math.abs(x)));if(e>=-2&&e<4)return x.toFixed(Math.max(0,d+1-Math.max(0,e+1)));const m=x/10**e;return m.toFixed(d-1)+'×10'+String(e).replace('-','⁻').replace(/\d/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);};
+/* ---- grain chain model (same as script) ---- */
+const U=a=>a**-12-2*a**-6, U2=a=>156*a**-14-84*a**-8;
+const e=(a,l,D)=>U(a)+(2*l/Math.PI)*Math.sqrt(Math.max(U2(a),0))+D*a;
+const de=(a,l,D)=>(e(a+1e-6,l,D)-e(a-1e-6,l,D))/2e-6;
+const d2e=(a,l,D)=>(e(a+1e-4,l,D)-2*e(a,l,D)+e(a-1e-4,l,D))/1e-8;
+function root(f){let lo=0.97,p=f(lo);for(let i=1;i<=1200;i++){const x=0.97+0.12*i/1200,q=f(x);if(Math.sign(q)!==Math.sign(p)){let A=x-0.0001,B=x;for(let k=0;k<60;k++){const M=(A+B)/2;if(Math.sign(f(M))===Math.sign(f(A)))A=M;else B=M;}return (A+B)/2;}p=q;}return null;}
+let st={a:1,ok:true};
+function chain(){
+ const l=+$('lq').value,D=+$('dl').value,T=+$('tt').value,rl=$('rl').checked;
+ $('lqo').textContent=l.toFixed(3);$('dlo').textContent=D.toFixed(2);$('tto').textContent=T.toFixed(2);
+ const a0=root(x=>de(x,l,0));
+ if(a0===null){st.ok=false;$('bars').innerHTML='<p style="color:#ff8cb5;margin:0">No settled state: zero-point motion is too strong for the bonds. The medium flies apart (like a gas with no container).</p>';return;}
+ st.ok=true;
+ const c0=a0*Math.sqrt(d2e(a0,l,0)), Pth=Math.PI*T*T/(6*c0);
+ let a=rl?root(x=>de(x,l,D)-Pth):a0; if(a===null)a=a0;
+ const n=1/a, eps=n*e(a,l,D), mu=e(a,l,D)-a*de(a,l,D), zpt=n*(2*l/Math.PI)*Math.sqrt(U2(a)), et=eps-mu*n, K=a*d2e(a,l,D);
+ st.a=a; st.l=l; st.T=T;
+ const rows=[['Internal energy |ε|',Math.abs(eps),''],['Zero-point part',zpt,'p'],['μn (grain cost)',Math.abs(mu*n),''],['Gravity feels ε − μn',Math.abs(et)<1e-9?0:et,'g'],['Stiffness K ÷ 50',K/50,''],['Matter pressure',Pth,'p']];
+ const mx=1.1;
+ $('bars').innerHTML=rows.map(r=>`<div class="bar"><span>${r[0]}</span><i class="${r[2]}" style="width:${Math.min(100,Math.abs(r[1])/mx*100)}%"></i><b>${r[0].startsWith('Stiff')?fmt(K,3):(Math.abs(r[1])<1e-9?'0':fmt(r[1],3))}</b></div>`).join('')+`<div class="bar"><span>Grain spacing a</span><i style="width:${(a-0.9)/0.25*100}%"></i><b>${a.toFixed(4)}</b></div>`;
+}
+['lq','dl','tt','rl'].forEach(i=>$(i).addEventListener('input',chain));
+chain();
+window.VAC={e,de,root,st}; // shared with the 3D valley
+/* chain drawing */
+const svg=$('chain'),N=13;let t0=performance.now();
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ph=Array.from({length:N},(_,i)=>[Math.random()*6.3,Math.random()*6.3,0.7+Math.random()*0.6]);
+function draw(now){
+ const t=(now-t0)/1000, a=st.ok?st.a:1.12, sp=44*a, x0=320-sp*(N-1)/2;
+ const amp=st.ok?(Math.sqrt(st.l||0)*22+(st.T||0)*30):18;
+ const xs=ph.map((p,i)=>x0+i*sp+(red?0:amp*Math.sin(t*3*p[2]+p[0])*0.35));
+ const ys=ph.map((p,i)=>88+(red?0:amp*Math.sin(t*2.3*p[2]+p[1])*0.5));
+ let s='';
+ for(let i=0;i<N-1;i++){const dx=xs[i+1]-xs[i],dy=ys[i+1]-ys[i];let d=`M${xs[i]},${ys[i]}`;for(let k=1;k<8;k++){const f=k/8,o=(k%2?1:-1)*5;d+=` L${xs[i]+dx*f-dy/Math.hypot(dx,dy)*o},${ys[i]+dy*f+dx/Math.hypot(dx,dy)*o}`;}d+=` L${xs[i+1]},${ys[i+1]}`;s+=`<path d="${d}" fill="none" stroke="#3f7f95" stroke-width="2"/>`;}
+ s+=xs.map((x,i)=>`<circle cx="${x}" cy="${ys[i]}" r="11" fill="#5cc3ea"/><circle cx="${x-3.5}" cy="${ys[i]-3.5}" r="3.5" fill="#d9f4ff"/>`).join('');
+ s+=`<text x="16" y="24" fill="#bfe0ec" font-size="18" font-family="Inter,sans-serif">${st.ok?'Settled grains: spacing a = '+st.a.toFixed(3):'Bonds broken: no settled state'}</text>`;
+ s+=`<text x="16" y="158" fill="#ff8cb5" font-size="18" font-family="Inter,sans-serif">jiggle = zero-point + thermal motion</text>`;
+ svg.innerHTML=s; if(!red)requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+/* ---- grain size panel ---- */
+const hbc=3.1615e-26, uL=5.253e-10;
+function grain(){const lx=+$('xi').value, xi=10**lx, zp=hbc/(16*Math.PI**2*xi**4);
+ $('xio').textContent=fmt(xi,2);$('zpo').textContent=fmt(zp,2);$('rto').textContent=fmt(zp/uL,2);$('pko').textContent=fmt(uL/(hbc/xi**4),2);}
+$('xi').addEventListener('input',grain);
+document.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>{$('xi').value=b.dataset.x;grain();}));
+grain();
+const L1=[['Planck-length cutoff',5.6e120,'x'],['TeV cutoff (LHC scale)',2.5e56,'x'],['Electroweak (Higgs) shift',4.7e54,''],['QCD (bag) shift',1.8e43,''],['Largest light-only grain (9.3×10⁻²⁸ m)',5.1e89,'x'],['Measured dark energy',1,'m']];
+const L2=[['Measured dark energy',5.25e-10,'m'],['Relaxation from Big Bang (K–V)',1.88e-10,''],['Fixed share α = 0.685',5.25e-10,'x'],['Settled medium + CMB light',1.39e-14,''],['Perfectly settled medium',0,'']];
+const lb=(id,arr,lo,hi,u)=>$(id).innerHTML=arr.map(r=>`<div class="lr"><span>${r[0]}</span><i class="${r[2]}" style="width:${r[1]>0?Math.max(1,(Math.log10(r[1])-lo)/(hi-lo)*100):0}%"></i><b>${r[1]?fmt(r[1],2)+u:'0'}</b></div>`).join('');
+lb('lb',L1.sort((a,b)=>b[1]-a[1]),-1,124,'×');
+lb('lb2',L2,-16,-9,'');
+/* ---- Klinkhamer–Volovik relaxation ---- */
+const rV=y=>0.5*y*y+2/3*y**3+y**4/6, drV=y=>y+2*y*y+2/3*y**3;
+function f(s,w){const[y,yd,h,rM]=s;const hd=drV(y)-2*h*h;return[yd,yd*h-2*(1+y)*hd-3*(1+w)*rM,hd,-3*h*(1+w)*rM,h];}
+function kv(){
+ const w=+$('wm').value,T=+$('tm').value;$('tmo').textContent=T;
+ const y0=-0.5,h0=0.5,r0=w===0?1/200:1/20;let s=[y0,(rV(y0)+r0-(1+y0)*h0*h0)/h0,h0,r0,0],t=1;const dt=0.004;
+ const P=[];let acc=0,cnt=0,lt=[],la=[];
+ while(t<T){const k1=f(s,w),k2=f(s.map((v,i)=>v+dt/2*k1[i]),w),k3=f(s.map((v,i)=>v+dt/2*k2[i]),w),k4=f(s.map((v,i)=>v+dt*k3[i]),w);
+  s=s.map((v,i)=>v+dt/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]));t+=dt;
+  if(Math.round(t/dt)%10===0)P.push([t,rV(s[0])*t*t,s[2]*t]);
+  if(t>T*2/3){acc+=rV(s[0])*t*t;cnt++;if(Math.round(t/dt)%50===0){lt.push(Math.log(t));la.push(s[4]);}}}
+ const mx=lt.reduce((a,b)=>a+b,0)/lt.length,my=la.reduce((a,b)=>a+b,0)/la.length;let nu=0,de2=0;lt.forEach((x,i)=>{nu+=(x-mx)*(la[i]-my);de2+=(x-mx)**2;});
+ $('kva').textContent=(acc/cnt).toFixed(3);$('kvs').textContent=(nu/de2).toFixed(3);
+ plot(P,T);
+}
+function plot(P,T){const c=$('kv'),W=c.clientWidth,H=300,r=devicePixelRatio||1;c.width=W*r;c.height=H*r;const g=c.getContext('2d');g.scale(r,r);
+ const cs=getComputedStyle(document.body),ink=cs.color,bl=getComputedStyle(document.querySelector('a')).color;
+ const X=t=>40+(Math.log(t)/Math.log(T))*(W-56),Y=v=>H-30-(v/0.9)*(H-50);
+ g.clearRect(0,0,W,H);g.font='13px Inter,sans-serif';g.fillStyle=ink;g.strokeStyle=ink;g.globalAlpha=.35;
+ [0,0.2,0.4,0.6,0.8].forEach(v=>{g.beginPath();g.moveTo(40,Y(v));g.lineTo(W-10,Y(v));g.stroke();g.globalAlpha=1;g.fillText(v.toFixed(1),6,Y(v)+4);g.globalAlpha=.35;});
+ g.globalAlpha=1;[1,10,100].concat(T>=500?[500]:[]).forEach(t=>{if(t<=T)g.fillText('τ='+t,X(t)-12,H-10);});
+ g.setLineDash([6,5]);g.strokeStyle='#ff2e7e';g.beginPath();g.moveTo(40,Y(2/9));g.lineTo(W-10,Y(2/9));g.stroke();g.setLineDash([]);
+ g.fillStyle='#ff2e7e';g.fillText('2/9',W-40,Y(2/9)-6);
+ g.globalAlpha=.45;g.strokeStyle=ink;g.beginPath();P.forEach((p,i)=>{const x=X(p[0]),y=Y(Math.min(p[2],0.9));i?g.lineTo(x,y):g.moveTo(x,y);});g.stroke();g.globalAlpha=1;
+ g.strokeStyle=bl;g.lineWidth=1.6;g.beginPath();P.forEach((p,i)=>{const x=X(p[0]),y=Y(Math.min(p[1],0.9));i?g.lineTo(x,y):g.moveTo(x,y);});g.stroke();
+}
+$('wm').addEventListener('change',kv);$('tm').addEventListener('change',kv);
+const ro=new ResizeObserver(()=>kv());ro.observe($('kv'));
+}
+</script>
+<!--f3-js-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/* ── Fig3: 3D figures in the style of the planetary atlas (dark space, starfield, glowing lit objects, damped orbit).
+   three.js r128 + OrbitControls draw the scene; if either is missing, or WebGL is off, the same scene is drawn
+   in Canvas 2D (a simple perspective projection you can still drag). Figures describe their objects once and
+   then move them, so both renderers stay in step. ── */
+const Fig3=(()=>{
+ const T=window.THREE,HAS=!!(T&&T.WebGLRenderer&&T.OrbitControls&&T.ShaderMaterial);
+ const still=matchMedia('(prefers-reduced-motion: reduce)'),TAU=2*Math.PI,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ const strip=h=>String(h).replace(/<sub>(.*?)<\/sub>/g,'$1').replace(/<sup>(.*?)<\/sup>/g,'^$1').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ');
+ const hex=c=>typeof c==='number'?'#'+c.toString(16).padStart(6,'0'):c;
+ const rgba=(c,a)=>{c=hex(c);const n=parseInt(c.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
+ const LABC={b:'#9cc4ff',d:'#ff8b97',w:'#ffffff',t:'#5ff0d6',a:'#ffd071',g:'#9be89b',m:'#d7b4ff',s:'#aab6cc'};
+ // fixed-seed starfield, the same on every load
+ const starPts=(()=>{const n=520,p=[];let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<n;i++){const u=2*r()-1,ph=TAU*r(),q=Math.sqrt(1-u*u);p.push([q*Math.cos(ph),u,q*Math.sin(ph),Math.pow(r(),3)])}return p})();
+
+ // ───────────── three.js renderer ─────────────
+ let gtex=null,sg=null;
+ const glowTex=()=>{if(gtex)return gtex;const s=document.createElement('canvas');s.width=s.height=64;const x=s.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba(255,255,255,.75)');g.addColorStop(.42,'rgba(255,255,255,.2)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return gtex=new T.CanvasTexture(s)};
+ const RIMV='varying vec3 vN,vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vV=-mv.xyz;vN=normalMatrix*normal;gl_Position=projectionMatrix*mv;}';
+ const RIMF='uniform vec3 uCol,uRim;uniform float uFill,uK;varying vec3 vN,vV;void main(){vec3 n=normalize(vN),v=normalize(vV);float d=abs(dot(n,v)),fr=pow(1.-d,uK);vec3 L=normalize(vec3(-.4,.7,.6));float dif=max(dot(n,L),0.);gl_FragColor=vec4(uCol*(.35+.75*dif)+uRim*fr*1.3,clamp(uFill*(.5+.6*dif)+fr*.9,0.,1.));}';
+ function glView(host,cv,o){
+  let gl=null,R=null;const at={antialias:true,alpha:false,depth:true,stencil:false};
+  try{gl=cv.getContext('webgl2',at)||cv.getContext('webgl',at)}catch(_){}
+  if(gl){try{R=new T.WebGLRenderer({canvas:cv,context:gl})}catch(_){R=null}}
+  if(!R)return null;
+  const pr=Math.min(window.devicePixelRatio||1,2);R.setPixelRatio(pr);R.setClearColor(0x04060c,1);
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(o.fov||34,1,.02,400);cam.position.fromArray(o.pos);
+  scene.add(new T.AmbientLight(0x8090b0,.55));const sun=new T.DirectionalLight(0xffffff,.95);sun.position.set(-4,7,5);scene.add(sun);const fill=new T.DirectionalLight(0x6b8cff,.35);fill.position.set(5,-2,-4);scene.add(fill);
+  // starfield
+  {const n=starPts.length,p=new Float32Array(n*3),a=new Float32Array(n),D=o.starR||90;starPts.forEach((s,i)=>{p[i*3]=s[0]*D;p[i*3+1]=s[1]*D;p[i*3+2]=s[2]*D;a[i]=s[3]});
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('aS',new T.BufferAttribute(a,1));
+   const m=new T.ShaderMaterial({uniforms:{uPR:{value:pr}},transparent:true,depthWrite:false,
+    vertexShader:'attribute float aS;uniform float uPR;varying float vS;void main(){vS=aS;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=(1.5+aS*2.4)*uPR;}',
+    fragmentShader:'varying float vS;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(.74,.82,1.,(1.-smoothstep(.25,1.,r))*(.42+.58*vS));}'});
+   const pts=new T.Points(g,m);pts.frustumCulled=false;pts.renderOrder=-2;scene.add(pts)}
+  const lab=document.createElement('div');lab.className='g3l';lab.setAttribute('aria-hidden','true');host.appendChild(lab);
+  // touch never reaches OrbitControls (it would block page scrolling); the wheel reaches it only after a click on the picture
+  let armed=false;const hush=e=>e.stopImmediatePropagation();for(const n of ['touchstart','touchmove','touchend'])cv.addEventListener(n,hush,{capture:true,passive:true});
+  cv.addEventListener('wheel',e=>{if(!armed)e.stopImmediatePropagation()},{capture:true,passive:true});
+  const ctl=new T.OrbitControls(cam,cv);ctl.target.fromArray(o.target||[0,0,0]);ctl.enableDamping=!still.matches;ctl.dampingFactor=.09;ctl.enablePan=false;ctl.zoomSpeed=.7;ctl.rotateSpeed=.75;
+  ctl.minPolarAngle=o.minPolar??.05;ctl.maxPolarAngle=o.maxPolar??Math.PI-.05;const d0=cam.position.distanceTo(ctl.target);ctl.minDistance=o.minD??d0*.4;ctl.maxDistance=o.maxD??d0*2.2;ctl.update();
+  const off=new T.Vector3(),sp=new T.Spherical(),tmp=new T.Vector3(),labels=[];
+  const rot=(da,dp)=>{off.copy(cam.position).sub(ctl.target);sp.setFromVector3(off);sp.theta+=da;sp.phi=clamp(sp.phi+dp,Math.max(.01,ctl.minPolarAngle),Math.min(Math.PI-.01,ctl.maxPolarAngle));off.setFromSpherical(sp);cam.position.copy(ctl.target).add(off);cam.lookAt(ctl.target)};
+  const zoom=k=>{off.copy(cam.position).sub(ctl.target);off.setLength(clamp(off.length()*k,ctl.minDistance,ctl.maxDistance));cam.position.copy(ctl.target).add(off)};
+  let busy=false,again=false,raf=0,last=0,auto=!still.matches&&o.sway!==0,vis=false,ph=0,W=0,H=0;const sway=o.sway??.22;
+  const v={gl:true,scene,cam,ctl,anim:null,w:0,h:0};
+  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(w<10||h<10)return false;if(w!==W||h!==H){W=w;H=h;v.w=w;v.h=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}return true};
+  const place=()=>{for(const L of labels){tmp.copy(L.p).project(cam);let on=L.on&&tmp.z<1&&tmp.z>-1;const x=(tmp.x*.5+.5)*W+L.dx,y=(.5-tmp.y*.5)*H+L.dy;if(on&&(x<-30||x>W+30||y<-20||y>H+20))on=false;
+    if(on!==L._on){L._on=on;L.el.style.display=on?'':'none'}
+    if(on){const cx=clamp(x,L.pad,W-L.pad),cy=clamp(y,9,H-9);if(!(Math.abs(cx-L._x)<=.2&&Math.abs(cy-L._y)<=.2)){L._x=cx;L._y=cy;L.el.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px)'}}}};
+  const tick=t=>{raf=0;const dt=clamp((t-last)/1000,0,.05);last=t;if(!fit())return;let go=false;busy=true;again=false;
+   if(auto&&vis&&!document.hidden){const a0=sway*Math.sin(ph*.42);ph+=dt;rot(sway*Math.sin(ph*.42)-a0,0);go=true}
+   if(v.anim&&vis&&!document.hidden&&v.anim(dt))go=true;
+   if(ctl.update())go=true;R.render(scene,cam);place();busy=false;if(go||again)raf=requestAnimationFrame(tick)};
+  const kick=()=>{if(busy)again=true;else if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+  const stop=()=>{auto=false};
+  ctl.addEventListener('start',stop);ctl.addEventListener('change',kick);
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')armed=true});cv.addEventListener('pointerleave',()=>{armed=false});cv.addEventListener('blur',()=>{armed=false});
+  const tid=[-1,-1],tx=[0,0],ty=[0,0];let pinch=0;const tdist=()=>Math.hypot(tx[0]-tx[1],ty[0]-ty[1]);
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;stop();const k=tid[0]<0?0:tid[1]<0?1:-1;if(k<0)return;tid[k]=e.pointerId;tx[k]=e.clientX;ty[k]=e.clientY;if(tid[0]>=0&&tid[1]>=0)pinch=tdist();try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')return;const k=e.pointerId===tid[0]?0:e.pointerId===tid[1]?1:-1;if(k<0)return;const dx=e.clientX-tx[k],dy=e.clientY-ty[k];tx[k]=e.clientX;ty[k]=e.clientY;
+   if(tid[0]>=0&&tid[1]>=0){const d=tdist();if(pinch>8&&d>8)zoom(pinch/d);pinch=d}else rot(-dx*.009,-dy*.009);kick()});
+  const tend=e=>{const k=e.pointerId===tid[0]?0:e.pointerId===tid[1]?1:-1;if(k>=0){tid[k]=-1;pinch=0}};cv.addEventListener('pointerup',tend);cv.addEventListener('pointercancel',tend);
+  cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key],z=e.key==='+'||e.key==='='?1/1.12:e.key==='-'||e.key==='_'?1.12:0;if(!k&&!z)return;e.preventDefault();stop();if(k)rot(k[0],k[1]);else zoom(z);kick()});
+  host.addEventListener('input',stop);host.addEventListener('click',stop);
+  cv.addEventListener('webglcontextrestored',kick);
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis)kick()},{threshold:.1}).observe(cv);else vis=true;
+  if('ResizeObserver' in window)new ResizeObserver(kick).observe(cv);else addEventListener('resize',kick);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+  // ── objects ──
+  const col=c=>new T.Color(hex(c));
+  v.line=(n,c,op={})=>{const rs=op.rs||6,radius=op.w??.012,pos=new Float32Array(n*rs*3),idx=[];
+   for(let i=0;i<n-1;i++)for(let j=0;j<rs;j++){const a=i*rs+j,b=i*rs+(j+1)%rs,cc=a+rs,d=b+rs;idx.push(a,cc,b,b,cc,d)}
+   const g=new T.BufferGeometry(),atr=new T.BufferAttribute(pos,3);g.setAttribute('position',atr);g.setIndex(idx);
+   const mat=new T.MeshBasicMaterial({color:col(c),transparent:(op.op??1)<1||!!op.add,opacity:op.op??1,blending:op.add?T.AdditiveBlending:T.NormalBlending,depthWrite:!(op.add||(op.op??1)<1)});
+   const m=new T.Mesh(g,mat);m.frustumCulled=false;scene.add(m);
+   const cs=new Float32Array(rs),sn=new Float32Array(rs);for(let j=0;j<rs;j++){cs[j]=Math.cos(TAU*j/rs);sn[j]=Math.sin(TAU*j/rs)}
+   return {set(p,k=n){let tx=1,ty=0,tz=0,nx=0,ny=0,nz=0,have=false;
+     for(let i=0;i<n;i++){const ii=Math.min(i,k-1),a=Math.max(ii-1,0),b=Math.min(ii+1,k-1);let dx=p[b*3]-p[a*3],dy=p[b*3+1]-p[a*3+1],dz=p[b*3+2]-p[a*3+2];const l=Math.hypot(dx,dy,dz);if(l>1e-9){tx=dx/l;ty=dy/l;tz=dz/l}
+      if(!have){if(Math.abs(ty)<.9){nx=0;ny=1;nz=0}else{nx=1;ny=0;nz=0}have=true}
+      let d=nx*tx+ny*ty+nz*tz;nx-=d*tx;ny-=d*ty;nz-=d*tz;let nl=Math.hypot(nx,ny,nz);if(nl<1e-5){nx=Math.abs(ty)<.9?-ty*tx:1-tx*tx;ny=Math.abs(ty)<.9?1-ty*ty:-tx*ty;nz=Math.abs(ty)<.9?-ty*tz:-tx*tz;nl=Math.hypot(nx,ny,nz)||1}nx/=nl;ny/=nl;nz/=nl;
+      const bx=ty*nz-tz*ny,by=tz*nx-tx*nz,bz=tx*ny-ty*nx,x=p[ii*3],y=p[ii*3+1],z=p[ii*3+2],r=i<k?radius:0;
+      for(let j=0;j<rs;j++){const o3=(i*rs+j)*3;pos[o3]=x+r*(cs[j]*nx+sn[j]*bx);pos[o3+1]=y+r*(cs[j]*ny+sn[j]*by);pos[o3+2]=z+r*(cs[j]*nz+sn[j]*bz)}}
+     atr.needsUpdate=true;return this},
+    show(b){m.visible=b;return this},color(c){mat.color.set(hex(c));return this},opacity(a){mat.opacity=a;return this}}};
+  v.dot=(c,r=.03,op={})=>{sg=sg||new T.SphereGeometry(1,20,14);const g=new T.Group(),mat=new T.MeshBasicMaterial({color:col(c)}),m=new T.Mesh(sg,mat);m.scale.setScalar(r);g.add(m);
+   let s=null;if(op.halo!==0){s=new T.Sprite(new T.SpriteMaterial({map:glowTex(),color:col(c),blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:op.glow??1}));s.scale.setScalar(r*(op.halo||6));s.renderOrder=6;g.add(s)}
+   scene.add(g);return {at(x,y,z){g.position.set(x,y,z);return this},show(b){g.visible=b;return this},size(k){m.scale.setScalar(k);if(s)s.scale.setScalar(k*(op.halo||6));return this},color(c){mat.color.set(hex(c));if(s)s.material.color.set(hex(c));return this}}};
+  v.ball=(r,c,op={})=>{const m=new T.Mesh(new T.SphereGeometry(1,48,32),new T.ShaderMaterial({uniforms:{uCol:{value:col(c)},uRim:{value:col(op.rim||c)},uFill:{value:op.fill??.18},uK:{value:op.k??2.5}},vertexShader:RIMV,fragmentShader:RIMF,transparent:true,depthWrite:false,side:op.back?T.DoubleSide:T.FrontSide}));
+   m.scale.setScalar(r);m.renderOrder=op.order??1;scene.add(m);return {at(x,y,z){m.position.set(x,y,z);return this},scale(a,b=a,c2=a){m.scale.set(a,b,c2);return this},show(b){m.visible=b;return this},fill(f){m.material.uniforms.uFill.value=f;return this},color(c2){m.material.uniforms.uCol.value.set(hex(c2));m.material.uniforms.uRim.value.set(hex(c2));return this}}};
+  v.solid=(r,c,op={})=>{const m=new T.Mesh(new T.SphereGeometry(1,40,28),new T.MeshPhongMaterial({color:col(c),emissive:col(op.emis||c),emissiveIntensity:op.ei??.25,shininess:70}));m.scale.setScalar(r);scene.add(m);
+   return {at(x,y,z){m.position.set(x,y,z);return this},scale(a,b=a,c2=a){m.scale.set(a,b,c2);return this},show(b){m.visible=b;return this},color(c2){m.material.color.set(hex(c2));m.material.emissive.set(hex(c2));return this}}};
+  v.surf=(nu,nv,c,op={})=>{const n=nu*nv,pos=new Float32Array(n*3),cols=new Float32Array(n*3),idx=[];
+   for(let i=0;i<nu-1;i++)for(let j=0;j<nv-1;j++){const a=i*nv+j,b=a+1,cc=a+nv,d=cc+1;idx.push(a,cc,b,b,cc,d)}
+   const g=new T.BufferGeometry(),pa=new T.BufferAttribute(pos,3),ca=new T.BufferAttribute(cols,3);g.setAttribute('position',pa);g.setAttribute('color',ca);g.setIndex(idx);
+   const mat=new T.MeshPhongMaterial({color:op.vc?0xffffff:col(c),vertexColors:!!op.vc,transparent:(op.op??1)<1,opacity:op.op??1,side:T.DoubleSide,shininess:op.shine??55,emissive:col(op.emis||'#000000'),depthWrite:(op.op??1)>=.99});
+   const m=new T.Mesh(g,mat);m.frustumCulled=false;scene.add(m);let w=null;
+   if(op.wire){w=new T.Mesh(g,new T.MeshBasicMaterial({color:col(op.wire),wireframe:true,transparent:true,opacity:op.wireOp??.25,depthWrite:false}));w.frustumCulled=false;scene.add(w)}
+   const tc=new T.Color();
+   return {set(f,fc){let k=0;for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const p=f(i/(nu-1),j/(nv-1));pos[k*3]=p[0];pos[k*3+1]=p[1];pos[k*3+2]=p[2];if(fc){tc.set(hex(fc(i/(nu-1),j/(nv-1),p)));cols[k*3]=tc.r;cols[k*3+1]=tc.g;cols[k*3+2]=tc.b}k++}
+     pa.needsUpdate=true;if(fc)ca.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();return this},show(b){m.visible=b;if(w)w.visible=b;return this},opacity(a){mat.opacity=a;return this}}};
+  v.label=(html,cls,pad=30)=>{const el=document.createElement('i');if(cls)el.className=cls;const s=document.createElement('span');s.innerHTML=html;el.appendChild(s);lab.appendChild(el);
+   const L={el,p:new T.Vector3(),dx:0,dy:0,on:true,pad,_x:NaN,_y:NaN,_on:true,txt:html};labels.push(L);
+   return {at(x,y,z){L.p.set(x,y,z);return this},set(t){if(t!==L.txt){L.txt=t;s.innerHTML=t}return this},show(b){L.on=b;return this},off(dx,dy){L.dx=dx;L.dy=dy;return this}}};
+  v.note=(html,cls='n')=>{const el=document.createElement('b');el.className=cls;el.innerHTML=html;lab.appendChild(el);return {set(t){el.innerHTML=t}}};
+  v.kick=kick;v.stop=stop;return v}
+
+ // ───────────── Canvas 2D fallback: same objects, painted back to front ─────────────
+ function flatView(host,cv,o){
+  const c=cv.getContext('2d');if(!c)return null;
+  const tg=o.target||[0,0,0],p0=o.pos,dx=p0[0]-tg[0],dy=p0[1]-tg[1],dz=p0[2]-tg[2];
+  const st={dist:Math.hypot(dx,dy,dz),yaw:Math.atan2(dx,dz),pitch:Math.asin(clamp(dy/Math.hypot(dx,dy,dz),-1,1))},yaw0=st.yaw;
+  const minD=o.minD??st.dist*.4,maxD=o.maxD??st.dist*2.2,fov=(o.fov||34)*Math.PI/180,objs=[],labels=[],notes=[];
+  let W=0,H=0,raf=0,last=0,vis=false,auto=!still.matches&&o.sway!==0,ph=0,vy=0,vp=0,drag=null;const sway=o.sway??.22;
+  const v={gl:false,anim:null,w:0,h:0};
+  // camera basis
+  let cy,sy,cp,sp,ex,ey,ez,F;
+  const setCam=()=>{cy=Math.cos(st.yaw);sy=Math.sin(st.yaw);cp=Math.cos(st.pitch);sp=Math.sin(st.pitch);ex=tg[0]+st.dist*cp*sy;ey=tg[1]+st.dist*sp;ez=tg[2]+st.dist*cp*cy;F=H/2/Math.tan(fov/2)};
+  // world → screen: returns [sx,sy,depth] or null behind the eye
+  const P=(x,y,z)=>{const rx=x-ex,ry=y-ey,rz=z-ez;const X=rx*cy-rz*sy,Z0=rx*sy+rz*cy,Y=ry*cp-Z0*sp,Z=-(ry*sp+Z0*cp);if(Z<.02)return null;return [W/2+F*X/Z,H/2-F*Y/Z,Z]};
+  const draw=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(w<10||h<10)return;const d=Math.min(window.devicePixelRatio||1,2);
+   if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}W=w;H=h;v.w=w;v.h=h;c.setTransform(d,0,0,d,0,0);
+   c.fillStyle='#04060c';c.fillRect(0,0,w,h);setCam();
+   // stars: direction only (rotate with the view, never translate)
+   for(const s of starPts){const X=s[0]*cy-s[2]*sy,Z0=s[0]*sy+s[2]*cy,Y=s[1]*cp-Z0*sp,Z=-(s[1]*sp+Z0*cp);if(Z<.05)continue;const sx=W/2+F*X/Z,sY=H/2-F*Y/Z;if(sx<0||sx>W||sY<0||sY>H)continue;c.fillStyle=`rgba(190,210,255,${.35+.55*s[3]})`;c.fillRect(sx,sY,1+s[3]*1.6,1+s[3]*1.6)}
+   const items=[];for(const ob of objs)if(ob.vis)ob.paint(items);
+   items.sort((a,b)=>b.z-a.z);c.lineCap='round';c.lineJoin='round';for(const it of items)it.f();
+   c.textBaseline='middle';c.font='500 12.5px Inter,system-ui,sans-serif';
+   for(const L of labels){if(!L.on)continue;const q=P(L.p[0],L.p[1],L.p[2]);if(!q)continue;let x=q[0]+L.dx,y=q[1]+L.dy;const t=strip(L.txt),tw=c.measureText(t).width;
+    let al=L.cls&&L.cls.includes('l')?0:L.cls&&L.cls.includes('r')?1:.5;x=clamp(x-al*tw,2,W-tw-2);y=clamp(y,9,H-9);
+    c.lineWidth=3.5;c.strokeStyle='#03050a';c.strokeText(t,x,y);const k=(L.cls||'').split(' ').find(s=>LABC[s]);c.fillStyle=k?LABC[k]:'#e9eef8';c.fillText(t,x,y)}
+   for(const N of notes){const t=strip(N.txt);c.font='500 12px Inter,system-ui,sans-serif';const tw=c.measureText(t).width;c.fillStyle='#aab6cc';c.lineWidth=3;c.strokeStyle='#03050a';
+    const x=N.cls.includes('tr')?W-tw-10:N.cls.includes('tl')?10:(W-tw)/2,y=N.cls.includes('tr')||N.cls.includes('tl')?16:H-14;c.strokeText(t,x,y);c.fillText(t,x,y)}};
+  const tick=t=>{raf=0;const dt=clamp((t-last)/1000,0,.05);last=t;let go=false;
+   if(!drag&&(vy||vp)){st.yaw-=vy*dt;st.pitch=clamp(st.pitch+vp*dt,-1.45,1.45);const k=Math.exp(-dt*4.5);vy*=k;vp*=k;if(Math.hypot(vy,vp)<.03)vy=vp=0;else go=true}
+   if(auto&&vis&&!document.hidden){ph+=dt;st.yaw=yaw0+sway*Math.sin(ph*.42);go=true}
+   if(v.anim&&vis&&!document.hidden&&v.anim(dt))go=true;
+   draw();if(go)raf=requestAnimationFrame(tick)};
+  const kick=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+  const stop=()=>{auto=false};
+  cv.addEventListener('pointerdown',e=>{if(e.button)return;stop();vy=vp=0;drag={x:e.clientX,y:e.clientY,t:e.timeStamp};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const ddx=(e.clientX-drag.x)*.009,ddy=(e.clientY-drag.y)*.009,dt=Math.max(.004,(e.timeStamp-drag.t)/1000);
+   st.yaw-=ddx;st.pitch=clamp(st.pitch+ddy,-1.45,1.45);vy=.6*vy+.4*ddx/dt;vp=.6*vp+.4*ddy/dt;drag.x=e.clientX;drag.y=e.clientY;drag.t=e.timeStamp;kick()});
+  const end=e=>{if(!drag)return;if(still.matches||e.type==='pointercancel'||e.timeStamp-drag.t>90)vy=vp=0;vy=clamp(vy,-6,6);vp=clamp(vp,-6,6);drag=null;kick()};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  let armed=false;cv.addEventListener('pointerdown',()=>{armed=true});cv.addEventListener('pointerleave',()=>{armed=false});
+  cv.addEventListener('wheel',e=>{if(!armed)return;e.preventDefault();st.dist=clamp(st.dist*(e.deltaY>0?1.07:1/1.07),minD,maxD);kick()},{passive:false});
+  cv.addEventListener('keydown',e=>{const k={ArrowLeft:[.1,0],ArrowRight:[-.1,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key],z=e.key==='+'||e.key==='='?1/1.12:e.key==='-'||e.key==='_'?1.12:0;if(!k&&!z)return;e.preventDefault();stop();
+   if(k){st.yaw+=k[0];st.pitch=clamp(st.pitch+k[1],-1.45,1.45)}else st.dist=clamp(st.dist*z,minD,maxD);kick()});
+  host.addEventListener('input',stop);host.addEventListener('click',stop);
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis)kick()},{threshold:.1}).observe(cv);else vis=true;
+  if('ResizeObserver' in window)new ResizeObserver(kick).observe(cv);else addEventListener('resize',kick);
+  // ── objects ──
+  v.line=(n,col,op={})=>{const pts=new Float32Array(n*3);let k=n;const ob={vis:true,col:hex(col),a:op.op??1,
+   paint(items){const lw=Math.max(1.2,(op.w??.012)*F/st.dist*1.6);let seg=[];const flush=()=>{if(seg.length<2){seg=[];return}const s=seg;let zz=0;for(const q of s)zz+=q[2];zz/=s.length;
+     items.push({z:zz,f:()=>{c.globalAlpha=ob.a;if(op.add){c.strokeStyle=rgba(ob.col,.25);c.lineWidth=lw*3;c.beginPath();s.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}
+      c.strokeStyle=ob.col;c.lineWidth=lw;c.beginPath();s.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke();c.globalAlpha=1}});seg=[]};
+     // split long polylines so depth sorting stays sensible
+     for(let i=0;i<k;i++){const q=P(pts[i*3],pts[i*3+1],pts[i*3+2]);if(!q){flush();continue}seg.push(q);if(seg.length>=12){const lastq=seg[seg.length-1];flush();seg=[lastq]}}flush()}};
+   objs.push(ob);return {set(p,kk=n){k=Math.min(kk,n);for(let i=0;i<k*3;i++)pts[i]=p[i];return this},show(b){ob.vis=b;return this},color(cc){ob.col=hex(cc);return this},opacity(a){ob.a=a;return this}}};
+  v.dot=(col,r=.03,op={})=>{const ob={vis:true,p:[0,0,0],col:hex(col),r,
+   paint(items){const q=P(ob.p[0],ob.p[1],ob.p[2]);if(!q)return;const R=Math.max(1.5,ob.r*F/q[2]);items.push({z:q[2]-1e-3,f:()=>{if(op.halo!==0){const hR=R*(op.halo||6)/2,g=c.createRadialGradient(q[0],q[1],0,q[0],q[1],hR);g.addColorStop(0,rgba(ob.col,.6*(op.glow??1)));g.addColorStop(1,rgba(ob.col,0));c.fillStyle=g;c.beginPath();c.arc(q[0],q[1],hR,0,TAU);c.fill()}
+    c.fillStyle=ob.col;c.beginPath();c.arc(q[0],q[1],R,0,TAU);c.fill()}})}};
+   objs.push(ob);return {at(x,y,z){ob.p=[x,y,z];return this},show(b){ob.vis=b;return this},size(k){ob.r=k;return this},color(cc){ob.col=hex(cc);return this}}};
+  const ballOb=(r,col,op,solid)=>{const ob={vis:true,p:[0,0,0],s:[r,r,r],col:hex(col),
+   paint(items){const q=P(ob.p[0],ob.p[1],ob.p[2]);if(!q)return;const rx=ob.s[0]*F/q[2],ry=ob.s[1]*F/q[2],R=Math.max(rx,ry);items.push({z:q[2]+(solid?0:R*0),f:()=>{
+     const g=c.createRadialGradient(q[0]-R*.3,q[1]-R*.35,R*.1,q[0],q[1],R);
+     if(solid){g.addColorStop(0,'#ffffff');g.addColorStop(.25,ob.col);g.addColorStop(1,rgba(ob.col,.55))}else{g.addColorStop(0,rgba(ob.col,(op.fill??.18)*.6));g.addColorStop(.8,rgba(ob.col,(op.fill??.18)*.8));g.addColorStop(1,rgba(ob.col,.7))}
+     c.fillStyle=g;c.beginPath();c.ellipse(q[0],q[1],Math.max(.5,(ob.s[0]+ob.s[2])/2*F/q[2]),Math.max(.5,ry),0,0,TAU);c.fill()}})}};
+   objs.push(ob);return {at(x,y,z){ob.p=[x,y,z];return this},scale(a,b=a,cc=a){ob.s=[a,b,cc];return this},show(b){ob.vis=b;return this},fill(f){op.fill=f;return this},color(cc){ob.col=hex(cc);return this}}};
+  v.ball=(r,col,op={})=>ballOb(r,col,op,false);
+  v.solid=(r,col,op={})=>ballOb(r,col,op,true);
+  v.surf=(nu,nv,col,op={})=>{const pts=new Float32Array(nu*nv*3),cols=new Array(nu*nv).fill(hex(col));const ob={vis:true,a:op.op??1,
+   paint(items){const Q=new Array(nu*nv);for(let k=0;k<nu*nv;k++)Q[k]=P(pts[k*3],pts[k*3+1],pts[k*3+2]);const wc=op.wire?hex(op.wire):null;
+    for(let i=0;i<nu-1;i++)for(let j=0;j<nv-1;j++){const a=i*nv+j,b=a+1,cc=a+nv,d=cc+1,qa=Q[a],qb=Q[b],qc=Q[cc],qd=Q[d];if(!qa||!qb||!qc||!qd)continue;
+     // simple light: the face normal against a fixed sun
+     const ax=pts[cc*3]-pts[a*3],ay=pts[cc*3+1]-pts[a*3+1],az=pts[cc*3+2]-pts[a*3+2],bx=pts[b*3]-pts[a*3],by=pts[b*3+1]-pts[a*3+1],bz=pts[b*3+2]-pts[a*3+2];
+     let nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;const nl=Math.hypot(nx,ny,nz)||1;const sh=.45+.55*Math.abs((-.4*nx+.7*ny+.6*nz)/nl/1.02);
+     items.push({z:(qa[2]+qb[2]+qc[2]+qd[2])/4,f:()=>{c.globalAlpha=ob.a*.92;c.fillStyle=shade(cols[a],sh);c.beginPath();c.moveTo(qa[0],qa[1]);c.lineTo(qb[0],qb[1]);c.lineTo(qd[0],qd[1]);c.lineTo(qc[0],qc[1]);c.closePath();c.fill();
+      if(wc){c.globalAlpha=(op.wireOp??.25)*1.2;c.strokeStyle=wc;c.lineWidth=.7;c.stroke()}c.globalAlpha=1}})}}};
+   objs.push(ob);return {set(f,fc){let k=0;for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const p=f(i/(nu-1),j/(nv-1));pts[k*3]=p[0];pts[k*3+1]=p[1];pts[k*3+2]=p[2];if(fc)cols[k]=hex(fc(i/(nu-1),j/(nv-1),p));k++}return this},show(b){ob.vis=b;return this},opacity(a){ob.a=a;return this}}};
+  const shade=(h,k)=>{const n=parseInt(hex(h).slice(1),16);return `rgb(${Math.min(255,(n>>16&255)*k)|0},${Math.min(255,(n>>8&255)*k)|0},${Math.min(255,(n&255)*k)|0})`};
+  v.label=(html,cls)=>{const L={p:[0,0,0],txt:html,cls:cls||'',on:true,dx:0,dy:0};labels.push(L);return {at(x,y,z){L.p=[x,y,z];return this},set(t){L.txt=t;return this},show(b){L.on=b;return this},off(a,b){L.dx=a;L.dy=b;return this}}};
+  v.note=(html,cls='n')=>{const N={txt:html,cls};notes.push(N);return {set(t){N.txt=t}}};
+  v.kick=kick;v.stop=stop;return v}
+
+ // make(host, opts, setup): host is an empty element; opts: pos, target, ar (width/height), fov, minD, maxD, sway, minPolar, maxPolar, label
+ function make(host,o,setup){
+  if(typeof host==='string')host=document.getElementById(host);
+  host.classList.add('g3d');
+  const cv=document.createElement('canvas');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label',o.label||'3D figure: drag to turn');cv.style.aspectRatio=String(o.ar||16/9);
+  host.appendChild(cv);
+  let v=null;if(HAS&&!o.force2d){try{v=glView(host,cv,o)}catch(e){console.warn('Fig3: WebGL view failed, drawing in 2D',e);v=null}}
+  if(!v){const n=cv.cloneNode(false);cv.replaceWith(n);host.querySelector('.g3l')?.remove();v=flatView(host,n,o)}
+  const help=document.createElement('div');help.className='g3h';
+  help.textContent=v.gl?'Drag to turn · click then scroll (or pinch) to zoom · arrow keys work too':'Flat 2D drawing of the same scene (three.js or WebGL could not load) · drag to turn';
+  host.after(help);
+  try{setup(v)}catch(e){console.error('Fig3 setup failed',e)}
+  v.kick();return v}
+ return {make,gl:HAS,TAU};
+})();
+
+</script>
+<script>
+/* 3D settling valley for the grain chain, using the page's own functions (window.VAC = {e, de, root, st}).
+   Across: grain spacing a (0.97 → 1.09, the root-finder's range). Back: zero-point strength λ (0 → 0.10).
+   Height: g(a) = e(a, λ, Δ) − P·a, with each λ row shifted so its lowest point is 0 (×10 for display); P is the matter pressure
+   from the page's st (set by chain()). The valley floor is the settled spacing a*(λ) where de/da = P. The ball rolls to it. */
+(()=>{
+ const host=document.getElementById('vb3');if(!host||!window.VAC)return;
+ Fig3.make(host,{pos:[.5,2.2,3.7],target:[0,.45,0],ar:16/9,fov:40,minD:1.8,maxD:8,label:'A 3D energy valley: the medium settles at the spacing where its own pressure is zero. Drag to turn.'},V=>{
+  const $=id=>document.getElementById(id),{e,de,root}=VAC,A0=.97,A1=1.09,L1=.10,XS=2.6,ZS=1.6,HS=10,CAP=1.1,NA=60,NL=21;
+  const X=a=>-XS/2+XS*(a-A0)/(A1-A0),Z=l=>ZS/2-ZS*l/L1;
+  const surf=V.surf(NL,NA,'#5cc3ea',{vc:true,op:.8,shine:70,wire:true,wireOp:.12}),floor=V.line(NL,'#ffd27a',{w:.012}),row=V.line(NA,'#ffffff',{w:.012});
+  const ball=V.ball(.06,'#ffd27a',{fill:.8,k:2}),beads=Array.from({length:9},()=>V.dot('#5cc3ea',.035,{halo:3,glow:.6})),bonds=V.line(9,'#3f7f95',{w:.008});
+  V.label('grain spacing a →','w').off(0,14).at(0,0,Z(0));V.label('zero-point strength λ →','w r').off(-8,0).at(X(A0),0,0);
+  const lb=V.label('','a l').off(12,-8),hd=V.note('','tl'),nt=V.note('valley floor (gold): settled spacing a*, where the medium’s own pressure balances · white: your λ · beads above: the settled grains','n');
+  let ab=1,P=0,D=0,l=.05,tgt=1;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const build=()=>{l=+$('lq').value;D=+$('dl').value;const T=+$('tt').value,rl=$('rl').checked;
+   // matter pressure exactly as chain(): Pth = πT²/(6 c0), c0 from the Δ = 0 settled state
+   const a00=root(x=>de(x,l,0));let c0=1;if(a00!==null){const d2=(e(a00+1e-4,l,0)-2*e(a00,l,0)+e(a00-1e-4,l,0))/1e-8;c0=a00*Math.sqrt(d2)}P=a00===null?0:Math.PI*T*T/(6*c0);
+   const g=(a,ll)=>e(a,ll,D)-P*a;
+   const mins=[];for(let i=0;i<NL;i++){const ll=L1*i/(NL-1);let m=Infinity;for(let j=0;j<NA;j++){const a=A0+(A1-A0)*j/(NA-1);m=Math.min(m,g(a,ll))}mins.push(m)}
+   surf.set((u,v)=>{const ll=L1*u,a=A0+(A1-A0)*v,i=Math.round(u*(NL-1));return [X(a),Math.min(CAP,HS*(g(a,ll)-mins[i])),Z(ll)]},(u,v,p)=>p[1]<.05?'#2a8fb8':p[1]<.4?'#5cc3ea':'#bfe6ff');
+   const fq=[];let k=0;for(let i=0;i<NL;i++){const ll=L1*i/(NL-1),as=root(x=>de(x,ll,D)-P);if(as!==null){fq.push(X(as),HS*(g(as,ll)-mins[i])+.01,Z(ll));k++}}floor.set(fq,k);
+   const mr=Math.min(...Array.from({length:NA},(_,j)=>g(A0+(A1-A0)*j/(NA-1),l))),rq=[];for(let j=0;j<NA;j++){const a=A0+(A1-A0)*j/(NA-1);rq.push(X(a),Math.min(CAP,HS*(g(a,l)-mr))+.01,Z(l))}row.set(rq);
+   const as=rl?root(x=>de(x,l,D)-P):root(x=>de(x,l,0));tgt=as===null?A1:as;
+   const s=VAC.st;hd.set(as===null?'No settled state at this λ: zero-point motion breaks the bonds':`λ = ${l.toFixed(3)} · Δ = ${D.toFixed(2)} · settled spacing a* = ${tgt.toFixed(4)} (${((tgt-1)*100).toFixed(1)}% wider than the classical 1) · gravity feels ε − μn = 0`);
+   row.__mr=mr;V.kick()};
+  V.anim=dt=>{const d=tgt-ab;ab+=d*Math.min(1,dt*(still?50:2.2));const g=a=>e(a,l,D)-P*a,y=Math.min(CAP,HS*(g(ab)-row.__mr));ball.at(X(ab),y+.06,Z(l));lb.at(X(ab),y+.06,Z(l)).set(`a = ${ab.toFixed(4)}`);
+   const sp=.28*ab,t=performance.now()/1000,amp=still?0:.012+.15*Math.sqrt(l)*.12;const q=[];beads.forEach((b,i)=>{const x=(i-4)*sp+amp*Math.sin(t*3.1+i*1.7),y=1.55+amp*Math.sin(t*2.3+i*2.9);b.at(x,y,-ZS/2-.1);q.push(x,y,-ZS/2-.1)});bonds.set(q);
+   return Math.abs(d)>1e-5||!still};
+  ['lq','dl','tt','rl'].forEach(id=>$(id)?.addEventListener('input',build));
+  build();
+ });
+})();
+
+</script>
+<!--/f3-js-->
+</body>
+</html>

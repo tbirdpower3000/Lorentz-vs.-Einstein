@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary and reading map</title>
+<meta name="claude:search" content="A glossary and reading guide for a set of pages on space as a physical medium, Lorentz ether theory and relativity. A transit-style map shows which page to read in what order, along a core line and three branch lines. Below it, a searchable glossary defines every symbol and term in plain words, with values and formulas, and links each one to the pages where it appears. Filter by topic or by page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120c1f);--ink:light-dark(#1a1428,#eee9f7);--soft:light-dark(#5b5470,#b3aac8);
+--field:#2b1d4e;--fieldink:#f3eefc;--rule:light-dark(#ddd6ee,#33284d);--card:light-dark(#f8f6fd,#181029);
+--acc:light-dark(#c8381a,#ff7a5c);--chip:light-dark(#efeafb,#241a3b);
+--l1:#ff7a5c;--l2:#4fd1a1;--l3:#f2cf6b;--l4:#7cc4ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:80px}
+a{color:var(--acc);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:20px;margin:0 0 .3em}
+p{max-width:72ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding-block:clamp(28px,4vw,56px)}
+header{background:var(--field);color:var(--fieldink);padding:clamp(26px,4vw,48px) 0 clamp(26px,3vw,40px)}
+header p{color:#d9d0ef;font-size:18px;margin:.2em 0 1.2em}
+header a{color:#ffb3a1}
+nav.scroll{display:flex;gap:18px;padding:12px 0;border-bottom:1px solid var(--rule);font-weight:500;white-space:nowrap}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:5}}
+/* transit map */
+.map{background:#22163f;border-radius:16px;padding:22px clamp(14px,2.5vw,28px) 8px}
+.ln{margin:0 0 22px}
+.ln h3{font-size:16px;color:#fff;display:flex;gap:10px;align-items:center;margin:0 0 10px}
+.ln h3 i{width:26px;height:8px;border-radius:4px;background:var(--c);flex:none}
+.ln h3 small{font:400 14px Inter,sans-serif;color:#c8bde6}
+.st{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:relative}
+.st::before{content:"";position:absolute;left:calc(50% / var(--n));right:calc(50% / var(--n));top:13px;height:6px;background:var(--c);border-radius:3px}
+.st li{position:relative;text-align:center;padding:0 3px}
+.st a{display:block;color:#eee9f7;text-decoration:none;font-size:13.5px;line-height:1.3;padding-bottom:4px;min-height:44px}
+.st a b{display:grid;place-items:center;width:32px;height:32px;margin:0 auto 6px;border-radius:50%;background:#fff;color:#22163f;border:5px solid var(--c);font:700 13px "Space Grotesk",sans-serif;position:relative}
+.st a:hover span{text-decoration:underline}
+.st .x b{width:36px;height:36px;margin-top:-2px;border-width:6px;box-shadow:0 0 0 3px #22163f,0 0 0 5px #fff}
+.from{font-size:13px;color:#b3aac8;margin:-4px 0 0}
+@media(max-width:700px){
+ .st{grid-auto-flow:row;grid-auto-columns:auto}
+ .st::before{left:13px;right:auto;top:16px;bottom:16px;width:6px;height:auto}
+ .st li{text-align:left}
+ .st a{display:flex;align-items:center;gap:12px;font-size:15px}
+ .st a b{margin:0;flex:none}
+ .st li+li{margin-top:6px}}
+/* reading cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.cd{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.cd .hd{display:flex;gap:10px;align-items:baseline}
+.cd .no{font:700 15px "Space Grotesk",sans-serif;color:#22163f;background:var(--c);border-radius:999px;padding:1px 10px;flex:none}
+.cd h3{font-size:18px;margin:0}
+.cd p{margin:0;font-size:15.5px}
+.cd .why{color:var(--soft)}
+.cd .ks{font-size:14px}
+.cd .acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:4px;font-size:15px}
+button.lk{background:none;border:0;padding:0;font:inherit;color:var(--acc);text-decoration:underline;text-underline-offset:2px;cursor:pointer;min-height:32px}
+/* glossary */
+.tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr);gap:12px;margin:0 0 12px}
+@media(max-width:700px){.tools{grid-template-columns:minmax(0,1fr)}}
+input,select{font:16px Inter,sans-serif;padding:11px 14px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;min-height:46px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.chips button{font:500 14px Inter,sans-serif;padding:8px 14px;border-radius:999px;border:1.5px solid var(--rule);background:var(--chip);color:var(--ink);cursor:pointer;min-height:40px}
+.chips button[aria-pressed=true]{background:var(--field);border-color:var(--field);color:#fff}
+.az{display:flex;flex-wrap:wrap;gap:2px 10px;font:600 15px "Space Grotesk",sans-serif;margin:4px 0 16px}
+.az a{padding:4px 2px;text-decoration:none}
+.count{color:var(--soft);font-size:15px;margin:0 0 14px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
+.tm{border-top:3px solid var(--field);background:var(--card);border-radius:0 0 12px 12px;padding:14px 18px 16px}
+:root[data-theme=dark] .tm,.tm{border-top-color:light-dark(var(--field),#5a4790)}
+.tm .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.tm h3{font-size:19px;margin:0}
+.tm .sy{font:500 18px "Cambria Math","STIX Two Math","Times New Roman",serif;color:var(--acc);white-space:nowrap}
+.tm .cat{font-size:13px;color:var(--soft);margin:2px 0 6px}
+.tm p{margin:0 0 6px;font-size:15.5px}
+.tm .v{font-size:15px;background:var(--chip);border-radius:8px;padding:5px 10px;display:inline-block;margin:0 0 8px}
+.tm .in{font-size:14px;color:var(--soft)}
+.tm .in a{display:inline-block;margin:2px 4px 2px 0;padding:3px 9px;border-radius:999px;background:var(--chip);text-decoration:none;color:var(--ink);font-size:13.5px}
+.tm .in a:hover{background:var(--field);color:#fff}
+.tm:target{outline:3px solid var(--acc)}
+.letter{grid-column:1/-1;font:700 26px "Space Grotesk",sans-serif;margin:14px 0 -4px;border-bottom:1px solid var(--rule)}
+.note{background:var(--card);border-left:4px solid var(--l3);padding:14px 18px;border-radius:0 10px 10px 0;max-width:80ch}
+footer{background:var(--field);color:#d9d0ef;padding:28px 0;font-size:15px}
+footer a{color:#ffb3a1}
+@media(max-width:600px){table{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1>Glossary and reading map</h1>
+  <p>Every page in the project, one order to read them in, and every symbol defined in plain words. Start at station 1 on the orange line. Each station links to its page; each term below links back to every page that uses it.</p>
+  <div class="map" id="mapbox" aria-label="Reading map"></div>
+ </div>
+</header>
+<nav class="scroll wrap" aria-label="Sections"><a href="#map">Reading map</a><a href="#glossary">Glossary</a><a href="#symbols">Symbol table</a><a href="#about">How this page is kept up to date</a></nav>
+
+<section class="band" id="map">
+ <div class="wrap">
+  <h2>Which page to read, and why, in order</h2>
+  <p>The orange line is the core argument: what the hypothesis is, the math it rests on, the history, the modern positions, motion, gravity, the derivation and the comparison. The three branch lines leave it where the background for them is in place. "Know first" lists the terms worth reading in the glossary before you open the page.</p>
+  <div id="cardsbox"></div>
+ </div>
+</section>
+
+<section class="band" id="glossary" style="background:var(--card)">
+ <div class="wrap">
+  <h2>Glossary</h2>
+  <p>Each entry gives a plain definition first, then the value or formula, then the pages where the term appears. The page list was found by searching each page's text, so it includes passing mentions.</p>
+  <div class="tools">
+   <input id="q" type="search" placeholder="Search terms, symbols or definitions (try γ, ether, shadow)" aria-label="Search the glossary" autocomplete="off">
+   <select id="pg" aria-label="Show terms used on one page"><option value="">Terms on any page</option></select>
+  </div>
+  <div class="chips" id="cats" role="group" aria-label="Filter by topic"></div>
+  <div class="az" id="az" aria-label="Jump to letter"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="gl" id="gl"></div>
+ </div>
+</section>
+
+<section class="band" id="symbols">
+ <div class="wrap">
+  <h2>Symbol table: one letter, its meanings</h2>
+  <p>Physics reuses letters. When a symbol means different things on different pages, this table says which meaning goes where.</p>
+  <div class="scroll"><table id="symtab" style="border-collapse:collapse;width:100%;min-width:560px"></table></div>
+ </div>
+</section>
+
+<section class="band" id="about" style="background:var(--card)">
+ <div class="wrap">
+  <h2>How this page is kept up to date</h2>
+  <div class="note">
+   <p style="margin-top:0">New pages are being added to the project. When one lands, it gets a station on the map and its new terms go into the glossary. The term list and the "appears in" links are built by a small script from a data file, so adding a page or a term takes one line. Live pages are the current version; the repo copies are snapshots.</p>
+   <p style="margin-bottom:0"><b>Wording rule used here:</b> definitions say what was observed and what each model predicts. They never say "relativity causes X".</p>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap">Built __DATE__ from <span id="np"></span> project pages. Values follow CODATA 2022 and the project audit. <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">Back to the big picture</a>.</div></footer>
+
+<script>
+{
+const DATA = __DATA__;
+const SHORT = {gp:"Grain size",bl:"Bell tests",bp:"Big picture",fc:"Flow chart",ae:"Aether notes",ml:"Modern Lorentzian",nl:"Near-light",gm:"Gravity medium",tf:"Tesla frequency",hv:"High voltage",ak:"Alaska GI",sim:"Simulator",cc:"Cloud chamber",ex:"Experiments",tp:"Disc pump",wb:"Workbook",sg:"Seismograph",rp:"Research path",ct:"Competing theories"};
+const PG = Object.fromEntries(DATA.pages.map(p => [p.k, p]));
+const LINES = [
+ {id:"core", name:"Core line", sub:"the argument, start to finish", c:"var(--l1)", st:[
+  ["bp","Read first. The locked hypothesis, its six parts, the three predictions and the kill criteria, plus the concept map that ties every other page together.",["Lorentz ether theory","Preferred frame","Kill criteria","Measured, predicted, speculative (tags)"]],
+  ["fc","The math foundation: how every derivative comes from the h-limit, why momentum's slope grows as γ³, and where idealized limits stop matching real matter.",["Derivative (h-limit)","Lorentz factor","Momentum","Density"]],
+  ["ae","The history: three kinds of aether, the experiments that tested them, and why only Lorentz's version survives.",["Aether (ether)","Michelson–Morley experiment","Length contraction (Lorentz–FitzGerald)","Fizeau experiment"]],
+  ["ml","Today's Lorentzian positions (Bell, Brown, Craig), the CMB frame, quantum nonlocality and the decisions you face building on Lorentz.",["Standard-Model Extension","Einstein-aether theory","Bohmian mechanics","Cosmic microwave background"]],
+  ["nl","What a body at 0.5c to 0.999c meets: gas, dust, the CMB, the vacuum and gravity, worked with real numbers and a set-theory reading.",["Interstellar medium","Relativity of simultaneity","Set theory and causal sets","Unruh effect"]],
+  ["gm","Gravity as a vacuum whose refractive index rises near mass: what it passes, where it fails (frame dragging), with a light-ray simulator.",["Refractive index of the vacuum (gravity index)","Gravitational redshift","Frame dragging","PPN parameters"]],
+  ["wb","The workbook: derive contraction, slow clocks, E = γmc², an effective geometry and gravity-like pull from one springy wave field, by hand.",["Lagrangian and action","Sine-Gordon kink","Breather","Metric"]],
+  ["ct","Nine theories side by side with their bounds. Read after the workbook so you can see where your medium sits among the professional options.",["Special relativity","Hořava gravity (khronometric)","Analogue (emergent) gravity","Interpretation (versus theory)"]]]},
+ {id:"hands", name:"Hands-on line", sub:"branches off after the flow chart", c:"var(--l2)", from:"Leaves the core line at station 2 (flow chart).", st:[
+  ["sim","Every calculation in one place: plug numbers into motion, the thin sheet, light clocks, Sagnac, the spinning disk, gravity, muons and the shadow test.",["Light clock","Sagnac effect","Ehrenfest paradox (spinning disk)","Thin sheet"]],
+  ["cc","Build a $70 to $130 chamber, read tracks, and count muons as a home time-dilation measurement.",["Cloud chamber","Muon","Supersaturation","Ionization"]],
+  ["ex","Ten home builds and the Stony Brook and Brookhaven programs, ranked by whether a home setup can see the effect.",["Interferometer","CosmicWatch counter","Foucault pendulum","Cavendish torsion balance"]],
+  ["tp","Tesla's bladeless pump: a real medium (water) moved by viscosity alone, and what it says by contrast about empty space.",["Viscosity","Boundary layer","Reynolds number","Ekman layer"]]]},
+ {id:"claims", name:"Claims line", sub:"history and claims, checked", c:"var(--l3)", from:"Leaves the core line at station 6 (gravity medium).", st:[
+  ["tf","Gravity read as a frequency gradient in clock rates, what Tesla really said, and where 'everything is vibration' breaks.",["Gravitational redshift","Compton frequency and wavelength","de Broglie wavelength","Zitterbewegung"]],
+  ["hv","A century of high-voltage work: γ and E = mc² confirmed, every thrust or anti-gravity claim gone under controls, and the field where space breaks down.",["Ion wind (lifters)","Biefeld–Brown effect","Trouton–Noble experiment","Pair production (Schwinger limit)"]],
+  ["ak","HAARP, Poker Flat and the aurora: fields pushing on a real medium, the ionosphere, with the claims checked.",["Ionosphere","Plasma frequency","Alfvén wave","HAARP"]]]},
+ {id:"frontier", name:"Frontier line", sub:"where the open questions are", c:"var(--l4)", from:"Leaves the core line at station 7 (workbook).", st:[
+  ["sg","Each force as its own channel of one medium, with the proton mapped layer by layer like Earth by seismology.",["Proton structure","Quarks and gluons (QCD)","Running coupling","Phase and group velocity"]],
+  ["bl","How a medium with one real \"now\" reproduces Bell-test correlations, why the link cannot be a finite-speed wave, and a proposed fix to kill criterion K5.",["Bell test and nonlocality","CHSH inequality","No-signalling","Foliation"]],
+  ["gp","The project's first real prediction: pick a grain size, work out how much later high-energy light arrives, and see which grains the 2022 and 2024 data still allow.",["Grain size","Lattice (grid) medium","Gamma-ray burst timing","Ultra-high-energy cosmic rays"]],
+  ["rp","Read last. Five directions a working physicist would push next, staged reading lists, and a 12-week plan ending in one testable prediction.",["Bell test and nonlocality","Cosmological constant and vacuum energy","Grain size","Einstein-aether theory"]]]}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = t => "t-" + t.toLowerCase().normalize("NFD").replace(/[^\w\s-]/g,"").trim().replace(/\s+/g,"-").replace(/-+/g,"-");
+let n = 0; const NUM = {};
+LINES.forEach(l => l.st.forEach(s => NUM[s[0]] = ++n));
+const XFER = {fc:1, gm:1, wb:1};
+
+document.getElementById("mapbox").innerHTML = LINES.map(l => `<div class="ln" style="--c:${l.c}"><h3><i></i>${esc(l.name)} <small>${esc(l.sub)}</small></h3>
+ ${l.from ? `<p class="from">${esc(l.from)}</p>` : ""}
+ <ol class="st" style="--n:${l.st.length}">${l.st.map(s => `<li${XFER[s[0]] && l.id=="core" ? ' class="x"' : ""}><a href="#r-${s[0]}"><b>${NUM[s[0]]}</b><span>${esc(SHORT[s[0]])}</span></a></li>`).join("")}</ol></div>`).join("");
+
+document.getElementById("cardsbox").innerHTML = LINES.map(l => `<h3 style="margin:28px 0 12px;display:flex;gap:10px;align-items:center"><i style="width:26px;height:8px;border-radius:4px;background:${l.c};display:inline-block"></i>${esc(l.name)}</h3>
+ <div class="cards">${l.st.map(s => { const p = PG[s[0]]; return `<article class="cd" id="r-${s[0]}" style="--c:${l.c}">
+  <div class="hd"><span class="no">${NUM[s[0]]}</span><h3>${esc(p.t)}</h3></div>
+  <p class="why">${esc(s[1])}</p>
+  <p class="ks"><b>Know first:</b> ${s[2].map(t => `<a href="#${slug(t)}" data-t="${esc(t)}">${esc(t)}</a>`).join(", ")}</p>
+  <div class="acts"><a href="${esc(p.u)}">Open the page</a><button class="lk" data-pg="${s[0]}">All terms on this page</button></div></article>`; }).join("")}</div>`).join("");
+
+const T = DATA.terms.slice().sort((a,b) => a.t.localeCompare(b.t));
+const CATS = [...new Set(DATA.terms.map(t => t.c))];
+let cat = "", q = "", pg = "";
+const sel = document.getElementById("pg");
+sel.innerHTML += DATA.pages.slice().sort((x,y)=>NUM[x.k]-NUM[y.k]).map(p => `<option value="${p.k}">${esc(NUM[p.k] + ". " + p.t)}</option>`).join("");
+const catsEl = document.getElementById("cats");
+const drawCats = () => catsEl.innerHTML = ["All topics", ...CATS].map((c,i) => `<button type="button" data-c="${i ? esc(c) : ""}" aria-pressed="${(i ? c : "") === cat}">${esc(c)}</button>`).join("");
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+function draw(){
+ const qq = norm(q.trim());
+ const list = T.filter(t => (!cat || t.c === cat) && (!pg || t.p.includes(pg)) &&
+  (!qq || norm(t.t + " " + t.s + " " + t.d + " " + t.v).includes(qq)));
+ let last = "", html = "";
+ for (const t of list) {
+  const L = norm(t.t)[0].toUpperCase();
+  if (L !== last) { html += `<div class="letter" id="L-${L}">${L}</div>`; last = L; }
+  html += `<article class="tm" id="${slug(t.t)}"><div class="hd"><h3>${esc(t.t)}</h3>${t.s ? `<span class="sy">${esc(t.s)}</span>` : ""}</div>
+   <div class="cat">${esc(t.c)}</div><p>${esc(t.d)}</p>${t.v ? `<div class="v">${esc(t.v)}</div>` : ""}
+   <div class="in">Appears in: ${t.p.length ? t.p.slice().sort((x,y)=>NUM[x]-NUM[y]).map(k => `<a href="${esc(PG[k].u)}" title="${esc(PG[k].t)}">${NUM[k]}. ${esc(SHORT[k])}</a>`).join("") : "no page yet"}</div></article>`;
+ }
+ document.getElementById("gl").innerHTML = html || "<p>No term matches. Try a shorter word.</p>";
+ const letters = [...new Set(list.map(t => norm(t.t)[0].toUpperCase()))];
+ document.getElementById("az").innerHTML = letters.map(L => `<a href="#L-${L}">${L}</a>`).join("");
+ document.getElementById("count").textContent = `${list.length} of ${T.length} terms` + (pg ? ` used on "${PG[pg].t}"` : "");
+}
+drawCats(); draw();
+document.getElementById("np").textContent = DATA.pages.length;
+document.getElementById("q").addEventListener("input", e => { q = e.target.value; draw(); });
+sel.addEventListener("change", e => { pg = e.target.value; draw(); });
+catsEl.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; cat = b.dataset.c; drawCats(); draw();
+document.getElementById("np").textContent = DATA.pages.length; });
+const clearTo = id => { q = ""; cat = ""; pg = ""; document.getElementById("q").value = ""; sel.value = ""; drawCats(); draw();
+document.getElementById("np").textContent = DATA.pages.length; };
+document.getElementById("cardsbox").addEventListener("click", e => {
+ const b = e.target.closest("button[data-pg]");
+ if (b) { q = ""; cat = ""; document.getElementById("q").value = ""; drawCats(); pg = b.dataset.pg; sel.value = pg; draw(); document.getElementById("glossary").scrollIntoView(); return; }
+ const a = e.target.closest("a[data-t]");
+ if (a) { clearTo(); }
+});
+function onHash(){ const h = location.hash.slice(1); if (h.startsWith("t-") && !document.getElementById(h)) { clearTo(); } const el = h && document.getElementById(h); if (el) el.scrollIntoView(); }
+window.addEventListener("hashchange", onHash); onHash();
+
+const SYM = [
+ ["γ","Lorentz factor, 1/√(1 − v²/c²) (most pages)","PPN light-bending parameter γ_PPN (Gravity medium, Workbook)"],
+ ["σ","Surface density m/A (Flow chart, Simulator)","Statistical significance, as in 3σ or 5σ (Big picture, research pages)"],
+ ["μ","Muon (Cloud chamber, Simulator)","Viscosity (Disc pump); μ₀ is vacuum permeability; µs and µas are micro- units"],
+ ["ν","Kinematic viscosity (Disc pump)","Frequency or neutrino (Tesla frequency, Near-light)"],
+ ["ε","Size of a preferred-frame signal (kill criterion K3)","ε₀ is vacuum permittivity; ε(r) is the medium's permittivity near mass (Workbook)"],
+ ["δ","Boundary-layer thickness √(ν/ω) (Disc pump)","A small change or skin depth (Big picture filters)"],
+ ["λ","Wavelength (de Broglie, Compton)","λ = ħ/m_πc, the pion range (Seismograph)"],
+ ["Λ","Cosmological constant (Near-light, Research path)","Λ also labels a Lorentz transformation in some texts"],
+ ["n","Refractive index; n(r) the gravity index","Number density of particles, as in n_e for electrons (Alaska GI)"],
+ ["P","Pressure, force per area","Momentum is p (lower case)"],
+ ["k","Thinning exponent of the stretched sheet (Flow chart)","Wave number 2π/λ, or Boltzmann's k_B"],
+ ["τ","Proper time, the time a clock records","Muon lifetime τ = 2.197 µs (Cloud chamber, Simulator)"],
+ ["ξ","Grain size of the medium (kill criterion K4)",""],
+ ["Φ","Gravitational potential −GM/r","Magnetic flux in electromagnetism"],
+ ["φ","The medium's field in the Workbook (φ⁴, sine-Gordon)","An angle"],
+ ["θ","An angle, as in the cos²θ muon law","θ_W, the Weinberg mixing angle (Seismograph)"],
+ ["ω","Angular speed or frequency (rad/s)","ω_C, the Compton frequency mc²/ħ"],
+ ["α","Fine-structure constant ≈ 1/137","α_s (strong coupling), α₁ and α₂ (preferred-frame PPN parameters)"]
+];
+document.getElementById("symtab").innerHTML = `<thead><tr><th style="text-align:left;padding:8px;border-bottom:2px solid var(--rule)">Symbol</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--rule)">Main meaning</th><th style="text-align:left;padding:8px;border-bottom:2px solid var(--rule)">Also used for</th></tr></thead><tbody>` +
+ SYM.map(r => `<tr><td style="padding:8px;border-bottom:1px solid var(--rule);font:500 20px 'Cambria Math','STIX Two Math',serif;color:var(--acc)">${esc(r[0])}</td><td style="padding:8px;border-bottom:1px solid var(--rule)">${esc(r[1])}</td><td style="padding:8px;border-bottom:1px solid var(--rule)">${esc(r[2])}</td></tr>`).join("") + "</tbody>";
+}
+</script>
+</body>
+</html>

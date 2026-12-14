@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deriving the medium</title>
-<meta name="claude:search" content="A guided derivation workbook that builds a model of space as a physical medium, starting from a one-dimensional elastic string and the sine-Gordon equation. It shows how length contraction, slower clocks, E = γmc², an effective curved geometry and gravity can be derived from one wave field, with exercises, hidden answers and a live simulation of a moving kink and breather. Dark navy pages with teal and coral accents, like a physics lab notebook.">
+<meta name="claude:search" content="A guided derivation workbook that builds a model of space as a physical medium, starting from a one-dimensional elastic string and the sine-Gordon equation. It shows how length contraction, slower clocks, E = γmc², an effective curved geometry, gravity and the medium's stiffness (Young's, shear and bulk moduli) can be derived from one wave field, with exercises, hidden answers and a live simulation of a moving kink and breather. Dark navy pages with teal and coral accents, like a physics lab notebook. Includes 3D pendulum-chain and gravitational-wave views.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -70,6 +70,32 @@ input[type=number]{font:16px Inter,sans-serif;padding:8px;border-radius:8px;bord
 .num{font-variant-numeric:tabular-nums;text-align:right}
 footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.bars div.r{grid-template-columns:7em minmax(0,1fr) 4em}}
+/*f3-css*/
+/* Fig3 3D figures: a dark "space" panel with HTML labels over the canvas (same look as the planetary atlas) */
+.f3{margin:18px 0 22px;padding:14px;border:1px solid var(--line,#2a3157);border-radius:14px;background:rgba(127,140,180,.06)}
+.f3>h3{margin:0 0 4px;font-size:1.06em}
+.f3>p{margin:4px 0 10px}
+.g3d{position:relative;border-radius:12px;overflow:hidden;background:#04060c;border:1px solid var(--line,#2a3157)}
+.g3d canvas{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab;background:#04060c;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.g3d canvas:active{cursor:grabbing}.g3d canvas:focus-visible{outline:3px solid #7fb0ff;outline-offset:-3px}
+.g3l{position:absolute;inset:0;pointer-events:none;overflow:hidden;font:500 12.5px/1.15 Inter,system-ui,sans-serif;color:#e9eef8;-webkit-user-select:none;user-select:none}
+.g3l>i{position:absolute;left:0;top:0;font-style:normal;white-space:nowrap}
+.g3l>i>span{position:absolute;transform:translate(-50%,-50%);padding:0 2px;text-shadow:0 0 2px #03050a,0 0 5px #03050a,0 0 9px #03050a,0 1px 2px #03050a}
+.g3l>i.l>span{transform:translate(0,-50%)}.g3l>i.r>span{transform:translate(-100%,-50%)}
+.g3l sub{font-size:.72em}
+.g3l .b>span{color:#9cc4ff;font-weight:600}.g3l .d>span{color:#ff8b97;font-weight:600}.g3l .w>span{color:#fff;font-weight:600}.g3l .t>span{color:#5ff0d6;font-weight:600}.g3l .a>span{color:#ffd071;font-weight:600}.g3l .g>span{color:#9be89b;font-weight:600}.g3l .m>span{color:#d7b4ff;font-weight:600}.g3l .s>span{color:#aab6cc}
+.g3l>b{position:absolute;font-weight:500;color:#aab6cc;white-space:nowrap;text-shadow:0 0 4px #03050a,0 0 8px #03050a}
+.g3l>b.n{left:50%;bottom:8px;transform:translateX(-50%)}.g3l>b.tr{right:10px;top:9px}.g3l>b.tl{left:10px;top:9px}
+.g3h{font-size:.8em;opacity:.72;margin:5px 2px 0}
+.f3c{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0 4px;font-size:.93em}
+.f3c label{display:flex;align-items:center;gap:6px}.f3c input[type=range]{width:min(220px,44vw)}
+.f3c button{font:inherit;padding:4px 10px;border-radius:8px;border:1px solid var(--line,#2a3157);background:transparent;color:inherit;cursor:pointer}
+.f3c button[aria-pressed=true]{background:rgba(127,176,255,.18);border-color:#7fb0ff}
+.f3o{font-variant-numeric:tabular-nums;font-size:.93em;margin:6px 0 0}
+.f3o b{font-weight:650}
+.f3n{font-size:.78em;opacity:.65;margin:8px 0 0}
+@media(max-width:600px){.g3l{font-size:11.5px}.f3{padding:10px}}
+/*/f3-css*/
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -102,12 +128,14 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
    </div>
    <div class="read" id="rd"></div>
    <p class="mut" style="font-size:13.5px;margin:8px 0 0">The field is solved step by step on a grid of 2,000 points (leapfrog, Δx = 0.04, Δt = 0.02, units ℓ = τ = c<sub>s</sub> = 1). The numbers are measured from that solution, not drawn from the formula. Small differences from the prediction come from the grid.</p>
+<div class="f3" data-f3="sg3"><h3>The same field in 3D: pendulums on a twisting wire</h3><p class="mut" style="font-size:14px">The sine-Gordon equation is exactly the equation of a row of pendulums hanging from a wire that resists twisting. Each rod points along the field angle φ, read live from the solver above, and the ribbon joins their tips. A kink is one full turn of the pendulums, a twist that cannot undo itself, so it behaves like a particle. A breather is a knot that swings back and forth, so it behaves like a clock. The buttons and sliders above control this view.</p><div id="sg3"></div><p class="f3n">3D view: three.js r128 loaded from cdnjs and jsDelivr. If those can't load, or WebGL is off, a flat 2D drawing of the same scene appears instead.</p></div><!--/f3fig-->
+
   </div>
  </div>
 </header>
 
 <nav class="scroll" aria-label="Sections">
- <a href="#q">Waves or particles?</a><a href="#s1">1 String</a><a href="#s2">2 Kinks</a><a href="#emc">2b E = m/μ₀ε₀</a><a href="#s2c">2c Annihilation</a><a href="#s3">3 Clocks</a><a href="#s4">4 Geometry</a><a href="#s5">5 Where it differs</a><a href="#s6">6 Gravity from energy</a><a href="#s7">7 Tensors</a><a href="#sum">Summary</a><a href="#refs">Sources</a>
+ <a href="#q">Waves or particles?</a><a href="#s1">1 String</a><a href="#s2">2 Kinks</a><a href="#emc">2b E = m/μ₀ε₀</a><a href="#s2c">2c Annihilation</a><a href="#s3">3 Clocks</a><a href="#s4">4 Geometry</a><a href="#s5">5 Where it differs</a><a href="#s6">6 Gravity from energy</a><a href="#s7">7 Tensors</a><a href="#s8">8 Stiffness</a><a href="#sum">Summary</a><a href="#refs">Sources</a>
 </nav>
 
 <section class="band" id="q">
@@ -130,6 +158,7 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
      <li><a href="#s2c"><b>2c · Annihilation</b>matter → waves</a></li>
      <li><a href="#s6"><b>6 · Gravity</b>energy coupled to n(r)</a></li>
      <li><a href="#s7"><b>7 · Tensors</b>shear, + and × waves</a></li>
+     <li><a href="#s8"><b>8 · Stiffness</b>Young's, shear, bulk</a></li>
     </ol>
    </div>
   </div>
@@ -149,6 +178,7 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
   <span class="eq">∂<sub>t</sub>(∂ℒ/∂φ<sub>t</sub>) + ∂<sub>x</sub>(∂ℒ/∂φ<sub>x</sub>) − ∂ℒ/∂φ = 0</span>
   <p>Here ∂ℒ/∂φ<sub>t</sub> = ρφ<sub>t</sub>, ∂ℒ/∂φ<sub>x</sub> = −Tφ<sub>x</sub>, ∂ℒ/∂φ = 0. So ρφ<sub>tt</sub> − Tφ<sub>xx</sub> = 0, which is the wave equation: <span class="tag d">derived</span></p>
   <span class="eq">φ<sub>tt</sub> = c<sub>s</sub>² φ<sub>xx</sub>,  c<sub>s</sub> = √(T/ρ)<small>the medium's own "light speed"</small></span>
+  <p class="mut">For a medium filling all of space, T must be read as an elastic stiffness (a modulus), not a pull; see <a href="#s8">Step 8</a>.</p>
   <p>Any shape f(x − c<sub>s</sub>t) + g(x + c<sub>s</sub>t) solves it (d'Alembert): shapes slide left or right at c<sub>s</sub> without changing.</p>
   <h3>Where the continuum comes from: a chain of beads</h3>
   <p>Beads of mass m on springs of stiffness k, spacing a: m ü<sub>j</sub> = k(u<sub>j+1</sub> − 2u<sub>j</sub> + u<sub>j−1</sub>). When a wiggle is much longer than a, the right side becomes k a² u<sub>xx</sub>, giving ρ = m/a and T = ka. Keep this in mind: at wavelengths near a the chain stops behaving like a smooth string. That is Step 5's "grain".</p>
@@ -231,7 +261,7 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
   <span class="eq">c<sub>local</sub> = c/n,  Z = Z₀ (unchanged),  E<sub>far</sub> = E₀/√n</span>
   <p>With n = e<sup>2GM/rc²</sup>, a body's rest energy as counted from far away is E<sub>far</sub> = mc²·e<sup>−GM/rc²</sup> ≈ mc²(1 − GM/rc²). That is the gravitational redshift, and the energy it loses on the way down, mc² · GM/rc² = GMm/r, is Newton's potential energy. <span class="tag d">derived in the toy model</span> <span class="tag s">speculative for the real vacuum</span></p>
   <div class="read" id="zred"></div>
-  <p class="mut" style="font-size:14px">The neutron-star line shows where this static-medium rule (e<sup>−u</sup>) and general relativity (√(1 − 2u)) part ways: 0.842 vs 0.810. Neither has been measured cleanly for a neutron star yet.</p>
+  <p class="mut" style="font-size:14px">Both columns are at the same measured (areal) radius R. The static medium's own radius coordinate r is smaller, R = r·e<sup>GM/rc²</sup>, so its factor is e<sup>−GM/rc²</sup> evaluated at that r. The two models agree through second order in GM/Rc² and differ only at third order (about u³/6): 0.808 vs 0.810 for the neutron star, 0.705 vs 0.712 for a heavy 2.07 M☉, 12.4 km star. Neither has been measured cleanly for a neutron star yet, so the black-hole shadow (+4.6%) is the sharper strong-field test.</p>
   <h3>Exercises</h3>
   <details class="ex"><summary>2b.1 Why does the vacuum impedance Z₀ not change near a mass under this rule? Why does that matter?</summary><div class="ans">Z = √(μ/ε) = √(nμ₀/nε₀) = Z₀. The n cancels. A wave crossing a region where the impedance changes partly reflects, like light off glass. Equal scaling means gravity bends light without reflecting it, which is what we see.</div></details>
   <details class="ex"><summary>2b.2 Show that E<sub>far</sub> = E₀/√n follows from E₀ = 8√(TV) with T → T/n and V fixed.</summary><div class="ans">8√((T/n)V) = 8√(TV)/√n = E₀/√n. With n = e<sup>2u</sup>, 1/√n = e<sup>−u</sup> ≈ 1 − u, u = GM/rc².</div></details>
@@ -353,7 +383,7 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
   <h3>5b · A frame that does something</h3>
   <p>If any matter couples to motion through the medium with strength ε, clock-comparison experiments see a sidereal signal. The tightest bounds (neutron spin, Hughes–Drever type) push ε below about 10⁻³⁰. <span class="tag m">measured</span> Your model has to <i>predict</i> ε for this to be a test.</p>
   <h3>5c · Strong field</h3>
-  <p>The static index (4c) and the flowing river (4d) agree with each other and with GR in the solar system but differ near compact objects: the static medium's black-hole shadow is 4.6% larger (Sgr A* 52.7 vs 50.4 µas) and its neutron-star redshift factor is 0.842 vs 0.810. The flowing version is identical to GR.</p>
+  <p>The static index (4c) and the flowing river (4d) agree with each other and with GR in the solar system but differ near compact objects: the static medium's black-hole shadow is 4.6% larger (Sgr A* 52.7 vs 50.4 µas) while its neutron-star surface redshift, compared at the same radius, differs only at third order (0.808 vs 0.810 for 1.4 M☉, 12 km). The flowing version is identical to GR.</p>
   <h3>How the steps map onto your kill criteria</h3>
   <table class="stack">
    <thead><tr><th>Kill criterion</th><th>Workbook step</th><th>Status</th></tr></thead>
@@ -444,6 +474,8 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
     </div>
     <canvas id="ring" width="520" height="400" aria-label="Ring of particles deformed by a gravitational wave"></canvas>
     <p class="mut" style="font-size:14px;margin:8px 0 0" id="ringcap"></p>
+<div class="f3" data-f3="gw3" style="margin:12px 0 0;padding:10px"><h3 style="font-size:15px">In 3D: a column of rings along the wave's path</h3><p class="mut" style="font-size:13.5px">Each ring is hit a little later than the one before, so the stretch-and-squeeze pattern travels along the gold arrow at the speed of light. The stretching is hugely exaggerated here: a real wave reaching Earth stretches things by about 10⁻²¹.</p><div id="gw3"></div><p class="f3n">3D view: three.js r128 loaded from cdnjs and jsDelivr. If those can't load, or WebGL is off, a flat 2D drawing of the same scene appears instead.</p></div><!--/f3fig-->
+
    </div>
    <div>
     <h3>Gravitomagnetism and frame dragging</h3>
@@ -470,9 +502,58 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
  </div>
 </section>
 
-<section class="band alt" id="sum">
+
+<section class="band alt" id="s8">
+ <div class="wrap">
+  <h2>Step 8 · Stiffness of the medium: Young's, shear and bulk moduli</h2>
+  <div class="plain"><b>Plain version.</b> Every wave speed in this workbook is √(stiffness ÷ inertia). A real solid has three kinds of stiffness. <b>Young's modulus Y</b> is how hard a rod resists being stretched. The <b>shear modulus G</b> is how hard a block resists being twisted sideways. The <b>bulk modulus K</b> is how hard it resists being squeezed into a smaller volume. Light and gravitational waves are sideways waves, so they need shear. Nature shows no push (squeeze) waves for either, and that puts a strict condition on K.</div>
+
+  <h3>8a · T is a stiffness, not a pull</h3>
+  <p>In Step 1 the string's T was a tension. For a medium that fills all of space, that reading fails. The <a href="https://claude.ai/artifact/VaW41goK9arD6o4ePRe9m3">vacuum energy test</a> found that a medium that has settled has zero net pressure. Even the measured dark-energy tension, 5.25 × 10⁻¹⁰ Pa, is about 10¹²³ times too small to set the speed of light at a Planck-size grain. So in c = √(T/ρ), T has to be an elastic <b>modulus</b>: a restoring stiffness that only acts when the medium is deformed, not a pre-load. <span class="tag d">derived</span></p>
+
+  <h3>8b · The three moduli and the two wave speeds</h3>
+  <p>For an isotropic solid with Lamé constants λ and G (Step 7b used μ for G), the bulk modulus is K = λ + 2G/3. The standard relations are</p>
+  <span class="eq">Y = 9KG/(3K + G),   ν = (3K − 2G)/(2(3K + G))<small>ν = Poisson's ratio, sideways shrink per unit stretch</small></span>
+  <span class="eq">c<sub>T</sub> = √(G/ρ),   c<sub>L</sub> = √((K + 4G/3)/ρ),   c<sub>rod</sub> = √(Y/ρ)</span>
+  <p>Sympy confirms that (K + 4G/3) equals Step 7b's λ + 2G, and that Y and ν match their λ, G forms. <span class="tag d">derived</span></p>
+  <table class="stack">
+   <thead><tr><th>Material</th><th>Stiffness used</th><th>Speed</th><th>Status</th></tr></thead>
+   <tbody>
+    <tr><td>Steel rod</td><td>Y = 200 GPa, ρ = 7,850 kg/m³</td><td>5,050 m/s</td><td><span class="tag m">measured</span> handbook value</td></tr>
+    <tr><td>Steel, shear wave</td><td>G = 79.3 GPa</td><td>3,180 m/s</td><td><span class="tag m">measured</span></td></tr>
+    <tr><td>Steel, push wave</td><td>K = 160 GPa, K + 4G/3 = 266 GPa</td><td>5,820 m/s</td><td><span class="tag m">measured</span></td></tr>
+    <tr><td>Water (no shear)</td><td>K = 2.2 GPa, ρ = 1,000 kg/m³</td><td>1,480 m/s; no shear wave</td><td><span class="tag m">measured</span></td></tr>
+    <tr><td>Vacuum, light (MacCullagh)</td><td>stiffness 1/μ₀, inertia ε₀</td><td>299,792,458 m/s</td><td><span class="tag d">derived</span> mapping, exact c</td></tr>
+   </tbody>
+  </table>
+  <p class="mut">Which EM constant plays stiffness and which plays inertia depends on whether you use the potential A (this workbook: ε₀ = inertia, 1/μ₀ = stiffness) or Maxwell's 1861 vortex picture (the reverse). Electric–magnetic duality makes both work; only the product μ₀ε₀ = 1/c² is fixed.</p>
+
+  <h3>8c · The push-wave problem</h3>
+  <p>An ordinary solid carries both wave types. Light has only two sideways polarizations, and gravitational waves only + and × (LIGO–Virgo disfavour the breathing mode, Step 7d). <span class="tag m">measured</span> So the medium must shear like a solid but carry no push wave. The 1800s gave two ways to do that:</p>
+  <div class="grid2">
+   <div class="plain" style="margin:0"><b>Green, 1838: incompressible, K → ∞.</b> The push wave becomes infinitely fast and carries no energy. Then Y → 3G and ν → ½, like rubber. <span class="tag d">derived</span> Its problem: Green's formulas for light reflecting off glass didn't match experiment.</div>
+   <div class="plain" style="margin:0"><b>Kelvin, 1888: "contractile", K = −4G/3.</b> Then c<sub>L</sub> = 0, so push waves don't travel at all. It also gives λ = −2G, Y = 4G and ν = 1. <span class="tag d">derived</span> It gives the right reflection laws (Fresnel's). Its cost: a stable free solid needs K &gt; 0 and −1 &lt; ν &lt; ½. Kelvin's medium only works if it is held in place, for example by filling all of space with fixed boundaries.</div>
+  </div>
+  <p>Step 7's language for the same fact: push motions carry no energy because of <b>gauge symmetry</b> (MacCullagh's energy depends only on rotation, ∇×u, so G-type stiffness with zero effective K-type stiffness for light). Either way, <b>your medium's bulk behaviour is one concrete thing your model has to explain.</b> <span class="tag s">open</span> <a href="https://claude.ai/artifact/JJ7cdpC3Eo9ehD35kBvsD7">The medium as a Lagrangian</a> writes these stiffnesses as energy terms (its Step 5 has Maxwell's εE²/2 − B²/2μ₀).</p>
+
+  <h3>8d · Today's versions of the same condition</h3>
+  <ul>
+   <li><b>Dark energy is a medium with negative pressure.</b> With w = −1, P = −ρc². From Planck 2018 (H₀ = 67.4 km/s/Mpc, Ω<sub>Λ</sub> = 0.685) that is ρc² = 5.25 × 10⁻¹⁰ J/m³ and P = −5.25 × 10⁻¹⁰ Pa. It is the modern echo of Kelvin's contractile idea. The observed acceleration is <span class="tag m">measured</span>; reading it as a medium property is <span class="tag s">speculative</span>.</li>
+   <li><b>Einstein-aether</b> allows extra push-type gravitational modes, but GW170817 (speed of gravity matches c to about 10⁻¹⁵) and LIGO's polarization tests force them to be very weak. <span class="tag m">measured</span></li>
+   <li><b>Spacetime's stiffness.</b> Einstein's equation reads G<sub>μν</sub> = (8πG/c⁴)T<sub>μν</sub>, so c⁴/(8πG) acts as the stiffness of spacetime: <b>4.82 × 10⁴² N</b>. That is why a passing wave with h ≈ 10⁻²¹ moves LIGO's 4 km mirrors by only about 2 × 10⁻¹⁸ m (Exercise 7.3). <span class="tag d">derived</span></li>
+  </ul>
+
+  <h3>Exercises</h3>
+  <details class="ex"><summary>8.1 Show that K = −4G/3 makes c<sub>L</sub> = 0, and find ν.</summary><div class="ans">c<sub>L</sub>² = (K + 4G/3)/ρ = (−4G/3 + 4G/3)/ρ = 0. ν = (3K − 2G)/(2(3K + G)) = (−4G − 2G)/(2(−4G + G)) = −6G/−6G = <b>1</b>, outside the stable range −1 &lt; ν &lt; ½.</div></details>
+  <details class="ex"><summary>8.2 Water has no shear modulus. Why can't a light-like (sideways) wave travel through it?</summary><div class="ans">c<sub>T</sub> = √(G/ρ) and G = 0, so c<sub>T</sub> = 0. A fluid can't push back against sideways sliding, so only push waves (sound) travel. A medium for light must have G &gt; 0.</div></details>
+  <details class="ex"><summary>8.3 Compute c⁴/(8πG) and compare with the Planck force c⁴/G.</summary><div class="ans">(2.998 × 10⁸)⁴ / (8π × 6.674 × 10⁻¹¹) = <b>4.82 × 10⁴² N</b>. The Planck force c⁴/G = 1.21 × 10⁴⁴ N is 8π ≈ 25 times larger.</div></details>
+ </div>
+</section>
+
+<section class="band" id="sum">
  <div class="wrap">
   <h2>Summary: what you've derived and what's still yours to decide</h2>
+  <p><b>Next:</b> the same model rewritten in the physicist's standard toolkit (action, Euler–Lagrange, Noether), ending beside Einstein-aether and Hořava gravity: <a href="https://claude.ai/artifact/JJ7cdpC3Eo9ehD35kBvsD7">The medium as a Lagrangian</a>.</p>
   <table class="stack">
    <thead><tr><th>Result</th><th>Status</th><th>Where</th></tr></thead>
    <tbody>
@@ -485,6 +566,7 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
     <tr><td>Kink–antikink annihilation into waves (φ⁴), none in sine-Gordon</td><td><span class="tag d">derived (numerical)</span></td><td>Step 2c</td></tr>
     <tr><td>Gravity as energy coupling to n</td><td><span class="tag s">speculative</span>; fails K2 as a pure scalar</td><td>Step 6</td></tr>
     <tr><td>MacCullagh medium = Maxwell; shear medium = 2 GW polarizations, frame dragging; self-coupled = GR</td><td><span class="tag d">derived</span> / established</td><td>Step 7</td></tr>
+    <tr><td>Wave speeds from Y, G, K; push waves must vanish (K → ∞ or K = −4G/3); spacetime stiffness c⁴/8πG = 4.82 × 10⁴² N</td><td><span class="tag d">derived</span>; bulk behaviour <span class="tag s">open</span></td><td>Step 8</td></tr>
    </tbody>
   </table>
   <p><b>Your free parameters:</b> the grain size ξ (or a), the frame coupling ε, and the law the medium's flow obeys. <b>Next, if you want it:</b> pick one free parameter and make a prediction. For example, choose a grain size and work out how much it would spread the arrival of a gravitational-wave chirp or a gamma-ray burst.</p>
@@ -512,9 +594,11 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
    <li>S. Deser, "Self-interaction and gauge invariance," Gen. Rel. Grav. 1, 9 (1970); R. P. Feynman, Lectures on Gravitation (1962–63).</li>
    <li>C. W. F. Everitt et al., "Gravity Probe B: final results," Phys. Rev. Lett. 106, 221101 (2011).</li>
    <li>LIGO/Virgo, GW170814, Phys. Rev. Lett. 119, 141101 (2017); LIGO/Virgo/Fermi/INTEGRAL, GW170817 and GRB 170817A, ApJL 848, L13 (2017).</li>
+   <li>G. Green, "On the laws of the reflexion and refraction of light at the common surface of two non-crystallized media," Trans. Camb. Phil. Soc. 7, 1 (1838); Lord Kelvin, "On the reflexion and refraction of light," Phil. Mag. 26, 414 (1888).</li>
+   <li>Planck 2018 results VI, cosmological parameters, A&amp;A 641, A6 (2020).</li>
    <li>H. Kleinert, Multivalued Fields in Condensed Matter, Electromagnetism, and Gravitation (World Scientific, 2008).</li>
   </ul>
-  <p class="mut">All derivations on this page were checked with sympy and numerical integration: Euler–Lagrange equations, moving-kink and breather residuals (≈10⁻¹⁶), E = γE₀ and P = γM₀v at three speeds, breather energy, the effective-metric match, the scaling table, the light-bending integral, Ricci-flatness of the river metric, the index identities, elastic wave speeds, MacCullagh → Maxwell, the gravitational-wave polarization count and the GP-B numbers. Collision results come from the same grid solver as the simulation.</p>
+  <p class="mut">All derivations on this page were checked with sympy and numerical integration: Euler–Lagrange equations, moving-kink and breather residuals (≈10⁻¹⁶), E = γE₀ and P = γM₀v at three speeds, breather energy, the effective-metric match, the scaling table, the light-bending integral, Ricci-flatness of the river metric, the index identities, elastic wave speeds, the moduli relations (Y, ν, Green and Kelvin limits), MacCullagh → Maxwell, the gravitational-wave polarization count and the GP-B numbers. Collision results come from the same grid solver as the simulation.</p>
  </div>
 </section>
 
@@ -652,8 +736,9 @@ setMode('K');requestAnimationFrame(frame);
 const mu0=1.25663706127e-6,eps0=8.8541878188e-12,c=299792458,G=6.6743e-11;
 function emc(){const m=+$('mkg').value||0;const E=m/(mu0*eps0);$('eout').textContent=fmt(E)+' J';$('eout2').textContent='≈ '+fmt(E/4.184e15,2)+' megatons of TNT';}
 $('mkg').oninput=emc;emc();
-const bodies=[['Earth surface',5.972e24,6.371e6],['Sun surface',1.989e30,6.957e8],['White dwarf (0.6 M☉, 8,700 km)',0.6*1.989e30,8.7e6],['Neutron star (1.4 M☉, 12 km)',1.4*1.989e30,1.2e4]];
-$('zred').innerHTML=bodies.map(([n,M,R])=>{const u=G*M/(R*c*c);return`<div>${n}<b>${u<1e-3?'1 − '+fmt(u,2):Math.exp(-u).toFixed(3)}</b>E<sub>far</sub>/mc² (GR: ${u<1e-3?'same':Math.sqrt(1-2*u).toFixed(3)})</div>`}).join('');
+const bodies=[['Earth surface',5.972e24,6.371e6],['Sun surface',1.989e30,6.957e8],['White dwarf (0.6 M☉, 8,700 km)',0.6*1.989e30,8.7e6],['Neutron star (1.4 M☉, 12 km)',1.4*1.989e30,1.2e4],['Heavy neutron star (2.07 M☉, 12.4 km)',2.07*1.989e30,1.24e4]];
+const isoR=(k,R)=>{let lo=1,hi=R;for(let i=0;i<200;i++){const m=(lo+hi)/2;m*Math.exp(k/m)>R?hi=m:lo=m}return lo};
+$('zred').innerHTML=bodies.map(([n,M,R])=>{const u=G*M/(R*c*c),k=G*M/(c*c),ui=k/isoR(k,R);return`<div>${n}<b>${u<1e-3?'1 − '+fmt(u,2):Math.exp(-ui).toFixed(3)}</b>E<sub>far</sub>/mc² (GR: ${u<1e-3?'same':Math.sqrt(1-2*u).toFixed(3)})</div>`}).join('');
 
 /* ---------- scaling bars ---------- */
 function bars(){const n=+$('ns').value;$('nv').textContent=n.toFixed(2);
@@ -688,7 +773,278 @@ function ringFrame(ts){const W=rc.width,H=rc.height,R=130,h=0.35*Math.sin((still
 requestAnimationFrame(ringFrame);
 const ro=new ResizeObserver(drawDisp);ro.observe(dc);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawDisp);
+window.WB={mode:()=>mode,F0:()=>F0,F1:()=>F1,C:()=>C,acct:()=>acct,cmodel:()=>cmodel,v:()=>v,pol:()=>pol,xs,N,dx,X0,L,maxSlope}; // shared with the 3D views
 }
 </script>
+<!--f3-js-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/* ── Fig3: 3D figures in the style of the planetary atlas (dark space, starfield, glowing lit objects, damped orbit).
+   three.js r128 + OrbitControls draw the scene; if either is missing, or WebGL is off, the same scene is drawn
+   in Canvas 2D (a simple perspective projection you can still drag). Figures describe their objects once and
+   then move them, so both renderers stay in step. ── */
+const Fig3=(()=>{
+ const T=window.THREE,HAS=!!(T&&T.WebGLRenderer&&T.OrbitControls&&T.ShaderMaterial);
+ const still=matchMedia('(prefers-reduced-motion: reduce)'),TAU=2*Math.PI,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ const strip=h=>String(h).replace(/<sub>(.*?)<\/sub>/g,'$1').replace(/<sup>(.*?)<\/sup>/g,'^$1').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ');
+ const hex=c=>typeof c==='number'?'#'+c.toString(16).padStart(6,'0'):c;
+ const rgba=(c,a)=>{c=hex(c);const n=parseInt(c.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
+ const LABC={b:'#9cc4ff',d:'#ff8b97',w:'#ffffff',t:'#5ff0d6',a:'#ffd071',g:'#9be89b',m:'#d7b4ff',s:'#aab6cc'};
+ // fixed-seed starfield, the same on every load
+ const starPts=(()=>{const n=520,p=[];let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<n;i++){const u=2*r()-1,ph=TAU*r(),q=Math.sqrt(1-u*u);p.push([q*Math.cos(ph),u,q*Math.sin(ph),Math.pow(r(),3)])}return p})();
+
+ // ───────────── three.js renderer ─────────────
+ let gtex=null,sg=null;
+ const glowTex=()=>{if(gtex)return gtex;const s=document.createElement('canvas');s.width=s.height=64;const x=s.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba(255,255,255,.75)');g.addColorStop(.42,'rgba(255,255,255,.2)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return gtex=new T.CanvasTexture(s)};
+ const RIMV='varying vec3 vN,vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vV=-mv.xyz;vN=normalMatrix*normal;gl_Position=projectionMatrix*mv;}';
+ const RIMF='uniform vec3 uCol,uRim;uniform float uFill,uK;varying vec3 vN,vV;void main(){vec3 n=normalize(vN),v=normalize(vV);float d=abs(dot(n,v)),fr=pow(1.-d,uK);vec3 L=normalize(vec3(-.4,.7,.6));float dif=max(dot(n,L),0.);gl_FragColor=vec4(uCol*(.35+.75*dif)+uRim*fr*1.3,clamp(uFill*(.5+.6*dif)+fr*.9,0.,1.));}';
+ function glView(host,cv,o){
+  let gl=null,R=null;const at={antialias:true,alpha:false,depth:true,stencil:false};
+  try{gl=cv.getContext('webgl2',at)||cv.getContext('webgl',at)}catch(_){}
+  if(gl){try{R=new T.WebGLRenderer({canvas:cv,context:gl})}catch(_){R=null}}
+  if(!R)return null;
+  const pr=Math.min(window.devicePixelRatio||1,2);R.setPixelRatio(pr);R.setClearColor(0x04060c,1);
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(o.fov||34,1,.02,400);cam.position.fromArray(o.pos);
+  scene.add(new T.AmbientLight(0x8090b0,.55));const sun=new T.DirectionalLight(0xffffff,.95);sun.position.set(-4,7,5);scene.add(sun);const fill=new T.DirectionalLight(0x6b8cff,.35);fill.position.set(5,-2,-4);scene.add(fill);
+  // starfield
+  {const n=starPts.length,p=new Float32Array(n*3),a=new Float32Array(n),D=o.starR||90;starPts.forEach((s,i)=>{p[i*3]=s[0]*D;p[i*3+1]=s[1]*D;p[i*3+2]=s[2]*D;a[i]=s[3]});
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('aS',new T.BufferAttribute(a,1));
+   const m=new T.ShaderMaterial({uniforms:{uPR:{value:pr}},transparent:true,depthWrite:false,
+    vertexShader:'attribute float aS;uniform float uPR;varying float vS;void main(){vS=aS;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=(1.5+aS*2.4)*uPR;}',
+    fragmentShader:'varying float vS;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(.74,.82,1.,(1.-smoothstep(.25,1.,r))*(.42+.58*vS));}'});
+   const pts=new T.Points(g,m);pts.frustumCulled=false;pts.renderOrder=-2;scene.add(pts)}
+  const lab=document.createElement('div');lab.className='g3l';lab.setAttribute('aria-hidden','true');host.appendChild(lab);
+  // touch never reaches OrbitControls (it would block page scrolling); the wheel reaches it only after a click on the picture
+  let armed=false;const hush=e=>e.stopImmediatePropagation();for(const n of ['touchstart','touchmove','touchend'])cv.addEventListener(n,hush,{capture:true,passive:true});
+  cv.addEventListener('wheel',e=>{if(!armed)e.stopImmediatePropagation()},{capture:true,passive:true});
+  const ctl=new T.OrbitControls(cam,cv);ctl.target.fromArray(o.target||[0,0,0]);ctl.enableDamping=!still.matches;ctl.dampingFactor=.09;ctl.enablePan=false;ctl.zoomSpeed=.7;ctl.rotateSpeed=.75;
+  ctl.minPolarAngle=o.minPolar??.05;ctl.maxPolarAngle=o.maxPolar??Math.PI-.05;const d0=cam.position.distanceTo(ctl.target);ctl.minDistance=o.minD??d0*.4;ctl.maxDistance=o.maxD??d0*2.2;ctl.update();
+  const off=new T.Vector3(),sp=new T.Spherical(),tmp=new T.Vector3(),labels=[];
+  const rot=(da,dp)=>{off.copy(cam.position).sub(ctl.target);sp.setFromVector3(off);sp.theta+=da;sp.phi=clamp(sp.phi+dp,Math.max(.01,ctl.minPolarAngle),Math.min(Math.PI-.01,ctl.maxPolarAngle));off.setFromSpherical(sp);cam.position.copy(ctl.target).add(off);cam.lookAt(ctl.target)};
+  const zoom=k=>{off.copy(cam.position).sub(ctl.target);off.setLength(clamp(off.length()*k,ctl.minDistance,ctl.maxDistance));cam.position.copy(ctl.target).add(off)};
+  let busy=false,again=false,raf=0,last=0,auto=!still.matches&&o.sway!==0,vis=false,ph=0,W=0,H=0;const sway=o.sway??.22;
+  const v={gl:true,scene,cam,ctl,anim:null,w:0,h:0};
+  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(w<10||h<10)return false;if(w!==W||h!==H){W=w;H=h;v.w=w;v.h=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}return true};
+  const place=()=>{for(const L of labels){tmp.copy(L.p).project(cam);let on=L.on&&tmp.z<1&&tmp.z>-1;const x=(tmp.x*.5+.5)*W+L.dx,y=(.5-tmp.y*.5)*H+L.dy;if(on&&(x<-30||x>W+30||y<-20||y>H+20))on=false;
+    if(on!==L._on){L._on=on;L.el.style.display=on?'':'none'}
+    if(on){const cx=clamp(x,L.pad,W-L.pad),cy=clamp(y,9,H-9);if(!(Math.abs(cx-L._x)<=.2&&Math.abs(cy-L._y)<=.2)){L._x=cx;L._y=cy;L.el.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px)'}}}};
+  const tick=t=>{raf=0;const dt=clamp((t-last)/1000,0,.05);last=t;if(!fit())return;let go=false;busy=true;again=false;
+   if(auto&&vis&&!document.hidden){const a0=sway*Math.sin(ph*.42);ph+=dt;rot(sway*Math.sin(ph*.42)-a0,0);go=true}
+   if(v.anim&&vis&&!document.hidden&&v.anim(dt))go=true;
+   if(ctl.update())go=true;R.render(scene,cam);place();busy=false;if(go||again)raf=requestAnimationFrame(tick)};
+  const kick=()=>{if(busy)again=true;else if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+  const stop=()=>{auto=false};
+  ctl.addEventListener('start',stop);ctl.addEventListener('change',kick);
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')armed=true});cv.addEventListener('pointerleave',()=>{armed=false});cv.addEventListener('blur',()=>{armed=false});
+  const tid=[-1,-1],tx=[0,0],ty=[0,0];let pinch=0;const tdist=()=>Math.hypot(tx[0]-tx[1],ty[0]-ty[1]);
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;stop();const k=tid[0]<0?0:tid[1]<0?1:-1;if(k<0)return;tid[k]=e.pointerId;tx[k]=e.clientX;ty[k]=e.clientY;if(tid[0]>=0&&tid[1]>=0)pinch=tdist();try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')return;const k=e.pointerId===tid[0]?0:e.pointerId===tid[1]?1:-1;if(k<0)return;const dx=e.clientX-tx[k],dy=e.clientY-ty[k];tx[k]=e.clientX;ty[k]=e.clientY;
+   if(tid[0]>=0&&tid[1]>=0){const d=tdist();if(pinch>8&&d>8)zoom(pinch/d);pinch=d}else rot(-dx*.009,-dy*.009);kick()});
+  const tend=e=>{const k=e.pointerId===tid[0]?0:e.pointerId===tid[1]?1:-1;if(k>=0){tid[k]=-1;pinch=0}};cv.addEventListener('pointerup',tend);cv.addEventListener('pointercancel',tend);
+  cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key],z=e.key==='+'||e.key==='='?1/1.12:e.key==='-'||e.key==='_'?1.12:0;if(!k&&!z)return;e.preventDefault();stop();if(k)rot(k[0],k[1]);else zoom(z);kick()});
+  host.addEventListener('input',stop);host.addEventListener('click',stop);
+  cv.addEventListener('webglcontextrestored',kick);
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis)kick()},{threshold:.1}).observe(cv);else vis=true;
+  if('ResizeObserver' in window)new ResizeObserver(kick).observe(cv);else addEventListener('resize',kick);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+  // ── objects ──
+  const col=c=>new T.Color(hex(c));
+  v.line=(n,c,op={})=>{const rs=op.rs||6,radius=op.w??.012,pos=new Float32Array(n*rs*3),idx=[];
+   for(let i=0;i<n-1;i++)for(let j=0;j<rs;j++){const a=i*rs+j,b=i*rs+(j+1)%rs,cc=a+rs,d=b+rs;idx.push(a,cc,b,b,cc,d)}
+   const g=new T.BufferGeometry(),atr=new T.BufferAttribute(pos,3);g.setAttribute('position',atr);g.setIndex(idx);
+   const mat=new T.MeshBasicMaterial({color:col(c),transparent:(op.op??1)<1||!!op.add,opacity:op.op??1,blending:op.add?T.AdditiveBlending:T.NormalBlending,depthWrite:!(op.add||(op.op??1)<1)});
+   const m=new T.Mesh(g,mat);m.frustumCulled=false;scene.add(m);
+   const cs=new Float32Array(rs),sn=new Float32Array(rs);for(let j=0;j<rs;j++){cs[j]=Math.cos(TAU*j/rs);sn[j]=Math.sin(TAU*j/rs)}
+   return {set(p,k=n){let tx=1,ty=0,tz=0,nx=0,ny=0,nz=0,have=false;
+     for(let i=0;i<n;i++){const ii=Math.min(i,k-1),a=Math.max(ii-1,0),b=Math.min(ii+1,k-1);let dx=p[b*3]-p[a*3],dy=p[b*3+1]-p[a*3+1],dz=p[b*3+2]-p[a*3+2];const l=Math.hypot(dx,dy,dz);if(l>1e-9){tx=dx/l;ty=dy/l;tz=dz/l}
+      if(!have){if(Math.abs(ty)<.9){nx=0;ny=1;nz=0}else{nx=1;ny=0;nz=0}have=true}
+      let d=nx*tx+ny*ty+nz*tz;nx-=d*tx;ny-=d*ty;nz-=d*tz;let nl=Math.hypot(nx,ny,nz);if(nl<1e-5){nx=Math.abs(ty)<.9?-ty*tx:1-tx*tx;ny=Math.abs(ty)<.9?1-ty*ty:-tx*ty;nz=Math.abs(ty)<.9?-ty*tz:-tx*tz;nl=Math.hypot(nx,ny,nz)||1}nx/=nl;ny/=nl;nz/=nl;
+      const bx=ty*nz-tz*ny,by=tz*nx-tx*nz,bz=tx*ny-ty*nx,x=p[ii*3],y=p[ii*3+1],z=p[ii*3+2],r=i<k?radius:0;
+      for(let j=0;j<rs;j++){const o3=(i*rs+j)*3;pos[o3]=x+r*(cs[j]*nx+sn[j]*bx);pos[o3+1]=y+r*(cs[j]*ny+sn[j]*by);pos[o3+2]=z+r*(cs[j]*nz+sn[j]*bz)}}
+     atr.needsUpdate=true;return this},
+    show(b){m.visible=b;return this},color(c){mat.color.set(hex(c));return this},opacity(a){mat.opacity=a;return this}}};
+  v.dot=(c,r=.03,op={})=>{sg=sg||new T.SphereGeometry(1,20,14);const g=new T.Group(),mat=new T.MeshBasicMaterial({color:col(c)}),m=new T.Mesh(sg,mat);m.scale.setScalar(r);g.add(m);
+   let s=null;if(op.halo!==0){s=new T.Sprite(new T.SpriteMaterial({map:glowTex(),color:col(c),blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:op.glow??1}));s.scale.setScalar(r*(op.halo||6));s.renderOrder=6;g.add(s)}
+   scene.add(g);return {at(x,y,z){g.position.set(x,y,z);return this},show(b){g.visible=b;return this},size(k){m.scale.setScalar(k);if(s)s.scale.setScalar(k*(op.halo||6));return this},color(c){mat.color.set(hex(c));if(s)s.material.color.set(hex(c));return this}}};
+  v.ball=(r,c,op={})=>{const m=new T.Mesh(new T.SphereGeometry(1,48,32),new T.ShaderMaterial({uniforms:{uCol:{value:col(c)},uRim:{value:col(op.rim||c)},uFill:{value:op.fill??.18},uK:{value:op.k??2.5}},vertexShader:RIMV,fragmentShader:RIMF,transparent:true,depthWrite:false,side:op.back?T.DoubleSide:T.FrontSide}));
+   m.scale.setScalar(r);m.renderOrder=op.order??1;scene.add(m);return {at(x,y,z){m.position.set(x,y,z);return this},scale(a,b=a,c2=a){m.scale.set(a,b,c2);return this},show(b){m.visible=b;return this},fill(f){m.material.uniforms.uFill.value=f;return this},color(c2){m.material.uniforms.uCol.value.set(hex(c2));m.material.uniforms.uRim.value.set(hex(c2));return this}}};
+  v.solid=(r,c,op={})=>{const m=new T.Mesh(new T.SphereGeometry(1,40,28),new T.MeshPhongMaterial({color:col(c),emissive:col(op.emis||c),emissiveIntensity:op.ei??.25,shininess:70}));m.scale.setScalar(r);scene.add(m);
+   return {at(x,y,z){m.position.set(x,y,z);return this},scale(a,b=a,c2=a){m.scale.set(a,b,c2);return this},show(b){m.visible=b;return this},color(c2){m.material.color.set(hex(c2));m.material.emissive.set(hex(c2));return this}}};
+  v.surf=(nu,nv,c,op={})=>{const n=nu*nv,pos=new Float32Array(n*3),cols=new Float32Array(n*3),idx=[];
+   for(let i=0;i<nu-1;i++)for(let j=0;j<nv-1;j++){const a=i*nv+j,b=a+1,cc=a+nv,d=cc+1;idx.push(a,cc,b,b,cc,d)}
+   const g=new T.BufferGeometry(),pa=new T.BufferAttribute(pos,3),ca=new T.BufferAttribute(cols,3);g.setAttribute('position',pa);g.setAttribute('color',ca);g.setIndex(idx);
+   const mat=new T.MeshPhongMaterial({color:op.vc?0xffffff:col(c),vertexColors:!!op.vc,transparent:(op.op??1)<1,opacity:op.op??1,side:T.DoubleSide,shininess:op.shine??55,emissive:col(op.emis||'#000000'),depthWrite:(op.op??1)>=.99});
+   const m=new T.Mesh(g,mat);m.frustumCulled=false;scene.add(m);let w=null;
+   if(op.wire){w=new T.Mesh(g,new T.MeshBasicMaterial({color:col(op.wire),wireframe:true,transparent:true,opacity:op.wireOp??.25,depthWrite:false}));w.frustumCulled=false;scene.add(w)}
+   const tc=new T.Color();
+   return {set(f,fc){let k=0;for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const p=f(i/(nu-1),j/(nv-1));pos[k*3]=p[0];pos[k*3+1]=p[1];pos[k*3+2]=p[2];if(fc){tc.set(hex(fc(i/(nu-1),j/(nv-1),p)));cols[k*3]=tc.r;cols[k*3+1]=tc.g;cols[k*3+2]=tc.b}k++}
+     pa.needsUpdate=true;if(fc)ca.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();return this},show(b){m.visible=b;if(w)w.visible=b;return this},opacity(a){mat.opacity=a;return this}}};
+  v.label=(html,cls,pad=30)=>{const el=document.createElement('i');if(cls)el.className=cls;const s=document.createElement('span');s.innerHTML=html;el.appendChild(s);lab.appendChild(el);
+   const L={el,p:new T.Vector3(),dx:0,dy:0,on:true,pad,_x:NaN,_y:NaN,_on:true,txt:html};labels.push(L);
+   return {at(x,y,z){L.p.set(x,y,z);return this},set(t){if(t!==L.txt){L.txt=t;s.innerHTML=t}return this},show(b){L.on=b;return this},off(dx,dy){L.dx=dx;L.dy=dy;return this}}};
+  v.note=(html,cls='n')=>{const el=document.createElement('b');el.className=cls;el.innerHTML=html;lab.appendChild(el);return {set(t){el.innerHTML=t}}};
+  v.kick=kick;v.stop=stop;return v}
+
+ // ───────────── Canvas 2D fallback: same objects, painted back to front ─────────────
+ function flatView(host,cv,o){
+  const c=cv.getContext('2d');if(!c)return null;
+  const tg=o.target||[0,0,0],p0=o.pos,dx=p0[0]-tg[0],dy=p0[1]-tg[1],dz=p0[2]-tg[2];
+  const st={dist:Math.hypot(dx,dy,dz),yaw:Math.atan2(dx,dz),pitch:Math.asin(clamp(dy/Math.hypot(dx,dy,dz),-1,1))},yaw0=st.yaw;
+  const minD=o.minD??st.dist*.4,maxD=o.maxD??st.dist*2.2,fov=(o.fov||34)*Math.PI/180,objs=[],labels=[],notes=[];
+  let W=0,H=0,raf=0,last=0,vis=false,auto=!still.matches&&o.sway!==0,ph=0,vy=0,vp=0,drag=null;const sway=o.sway??.22;
+  const v={gl:false,anim:null,w:0,h:0};
+  // camera basis
+  let cy,sy,cp,sp,ex,ey,ez,F;
+  const setCam=()=>{cy=Math.cos(st.yaw);sy=Math.sin(st.yaw);cp=Math.cos(st.pitch);sp=Math.sin(st.pitch);ex=tg[0]+st.dist*cp*sy;ey=tg[1]+st.dist*sp;ez=tg[2]+st.dist*cp*cy;F=H/2/Math.tan(fov/2)};
+  // world → screen: returns [sx,sy,depth] or null behind the eye
+  const P=(x,y,z)=>{const rx=x-ex,ry=y-ey,rz=z-ez;const X=rx*cy-rz*sy,Z0=rx*sy+rz*cy,Y=ry*cp-Z0*sp,Z=-(ry*sp+Z0*cp);if(Z<.02)return null;return [W/2+F*X/Z,H/2-F*Y/Z,Z]};
+  const draw=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(w<10||h<10)return;const d=Math.min(window.devicePixelRatio||1,2);
+   if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}W=w;H=h;v.w=w;v.h=h;c.setTransform(d,0,0,d,0,0);
+   c.fillStyle='#04060c';c.fillRect(0,0,w,h);setCam();
+   // stars: direction only (rotate with the view, never translate)
+   for(const s of starPts){const X=s[0]*cy-s[2]*sy,Z0=s[0]*sy+s[2]*cy,Y=s[1]*cp-Z0*sp,Z=-(s[1]*sp+Z0*cp);if(Z<.05)continue;const sx=W/2+F*X/Z,sY=H/2-F*Y/Z;if(sx<0||sx>W||sY<0||sY>H)continue;c.fillStyle=`rgba(190,210,255,${.35+.55*s[3]})`;c.fillRect(sx,sY,1+s[3]*1.6,1+s[3]*1.6)}
+   const items=[];for(const ob of objs)if(ob.vis)ob.paint(items);
+   items.sort((a,b)=>b.z-a.z);c.lineCap='round';c.lineJoin='round';for(const it of items)it.f();
+   c.textBaseline='middle';c.font='500 12.5px Inter,system-ui,sans-serif';
+   for(const L of labels){if(!L.on)continue;const q=P(L.p[0],L.p[1],L.p[2]);if(!q)continue;let x=q[0]+L.dx,y=q[1]+L.dy;const t=strip(L.txt),tw=c.measureText(t).width;
+    let al=L.cls&&L.cls.includes('l')?0:L.cls&&L.cls.includes('r')?1:.5;x=clamp(x-al*tw,2,W-tw-2);y=clamp(y,9,H-9);
+    c.lineWidth=3.5;c.strokeStyle='#03050a';c.strokeText(t,x,y);const k=(L.cls||'').split(' ').find(s=>LABC[s]);c.fillStyle=k?LABC[k]:'#e9eef8';c.fillText(t,x,y)}
+   for(const N of notes){const t=strip(N.txt);c.font='500 12px Inter,system-ui,sans-serif';const tw=c.measureText(t).width;c.fillStyle='#aab6cc';c.lineWidth=3;c.strokeStyle='#03050a';
+    const x=N.cls.includes('tr')?W-tw-10:N.cls.includes('tl')?10:(W-tw)/2,y=N.cls.includes('tr')||N.cls.includes('tl')?16:H-14;c.strokeText(t,x,y);c.fillText(t,x,y)}};
+  const tick=t=>{raf=0;const dt=clamp((t-last)/1000,0,.05);last=t;let go=false;
+   if(!drag&&(vy||vp)){st.yaw-=vy*dt;st.pitch=clamp(st.pitch+vp*dt,-1.45,1.45);const k=Math.exp(-dt*4.5);vy*=k;vp*=k;if(Math.hypot(vy,vp)<.03)vy=vp=0;else go=true}
+   if(auto&&vis&&!document.hidden){ph+=dt;st.yaw=yaw0+sway*Math.sin(ph*.42);go=true}
+   if(v.anim&&vis&&!document.hidden&&v.anim(dt))go=true;
+   draw();if(go)raf=requestAnimationFrame(tick)};
+  const kick=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+  const stop=()=>{auto=false};
+  cv.addEventListener('pointerdown',e=>{if(e.button)return;stop();vy=vp=0;drag={x:e.clientX,y:e.clientY,t:e.timeStamp};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const ddx=(e.clientX-drag.x)*.009,ddy=(e.clientY-drag.y)*.009,dt=Math.max(.004,(e.timeStamp-drag.t)/1000);
+   st.yaw-=ddx;st.pitch=clamp(st.pitch+ddy,-1.45,1.45);vy=.6*vy+.4*ddx/dt;vp=.6*vp+.4*ddy/dt;drag.x=e.clientX;drag.y=e.clientY;drag.t=e.timeStamp;kick()});
+  const end=e=>{if(!drag)return;if(still.matches||e.type==='pointercancel'||e.timeStamp-drag.t>90)vy=vp=0;vy=clamp(vy,-6,6);vp=clamp(vp,-6,6);drag=null;kick()};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  let armed=false;cv.addEventListener('pointerdown',()=>{armed=true});cv.addEventListener('pointerleave',()=>{armed=false});
+  cv.addEventListener('wheel',e=>{if(!armed)return;e.preventDefault();st.dist=clamp(st.dist*(e.deltaY>0?1.07:1/1.07),minD,maxD);kick()},{passive:false});
+  cv.addEventListener('keydown',e=>{const k={ArrowLeft:[.1,0],ArrowRight:[-.1,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key],z=e.key==='+'||e.key==='='?1/1.12:e.key==='-'||e.key==='_'?1.12:0;if(!k&&!z)return;e.preventDefault();stop();
+   if(k){st.yaw+=k[0];st.pitch=clamp(st.pitch+k[1],-1.45,1.45)}else st.dist=clamp(st.dist*z,minD,maxD);kick()});
+  host.addEventListener('input',stop);host.addEventListener('click',stop);
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis)kick()},{threshold:.1}).observe(cv);else vis=true;
+  if('ResizeObserver' in window)new ResizeObserver(kick).observe(cv);else addEventListener('resize',kick);
+  // ── objects ──
+  v.line=(n,col,op={})=>{const pts=new Float32Array(n*3);let k=n;const ob={vis:true,col:hex(col),a:op.op??1,
+   paint(items){const lw=Math.max(1.2,(op.w??.012)*F/st.dist*1.6);let seg=[];const flush=()=>{if(seg.length<2){seg=[];return}const s=seg;let zz=0;for(const q of s)zz+=q[2];zz/=s.length;
+     items.push({z:zz,f:()=>{c.globalAlpha=ob.a;if(op.add){c.strokeStyle=rgba(ob.col,.25);c.lineWidth=lw*3;c.beginPath();s.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}
+      c.strokeStyle=ob.col;c.lineWidth=lw;c.beginPath();s.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke();c.globalAlpha=1}});seg=[]};
+     // split long polylines so depth sorting stays sensible
+     for(let i=0;i<k;i++){const q=P(pts[i*3],pts[i*3+1],pts[i*3+2]);if(!q){flush();continue}seg.push(q);if(seg.length>=12){const lastq=seg[seg.length-1];flush();seg=[lastq]}}flush()}};
+   objs.push(ob);return {set(p,kk=n){k=Math.min(kk,n);for(let i=0;i<k*3;i++)pts[i]=p[i];return this},show(b){ob.vis=b;return this},color(cc){ob.col=hex(cc);return this},opacity(a){ob.a=a;return this}}};
+  v.dot=(col,r=.03,op={})=>{const ob={vis:true,p:[0,0,0],col:hex(col),r,
+   paint(items){const q=P(ob.p[0],ob.p[1],ob.p[2]);if(!q)return;const R=Math.max(1.5,ob.r*F/q[2]);items.push({z:q[2]-1e-3,f:()=>{if(op.halo!==0){const hR=R*(op.halo||6)/2,g=c.createRadialGradient(q[0],q[1],0,q[0],q[1],hR);g.addColorStop(0,rgba(ob.col,.6*(op.glow??1)));g.addColorStop(1,rgba(ob.col,0));c.fillStyle=g;c.beginPath();c.arc(q[0],q[1],hR,0,TAU);c.fill()}
+    c.fillStyle=ob.col;c.beginPath();c.arc(q[0],q[1],R,0,TAU);c.fill()}})}};
+   objs.push(ob);return {at(x,y,z){ob.p=[x,y,z];return this},show(b){ob.vis=b;return this},size(k){ob.r=k;return this},color(cc){ob.col=hex(cc);return this}}};
+  const ballOb=(r,col,op,solid)=>{const ob={vis:true,p:[0,0,0],s:[r,r,r],col:hex(col),
+   paint(items){const q=P(ob.p[0],ob.p[1],ob.p[2]);if(!q)return;const rx=ob.s[0]*F/q[2],ry=ob.s[1]*F/q[2],R=Math.max(rx,ry);items.push({z:q[2]+(solid?0:R*0),f:()=>{
+     const g=c.createRadialGradient(q[0]-R*.3,q[1]-R*.35,R*.1,q[0],q[1],R);
+     if(solid){g.addColorStop(0,'#ffffff');g.addColorStop(.25,ob.col);g.addColorStop(1,rgba(ob.col,.55))}else{g.addColorStop(0,rgba(ob.col,(op.fill??.18)*.6));g.addColorStop(.8,rgba(ob.col,(op.fill??.18)*.8));g.addColorStop(1,rgba(ob.col,.7))}
+     c.fillStyle=g;c.beginPath();c.ellipse(q[0],q[1],Math.max(.5,(ob.s[0]+ob.s[2])/2*F/q[2]),Math.max(.5,ry),0,0,TAU);c.fill()}})}};
+   objs.push(ob);return {at(x,y,z){ob.p=[x,y,z];return this},scale(a,b=a,cc=a){ob.s=[a,b,cc];return this},show(b){ob.vis=b;return this},fill(f){op.fill=f;return this},color(cc){ob.col=hex(cc);return this}}};
+  v.ball=(r,col,op={})=>ballOb(r,col,op,false);
+  v.solid=(r,col,op={})=>ballOb(r,col,op,true);
+  v.surf=(nu,nv,col,op={})=>{const pts=new Float32Array(nu*nv*3),cols=new Array(nu*nv).fill(hex(col));const ob={vis:true,a:op.op??1,
+   paint(items){const Q=new Array(nu*nv);for(let k=0;k<nu*nv;k++)Q[k]=P(pts[k*3],pts[k*3+1],pts[k*3+2]);const wc=op.wire?hex(op.wire):null;
+    for(let i=0;i<nu-1;i++)for(let j=0;j<nv-1;j++){const a=i*nv+j,b=a+1,cc=a+nv,d=cc+1,qa=Q[a],qb=Q[b],qc=Q[cc],qd=Q[d];if(!qa||!qb||!qc||!qd)continue;
+     // simple light: the face normal against a fixed sun
+     const ax=pts[cc*3]-pts[a*3],ay=pts[cc*3+1]-pts[a*3+1],az=pts[cc*3+2]-pts[a*3+2],bx=pts[b*3]-pts[a*3],by=pts[b*3+1]-pts[a*3+1],bz=pts[b*3+2]-pts[a*3+2];
+     let nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;const nl=Math.hypot(nx,ny,nz)||1;const sh=.45+.55*Math.abs((-.4*nx+.7*ny+.6*nz)/nl/1.02);
+     items.push({z:(qa[2]+qb[2]+qc[2]+qd[2])/4,f:()=>{c.globalAlpha=ob.a*.92;c.fillStyle=shade(cols[a],sh);c.beginPath();c.moveTo(qa[0],qa[1]);c.lineTo(qb[0],qb[1]);c.lineTo(qd[0],qd[1]);c.lineTo(qc[0],qc[1]);c.closePath();c.fill();
+      if(wc){c.globalAlpha=(op.wireOp??.25)*1.2;c.strokeStyle=wc;c.lineWidth=.7;c.stroke()}c.globalAlpha=1}})}}};
+   objs.push(ob);return {set(f,fc){let k=0;for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const p=f(i/(nu-1),j/(nv-1));pts[k*3]=p[0];pts[k*3+1]=p[1];pts[k*3+2]=p[2];if(fc)cols[k]=hex(fc(i/(nu-1),j/(nv-1),p));k++}return this},show(b){ob.vis=b;return this},opacity(a){ob.a=a;return this}}};
+  const shade=(h,k)=>{const n=parseInt(hex(h).slice(1),16);return `rgb(${Math.min(255,(n>>16&255)*k)|0},${Math.min(255,(n>>8&255)*k)|0},${Math.min(255,(n&255)*k)|0})`};
+  v.label=(html,cls)=>{const L={p:[0,0,0],txt:html,cls:cls||'',on:true,dx:0,dy:0};labels.push(L);return {at(x,y,z){L.p=[x,y,z];return this},set(t){L.txt=t;return this},show(b){L.on=b;return this},off(a,b){L.dx=a;L.dy=b;return this}}};
+  v.note=(html,cls='n')=>{const N={txt:html,cls};notes.push(N);return {set(t){N.txt=t}}};
+  v.kick=kick;v.stop=stop;return v}
+
+ // make(host, opts, setup): host is an empty element; opts: pos, target, ar (width/height), fov, minD, maxD, sway, minPolar, maxPolar, label
+ function make(host,o,setup){
+  if(typeof host==='string')host=document.getElementById(host);
+  host.classList.add('g3d');
+  const cv=document.createElement('canvas');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label',o.label||'3D figure: drag to turn');cv.style.aspectRatio=String(o.ar||16/9);
+  host.appendChild(cv);
+  let v=null;if(HAS&&!o.force2d){try{v=glView(host,cv,o)}catch(e){console.warn('Fig3: WebGL view failed, drawing in 2D',e);v=null}}
+  if(!v){const n=cv.cloneNode(false);cv.replaceWith(n);host.querySelector('.g3l')?.remove();v=flatView(host,n,o)}
+  const help=document.createElement('div');help.className='g3h';
+  help.textContent=v.gl?'Drag to turn · click then scroll (or pinch) to zoom · arrow keys work too':'Flat 2D drawing of the same scene (three.js or WebGL could not load) · drag to turn';
+  host.after(help);
+  try{setup(v)}catch(e){console.error('Fig3 setup failed',e)}
+  v.kick();return v}
+ return {make,gl:HAS,TAU};
+})();
+
+</script>
+<script>
+/* 3D views for "Deriving the medium": (1) the sine-Gordon field as a chain of pendulums on a twisting wire, read live from the
+   page's own solver; (2) rings of free particles along the path of a gravitational wave, using the page's polarization buttons. */
+(()=>{
+ if(!window.WB)return;
+ const SUP='#4fd1c5',ACC='#ff7a59',RAD='#9db7ff';
+ // ── 1 · pendulum chain ──
+ const h1=document.getElementById('sg3');
+ if(h1)Fig3.make(h1,{pos:[2.3,1.7,4.6],target:[0,-.15,0],ar:16/8,fov:36,minD:3,maxD:14,label:'The sine-Gordon medium as a chain of pendulums on a twisting wire, in 3D. Drag to turn.'},V=>{
+  const NP=100,NR=140,ROD=.5,rows=[];
+  for(let r=0;r<2;r++){const rods=[],bobs=[];for(let i=0;i<NP;i++){rods.push(V.line(2,r?ACC:SUP,{w:.007,op:.75}));bobs.push(V.dot(r?ACC:SUP,.022,{halo:3.5,glow:.7}))}
+   rows.push({wire:V.line(2,'#8b93b8',{w:.006,op:.8}),rods,bobs,rib:V.surf(NR,2,r?ACC:SUP,{op:.38,shine:80}),lab:V.label('','l'),edge:V.line(NR,r?ACC:SUP,{w:.012})})}
+  const note=V.note('','n'),head=V.note('','tl');
+  const angle=(m,a)=>m==='C'&&WB.cmodel()==='P'?a*Math.PI/2:a;
+  const draw=()=>{const m=WB.mode(),{dx,X0,L,N,xs}=WB,v=WB.v(),g=1/Math.sqrt(1-v*v);
+   const per=m==='B',idx=x=>{const i=Math.round((x-X0)/dx);return per?((i%N)+N)%N:Math.max(0,Math.min(N-1,i))};
+   let lanes;
+   if(m==='K'){const [,k1]=WB.maxSlope(WB.F1());lanes=[[WB.F0(),0,16,'At rest: width ℓ'],[WB.F1(),xs[k1],16,`Moving at ${v.toFixed(2)} c<sub>s</sub>: width ℓ/γ = ${(1/g).toFixed(3)} ℓ`]]}
+   else if(m==='B'){const F1=WB.F1();lanes=[[WB.F0(),0,30,'Clock at rest'],[F1,F1.x0+v*F1.t,30,`Clock moving at ${v.toFixed(2)} c<sub>s</sub>: ticks γ = ${g.toFixed(3)} times slower`]]}
+   else{const C=WB.C();lanes=[null,[C,0,L-2*12-4,WB.cmodel()==='P'?'φ⁴ medium: kink meets antikink':'Sine-Gordon: kink meets antikink']]}
+   const W=6.4;
+   lanes.forEach((ln,r)=>{const R=rows[r];const on=!!ln;R.wire.show(on);R.rib.show(on);R.lab.show(on);R.edge.show(on);
+    if(!on){R.rods.forEach(o=>o.show(false));R.bobs.forEach(o=>o.show(false));return}
+    const [f,xc,span,txt]=ln,S=W/span,left=xc-span/2,z=lanes[0]?(r?.85:-.85):0,A=f.a,acct=m==='C'?WB.acct():null;
+    R.wire.set([-W/2-.1,0,z,W/2+.1,0,z]);if(r&&lanes[0])R.lab.at(-W/2+.2,-.85,z).set(txt);else R.lab.at(-W/2,.36,z).set(txt);
+    // pendulums sit at fixed places in the medium, so they scroll past while the camera follows the moving one
+    const step=Math.max(6,Math.round(span/dx/NP)+1),i0=Math.ceil(left/dx/step)*step;let n=0;
+    for(let k=i0;k*dx<left+span&&n<NP;k+=step,n++){const x=k*dx,p=angle(m,A[idx(x)]),X=(x-xc)*S,by=-ROD*Math.cos(p),bz=ROD*Math.sin(p);
+     const c=m==='C'?(x>acct.lo-6&&x<acct.hi+6?ACC:RAD):(r?ACC:SUP);
+     R.rods[n].show(true).color(c).set([X,0,z,X,by,z+bz]);R.bobs[n].show(true).color(c).at(X,by,z+bz)}
+    for(;n<NP;n++){R.rods[n].show(false);R.bobs[n].show(false)}
+    const e=new Float32Array(NR*3);
+    R.rib.set((u,w)=>{const x=left+u*span,p=angle(m,A[idx(x)]),X=(x-xc)*S;return w?[X,-ROD*Math.cos(p),z+ROD*Math.sin(p)]:[X,0,z]});
+    for(let j=0;j<NR;j++){const x=left+j/(NR-1)*span,p=angle(m,A[idx(x)]);e[j*3]=(x-xc)*S;e[j*3+1]=-ROD*Math.cos(p);e[j*3+2]=z+ROD*Math.sin(p)}R.edge.set(e)});
+   head.set(m==='K'?'Kink: one full turn of the pendulums is a particle':m==='B'?'Breather: a knot that swings back and forth is a clock':'Collision: coral = matter, blue = radiation');
+   note.set(m==='C'?(WB.cmodel()==='P'?'φ⁴ field shown as tilt: −1 → −90°, +1 → +90°':'Rods show the field angle φ'):'Same solver as the flat view above: each rod points along the field angle φ');
+  };
+  V.anim=()=>{draw();return true};draw();
+ });
+ // ── 2 · gravitational wave passing a column of particle rings ──
+ const h2=document.getElementById('gw3');
+ if(h2)Fig3.make(h2,{pos:[6.4,1.9,-.6],target:[0,0,.1],ar:4/3,fov:36,minD:3,maxD:14,label:'Rings of free particles along the path of a gravitational wave, in 3D. Drag to turn.'},V=>{
+  const NRING=9,NPT=16,R=.62,ZS=.48,still=matchMedia('(prefers-reduced-motion: reduce)').matches,rings=[];
+  for(let k=0;k<NRING;k++){const z=(k-(NRING-1)/2)*ZS,ref=V.line(61,'#3a4370',{w:.004,op:.7}),q=new Float32Array(61*3);
+   for(let j=0;j<61;j++){const a=j/60*Fig3.TAU;q[j*3]=R*Math.cos(a);q[j*3+1]=R*Math.sin(a);q[j*3+2]=z}ref.set(q);
+   const dots=[];for(let j=0;j<NPT;j++)dots.push(V.dot(ACC,.03,{halo:4}));rings.push({z,dots,curve:V.line(61,ACC,{w:.007,op:.6})})}
+  const ax=V.line(2,'#ffd071',{w:.008});ax.set([0,0,-2.4,0,0,2.4]);V.dot('#ffd071',.045,{halo:5}).at(0,0,2.4);
+  V.label('wave travels this way','a').at(0,-.95,2.2);const note=V.note('','n');
+  let t=0;
+  const draw=()=>{const pol=WB.pol(),om=1.6,kk=1.9;
+   for(const g of rings){const h=.35*Math.sin(om*t-kk*g.z),q=new Float32Array(61*3);
+    const d=(x,y)=>pol==='+'?[.5*h*x,-.5*h*y]:pol==='x'?[.5*h*y,.5*h*x]:[.5*h*x,.5*h*y];
+    g.dots.forEach((o,j)=>{const a=j/NPT*Fig3.TAU,x=Math.cos(a),y=Math.sin(a),[dx,dy]=d(x,y);o.at(R*(x+dx),R*(y+dy),g.z)});
+    for(let j=0;j<61;j++){const a=j/60*Fig3.TAU,x=Math.cos(a),y=Math.sin(a),[dx,dy]=d(x,y);q[j*3]=R*(x+dx);q[j*3+1]=R*(y+dy);q[j*3+2]=g.z}g.curve.set(q)}
+   note.set(pol==='+'?'Plus: stretch along x, squeeze along y, then swap':pol==='x'?'Cross: the same pattern turned 45°':'Breathing: the whole ring swells and shrinks (disfavoured by GW170814)')};
+  V.anim=dt=>{if(!still)t+=dt;draw();return !still};draw();
+  ['pPlus','pX','pS'].forEach(id=>document.getElementById(id)?.addEventListener('click',()=>{draw();V.kick()}));
+ });
+})();
+
+</script>
+<!--/f3-js-->
 </body>
 </html>
