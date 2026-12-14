@@ -82,6 +82,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 | 9 | Alaska Geophysical Institute experiments | [open](https://claude.ai/artifact/5HPPm7QZP9XSSmjjPNtUT1) | [pages/09-alaska-gi.html](pages/09-alaska-gi.html) | HAARP, Poker Flat rockets, aurora and magnetometers: fields pushing on a real medium (the ionosphere), with the numbers and the claims checked. |
 | 10 | Space physics simulator | [open](https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m) | [pages/10-simulator.html](pages/10-simulator.html) | Interactive calculator: relativistic motion, thin-sheet limits, light clock and Sagnac, spinning disk, gravity index, muons, aether direction test, black-hole shadow. |
 | 11 | Home cloud chamber | [open](https://claude.ai/artifact/Sg48myVX1iA1VsqNRXHRBC) | [experiments/cloud-chamber.html](experiments/cloud-chamber.html) | Build a $70 to $130 chamber, read particle tracks, and count muons as a home-made time-dilation measurement. Includes safety and a data sheet. |
+| 11a | Cloud chamber logger (tool) | [open](https://claude.ai/artifact/DZbeoEPRrkvrKB98RAF1WZ) | [experiments/cloud-chamber-logger.html](experiments/cloud-chamber-logger.html) | Tap-to-count logger for the chamber: keeps every run with the data sheet columns and works out rate ± √N, efficiency against 0.66/cm²/min, a χ² constant-rate test, rate against altitude (vs the no-dilation e^(Δh/659 m)) and pressure (vs about −0.15%/hPa), the cosⁿθ law from track lengths (maximum-likelihood n), and a randomness check from tap times. Exports CSV. The repo copy saves runs in your browser only. |
 | 12 | Experiments: home and Stony Brook | [open](https://claude.ai/artifact/NwjPx6nEzG5hLiziP89WsV) | [experiments/home-and-stony-brook.html](experiments/home-and-stony-brook.html) | Ten home builds (Michelson, cosmic-ray counter, Foucault, Cavendish, fiber Sagnac and more) plus the Stony Brook PHY 445/515 lab and Brookhaven programs. |
 | 13 | Tesla disc pump study | [open](https://claude.ai/artifact/HmPK5D7r4q2UKHcAM8oosJ) | [pages/11-tesla-disc-pump.html](pages/11-tesla-disc-pump.html) | Tesla's bladeless pump moves fluid by viscosity alone. Includes a calculator, measured efficiency against the claims (rotor high, whole machine about 25 to 40%), a bench test of the boundary layer δ = √(ν/ω), and what it says by contrast about empty space. |
 | 14 | **Deriving the medium** (workbook) | [open](https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF) | [pages/12-deriving-the-medium.html](pages/12-deriving-the-medium.html) | Start from one springy wave field and derive contraction, slower clocks, E = γmc², an effective geometry and gravity-like attraction. Also kink–antikink annihilation (φ⁴) and a tensor (shear) medium giving Maxwell, the two gravitational-wave polarizations and GP-B frame dragging. Ends with the three free parameters that make it your theory, mapped onto the kill criteria. |
@@ -121,7 +122,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 
 **Next steps**
 
-- [ ] **Do your own muon measurement.** Count cosmic-ray muons with the cloud chamber (or a CosmicWatch counter) and compare the rate with what you'd expect with and without time dilation, using the simulator's muon tab and the cloud chamber data sheet.
+- [ ] **Do your own muon measurement.** Count cosmic-ray muons with the cloud chamber (or a CosmicWatch counter) and compare the rate with what you'd expect with and without time dilation, using the simulator's muon tab and the cloud chamber data sheet. Log runs in the cloud chamber logger (row 11a).
 - [ ] Run the other first home experiments: microwave speed of light, sound Doppler, phone magnetometer log.
 - [ ] **Tensor step for K2:** write a flow law for the medium that gives tensor gravitational waves and frame dragging (Einstein-aether is the starting point), then check it against Gravity Probe B and LIGO/Virgo.
 - [ ] Pin down the three free parameters: predict ε from the model's equations, tighten the grain-size bound ξ, and state the flow law.
@@ -136,6 +137,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 
 | Date | Change |
 |------|--------|
+| 2026-12-14 | Added the Cloud chamber logger (row 11a) and re-snapshotted the cloud chamber page, which now links to it. |
 | 2026-12-14 | Added the Competing theories of space comparison page (row 17). |
 | 2026-12-14 | Added the Free-thinker research path page (page 16). |
 | 2026-12-13 | Revised the Seismograph of the forces page after an independent review: nine corrections (gravity's strength with energy, strong coupling at 1 GeV, mass-radius attribution, clock tests), W, Z and Higgs decay added to the seismogram, and new material on contraction, bag pressure, shear and kill criteria. |
