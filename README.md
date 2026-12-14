@@ -136,7 +136,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 
 | Date | Change |
 |------|--------|
-| 2026-12-14 | Added the Glossary and reading map in glossary/: a reading order for every page (core line plus hands-on, claims and frontier branches) and 168 terms, each with a plain definition, value, and links to the pages that use it. Includes the Bell tests (PR 7) and grain-size prediction (PR 8) pages. |
+| 2026-12-14 | Added the Glossary and reading map in glossary/: a reading order for every page (core line plus hands-on, claims and frontier branches) and 172 terms, each with a plain definition, value, and links to the pages that use it. Includes the Bell tests (PR 7), grain-size prediction (PR 8) and Circle and square of c (PR 13) pages. |
 | 2026-12-14 | Added the Competing theories of space comparison page (row 17). |
 | 2026-12-14 | Added the Free-thinker research path page (page 16). |
 | 2026-12-13 | Revised the Seismograph of the forces page after an independent review: nine corrections (gravity's strength with energy, strong coupling at 1 GeV, mass-radius attribution, clock tests), W, Z and Higgs decay added to the seismogram, and new material on contraction, bag pressure, shear and kill criteria. |
