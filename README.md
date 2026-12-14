@@ -2,7 +2,7 @@
 
 This repository is the home of an independent study of one question: **is space a physical medium, or a geometry with no preferred frame?** It collects every page, report, calculation and experiment plan from the project in one place, so nothing gets lost.
 
-**How to use this file.** Start with the hypothesis below, then pick a page from the table. Each page opens with a plain-language layer (analogies, every symbol defined) and then gives the technical detail with worked numbers.
+**How to use this file.** Start with the hypothesis below, then pick a page from the table. New to the project, or stuck on a symbol? The **Glossary and reading map** ([open](https://claude.ai/artifact/K3KDMiTZxyiajwG9PCTYNF), copy in [glossary/](glossary/)) shows which page to read in what order and defines every term used across the pages. Each page opens with a plain-language layer (analogies, every symbol defined) and then gives the technical detail with worked numbers.
 
 **Tags used everywhere:** *measured* (seen in experiments), *predicted* (follows from well-tested theory but not directly observed), *speculative* (an open idea). Wording rule: we never say "relativity causes X". We say what was observed, then what each model predicts.
 
@@ -136,6 +136,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 
 | Date | Change |
 |------|--------|
+| 2026-12-14 | Added the Glossary and reading map in glossary/: a reading order for every page (core line plus hands-on, claims and frontier branches) and 165 terms, each with a plain definition, value, and links to the pages that use it. Includes the Bell tests page from PR 7. |
 | 2026-12-14 | Added the Competing theories of space comparison page (row 17). |
 | 2026-12-14 | Added the Free-thinker research path page (page 16). |
 | 2026-12-13 | Revised the Seismograph of the forces page after an independent review: nine corrections (gravity's strength with energy, strong coupling at 1 GeV, mass-radius attribution, clock tests), W, Z and Higgs decay added to the seismogram, and new material on contraction, bag pressure, shear and kill criteria. |
