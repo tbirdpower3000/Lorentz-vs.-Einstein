@@ -185,3 +185,38 @@ print('7d GP-B frame dragging mas/yr:',mas)
 # geodetic check 3/2 (GM)^{3/2}/(c^2 a^{5/2})
 GM=3.986004e14;geo=1.5*GM**1.5/(c**2*a**2.5)*3.15576e7*206264806.2
 print('7d GP-B geodetic mas/yr:',geo)
+import sympy as sp
+# Step 7f: stiffness of the medium
+K,G,rho,Y,nu=sp.symbols('K G rho Y nu',real=True)
+lam=K-sp.Rational(2,3)*G
+cL=sp.sqrt((lam+2*G)/rho); print('7f c_L^2 from Lame = (K+4G/3)/rho:',sp.simplify(cL**2-(K+sp.Rational(4,3)*G)/rho))
+Yf=9*K*G/(3*K+G); nuf=(3*K-2*G)/(2*(3*K+G))
+print('7f Y,nu in terms of lambda,mu:',sp.simplify(Yf-G*(3*lam+2*G)/(lam+G)),sp.simplify(nuf-lam/(2*(lam+G))))
+print('7f Green K->oo: Y->',sp.limit(Yf,K,sp.oo),' nu->',sp.limit(nuf,K,sp.oo),' cL->',sp.limit(cL,K,sp.oo))
+kel={K:-sp.Rational(4,3)*G}
+print('7f Kelvin K=-4G/3: cL=',sp.simplify(cL.subs(kel)),' Y=',sp.simplify(Yf.subs(kel)),' nu=',sp.simplify(nuf.subs(kel)),' lambda=',sp.simplify(lam.subs(kel)))
+# energy positivity: W = K/2 (u_kk)^2 + G (dev strain)^2 needs K>0,G>0
+# rod speed vs shear for steel
+import math
+for name,Yv,Gv,Kv,r in [('steel',200e9,79.3e9,160e9,7850)]:
+    print('7f steel rod sqrt(Y/rho)',math.sqrt(Yv/r),' shear',math.sqrt(Gv/r),' P',math.sqrt((Kv+4*Gv/3)/r))
+print('7f water c',math.sqrt(2.2e9/1000))
+c=2.99792458e8;Gn=6.6743e-11
+F=c**4/(8*math.pi*Gn);print('7f c^4/8piG N:',F)
+print('7f c^4/G (Planck force):',c**4/Gn)
+mu0=1.25663706127e-6;eps0=8.8541878188e-12
+print('7f MacCullagh c from K=1/mu0, rho=eps0:',math.sqrt((1/mu0)/eps0))
+# dark energy: w=-1 -> P = -rho c^2 ; rho_Lambda
+H0=67.4e3/3.0857e22;Om=0.685;rc=3*H0**2/(8*math.pi*Gn)
+print('7f rho_crit kg/m3',rc,' rho_L c^2 J/m3',Om*rc*c**2,' P_L Pa',-Om*rc*c**2)
+# Neutron-star redshift at the same areal radius R: static medium R = r_iso*exp(GM/(r_iso c^2)), factor exp(-GM/(r_iso c^2)); GR sqrt(1-2GM/(Rc^2))
+def _iso(k,R):
+    lo,hi=1.0,R
+    for _ in range(200):
+        m=(lo+hi)/2
+        if m*math.exp(k/m)>R: hi=m
+        else: lo=m
+    return lo
+for _m,_R in [(1.4,12e3),(1.4,13e3),(2.07,12.4e3)]:
+    _k=6.6743e-11*_m*1.989e30/2.99792458e8**2
+    print('NS',_m,_R,'medium',round(math.exp(-_k/_iso(_k,_R)),4),'GR',round(math.sqrt(1-2*_k/_R),4))
