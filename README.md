@@ -85,6 +85,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 | 12 | Experiments: home and Stony Brook | [open](https://claude.ai/artifact/NwjPx6nEzG5hLiziP89WsV) | [experiments/home-and-stony-brook.html](experiments/home-and-stony-brook.html) | Ten home builds (Michelson, cosmic-ray counter, Foucault, Cavendish, fiber Sagnac and more) plus the Stony Brook PHY 445/515 lab and Brookhaven programs. |
 | 13 | Tesla disc pump study | [open](https://claude.ai/artifact/HmPK5D7r4q2UKHcAM8oosJ) | [pages/11-tesla-disc-pump.html](pages/11-tesla-disc-pump.html) | Tesla's bladeless pump moves fluid by viscosity alone. Includes a calculator, measured efficiency against the claims (rotor high, whole machine about 25 to 40%), a bench test of the boundary layer δ = √(ν/ω), and what it says by contrast about empty space. |
 | 14 | **Deriving the medium** (workbook) | [open](https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF) | [pages/12-deriving-the-medium.html](pages/12-deriving-the-medium.html) | Start from one springy wave field and derive contraction, slower clocks, E = γmc², an effective geometry and gravity-like attraction. Ends with the three free parameters that make it your theory, mapped onto the kill criteria. |
+| 17 | **Competing theories of space** (comparison) | [open](https://claude.ai/artifact/Tm7kgVaVB1H85eNWRRebc4) | [pages/15-competing-theories.html](pages/15-competing-theories.html) | Nine theories side by side: special and general relativity, Lorentz ether theory, Einstein-aether, Hořava gravity, the SME, analogue/emergent gravity, Bohmian mechanics with a preferred frame, and the medium model. Each with core claim, what differs, current limits and status, plus a log-scale chart of how tightly relativity is tested. |
 
 ---
 
@@ -133,6 +134,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 
 | Date | Change |
 |------|--------|
+| 2026-12-14 | Added the Competing theories of space comparison page (row 17). |
 | 2026-12-13 | Added the Tesla disc pump study and the Deriving the medium workbook. Re-snapshotted the combined page and the experiments page. Updated open questions (tensor step for K2, the three free parameters) and next steps (your own muon measurement). |
 | 2026-12-13 | Added kill criteria (K1 to K6 and the overall rule) after the testable predictions. |
 | 2026-12-13 | Repository created. Added this index, snapshot copies of all 12 pages, the audit report and notes, and the worked calculations. |
