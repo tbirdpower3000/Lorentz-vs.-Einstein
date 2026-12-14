@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Circle and square of c</title>
-<meta name="claude:search" content="An interactive explainer built from a pencil sketch of a circle of radius c inside a square, with E = mc² and 1/c² = μ0ε0. Drag a speed slider to see the circle work as the speed circle of special relativity, the energy-momentum triangle, and the hyperbola of rapidity in a spacetime diagram. Further sections read the circle as the wave rule of a medium, test how a grainy space would nudge light off its point, map circles around a star for a still and a flowing medium, turn a muon decay length into a point on the arc, place the force carriers on it by mass, and turn the circle into a rotatable 3D speed sphere showing the Thomas–Wigner twist of two boosts, a closed-loop trip whose gyroscope turn equals the enclosed area, Gravity Probe B read through the metric tensor, frame dragging as a whirlpool in the medium, a muon storage ring, the sky seen from a near-light ship, pion decay as a stretched momentum egg, and a test for a gravity swirl tied to the medium's own rest frame (PPN α1, α2). Organized in six parts, from the drawing itself to gravity, with a symbol key and a scorecard of what is tested, modelled or open.">
+<meta name="claude:search" content="An interactive explainer built from a pencil sketch: a circle of radius c inside a square, with E = mc² and 1/c² = μ0ε0. Sliders show the circle as the speed circle of special relativity, the energy-momentum triangle and the rapidity hyperbola, then as a medium's wave rule with a 3D colour-mapped wave-packet surface (group and phase speed). Globe-style 3D views you can turn and zoom: the speed sphere with the Thomas–Wigner twist, the pion-decay momentum egg, and a look-around sky from a near-light ship. Later parts cover a grainy space, gravity and Gravity Probe B, and a scorecard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Inter:wght@400;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -89,6 +89,20 @@ details.key summary{cursor:pointer;font-weight:600;min-height:32px}
 .fig canvas[tabindex]:active{cursor:grabbing}
 .fig canvas:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .fig .ctl.tight{margin:8px 0 4px;justify-content:center}
+/* WebGL figures: a dark "space" panel with HTML labels laid over the canvas */
+.g3d{position:relative;border-radius:12px;overflow:hidden;background:#04060c;border:1px solid var(--line)}
+.g3d canvas{border-radius:0}.g3d canvas:focus-visible{outline-offset:-3px}
+.g3l{position:absolute;inset:0;pointer-events:none;overflow:hidden;font:500 12.5px/1.15 Inter,system-ui,sans-serif;color:#e9eef8;-webkit-user-select:none;user-select:none}
+.g3l>i{position:absolute;left:0;top:0;font-style:normal;white-space:nowrap}
+.g3l>i>span{position:absolute;transform:translate(-50%,-50%);padding:0 2px;text-shadow:0 0 2px #03050a,0 0 5px #03050a,0 0 9px #03050a,0 1px 2px #03050a}
+.g3l>i.l>span{transform:translate(0,-50%)}.g3l>i.r>span{transform:translate(-100%,-50%)}
+.g3l sub{font-size:.72em}
+.g3l .b>span{color:#9cc4ff;font-weight:600}.g3l .d>span{color:#ff8b97;font-weight:600}.g3l .w>span{color:#fff;font-weight:600}.g3l .t>span{color:#5ff0d6;font-weight:600}.g3l .a>span{color:#ffd071;font-weight:600}
+.g3l>b.n{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-weight:500;color:#aab6cc;white-space:nowrap;text-shadow:0 0 4px #03050a,0 0 8px #03050a}
+.g3l>b.n.tr{left:auto;right:10px;top:9px;bottom:auto;transform:none}
+.only3d{display:none}.gl3 .only3d{display:inline}.gl3 .only2d{display:none}
+#wv3c{width:100%;height:auto;aspect-ratio:5/2;display:block;touch-action:pan-y;cursor:grab;background:#04060c}
+@media(max-width:600px){#wv3c{aspect-ratio:8/5}.g3l{font-size:11.5px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -310,11 +324,11 @@ details.key summary{cursor:pointer;font-weight:600;min-height:32px}
 </div>
 <div class="fig">
 <canvas id="skyc" width="600" height="600" style="width:100%;max-width:480px;height:auto;aspect-ratio:1;display:block;margin:auto" role="img" aria-label="Fisheye view of the sky from the ship, dead ahead at the centre and dead behind at the rim"></canvas>
-<div class="ctl tight" role="group" aria-label="Which view of the sky to show"><button id="skF" aria-pressed="true">Fisheye (whole sky)</button><button id="skW" aria-pressed="false">Forward window</button></div>
+<div class="ctl tight" role="group" aria-label="Which view of the sky to show"><button id="skF" aria-pressed="true">Fisheye (whole sky)</button><button id="skW" aria-pressed="false">Look around</button></div>
 <label for="skb">Ship speed: <b id="sko"></b></label>
 <input id="skb" type="range" min="0" max="4" step="0.01" value="1.5" aria-describedby="sknote">
 <div class="read" id="skread"></div>
-<p id="sknote" style="font-size:14px;color:var(--soft)">The slider moves rapidity φ (β = tanh φ), so equal steps are equal boosts. Fisheye view: dead ahead in the centre, the dashed ring is 90° off-axis, dead behind is the rim. The red ring shows where stars from straight out to the side now appear. Star colour is the Doppler shift, drawn as the tint of a hotter (bluer) or cooler (redder) star; the background tint is the CMB temperature in each direction. The forward window is what you would see through a flat window 110° wide facing dead ahead.</p>
+<p id="sknote" style="font-size:14px;color:var(--soft)">The slider moves rapidity φ (β = tanh φ), so equal steps are equal boosts. Fisheye view: dead ahead in the centre, the dashed ring is 90° off-axis, dead behind is the rim. The red ring shows where stars from straight out to the side now appear. Star colour is the Doppler shift, drawn as the tint of a hotter (bluer) or cooler (redder) star; the background tint is the CMB temperature in each direction. <span class="only2d">The forward window is what you would see through a flat window 110° wide facing dead ahead.</span><span class="only3d">Look around puts you inside the ship: drag to turn your head in any direction (a small cross marks dead ahead), and click the picture then scroll, or pinch, to zoom. The rings and colours mean the same as in the fisheye view.</span></p>
 </div>
 </div>
 </section>
@@ -334,7 +348,7 @@ details.key summary{cursor:pointer;font-weight:600;min-height:32px}
 <label for="dE">Pion energy: <b id="dEo"></b></label>
 <input id="dE" type="range" min="0" max="3" step="0.005" value="0.17">
 <div class="read" id="dread"></div>
-<p id="dnote" style="font-size:14px;color:var(--soft)">Drag sideways to turn the picture, or select it and use the arrow keys. Dashed ball: the rest-frame sphere (radius p*). Blue egg: where the muon momenta land in the lab, drawn to the same scale. Grey spokes: 96 muons sent out evenly in every direction in the rest frame. Red: the forward cone. The picture rescales as the egg grows.</p>
+<p id="dnote" style="font-size:14px;color:var(--soft)"><span class="only2d">Drag sideways to turn the picture, or select it and use the arrow keys. Dashed ball:</span><span class="only3d">Drag to turn the picture; click it then scroll, or pinch, to zoom; or select it and use the arrow keys and + / −. Faint wire ball:</span> the rest-frame sphere (radius p*). Blue egg: where the muon momenta land in the lab, drawn to the same scale. <span class="only2d">Grey spokes</span><span class="only3d">Spokes and bright dots</span>: 96 muons sent out evenly in every direction in the rest frame. Red: the forward cone. The picture rescales as the egg grows.</p>
 </div>
 </div>
 </section>
@@ -353,7 +367,7 @@ details.key summary{cursor:pointer;font-weight:600;min-height:32px}
 </div>
 <div class="fig">
 <canvas id="sph" width="600" height="500" tabindex="0" style="width:100%;height:auto;aspect-ratio:600/500;display:block;touch-action:pan-y;cursor:grab" role="img" aria-label="Rotatable speed sphere with the two boost orders marked" aria-describedby="sphnote"></canvas>
-<p id="sphnote" style="font-size:14px;color:var(--soft);margin:4px 0 8px">Drag sideways to turn the dome, or select it and use the arrow keys. Blue: x then y. Red: y then x. Grey: after the first boost only. Both end points sit on the same dotted ring (same γ); the dark arc between them, and the shaded wedge on the ground, is the twist. In the hyperboloid view the dashed lines are light, and rings are equal γ.</p>
+<p id="sphnote" style="font-size:14px;color:var(--soft);margin:4px 0 8px"><span class="only2d">Drag sideways to turn the dome, or select it and use the arrow keys.</span><span class="only3d">Drag to turn the dome; click it then scroll, or pinch, to zoom; or select it and use the arrow keys and + / −.</span> Blue: x then y. Red: y then x. Grey: after the first boost only. Both end points sit on the same <span class="only2d">dotted</span><span class="only3d">pale</span> ring (same γ); the <span class="only2d">dark</span><span class="only3d">white</span> arc between them, and the shaded wedge on the ground, is the twist. In the hyperboloid view the <span class="only2d">dashed</span><span class="only3d">yellow</span> lines are light, and rings are equal γ.</p>
 <div class="ctl" role="group" aria-label="Which shape to show"><button id="shD" aria-pressed="true">Speed sphere</button><button id="shH" aria-pressed="false">Hyperboloid (true geometry)</button></div>
 <label for="bu">First boost u (along x): <b id="buo"></b></label>
 <input id="bu" type="range" min="0" max="0.99" step="0.01" value="0.6">
@@ -438,6 +452,15 @@ details.key summary{cursor:pointer;font-weight:600;min-height:32px}
 <p>The <a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">Deriving the medium</a> workbook builds matter from one wave field. Its waves obey</p>
 <div class="eq">ω² = c²k² + (mc²/ħ)²</div>
 <p>With E = ħω and p = ħk this is exactly (pc)² + (mc²)² = E², the energy triangle of 2.2. The wave packet's speed (group velocity) is v = c²k/ω = c·sin θ. So <b>a particle's place on the arc is set by its wavelength</b>: long waves sit near the top, short waves crowd toward the light point. The workbook's breather "clock" slows by γ, which is the vertical leg c/γ.</p>
+</div>
+<div class="fig" id="wv3fig" style="margin-top:22px">
+<h3 id="wv3h" style="margin:2px 0 8px">A wave packet that obeys the circle</h3>
+<canvas id="wv3c" width="900" height="450" tabindex="0" role="img" aria-label="Animated 3D surface of a wave packet travelling along x. The ripples (crests) move at the phase speed, the whole bump (the packet) moves at the group speed" aria-describedby="wv3note"></canvas>
+<div class="ctl" role="group" aria-label="Animation"><button id="wv3play" type="button">Pause</button><button id="wv3reset" type="button">Restart</button></div>
+<label for="wv3mu">Mass term μ = mc/ħ: <b id="wv3muo"></b></label>
+<input id="wv3mu" type="range" min="0" max="3" step="0.01" value="1" aria-describedby="wv3note">
+<div class="read" id="wv3read"></div>
+<p id="wv3note" style="font-size:14px;color:var(--soft);margin-top:12px"><b>In plain words:</b> the ripples are the wave's crests, and the bump they make up is the packet, the part that acts as the particle. With no mass term (μ = 0) ripples and bump travel together at c: that is light. Turn μ up and the bump slows to v<sub>g</sub> = c·sin θ, the speed-circle angle, while the ripples run through it from back to front at v<sub>p</sub> = c/sin θ, faster than light. Nothing real outruns light here: a crest carries no signal, and anything you could send rides on the bump. The two speeds always multiply to c². Height and colour both show the wave (bright amber crests, dark violet troughs). The surface is a sum of plane waves that each obey ω² = k² + μ², in units where c = 1 and μ is counted in units of the packet's own wave number k. <span class="only3d">Teal: the packet. Amber: one crest. White dot on the near edge: a pulse of light for comparison. Drag to turn; click then scroll, or pinch, to zoom.</span><span class="only2d">Top strip: the wave seen from above. Below: its height along the direction of travel (dashed teal: the packet's outline).</span></p>
 </div>
 </div>
 </section>
@@ -611,6 +634,8 @@ details.key summary{cursor:pointer;font-weight:600;min-height:32px}
 </div>
 </section>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -658,6 +683,128 @@ const G3=(()=>{
   if('ResizeObserver' in window)new ResizeObserver(kick).observe(cv);
   figs.push(kick);return {kick,stop}};
  return {theme,mix,css,fit,text,orbit,figs};
+})();
+
+// ── GL3: three.js views in the style of the planet atlas (dark space, lit glass, rim glow, damped orbit) ──
+// Every figure keeps its Canvas 2D renderer; GL3.view() returns null when three.js or WebGL is missing and the figure then draws in 2D.
+const GL3=(()=>{
+ const T=window.THREE;
+ if(!T||!T.WebGLRenderer||!T.OrbitControls||!T.ShaderMaterial)return {ok:false,view:()=>null};
+ const still=matchMedia('(prefers-reduced-motion: reduce)'),TAU=2*Math.PI,SUN=new T.Vector3(-.55,.75,.5).normalize();
+ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ let gtex=null;
+ const glowTex=()=>{if(gtex)return gtex;const s=document.createElement('canvas');s.width=s.height=64;const x=s.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba(255,255,255,.75)');g.addColorStop(.42,'rgba(255,255,255,.2)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return gtex=new T.CanvasTexture(s)};
+ // subtle starfield (fixed seed, so every load looks the same)
+ const stars=(scene,n=520)=>{const p=new Float32Array(n*3),a=new Float32Array(n);let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<n;i++){const u=2*r()-1,ph=TAU*r(),q=Math.sqrt(1-u*u);p[i*3]=70*q*Math.cos(ph);p[i*3+1]=70*u;p[i*3+2]=70*q*Math.sin(ph);a[i]=Math.pow(r(),3)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('aS',new T.BufferAttribute(a,1));
+  const m=new T.ShaderMaterial({uniforms:{uPR:{value:1}},transparent:true,depthWrite:false,
+   vertexShader:'attribute float aS;uniform float uPR;varying float vS;void main(){vS=aS;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=(1.5+aS*2.4)*uPR;}',
+   fragmentShader:'varying float vS;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(.74,.82,1.,(1.-smoothstep(.25,1.,r))*(.42+.58*vS));}'});
+  const pts=new T.Points(g,m);pts.frustumCulled=false;pts.renderOrder=-2;scene.add(pts);return pts};
+ // lit glass with a Fresnel rim glow and a grid drawn in the shader. uMode: 0 dome (pole +y), 1 hyperboloid (rings of equal γ), 2 ball or egg about the x axis
+ const GV='varying vec3 vP,vN,vV;void main(){vP=position;vec4 mv=modelViewMatrix*vec4(position,1.);vV=-mv.xyz;vN=normalMatrix*normal;gl_Position=projectionMatrix*mv;}';
+ const GF=`uniform vec3 uCol,uRimCol,uLineCol,uSun;uniform float uFill,uRim,uLine,uSpec,uMode;varying vec3 vP,vN,vV;
+float ln(float x){float d=abs(fract(x-.5)-.5)/max(fwidth(x),1e-5);return 1.-smoothstep(.5,1.5,d);}
+float grid(vec3 p){
+ if(uMode<.5){float lat=acos(clamp(p.y,-1.,1.)),lon=atan(p.z,p.x);return max(ln(lat/.2617994),ln(lon/.5235988)*smoothstep(.04,.2,lat));}
+ if(uMode<1.5){float g=p.y*5.,lon=atan(p.z,p.x),d=min(min(abs(g-1.25),abs(g-1.5)),min(min(abs(g-2.),abs(g-3.)),min(abs(g-4.),abs(g-5.))));
+  return max(1.-smoothstep(.5,1.5,d/max(fwidth(g),1e-5)),ln(lon/.5235988)*smoothstep(.01,.08,length(p.xz)));}
+ float lat=acos(clamp(p.x,-1.,1.)),lon=atan(p.z,p.y);return max(ln(lat/.3490659),ln(lon/.5235988)*smoothstep(.05,.25,sin(lat)));}
+void main(){vec3 v=normalize(vV),n=normalize(vN);if(dot(n,v)<0.)n=-n;
+ vec3 L=normalize((viewMatrix*vec4(uSun,0.)).xyz);float dif=max(dot(n,L),0.),sp=pow(max(dot(n,normalize(L+v)),0.),260.)*uSpec,fr=pow(1.-max(dot(n,v),0.),3.),g=grid(vP)*uLine;
+ vec3 col=uCol*(.3+.9*dif)+uRimCol*fr*uRim*1.4+vec3(1.)*sp+uLineCol*g;
+ gl_FragColor=vec4(col,clamp(uFill*(.45+.75*dif)+fr*uRim+sp+g,0.,1.));}`;
+ const glass=u=>new T.ShaderMaterial({uniforms:{uCol:{value:new T.Color(u.col)},uRimCol:{value:new T.Color(u.rimCol??0x5a9bff)},uLineCol:{value:new T.Color(u.lineCol??0xc4d6ff)},uSun:{value:SUN},uFill:{value:u.fill},uRim:{value:u.rim},uLine:{value:u.line},uSpec:{value:u.spec??0},uMode:{value:u.mode}},
+  vertexShader:GV,fragmentShader:GF,transparent:true,depthWrite:false,side:u.side??T.FrontSide,extensions:{derivatives:true}});
+ // a path as a tube with fixed topology: set(p) rewrites the vertices in place from n points (zup: page coords x, y, up → three x, up, −y)
+ const tube=(n,radius,col,o={})=>{const rs=o.rs||7,pos=new Float32Array(n*rs*3),idx=[];
+  for(let i=0;i<n-1;i++)for(let j=0;j<rs;j++){const a=i*rs+j,b=i*rs+(j+1)%rs,c=a+rs,d=b+rs;idx.push(a,c,b,b,c,d)}
+  const g=new T.BufferGeometry(),at=new T.BufferAttribute(pos,3);g.setAttribute('position',at);g.setIndex(idx);
+  const m=new T.Mesh(g,new T.MeshBasicMaterial({color:col,transparent:(o.opacity??1)<1,opacity:o.opacity??1}));m.frustumCulled=false;
+  const cs=new Float32Array(rs),sn=new Float32Array(rs);for(let j=0;j<rs;j++){cs[j]=Math.cos(TAU*j/rs);sn[j]=Math.sin(TAU*j/rs)}
+  m.set=(p,zup)=>{let tx=1,ty=0,tz=0,nx=0,ny=0,nz=0,have=false;
+   const gx=i=>p[i*3],gy=i=>zup?p[i*3+2]:p[i*3+1],gz=i=>zup?-p[i*3+1]:p[i*3+2];
+   for(let i=0;i<n;i++){const a=i?i-1:0,b=i<n-1?i+1:n-1;let dx=gx(b)-gx(a),dy=gy(b)-gy(a),dz=gz(b)-gz(a);const l=Math.hypot(dx,dy,dz);if(l>1e-9){tx=dx/l;ty=dy/l;tz=dz/l}
+    if(!have){if(Math.abs(ty)<.9){nx=0;ny=1;nz=0}else{nx=1;ny=0;nz=0}have=true}
+    let d=nx*tx+ny*ty+nz*tz;nx-=d*tx;ny-=d*ty;nz-=d*tz;let nl=Math.hypot(nx,ny,nz);if(nl<1e-5){if(Math.abs(ty)<.9){nx=-ty*tx;ny=1-ty*ty;nz=-ty*tz}else{nx=1-tx*tx;ny=-tx*ty;nz=-tx*tz}nl=Math.hypot(nx,ny,nz)}nx/=nl;ny/=nl;nz/=nl;
+    const bx=ty*nz-tz*ny,by=tz*nx-tx*nz,bz=tx*ny-ty*nx,x=gx(i),y=gy(i),z=gz(i);
+    for(let j=0;j<rs;j++){const o3=(i*rs+j)*3;pos[o3]=x+radius*(cs[j]*nx+sn[j]*bx);pos[o3+1]=y+radius*(cs[j]*ny+sn[j]*by);pos[o3+2]=z+radius*(cs[j]*nz+sn[j]*bz)}}
+   at.needsUpdate=true;return m};
+  return m};
+ const circle=(r,y,n=91)=>{const p=new Float32Array(n*3);for(let i=0;i<n;i++){const a=TAU*i/(n-1);p[i*3]=r*Math.cos(a);p[i*3+1]=y;p[i*3+2]=r*Math.sin(a)}return p};
+ let sg=null,cg=null;const UP=new T.Vector3(0,1,0);
+ // glowing marker: a bright ball inside a soft additive halo
+ const marker=(col,r,halo=6)=>{sg=sg||new T.SphereGeometry(1,20,14);const g=new T.Group(),m=new T.Mesh(sg,new T.MeshBasicMaterial({color:col}));m.scale.setScalar(r);
+  const s=new T.Sprite(new T.SpriteMaterial({map:glowTex(),color:col,blending:T.AdditiveBlending,depthWrite:false,transparent:true}));s.scale.setScalar(r*halo);s.renderOrder=6;g.add(m,s);return g};
+ // arrow head at (x,y,z) pointing away from (ax,ay,az)
+ const head=(x,y,z,col,ax=0,ay=0,az=0,k=1)=>{cg=cg||new T.ConeGeometry(.026,.085,14);const m=new T.Mesh(cg,new T.MeshBasicMaterial({color:col}));m.position.set(x,y,z);m.scale.setScalar(k);m.quaternion.setFromUnitVectors(UP,new T.Vector3(x-ax,y-ay,z-az).normalize());return m};
+ function view(cv,o){
+  let gl=null,R=null;const at={antialias:true,alpha:false,depth:true,stencil:false};
+  try{gl=cv.getContext('webgl2',at)||cv.getContext('webgl',at)}catch(_){}
+  if(gl){try{R=new T.WebGLRenderer({canvas:cv,context:gl})}catch(_){R=null}}
+  if(!R){if(gl){const n=cv.cloneNode(false);cv.replaceWith(n)}return null} // a canvas that has given out a WebGL context can't draw in 2D: swap in a fresh one
+  const pr=Math.min(window.devicePixelRatio||1,2);R.setPixelRatio(pr);R.setClearColor(0x04060c,1);
+  const wrap=document.createElement('div');wrap.className='g3d';if(o.wrapStyle)wrap.style.cssText=o.wrapStyle;cv.parentNode.insertBefore(wrap,cv);wrap.appendChild(cv);
+  const lab=document.createElement('div');lab.className='g3l';lab.setAttribute('aria-hidden','true');wrap.appendChild(lab);
+  const fig=cv.closest('.fig');if(fig)fig.classList.add('gl3');
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(o.fov||32,1,.05,300),inside=!!o.inside,sgn=inside?-1:1;
+  cam.position.fromArray(o.pos);
+  // touch never reaches OrbitControls (it would block page scrolling); the wheel reaches it only after a click on the picture
+  let armed=false;const hush=e=>e.stopImmediatePropagation();for(const n of ['touchstart','touchmove','touchend'])cv.addEventListener(n,hush,{capture:true,passive:true});
+  cv.addEventListener('wheel',e=>{if(!armed)e.stopImmediatePropagation()},{capture:true,passive:true});
+  const ctl=new T.OrbitControls(cam,cv);ctl.target.fromArray(o.target||[0,0,0]);ctl.enableDamping=!still.matches;ctl.dampingFactor=.09;ctl.enablePan=false;ctl.zoomSpeed=.7;
+  ctl.minPolarAngle=o.minPolar??.05;ctl.maxPolarAngle=o.maxPolar??Math.PI-.05;
+  if(inside){ctl.enableZoom=false;ctl.rotateSpeed=-cam.fov*Math.PI/180/TAU}else{ctl.rotateSpeed=.75;ctl.minDistance=o.minD;ctl.maxDistance=o.maxD}
+  ctl.update();
+  const off=new T.Vector3(),sp=new T.Spherical(),tmp=new T.Vector3(),labels=[];
+  const rot=(da,dp)=>{off.copy(cam.position).sub(ctl.target);sp.setFromVector3(off);sp.theta+=da;sp.phi=clamp(sp.phi+dp,Math.max(.01,ctl.minPolarAngle),Math.min(Math.PI-.01,ctl.maxPolarAngle));off.setFromSpherical(sp);cam.position.copy(ctl.target).add(off);cam.lookAt(ctl.target)};
+  const zoom=k=>{if(inside){cam.fov=clamp(cam.fov*k,o.fovMin||30,o.fovMax||100);cam.updateProjectionMatrix();ctl.rotateSpeed=-cam.fov*Math.PI/180/TAU}
+   else{off.copy(cam.position).sub(ctl.target);off.setLength(clamp(off.length()*k,ctl.minDistance,ctl.maxDistance));cam.position.copy(ctl.target).add(off)}};
+  let busy=false,again=false,raf=0,last=0,auto=!still.matches&&!!o.sway,vis=false,ph=0,W=0,H=0;
+  const v={renderer:R,scene,camera:cam,controls:ctl,wrap,pr,anim:null,layout:null,resize:null,before:null,w:0,h:0};
+  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(w<10||h<10)return false;if(w!==W||h!==H){W=w;H=h;v.w=w;v.h=h;R.setSize(w,h,false);cam.aspect=w/h;if(o.hfov)cam.fov=2*Math.atan(Math.tan(o.hfov*Math.PI/360)/cam.aspect)*180/Math.PI;cam.updateProjectionMatrix();if(v.resize)v.resize(w,h)}return true};
+  const place=()=>{for(const L of labels){tmp.copy(L.p).project(cam);L.vis=L.on&&tmp.z<1&&tmp.z>-1;L.sx=(tmp.x*.5+.5)*W;L.sy=(.5-tmp.y*.5)*H}
+   if(v.layout)v.layout(W,H);
+   for(const L of labels){let on=L.vis;const x=L.sx+L.dx,y=L.sy+L.dy;if(on&&(x<-30||x>W+30||y<-20||y>H+20))on=false;
+    if(on!==L._on){L._on=on;L.el.style.display=on?'':'none'}
+    if(on){const cx=clamp(x,L.pad,W-L.pad),cy=clamp(y,9,H-9);if(!(Math.abs(cx-L._x)<=.2&&Math.abs(cy-L._y)<=.2)){L._x=cx;L._y=cy;L.el.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px)'}}}};
+  const tick=t=>{raf=0;const dt=clamp((t-last)/1000,0,.05);last=t;if(!fit())return;let go=false;busy=true;again=false;
+   if(auto&&vis&&!document.hidden){const a0=o.sway*Math.sin(ph*.42);ph+=dt;rot(o.sway*Math.sin(ph*.42)-a0,0);go=true}
+   if(v.anim&&vis&&!document.hidden&&v.anim(dt))go=true;
+   if(ctl.update())go=true;
+   if(v.before)v.before();R.render(scene,cam);place();
+   busy=false;if(go||again)raf=requestAnimationFrame(tick)};
+  const kick=()=>{if(busy)again=true;else if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}; // a kick from inside a frame (controls 'change', a figure's update) asks for one more frame, never a second loop
+  const stop=()=>{auto=false};
+  ctl.addEventListener('start',stop);ctl.addEventListener('change',kick);
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')armed=true});cv.addEventListener('pointerleave',()=>{armed=false});cv.addEventListener('blur',()=>{armed=false});
+  if(inside)cv.addEventListener('wheel',e=>{if(!armed)return;e.preventDefault();zoom(e.deltaY>0?1.07:1/1.07);kick()},{passive:false});
+  // touch: one finger turns (a vertical swipe still scrolls the page, touch-action: pan-y), two fingers pinch to zoom
+  const tid=[-1,-1],tx=[0,0],ty=[0,0];let pinch=0;
+  const tdist=()=>Math.hypot(tx[0]-tx[1],ty[0]-ty[1]);
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;stop();const k=tid[0]<0?0:tid[1]<0?1:-1;if(k<0)return;tid[k]=e.pointerId;tx[k]=e.clientX;ty[k]=e.clientY;if(tid[0]>=0&&tid[1]>=0)pinch=tdist();try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')return;const k=e.pointerId===tid[0]?0:e.pointerId===tid[1]?1:-1;if(k<0)return;const dx=e.clientX-tx[k],dy=e.clientY-ty[k];tx[k]=e.clientX;ty[k]=e.clientY;
+   if(tid[0]>=0&&tid[1]>=0){const d=tdist();if(pinch>8&&d>8)zoom(pinch/d);pinch=d}else{const s=inside?cam.fov*Math.PI/180/Math.max(1,H):.009;rot(-sgn*dx*s,-sgn*dy*s)}kick()});
+  const tend=e=>{const k=e.pointerId===tid[0]?0:e.pointerId===tid[1]?1:-1;if(k>=0){tid[k]=-1;pinch=0}};cv.addEventListener('pointerup',tend);cv.addEventListener('pointercancel',tend);
+  cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key],z=e.key==='+'||e.key==='='?1/1.12:e.key==='-'||e.key==='_'?1.12:0;if(!k&&!z)return;e.preventDefault();stop();if(k)rot(sgn*k[0],sgn*k[1]);else zoom(z);kick()});
+  if(fig){fig.addEventListener('input',stop);fig.addEventListener('click',stop)}
+  still.addEventListener('change',()=>{ctl.enableDamping=!still.matches;if(still.matches)stop()});
+  cv.addEventListener('webglcontextrestored',kick);
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis)kick()},{threshold:.15}).observe(wrap);else vis=true;
+  if('ResizeObserver' in window)new ResizeObserver(kick).observe(wrap);else addEventListener('resize',kick);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+  // label: an HTML tag that follows a 3D point (L.p), offset by (dx,dy) px; cls 'l' or 'r' aligns it left or right of the point
+  v.label=(html,cls,pad=34)=>{const el=document.createElement('i');if(cls)el.className=cls;const s=document.createElement('span');s.innerHTML=html;el.appendChild(s);lab.appendChild(el);
+   const L={el,p:new T.Vector3(),dx:0,dy:0,on:true,vis:true,sx:0,sy:0,pad,_x:NaN,_y:NaN,_on:true,txt:html,set(t){if(t!==L.txt){L.txt=t;s.innerHTML=t}}};labels.push(L);return L};
+  // fixed caption pinned to a corner of the panel
+  v.note=(html,cls)=>{const el=document.createElement('b');el.className=cls;el.innerHTML=html;lab.appendChild(el);return el};
+  v.kick=kick;v.stop=stop;v.rot=rot;
+  // the page theme only changes the frame: the panel itself is always dark space, so labels stay legible in light and dark
+  const retheme=()=>{const t=G3.theme();wrap.style.borderColor=G3.css(G3.mix(t.line,t.blue,.25));R.setClearColor(t.dark?0x03050a:0x060912,1);kick()};
+  G3.figs.push(retheme);retheme();
+  return v}
+ return {ok:true,view,stars,glass,tube,circle,marker,head,glowTex,SUN,T};
 })();
 
 function draw(){
@@ -773,7 +920,7 @@ grain();
   const half=Math.acos(b)*180/Math.PI,Da=Math.exp(f);
   $('skread').innerHTML=[['front half of the sky fits inside',half.toFixed(2)+'°'],['speed-circle angle θ',(90-half).toFixed(2)+'°'],['CMB ahead',(T0*Da).toFixed(2)+' K'],['CMB behind',(T0/Da).toFixed(3)+' K']].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('');
   paint()}
- function paint(){const fz=G3.fit(cv,1),cx=fz.c,W=fz.w;if(W<10)return;const f=+$('skb').value,b=Math.tanh(f),g=Math.cosh(f),c0=W/2,R=W/2-3,px=W<360?11:12.5,{text}=G3;
+ function paint(){if(win&&skUp){skUp();return}const fz=G3.fit(cv,1),cx=fz.c,W=fz.w;if(W<10)return;const f=+$('skb').value,b=Math.tanh(f),g=Math.cosh(f),c0=W/2,R=W/2-3,px=W<360?11:12.5,{text}=G3;
   // view mapping: fisheye r = R·θ′/π (whole sky), forward window r = F·tan θ′ (110° wide)
   const F=(W/2)/Math.tan(55*Math.PI/180),rmax=win?W*.72:R,rad=tp=>win?F*Math.tan(tp):R*tp/Math.PI;
   cx.save();cx.beginPath();if(win){if(cx.roundRect)cx.roundRect(0,0,W,W,14);else cx.rect(0,0,W,W)}else cx.arc(c0,c0,R,0,TAU);cx.clip();
@@ -802,7 +949,51 @@ grain();
   if(shown&&c0+rr+13<W-(win?26:30))text(cx,'side stars now at '+half,c0,c0+rr+13,RED,HALO,'center',px,600);
   else if(win)text(cx,'side stars at '+half+': outside this window',c0,W-32,RED,HALO,'center',px,600);
   if(!win){const soft=G3.css(G3.theme().soft);text(cx,'centre:',2,9,soft,null,'left',px*.92);text(cx,'dead ahead',2,9+px*1.25,soft,null,'left',px*.92)}}
- const mode=m=>{win=m;$('skF').setAttribute('aria-pressed',!m);$('skW').setAttribute('aria-pressed',m);paint()};
+ // "Look around" (three.js): you sit at the centre of the sky sphere and turn your head. Without WebGL this button stays the flat forward window.
+ let skv=null,skUp=null;
+ if(GL3.ok){const c2=document.createElement('canvas');c2.id='skyg';c2.tabIndex=0;c2.setAttribute('role','img');c2.setAttribute('aria-label','Look-around view of the sky from the ship: dead ahead starts at the centre, drag to look in any direction');c2.setAttribute('aria-describedby','sknote');
+  c2.style.cssText='width:100%;height:auto;aspect-ratio:1;display:block;touch-action:pan-y;cursor:grab';cv.after(c2);
+  skv=GL3.view(c2,{inside:true,fov:82,fovMin:28,fovMax:104,pos:[0,0,.01],target:[0,0,0],wrapStyle:'max-width:480px;margin:auto;display:none'});
+  if(!skv)$('skyg').remove()}
+ if(!skv)$('skW').textContent='Forward window';
+ else{const T=GL3.T,S=skv.scene,RS=40;
+  // the whole sky as one shaded sphere: CMB temperature T0·D with D = 1/(γ(1 − β cos θ′)), the dotted graticule, the dashed 90° ring and the red ring at arccos β
+  const SU={uB:{value:0},uG:{value:1},uOmB:{value:1},uRing:{value:1.5}},sgeo=new T.SphereGeometry(RS,64,48),shell=pass=>new T.Mesh(sgeo,new T.ShaderMaterial({side:T.BackSide,transparent:pass>0,depthWrite:false,depthTest:false,extensions:{derivatives:true},uniforms:{...SU,uPass:{value:pass}},
+   vertexShader:'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+   fragmentShader:`uniform float uB,uG,uOmB,uRing,uPass;varying vec3 vD;
+vec3 ramp(float h){float x=clamp(h,0.,1.)*5.;vec3 c=mix(vec3(26.,4.,10.),vec3(58.,12.,22.),clamp(x,0.,1.));c=mix(c,vec3(40.,20.,48.),clamp(x-1.,0.,1.));c=mix(c,vec3(18.,24.,62.),clamp(x-2.,0.,1.));c=mix(c,vec3(10.,44.,104.),clamp(x-3.,0.,1.));c=mix(c,vec3(22.,84.,160.),clamp(x-4.,0.,1.));return c/255.;}
+void main(){vec3 d=normalize(vD);float c=-d.z;
+ if(uPass<.5){float D=1./(uG*(uOmB+uB*(1.-c)));gl_FragColor=vec4(ramp(log(D)/3.6888794+.5),1.);return;}
+ float th=acos(clamp(c,-1.,1.)),fw=max(fwidth(th),1e-5),az=atan(d.y,d.x),deg=th*57.29578;vec4 o=vec4(0.);
+ float dg=min(min(abs(deg-30.),abs(deg-60.)),min(abs(deg-120.),abs(deg-150.)))/57.29578/fw;
+ o=vec4(1.,1.,1.,(1.-smoothstep(.4,1.3,dg))*step(.55,fract(az*28.6479))*.3);
+ float a9=(1.-smoothstep(.5,1.5,abs(th-1.5707963)/fw))*step(.5,fract(az*11.459156))*.6;o=vec4(mix(o.rgb,vec3(1.),a9),max(o.a,a9));
+ float dr=abs(th-uRing)/fw,ar=max(exp(-dr*dr/30.)*.32,1.-smoothstep(.8,1.9,dr));o=vec4(mix(o.rgb,vec3(1.,.42,.48),ar),max(o.a,ar));
+ float ax=abs(d.x)/max(fwidth(d.x),1e-6),ay=abs(d.y)/max(fwidth(d.y),1e-6);
+ float cr=min(1.,(1.-smoothstep(.5,1.3,ax))*step(5.,ay)*(1.-step(12.,ay))+(1.-smoothstep(.5,1.3,ay))*step(5.,ax)*(1.-step(12.,ax)))*step(0.,c)*.75;o=vec4(mix(o.rgb,vec3(1.),cr),max(o.a,cr));
+ gl_FragColor=o;}`}));
+  const bg=shell(0),lines=shell(1);bg.frustumCulled=lines.frustumCulled=false;bg.renderOrder=-1;lines.renderOrder=2;S.add(bg,lines);
+  // the same 900 stars as the fisheye view; the shader moves each one by the aberration formula and tints it by its Doppler factor
+  const a4=new Float32Array(N*4),a1=new Float32Array(N),p0=new Float32Array(N*3);for(let i=0;i<N;i++){a4[i*4]=cth[i];a4[i*4+1]=cph[i];a4[i*4+2]=sph[i];a4[i*4+3]=mag[i];a1[i]=tem[i]}
+  const sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(p0,3));sg.setAttribute('aS',new T.BufferAttribute(a4,4));sg.setAttribute('aT',new T.BufferAttribute(a1,1));
+  const sm=new T.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,uniforms:{uB:{value:0},uG:{value:1},uPx:{value:1}},
+   vertexShader:`attribute vec4 aS;attribute float aT;uniform float uB,uG,uPx;varying vec3 vC;varying float vA;
+vec3 bb(float T){float t=clamp(T/100.,6.,400.);float r=t<=66.?255.:329.698727446*pow(t-60.,-.1332047592);float g=t<=66.?99.4708025861*log(t)-161.1195681661:288.1221695283*pow(t-60.,-.0755148492);float b=t>=66.?255.:(t<=19.?0.:138.5177312231*log(t-10.)-305.0447927307);
+ float m=(r+g+b)/3.;return clamp(m+(vec3(r,g,b)-m)*1.35,0.,255.)/255.;}
+void main(){float q=1.+uB*aS.x,D=uG*q,ct=clamp((aS.x+uB)/q,-1.,1.),st=sqrt(max(0.,1.-aS.x*aS.x))/D; // cos θ′ = (cos θ + β)/(1 + β cos θ), sin θ′ = sin θ/D, D = γ(1 + β cos θ)
+ vC=bb(aT*D);vA=min(1.,.35+.4*sqrt(D));gl_Position=projectionMatrix*modelViewMatrix*vec4(vec3(st*aS.y,-st*aS.z,-ct)*${RS-2}.,1.);
+ gl_PointSize=clamp((.7+1.6*aS.w)*sqrt(D),.6,4.5)*4.6*uPx;}`,
+   fragmentShader:`varying vec3 vC;varying float vA;void main(){float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;
+ float a=r<.17?mix(1.,.92,r/.17):r<.33?mix(.92,.3,(r-.17)/.16):r<.62?mix(.3,.07,(r-.33)/.29):mix(.07,0.,(r-.62)/.38);
+ gl_FragColor=vec4(mix(vC*.5+.5,vC,smoothstep(0.,.17,r)),a*vA);}`});
+  const pts=new T.Points(sg,sm);pts.frustumCulled=false;pts.renderOrder=1;S.add(pts);
+  const La=skv.label('dead ahead','',44),Lb=skv.label('dead behind','',46),Lr=skv.label('','d',80),L9=[[0,1],[1,0],[0,-1],[-1,0]].map(([x,y])=>{const L=skv.label('90°');L.p.set(x*RS,y*RS,0);L.dy=-12;return L});
+  La.p.set(0,0,-RS);La.dy=22;Lb.p.set(0,0,RS);Lr.dy=-14;skv.note('drag to look around','n');
+  const px=()=>{sm.uniforms.uPx.value=skv.pr*(skv.w/600)*1.25*Math.tan(41*Math.PI/180)/Math.tan(skv.camera.fov*Math.PI/360)};
+  skv.before=px;
+  skUp=()=>{const f=+$('skb').value,b=Math.tanh(f),g=Math.cosh(f),u=SU;u.uB.value=sm.uniforms.uB.value=b;u.uG.value=sm.uniforms.uG.value=g;u.uOmB.value=2/(Math.exp(2*f)+1);u.uRing.value=Math.acos(b);
+   Lr.p.set(0,RS/g,-RS*b);Lr.set('side stars now at '+(Math.acos(b)*180/Math.PI).toFixed(2)+'°');for(const L of L9)L.on=f>.12;skv.kick()}}
+ const mode=m=>{win=m;$('skF').setAttribute('aria-pressed',!m);$('skW').setAttribute('aria-pressed',m);if(skv){skv.wrap.style.display=m?'block':'none';cv.style.display=m?'none':'block'}paint()};
  $('skF').addEventListener('click',()=>mode(false));$('skW').addEventListener('click',()=>mode(true));
  $('skb').addEventListener('input',sky);sky();
  if('ResizeObserver' in window)new ResizeObserver(()=>requestAnimationFrame(paint)).observe(cv);
@@ -811,7 +1002,7 @@ grain();
 
  const mpi=139.57039,mmu=105.6583755,ps=(mpi*mpi-mmu*mmu)/(2*mpi),Es=Math.hypot(ps,mmu),bs=ps/Es,gs=Es/mmu;
  // 3D view of the decay: x = pion's line of flight, the egg is an ellipsoid of revolution about it
- const dcv=$('dsvg'),dst={yaw:0.5,pitch:0.3},DAR=600/400,DTAU=2*Math.PI,ND=96,dir=new Float32Array(ND*3),dp=new Float32Array(ND*4),DNO=[],DD4=[4,4],DD3=[3,4];
+ let dcv=$('dsvg');const dst={yaw:0.5,pitch:0.3},DAR=600/400,DTAU=2*Math.PI,ND=96,dir=new Float32Array(ND*3),dp=new Float32Array(ND*4),DNO=[],DD4=[4,4],DD3=[3,4];
  for(let k=0;k<ND;k++){const ct=1-2*(k+.5)/ND,st=Math.sqrt(1-ct*ct),ph=k*Math.PI*(3-Math.sqrt(5));dir[k*3]=ct;dir[k*3+1]=st*Math.cos(ph);dir[k*3+2]=st*Math.sin(ph)}
  let dG=1,dB=0,dT=null,dC=null;
  function decay(){const Epi=mpi*Math.pow(10,+$('dE').value*1.55),g=Epi/mpi,b=Math.sqrt(1-1/(g*g));
@@ -819,7 +1010,7 @@ grain();
   const fwd=b>bs;let tmax=180;
   if(fwd){tmax=Math.asin(bs*gs/(b*g))*180/Math.PI}
   $('dread').innerHTML=[['pion γ',g.toFixed(2)],['muons go',fwd?'forward only, within '+(tmax<10?tmax.toFixed(2):tmax.toFixed(1))+'°':'every direction'],['muon momentum along the flight line (MeV/c)',(g*(b*Es-ps)).toFixed(1)+' to '+(g*(b*Es+ps)).toFixed(1)],['egg length ÷ width',g.toFixed(2)],['pion decay length βγcτ',fmt(b*g*7.8045,3)+' m']].map(([k,v])=>`<div><b style="font-size:18px">${v}</b><span>${k}</span></div>`).join('');
-  dG=g;dB=b;drawDecay()}
+  dG=g;dB=b;dUp?dUp():drawDecay()}
  function drawDecay(){const f=G3.fit(dcv,DAR),c=f.c,w=f.w,h=f.h;if(w<10)return;const T=G3.theme(),{mix,css,text}=G3,px=w<430?11.5:13;
   if(T!==dT){dT=T;const wh=[255,255,255],bk=[0,0,0];dC={ink:css(T.ink),soft:css(T.soft),softA:css(T.soft,.6),spoke:css(T.soft,T.dark?.42:.5),halo:css(T.panel),blue:css(T.blue),blueA:css(T.blue,.45),red:css(T.red),redA:css(T.red,.45),cone:css(T.red,T.dark?.13:.1),axis:css(T.soft,.8),
    wire:css(mix(T.blue,T.soft,.3),T.dark?.5:.45),wireB:css(mix(T.blue,T.soft,.3),.22),sph:css(T.soft,.07),
@@ -875,7 +1066,39 @@ grain();
   text(c,'lab-frame egg',cl(eX,50,w-50),cl(Math.min(cTop,eY-Math.hypot(ea*Math.sin(rot),eb*Math.cos(rot)))-13,30,h-12),C.blue,C.halo,'center',px,600);
   if(fwd){const lx=cl(cBx,60,w-60),ly=cl(cBot+14,12,h-10);text(c,'forward cone',lx,ly,C.red,C.halo,'center',px,600)}
  }
- dcv.tabIndex=0;G3.orbit(dcv,dst,drawDecay,{pmin:-0.7,pmax:0.7});
+ dcv.tabIndex=0;
+ // WebGL view (three.js): the egg as lit glass, the rest-frame sphere as a faint wire ball, the muons as glowing points
+ const dgl=GL3.view(dcv,{fov:28,pos:[2.05,1.75,5.35],target:[0,0,0],minD:3,maxD:11,minPolar:.25,maxPolar:Math.PI-.25,sway:.22});
+ let dUp=null;
+ if(!dgl)dcv=$('dsvg');
+ else{const T=GL3.T,{tube,marker,glass,head}=GL3,S=dgl.scene,BLUE=0x6aa8ff,RED=0xff6b7a,AX=0x93a0ba;GL3.stars(S);
+  const sg=new T.SphereGeometry(1,72,36).rotateZ(-Math.PI/2); // poles on the flight axis
+  const egg=new T.Group();for(const side of [T.BackSide,T.FrontSide]){const m=new T.Mesh(sg,glass({col:0x2a6be6,fill:side===T.BackSide?.12:.2,rim:.9,line:side===T.BackSide?.2:.32,spec:side===T.BackSide?0:.35,mode:2,side}));m.renderOrder=side===T.BackSide?2:4;egg.add(m)}
+  const rest=new T.Mesh(sg,glass({col:0x8fa3c8,rimCol:0xb8c6e6,lineCol:0xc8d2e8,fill:.02,rim:.22,line:.3,mode:2,side:T.DoubleSide}));rest.renderOrder=1;
+  const cgeo=new T.ConeGeometry(1,1,64,1,true).translate(0,-.5,0).rotateZ(Math.PI/2); // tip at the origin, opening along +x
+  const cone=new T.Mesh(cgeo,new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,
+   vertexShader:'varying vec3 vN,vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vV=-mv.xyz;vN=normalMatrix*normal;gl_Position=projectionMatrix*mv;}',
+   fragmentShader:'varying vec3 vN,vV;void main(){float f=1.-abs(dot(normalize(vN),normalize(vV)));gl_FragColor=vec4(1.,.42,.48,.1+.55*f*f*f);}'}));cone.renderOrder=5;
+  const cring=tube(65,.006,RED),c65=new Float32Array(65*3);
+  // 96 spokes from the pion to where each muon's momentum lands, and a glowing dot on each end
+  const sp=new Float32Array(ND*6),spa=new T.BufferAttribute(sp,3),spg=new T.BufferGeometry();spg.setAttribute('position',spa);const spokes=new T.LineSegments(spg,new T.LineBasicMaterial({color:0xb9c4dc,transparent:true,opacity:.42}));spokes.frustumCulled=false;
+  const dp3=new Float32Array(ND*3),dpa=new T.BufferAttribute(dp3,3),dpg=new T.BufferGeometry();dpg.setAttribute('position',dpa);
+  const dots=new T.Points(dpg,new T.ShaderMaterial({uniforms:{uPR:{value:dgl.pr}},transparent:true,depthWrite:false,
+   vertexShader:'uniform float uPR;void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=9.*uPR;}',
+   fragmentShader:'void main(){float r=length(gl_PointCoord-.5)*2.;float core=1.-smoothstep(.32,.5,r);gl_FragColor=vec4(mix(vec3(.42,.66,1.),vec3(.9,.95,1.),core),max(core,(1.-smoothstep(.3,1.,r))*.45));}'}));dots.frustumCulled=false;dots.renderOrder=7;
+  const axis=tube(2,.006,AX),ah=head(0,0,0,AX,-1,0,0),pion=marker(0xffffff,.035,7),s6=new Float32Array(6);
+  S.add(rest,egg,cone,cring,spokes,dots,axis,ah,pion);
+  const Lp=dgl.label('pion','r w'),Lr=dgl.label('rest-frame sphere, radius p*','',92),Le=dgl.label('lab-frame egg','b',50),Lc=dgl.label('forward cone','d',50);dgl.note("pion's direction →",'n tr');
+  Lp.dx=-9;Lp.dy=-13;Lr.dy=14;Le.dy=-15;Lc.dy=15;
+  dUp=()=>{const g=dG,b=dB,cz=g*b*Es,az=g*ps,zmax=cz+az,mid=(zmax-ps)/2,Lh=(zmax+ps)/2,s=Math.min(1.95/Lh,1/(1.3*ps)),ox=-mid*s; // one scale for everything, as in the 2D drawing
+   egg.scale.set(az*s,ps*s,ps*s);egg.position.x=ox+cz*s;rest.scale.setScalar(ps*s);rest.position.x=ox;pion.position.x=ox;
+   for(let k=0;k<ND;k++){const x=ox+g*(ps*dir[k*3]+b*Es)*s,y=ps*dir[k*3+1]*s,z=ps*dir[k*3+2]*s;sp[k*6]=ox;sp[k*6+1]=0;sp[k*6+2]=0;sp[k*6+3]=dp3[k*3]=x;sp[k*6+4]=dp3[k*3+1]=y;sp[k*6+5]=dp3[k*3+2]=z}spa.needsUpdate=true;dpa.needsUpdate=true;
+   const fwd=b>bs;cone.visible=cring.visible=Lc.on=fwd;
+   if(fwd){const tt=Math.tan(Math.asin(bs*gs/(b*g))),cb=Math.min(zmax*1.03,1.28*ps/tt),cr=cb*tt;cone.scale.set(cb*s,cr*s,cr*s);cone.position.x=ox;
+    for(let i=0;i<65;i++){const a=DTAU*i/64;c65[i*3]=ox+cb*s;c65[i*3+1]=cr*s*Math.cos(a);c65[i*3+2]=cr*s*Math.sin(a)}cring.set(c65);Lc.p.set(ox+cb*s,-cr*s,0)}
+   const xa=ox-ps*1.25*s,xb=ox+(zmax+Lh*.12)*s;s6[0]=xa;s6[3]=xb;axis.set(s6);ah.position.x=xb;
+   Lp.p.set(ox,0,0);Lr.p.set(ox,-ps*s,0);Le.p.set(ox+cz*s,ps*s,0);dgl.kick()}}
+ if(!dgl)G3.orbit(dcv,dst,drawDecay,{pmin:-0.7,pmax:0.7});
  $('dE').addEventListener('input',decay);decay();
 
  const SPIN=0.2141,PF=128.7;
@@ -976,7 +1199,7 @@ grain();
   $('gread').innerHTML=[['geodetic',s1.toFixed(1)+'σ off: '+v(s1)],['frame dragging',s2.toFixed(1)+'σ off: '+v(s2)]].map(([k,x])=>`<div><b style="font-size:18px">${x}</b><span>${k}</span></div>`).join('');}
  $('gmods').addEventListener('click',e=>{const i=e.target.dataset?.m;if(i!==undefined){gm=+i;gpb()}});gpb();}
 
-{const cv=$('sph'),st={yaw:-0.75,pitch:0.42},AR=600/500,K=5,TAU=2*Math.PI,NOD=[],D33=[3,3],D44=[4,4],D54=[5,4],D26=[2,5];let hyp=false;
+{let cv=$('sph');const st={yaw:-0.75,pitch:0.42},AR=600/500,K=5,TAU=2*Math.PI,NOD=[],D33=[3,3],D44=[4,4],D54=[5,4],D26=[2,5];let hyp=false;
  const {mix,css,text}=G3;
  // projection state (no per-frame allocation): P() writes X,Y (CSS px) and Zd (depth, larger = farther)
  let c=null,ox=0,oy=0,sc=1,cyw=1,syw=0,cp=1,sp=0,X=0,Y=0,Zd=0,sx=0,sy=0,sz=0;
@@ -1083,11 +1306,55 @@ grain();
    text(c,'twist θ_W = '+Wdeg,X+nx*22,Y+ny*22,C.ink,C.halo,al(nx),px,600)}
  }
  cv.tabIndex=0;
- const view=G3.orbit(cv,st,draw,{pmin:0.05,pmax:1.55});
- const sh=h=>{hyp=h;$('shD').setAttribute('aria-pressed',!h);$('shH').setAttribute('aria-pressed',h);calc();draw()};
+ // WebGL view (three.js): the same points and paths as the 2D drawing, as glowing tubes on lit glass
+ const glv=GL3.view(cv,{fov:30,pos:[-2.3,1.72,3.45],target:[0,.36,0],minD:2.6,maxD:9,minPolar:.12,maxPolar:1.72,sway:.22});
+ let glUp=null;
+ if(!glv)cv=$('sph');
+ else{const T=GL3.T,{tube,marker,glass,circle,head}=GL3,S=glv.scene,BLUE=0x6aa8ff,RED=0xff6b7a,GREY=0xaab3c4,AX=0x93a0ba;GL3.stars(S);
+  const basic=(col,op)=>new T.MeshBasicMaterial({color:col,transparent:true,opacity:op,side:T.DoubleSide,depthWrite:false});
+  // ground disc |v| ≤ c, its rim, the half-speed ring, and the three axes
+  S.add(new T.Mesh(new T.CircleGeometry(1,96).rotateX(-Math.PI/2),basic(0x6f95ff,.075)));
+  S.add(tube(91,.006,0x9db6ee).set(circle(1,0)),tube(91,.003,0x566a96).set(circle(.5,0)));
+  for(const [x,y,z] of [[1.24,0,0],[0,0,-1.24],[0,1.24,0]]){S.add(tube(2,.006,AX).set(new Float32Array([0,0,0,x,y,z])),head(x,y,z,AX))}
+  // dome: far wall first, then the near wall, so the glass blends in the right order
+  const domeG=new T.Group(),hypG=new T.Group(),dg=new T.SphereGeometry(1,96,48,0,TAU,0,Math.PI/2);
+  for(const side of [T.BackSide,T.FrontSide]){const m=new T.Mesh(dg,glass({col:0x2a6be6,fill:side===T.BackSide?.1:.17,rim:.85,line:side===T.BackSide?.2:.34,spec:side===T.BackSide?0:.3,mode:0,side}));m.renderOrder=side===T.BackSide?1:3;domeG.add(m)}
+  // hyperboloid γ² − (βγ)² = 1 at the 2D drawing's scale (÷5), up to rapidity 2.3, with light lines and its top ring
+  {const pr=[];for(let i=0;i<=48;i++){const f=2.3*i/48;pr.push(new T.Vector2(Math.sinh(f)/K,Math.cosh(f)/K))}const hg=new T.LatheGeometry(pr,96),out=hg.attributes.normal.getY(96*24+5)<0; // do the stored normals point to the convex (outer) side?
+   for(const far of [true,false]){const side=far===out?T.BackSide:T.FrontSide,m=new T.Mesh(hg,glass({col:0x2a6be6,fill:far?.14:.2,rim:.6,line:far?.26:.4,spec:far?0:.3,mode:1,side}));m.renderOrder=far?1:3;hypG.add(m)}
+   hypG.add(tube(91,.006,0x9db6ee).set(circle(Math.sinh(2.3)/K,Math.cosh(2.3)/K)));
+   for(const [x,z] of [[1,0],[-1,0],[0,1],[0,-1]])hypG.add(tube(2,.0045,0xffe08a,{opacity:.85}).set(new Float32Array([0,0,0,1.1*x,1.1,1.1*z])))}
+  S.add(domeG,hypG);
+  // the boosts
+  const tb1=tube(NS,.011,GREY),tb3=tube(NS,.011,GREY),tb2=tube(NS,.017,BLUE),tb4=tube(NS,.017,RED),tArc=tube(NS,.015,0xffffff),tRing=tube(91,.0045,0xdfe6f6,{opacity:.75}),
+   gA=tube(2,.006,BLUE),gB=tube(2,.006,RED),dA=tube(2,.004,BLUE,{opacity:.7}),dB=tube(2,.004,RED,{opacity:.7}),gArc=tube(25,.006,0xffffff),s6=new Float32Array(6),s75=new Float32Array(75);
+  const wp=new Float32Array(26*3),wi=[];for(let i=1;i<25;i++)wi.push(0,i,i+1);const wg=new T.BufferGeometry(),wa=new T.BufferAttribute(wp,3);wg.setAttribute('position',wa);wg.setIndex(wi);const wedge=new T.Mesh(wg,basic(0xffffff,.24));wedge.frustumCulled=false;
+  const m0=marker(0xffffff,.03),m1=marker(GREY,.026,4),m2=marker(GREY,.026,4),mA=marker(BLUE,.043),mB=marker(RED,.043);
+  S.add(tb1,tb3,tb2,tb4,tArc,tRing,gA,gB,dA,dB,gArc,wedge,m0,m1,m2,mA,mB);
+  const Lx=glv.label('v<sub>x</sub>','l'),Ly=glv.label('v<sub>y</sub>','l'),Lz=glv.label('c/γ (clock)'),L0=glv.label('at rest','r'),LA=glv.label('x then y','b'),LB=glv.label('y then x','d'),LW=glv.label('','w'),LL=glv.label('light','l'),LN=glv.note('','n');
+  Lx.p.set(1.24,0,0);Lx.dx=10;Ly.p.set(0,0,-1.24);Ly.dx=10;Lz.p.set(0,1.24,0);Lz.dy=-17;LL.p.set(1.1,1.1,0);LL.dx=8;L0.dx=-10;
+  const seg=(t,x0,y0,z0,x1,y1,z1)=>{s6[0]=x0;s6[1]=y0;s6[2]=z0;s6[3]=x1;s6[4]=y1;s6[5]=z1;t.set(s6,true)};
+  const at=(o,k)=>o.position.set(pts[k*3],pts[k*3+2],-pts[k*3+1]);
+  glUp=()=>{domeG.visible=!hyp;hypG.visible=hyp;LL.on=hyp;
+   tb1.set(b1,true);tb2.set(b2,true);tb3.set(b3,true);tb4.set(b4,true);tArc.set(arc,true);tRing.set(ring,true);
+   seg(gA,0,0,.002,pts[9],pts[10],.002);seg(gB,0,0,.002,pts[12],pts[13],.002);seg(dA,pts[9],pts[10],0,pts[9],pts[10],pts[11]);seg(dB,pts[12],pts[13],0,pts[12],pts[13],pts[14]);
+   const rf=Math.hypot(pts[9],pts[10]);wp[0]=0;wp[1]=.0015;wp[2]=0;for(let i=0;i<25;i++){const a=aA+(aB-aA)*i/24,x=rf*Math.cos(a),y=rf*Math.sin(a);wp[(i+1)*3]=x;wp[(i+1)*3+1]=.0015;wp[(i+1)*3+2]=-y;s75[i*3]=x;s75[i*3+1]=y;s75[i*3+2]=.003}wa.needsUpdate=true;gArc.set(s75,true);
+   const some=rf>1e-4;wedge.visible=gArc.visible=gA.visible=gB.visible=some;
+   at(m0,0);at(m1,1);at(m2,2);at(mA,3);at(mB,4);
+   L0.p.set(0,pts[2],0);L0.dy=hyp?12:-12;LA.p.copy(mA.position);LB.p.copy(mB.position);const m=(NS>>1)*3;LW.p.set(arc[m],arc[m+2],-arc[m+1]);
+   Lz.set(hyp?'γ (energy), scale ÷5':'c/γ (clock)');LW.set('twist θ<sub>W</sub> = '+Wdeg);
+   const above=hyp&&pts[11]>1.3;LN.textContent=above?'γ = '+fmt(Gnow)+': the two points are above this surface':'';LN.style.display=above?'':'none';
+   glv.kick()};
+  // keep the three moving labels clear of each other: the two end labels step apart along the line joining them, the twist label goes to the upper side
+  glv.layout=()=>{let dx=LA.sx-LB.sx,dy=LA.sy-LB.sy;const l=Math.hypot(dx,dy);if(l<6){dx=1;dy=0}else{dx/=l;dy/=l}
+   LA.dx=dx*40;LA.dy=dy*19;LB.dx=-dx*40;LB.dy=-dy*19;let nx=-dy,ny=dx;if(ny>0||(ny===0&&nx<0)){nx=-nx;ny=-ny}LW.dx=nx*30;LW.dy=ny*24-4;
+   if(Math.abs(LW.sx+LW.dx-L0.sx-L0.dx)<110&&Math.abs(LW.sy+LW.dy-L0.sy-L0.dy)<20){LW.dx=-nx*30;LW.dy=-ny*24+6}}}
+ if(!glv)G3.orbit(cv,st,draw,{pmin:0.05,pmax:1.55});
+ const show=()=>{calc();glUp?glUp():draw()};
+ const sh=h=>{hyp=h;$('shD').setAttribute('aria-pressed',!h);$('shH').setAttribute('aria-pressed',h);show()};
  $('shD').addEventListener('click',()=>sh(false));$('shH').addEventListener('click',()=>sh(true));
- const upd=()=>{calc();draw()};$('bu').addEventListener('input',upd);$('bv').addEventListener('input',upd);
- upd();}
+ $('bu').addEventListener('input',show);$('bv').addEventListener('input',show);
+ show();}
 
 {const xs=[20,10,6,4,3,2,1.5], X=[80,150,220,290,370,450,540];
  let g=`<circle cx="22" cy="135" r="16" fill="var(--ink)"/><text x="22" y="168" text-anchor="middle" font-size="11" fill="var(--soft)">star</text>`;
@@ -1116,7 +1383,77 @@ function forces(){const P=10**+$('fP').value;$('fPo').textContent=P<1?(P*1000).t
   $('ftab').innerHTML=C.map(([n,m])=>`<tr><td>${n}</td><td>${m}</td><td>${(m?Math.atan(P/m)*180/Math.PI:90).toFixed(2)}°</td><td>${m?(0.1973269804/m).toPrecision(3):'unlimited'}</td></tr>`).join('')}
 $('fP').addEventListener('input',forces);forces();
 
-
+// ── 5.2 wave packet on the circle's wave rule, ω² = k² + μ² in units where c = 1 (style of the Waves and particles lab) ──
+{let cv=$('wv3c');const still=matchMedia('(prefers-reduced-motion: reduce)'),TAU=2*Math.PI;
+ // the packet is an exact sum of plane waves, each obeying ω = √(kx² + ky² + μ²): 13 wave numbers around K0 along x, 11 across (±ky paired)
+ const K0=2,LX=60,LY=24,PY=36,SX=5,SY=3.4,NX=13,NY=6,X0=-18,SPAN=36,RATE=6,HT=.6,RW=3.5*TAU/K0;
+ const kx=new Float32Array(NX),wx=new Float32Array(NX),ky=new Float32Array(NY),wy=new Float32Array(NY);
+ {let s=0;for(let j=0;j<NX;j++){kx[j]=K0+(j-6)*TAU/LX;wx[j]=Math.exp(-(((kx[j]-K0)*SX)**2)/2);s+=wx[j]}for(let j=0;j<NX;j++)wx[j]/=s;
+  s=0;for(let m=0;m<NY;m++){ky[m]=m*TAU/PY;wy[m]=Math.exp(-((ky[m]*SY)**2)/2)*(m?2:1);s+=wy[m]}for(let m=0;m<NY;m++)wy[m]/=s}
+ let mu=0,om=K0,vg=1,vp=1,t=0,playing=!still.matches,ever=false,sRe=0,sIm=0,xg=0,xp=0,hp=0,amp=1;
+ // the field on the centre line as a complex number (real part = height): writes sRe, sIm
+ const field=x=>{sRe=sIm=0;for(let m=0;m<NY;m++)for(let j=0;j<NX;j++){const w=wx[j]*wy[m],p=kx[j]*(x-X0)-Math.sqrt(kx[j]*kx[j]+ky[m]*ky[m]+mu*mu)*t;sRe+=w*Math.cos(p);sIm+=w*Math.sin(p)}};
+ // where things are at time t: the packet centre moves at v_g; one crest is followed at v_p and handed back to the rear when it runs out of the front
+ const locate=()=>{const end=SPAN/vg;amp=Math.max(0,Math.min(1,t/1.5,(end-t)/1.5));if(!playing)amp=1;xg=X0+vg*t;
+  const r=(((vp-vg)*t+RW)%(2*RW)+2*RW)%(2*RW)-RW;xp=xg+r;field(xp);xp-=Math.atan2(sIm,sRe)/K0;field(xp);hp=sRe};
+ function wread(){const m=+$('wv3mu').value,old=vg,x=vg*t;mu=m*K0;om=Math.hypot(K0,mu);vg=K0/om;vp=om/K0; // v_g = k/√(k²+μ²), v_p = √(k²+μ²)/k
+  t=playing||ever?x/vg:SPAN/2/vg; // keep the packet where it is when the mass changes; before first play, show it mid-way
+  $('wv3muo').textContent=m.toFixed(2)+' k'+(m===0?' (light: no mass)':'');
+  $('wv3read').innerHTML=[['speed-circle angle θ',(Math.asin(Math.min(1,vg))*180/Math.PI).toFixed(2)+'°'],['packet speed v_g/c = sin θ',vg.toFixed(3)],['crest speed v_p/c = 1/sin θ',vp.toFixed(3)],['v_p × v_g',(vp*vg).toFixed(3)+' c²']].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('');
+  render()}
+ const advance=dt=>{t+=dt*RATE;if(t>SPAN/vg)t=0};
+ const glv=GL3.view(cv,{hfov:48,pos:[-1.1,4.5,6.6],target:[0,.1,.15],minD:5,maxD:15,minPolar:.3,maxPolar:1.45});
+ let render;
+ if(glv){const T=GL3.T,{tube,marker}=GL3,S=glv.scene,TEAL=0x2ee6c7,AMBER=0xffc040;GL3.stars(S);
+  const U={uT:{value:0},uMu:{value:0},uAmp:{value:1},uKx:{value:kx},uWx:{value:wx},uKy:{value:ky},uWy:{value:wy},uSun:{value:GL3.SUN}};
+  const surf=new T.Mesh(new T.PlaneGeometry(LX/10,LY/10,200,60).rotateX(-Math.PI/2),new T.ShaderMaterial({uniforms:U,side:T.DoubleSide,extensions:{derivatives:true},
+   vertexShader:`uniform float uT,uMu,uAmp,uKx[${NX}],uWx[${NX}],uKy[${NY}],uWy[${NY}];varying float vH;varying vec3 vN,vW;varying vec2 vQ;
+void main(){float x=position.x*10.-(${X0}.),y=position.z*10.,h=0.,hx=0.,hy=0.;
+ for(int m=0;m<${NY};m++){float q=uKy[m],cy=cos(q*y),sy=sin(q*y);
+  for(int j=0;j<${NX};j++){float k=uKx[j],w=uWx[j]*uWy[m],p=k*x-sqrt(k*k+q*q+uMu*uMu)*uT,c=cos(p),s=sin(p);h+=w*c*cy;hx-=w*k*s*cy;hy-=w*q*c*sy;}}
+ float a=uAmp*${HT};vH=h*uAmp;vQ=vec2(position.x,position.z)*10.;vN=vec3(-hx*a*10.,1.,-hy*a*10.);vec3 p=vec3(position.x,h*a,position.z);vW=p;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+   fragmentShader:`uniform vec3 uSun;varying float vH;varying vec3 vN,vW;varying vec2 vQ;
+vec3 cmap(float h){vec3 z=vec3(.03,.05,.105);return h<0.?mix(z,vec3(.27,.15,.74),smoothstep(0.,.9,-h)):mix(mix(z,vec3(1.,.6,.1),smoothstep(0.,.5,h)),vec3(1.,.97,.84),smoothstep(.45,1.,h));}
+void main(){vec3 n=normalize(vN),V=normalize(cameraPosition-vW);if(dot(n,V)<0.)n=-n;float dif=max(dot(n,uSun),0.),sp=pow(max(dot(n,normalize(uSun+V)),0.),50.);
+ vec3 c=cmap(vH)*(.5+.65*dif)+vec3(1.)*sp*.3;vec2 q=vQ/5.,g=abs(fract(q-.5)-.5)/max(fwidth(q),vec2(1e-5));c+=vec3(.36,.5,.82)*(1.-smoothstep(.5,1.4,min(g.x,g.y)))*.2;
+ vec2 e=(vec2(${LX/2}.,${LY/2}.)-abs(vQ))/max(fwidth(vQ),vec2(1e-5));c+=vec3(.4,.62,1.)*(1.-smoothstep(.8,2.2,min(e.x,e.y)))*.7;
+ gl_FragColor=vec4(c,1.);}`}));surf.frustumCulled=false;S.add(surf);
+  // markers: the packet (envelope outline + teal beacon), one crest (amber), and a pulse of light for comparison (white, on the near edge)
+  const NE=61,ep=new Float32Array(NE*3);for(let i=0;i<NE;i++){const x=(i-30)/30*2.6*SX;ep[i*3]=x/10;ep[i*3+1]=HT*Math.exp(-x*x/(2*SX*SX))*1.04+.012;ep[i*3+2]=0}
+  const env=tube(NE,.009,TEAL,{opacity:.9}).set(ep),stem=tube(2,.005,TEAL,{opacity:.7}).set(new Float32Array([0,HT*1.04,0,0,1,0])),mg=marker(TEAL,.045),mp=marker(AMBER,.045),mc=marker(0xffffff,.032,5),pk=new T.Group();
+  mg.position.y=1;pk.add(env,stem,mg);S.add(pk,mp,mc);
+  const Lg=glv.label('','t',70),Lp=glv.label('','a',64),Lc=glv.label('light: c','',34);Lg.dy=-17;Lp.dy=-17;Lc.dy=15;glv.note('direction of travel →','n tr');
+  glv.layout=()=>{Lp.dy=Math.abs(Lp.sx-Lg.sx)<120&&Math.abs(Lp.sy-Lg.sy)<22?19:-17}; // the crest label drops below its marker when it would sit on the packet label
+  render=()=>{locate();U.uT.value=t;U.uMu.value=mu;U.uAmp.value=amp;
+   pk.position.x=xg/10;pk.scale.y=Math.max(.001,amp);Lg.p.set(xg/10,amp,0);
+   mp.position.set(xp/10,hp*amp*HT+.05,0);const k=.45+.55*Math.min(1,Math.abs(hp));mp.scale.setScalar(k);Lp.p.copy(mp.position);
+   const xc=X0+t;mc.position.set(xc/10,.03,LY/20);mc.visible=Lc.on=xc<LX/2;Lc.p.copy(mc.position);
+   Lg.set('packet: v<sub>g</sub> = '+vg.toFixed(3)+'c');Lp.set('crest: v<sub>p</sub> = '+vp.toFixed(3)+'c');glv.kick()};
+  glv.anim=dt=>{if(!playing)return false;advance(dt);render();return true}}
+ else{cv=$('wv3c');
+  // no WebGL: the same field on the centre line, as a colour strip seen from above and a height profile
+  const cm=h=>{const k=Math.min(1,Math.abs(h)*(h<0?1.1:1.9)),w=Math.max(0,h-.5)*1.7,a=h<0?[69,38,189]:[255,153+92*w,26+188*w];return `rgb(${Math.round(8+(a[0]-8)*k)},${Math.round(13+(a[1]-13)*k)},${Math.round(27+(a[2]-27)*k)})`};
+  let raf=0,last=0,vis=false;
+  render=()=>{locate();const f=G3.fit(cv,(cv.clientWidth/cv.clientHeight)||2),c=f.c,w=f.w,h=f.h;if(w<10)return;const {text}=G3,n=Math.min(360,Math.round(w)),X=x=>(x+LX/2)/LX*w,y0=h*.65,A=h*.2,ys=8+h*.22,px=w<430?11:12.5,HALO='rgba(4,6,14,.85)';
+   c.fillStyle='#05070d';c.fillRect(0,0,w,h);
+   for(let i=0;i<n;i++){field(-LX/2+LX*(i+.5)/n);c.fillStyle=cm(sRe*amp);c.fillRect(i*w/n,8,w/n+.6,h*.22)}
+   c.strokeStyle='rgba(120,150,210,.35)';c.lineWidth=1;c.beginPath();c.moveTo(0,y0);c.lineTo(w,y0);c.stroke();
+   c.strokeStyle='#2ee6c7';c.lineWidth=1.4;c.setLineDash([5,4]);for(const sg of [1,-1]){c.beginPath();for(let i=0;i<=n;i++){const x=-LX/2+LX*i/n;field(x);const y=y0-sg*Math.hypot(sRe,sIm)*amp*A;i?c.lineTo(X(x),y):c.moveTo(X(x),y)}c.stroke()}c.setLineDash([]);
+   c.strokeStyle='#ffd27a';c.lineWidth=1.8;c.beginPath();for(let i=0;i<=n;i++){const x=-LX/2+LX*i/n;field(x);const y=y0-sRe*amp*A;i?c.lineTo(X(x),y):c.moveTo(X(x),y)}c.stroke();
+   const dot=(x,y,col)=>{c.beginPath();c.arc(x,y,5,0,TAU);c.fillStyle=col;c.fill()};
+   dot(X(xg),y0-A*amp-12,'#2ee6c7');dot(X(xp),y0-hp*amp*A,'#ffc040');const xc=X0+t;if(xc<LX/2){dot(X(xc),8+h*.11,'#fff');text(c,'light: c',X(xc)+9,8+h*.11,'#e8eefa',HALO,'left',px)}
+   text(c,'packet: v_g = '+vg.toFixed(3)+'c',X(xg),y0-A*amp-27,'#2ee6c7',HALO,'center',px,600);text(c,'crest: v_p = '+vp.toFixed(3)+'c',X(xp),Math.min(h-26,y0+A+12),'#ffc040',HALO,'center',px,600);text(c,'direction of travel →',w-8,h-11,'#aab6cc',HALO,'right',px)};
+  const frame=ts=>{raf=0;const dt=Math.max(0,Math.min(.05,(ts-last)/1000));last=ts;if(!playing||!vis||document.hidden)return;advance(dt);render();raf=requestAnimationFrame(frame)};
+  render.kick=(()=>{if(!raf&&playing){last=performance.now();raf=requestAnimationFrame(frame)}});
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis)render.kick()},{threshold:.15}).observe(cv);else vis=true;
+  if('ResizeObserver' in window)new ResizeObserver(()=>requestAnimationFrame(render)).observe(cv);
+  document.addEventListener('visibilitychange',()=>render.kick());G3.figs.push(render)}
+ const btn=$('wv3play'),setPlay=p=>{playing=p;if(p)ever=true;btn.textContent=p?'Pause':'Play';btn.setAttribute('aria-label',p?'Pause the wave':'Play the wave');if(glv)glv.kick();else if(render.kick)render.kick()};
+ btn.addEventListener('click',()=>setPlay(!playing));
+ $('wv3reset').addEventListener('click',()=>{t=0;ever=true;render()});
+ still.addEventListener('change',()=>{if(still.matches)setPlay(false)});
+ $('wv3mu').addEventListener('input',wread);
+ btn.textContent=playing?'Pause':'Play';btn.setAttribute('aria-label',playing?'Pause the wave':'Play the wave');wread();}
 
 {const nav=document.querySelector('nav.pnav'),secs=[...document.querySelectorAll('[data-part]')];
  const set=(p,id)=>{nav.querySelectorAll('.prow a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
