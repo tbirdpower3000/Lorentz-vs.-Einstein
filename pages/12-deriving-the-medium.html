@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deriving the medium</title>
-<meta name="claude:search" content="A guided derivation workbook that builds a model of space as a physical medium, starting from a one-dimensional elastic string and the sine-Gordon equation. It shows how length contraction, slower clocks, E = γmc², an effective curved geometry and gravity can be derived from one wave field, with exercises, hidden answers and a live simulation of a moving kink and breather. Dark navy pages with teal and coral accents, like a physics lab notebook.">
+<meta name="claude:search" content="A guided derivation workbook that builds a model of space as a physical medium, starting from a one-dimensional elastic string and the sine-Gordon equation. It shows how length contraction, slower clocks, E = γmc², an effective curved geometry, gravity and the medium's stiffness (Young's, shear and bulk moduli) can be derived from one wave field, with exercises, hidden answers and a live simulation of a moving kink and breather. Dark navy pages with teal and coral accents, like a physics lab notebook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -107,7 +107,7 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
 </header>
 
 <nav class="scroll" aria-label="Sections">
- <a href="#q">Waves or particles?</a><a href="#s1">1 String</a><a href="#s2">2 Kinks</a><a href="#emc">2b E = m/μ₀ε₀</a><a href="#s2c">2c Annihilation</a><a href="#s3">3 Clocks</a><a href="#s4">4 Geometry</a><a href="#s5">5 Where it differs</a><a href="#s6">6 Gravity from energy</a><a href="#s7">7 Tensors</a><a href="#sum">Summary</a><a href="#refs">Sources</a>
+ <a href="#q">Waves or particles?</a><a href="#s1">1 String</a><a href="#s2">2 Kinks</a><a href="#emc">2b E = m/μ₀ε₀</a><a href="#s2c">2c Annihilation</a><a href="#s3">3 Clocks</a><a href="#s4">4 Geometry</a><a href="#s5">5 Where it differs</a><a href="#s6">6 Gravity from energy</a><a href="#s7">7 Tensors</a><a href="#s8">8 Stiffness</a><a href="#sum">Summary</a><a href="#refs">Sources</a>
 </nav>
 
 <section class="band" id="q">
@@ -130,6 +130,7 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
      <li><a href="#s2c"><b>2c · Annihilation</b>matter → waves</a></li>
      <li><a href="#s6"><b>6 · Gravity</b>energy coupled to n(r)</a></li>
      <li><a href="#s7"><b>7 · Tensors</b>shear, + and × waves</a></li>
+     <li><a href="#s8"><b>8 · Stiffness</b>Young's, shear, bulk</a></li>
     </ol>
    </div>
   </div>
@@ -149,6 +150,7 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
   <span class="eq">∂<sub>t</sub>(∂ℒ/∂φ<sub>t</sub>) + ∂<sub>x</sub>(∂ℒ/∂φ<sub>x</sub>) − ∂ℒ/∂φ = 0</span>
   <p>Here ∂ℒ/∂φ<sub>t</sub> = ρφ<sub>t</sub>, ∂ℒ/∂φ<sub>x</sub> = −Tφ<sub>x</sub>, ∂ℒ/∂φ = 0. So ρφ<sub>tt</sub> − Tφ<sub>xx</sub> = 0, which is the wave equation: <span class="tag d">derived</span></p>
   <span class="eq">φ<sub>tt</sub> = c<sub>s</sub>² φ<sub>xx</sub>,  c<sub>s</sub> = √(T/ρ)<small>the medium's own "light speed"</small></span>
+  <p class="mut">For a medium filling all of space, T must be read as an elastic stiffness (a modulus), not a pull; see <a href="#s8">Step 8</a>.</p>
   <p>Any shape f(x − c<sub>s</sub>t) + g(x + c<sub>s</sub>t) solves it (d'Alembert): shapes slide left or right at c<sub>s</sub> without changing.</p>
   <h3>Where the continuum comes from: a chain of beads</h3>
   <p>Beads of mass m on springs of stiffness k, spacing a: m ü<sub>j</sub> = k(u<sub>j+1</sub> − 2u<sub>j</sub> + u<sub>j−1</sub>). When a wiggle is much longer than a, the right side becomes k a² u<sub>xx</sub>, giving ρ = m/a and T = ka. Keep this in mind: at wavelengths near a the chain stops behaving like a smooth string. That is Step 5's "grain".</p>
@@ -470,9 +472,58 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
  </div>
 </section>
 
-<section class="band alt" id="sum">
+
+<section class="band alt" id="s8">
+ <div class="wrap">
+  <h2>Step 8 · Stiffness of the medium: Young's, shear and bulk moduli</h2>
+  <div class="plain"><b>Plain version.</b> Every wave speed in this workbook is √(stiffness ÷ inertia). A real solid has three kinds of stiffness. <b>Young's modulus Y</b> is how hard a rod resists being stretched. The <b>shear modulus G</b> is how hard a block resists being twisted sideways. The <b>bulk modulus K</b> is how hard it resists being squeezed into a smaller volume. Light and gravitational waves are sideways waves, so they need shear. Nature shows no push (squeeze) waves for either, and that puts a strict condition on K.</div>
+
+  <h3>8a · T is a stiffness, not a pull</h3>
+  <p>In Step 1 the string's T was a tension. For a medium that fills all of space, that reading fails. The <a href="https://claude.ai/artifact/VaW41goK9arD6o4ePRe9m3">vacuum energy test</a> found that a medium that has settled has zero net pressure. Even the measured dark-energy tension, 5.25 × 10⁻¹⁰ Pa, is about 10¹²³ times too small to set the speed of light at a Planck-size grain. So in c = √(T/ρ), T has to be an elastic <b>modulus</b>: a restoring stiffness that only acts when the medium is deformed, not a pre-load. <span class="tag d">derived</span></p>
+
+  <h3>8b · The three moduli and the two wave speeds</h3>
+  <p>For an isotropic solid with Lamé constants λ and G (Step 7b used μ for G), the bulk modulus is K = λ + 2G/3. The standard relations are</p>
+  <span class="eq">Y = 9KG/(3K + G),   ν = (3K − 2G)/(2(3K + G))<small>ν = Poisson's ratio, sideways shrink per unit stretch</small></span>
+  <span class="eq">c<sub>T</sub> = √(G/ρ),   c<sub>L</sub> = √((K + 4G/3)/ρ),   c<sub>rod</sub> = √(Y/ρ)</span>
+  <p>Sympy confirms that (K + 4G/3) equals Step 7b's λ + 2G, and that Y and ν match their λ, G forms. <span class="tag d">derived</span></p>
+  <table class="stack">
+   <thead><tr><th>Material</th><th>Stiffness used</th><th>Speed</th><th>Status</th></tr></thead>
+   <tbody>
+    <tr><td>Steel rod</td><td>Y = 200 GPa, ρ = 7,850 kg/m³</td><td>5,050 m/s</td><td><span class="tag m">measured</span> handbook value</td></tr>
+    <tr><td>Steel, shear wave</td><td>G = 79.3 GPa</td><td>3,180 m/s</td><td><span class="tag m">measured</span></td></tr>
+    <tr><td>Steel, push wave</td><td>K = 160 GPa, K + 4G/3 = 266 GPa</td><td>5,820 m/s</td><td><span class="tag m">measured</span></td></tr>
+    <tr><td>Water (no shear)</td><td>K = 2.2 GPa, ρ = 1,000 kg/m³</td><td>1,480 m/s; no shear wave</td><td><span class="tag m">measured</span></td></tr>
+    <tr><td>Vacuum, light (MacCullagh)</td><td>stiffness 1/μ₀, inertia ε₀</td><td>299,792,458 m/s</td><td><span class="tag d">derived</span> mapping, exact c</td></tr>
+   </tbody>
+  </table>
+  <p class="mut">Which EM constant plays stiffness and which plays inertia depends on whether you use the potential A (this workbook: ε₀ = inertia, 1/μ₀ = stiffness) or Maxwell's 1861 vortex picture (the reverse). Electric–magnetic duality makes both work; only the product μ₀ε₀ = 1/c² is fixed.</p>
+
+  <h3>8c · The push-wave problem</h3>
+  <p>An ordinary solid carries both wave types. Light has only two sideways polarizations, and gravitational waves only + and × (LIGO–Virgo disfavour the breathing mode, Step 7d). <span class="tag m">measured</span> So the medium must shear like a solid but carry no push wave. The 1800s gave two ways to do that:</p>
+  <div class="grid2">
+   <div class="plain" style="margin:0"><b>Green, 1838: incompressible, K → ∞.</b> The push wave becomes infinitely fast and carries no energy. Then Y → 3G and ν → ½, like rubber. <span class="tag d">derived</span> Its problem: Green's formulas for light reflecting off glass didn't match experiment.</div>
+   <div class="plain" style="margin:0"><b>Kelvin, 1888: "contractile", K = −4G/3.</b> Then c<sub>L</sub> = 0, so push waves don't travel at all. It also gives λ = −2G, Y = 4G and ν = 1. <span class="tag d">derived</span> It gives the right reflection laws (Fresnel's). Its cost: a stable free solid needs K &gt; 0 and −1 &lt; ν &lt; ½. Kelvin's medium only works if it is held in place, for example by filling all of space with fixed boundaries.</div>
+  </div>
+  <p>Step 7's language for the same fact: push motions carry no energy because of <b>gauge symmetry</b> (MacCullagh's energy depends only on rotation, ∇×u, so G-type stiffness with zero effective K-type stiffness for light). Either way, <b>your medium's bulk behaviour is one concrete thing your model has to explain.</b> <span class="tag s">open</span> <a href="https://claude.ai/artifact/JJ7cdpC3Eo9ehD35kBvsD7">The medium as a Lagrangian</a> writes these stiffnesses as energy terms (its Step 5 has Maxwell's εE²/2 − B²/2μ₀).</p>
+
+  <h3>8d · Today's versions of the same condition</h3>
+  <ul>
+   <li><b>Dark energy is a medium with negative pressure.</b> With w = −1, P = −ρc². From Planck 2018 (H₀ = 67.4 km/s/Mpc, Ω<sub>Λ</sub> = 0.685) that is ρc² = 5.25 × 10⁻¹⁰ J/m³ and P = −5.25 × 10⁻¹⁰ Pa. It is the modern echo of Kelvin's contractile idea. The observed acceleration is <span class="tag m">measured</span>; reading it as a medium property is <span class="tag s">speculative</span>.</li>
+   <li><b>Einstein-aether</b> allows extra push-type gravitational modes, but GW170817 (speed of gravity matches c to about 10⁻¹⁵) and LIGO's polarization tests force them to be very weak. <span class="tag m">measured</span></li>
+   <li><b>Spacetime's stiffness.</b> Einstein's equation reads G<sub>μν</sub> = (8πG/c⁴)T<sub>μν</sub>, so c⁴/(8πG) acts as the stiffness of spacetime: <b>4.82 × 10⁴² N</b>. That is why a passing wave with h ≈ 10⁻²¹ moves LIGO's 4 km mirrors by only about 2 × 10⁻¹⁸ m (Exercise 7.3). <span class="tag d">derived</span></li>
+  </ul>
+
+  <h3>Exercises</h3>
+  <details class="ex"><summary>8.1 Show that K = −4G/3 makes c<sub>L</sub> = 0, and find ν.</summary><div class="ans">c<sub>L</sub>² = (K + 4G/3)/ρ = (−4G/3 + 4G/3)/ρ = 0. ν = (3K − 2G)/(2(3K + G)) = (−4G − 2G)/(2(−4G + G)) = −6G/−6G = <b>1</b>, outside the stable range −1 &lt; ν &lt; ½.</div></details>
+  <details class="ex"><summary>8.2 Water has no shear modulus. Why can't a light-like (sideways) wave travel through it?</summary><div class="ans">c<sub>T</sub> = √(G/ρ) and G = 0, so c<sub>T</sub> = 0. A fluid can't push back against sideways sliding, so only push waves (sound) travel. A medium for light must have G &gt; 0.</div></details>
+  <details class="ex"><summary>8.3 Compute c⁴/(8πG) and compare with the Planck force c⁴/G.</summary><div class="ans">(2.998 × 10⁸)⁴ / (8π × 6.674 × 10⁻¹¹) = <b>4.82 × 10⁴² N</b>. The Planck force c⁴/G = 1.21 × 10⁴⁴ N is 8π ≈ 25 times larger.</div></details>
+ </div>
+</section>
+
+<section class="band" id="sum">
  <div class="wrap">
   <h2>Summary: what you've derived and what's still yours to decide</h2>
+  <p><b>Next:</b> the same model rewritten in the physicist's standard toolkit (action, Euler–Lagrange, Noether), ending beside Einstein-aether and Hořava gravity: <a href="https://claude.ai/artifact/JJ7cdpC3Eo9ehD35kBvsD7">The medium as a Lagrangian</a>.</p>
   <table class="stack">
    <thead><tr><th>Result</th><th>Status</th><th>Where</th></tr></thead>
    <tbody>
@@ -485,6 +536,7 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
     <tr><td>Kink–antikink annihilation into waves (φ⁴), none in sine-Gordon</td><td><span class="tag d">derived (numerical)</span></td><td>Step 2c</td></tr>
     <tr><td>Gravity as energy coupling to n</td><td><span class="tag s">speculative</span>; fails K2 as a pure scalar</td><td>Step 6</td></tr>
     <tr><td>MacCullagh medium = Maxwell; shear medium = 2 GW polarizations, frame dragging; self-coupled = GR</td><td><span class="tag d">derived</span> / established</td><td>Step 7</td></tr>
+    <tr><td>Wave speeds from Y, G, K; push waves must vanish (K → ∞ or K = −4G/3); spacetime stiffness c⁴/8πG = 4.82 × 10⁴² N</td><td><span class="tag d">derived</span>; bulk behaviour <span class="tag s">open</span></td><td>Step 8</td></tr>
    </tbody>
   </table>
   <p><b>Your free parameters:</b> the grain size ξ (or a), the frame coupling ε, and the law the medium's flow obeys. <b>Next, if you want it:</b> pick one free parameter and make a prediction. For example, choose a grain size and work out how much it would spread the arrival of a gravitational-wave chirp or a gamma-ray burst.</p>
@@ -512,9 +564,11 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
    <li>S. Deser, "Self-interaction and gauge invariance," Gen. Rel. Grav. 1, 9 (1970); R. P. Feynman, Lectures on Gravitation (1962–63).</li>
    <li>C. W. F. Everitt et al., "Gravity Probe B: final results," Phys. Rev. Lett. 106, 221101 (2011).</li>
    <li>LIGO/Virgo, GW170814, Phys. Rev. Lett. 119, 141101 (2017); LIGO/Virgo/Fermi/INTEGRAL, GW170817 and GRB 170817A, ApJL 848, L13 (2017).</li>
+   <li>G. Green, "On the laws of the reflexion and refraction of light at the common surface of two non-crystallized media," Trans. Camb. Phil. Soc. 7, 1 (1838); Lord Kelvin, "On the reflexion and refraction of light," Phil. Mag. 26, 414 (1888).</li>
+   <li>Planck 2018 results VI, cosmological parameters, A&amp;A 641, A6 (2020).</li>
    <li>H. Kleinert, Multivalued Fields in Condensed Matter, Electromagnetism, and Gravitation (World Scientific, 2008).</li>
   </ul>
-  <p class="mut">All derivations on this page were checked with sympy and numerical integration: Euler–Lagrange equations, moving-kink and breather residuals (≈10⁻¹⁶), E = γE₀ and P = γM₀v at three speeds, breather energy, the effective-metric match, the scaling table, the light-bending integral, Ricci-flatness of the river metric, the index identities, elastic wave speeds, MacCullagh → Maxwell, the gravitational-wave polarization count and the GP-B numbers. Collision results come from the same grid solver as the simulation.</p>
+  <p class="mut">All derivations on this page were checked with sympy and numerical integration: Euler–Lagrange equations, moving-kink and breather residuals (≈10⁻¹⁶), E = γE₀ and P = γM₀v at three speeds, breather energy, the effective-metric match, the scaling table, the light-bending integral, Ricci-flatness of the river metric, the index identities, elastic wave speeds, the moduli relations (Y, ν, Green and Kelvin limits), MacCullagh → Maxwell, the gravitational-wave polarization count and the GP-B numbers. Collision results come from the same grid solver as the simulation.</p>
  </div>
 </section>
 
