@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competing theories of space</title>
+<meta name="claude:search" content="A side-by-side comparison of nine theories of space, time and gravity: special and general relativity, Lorentz ether theory, Einstein-aether, Hořava gravity, the Standard-Model Extension, analogue and emergent gravity, Bohmian mechanics with a preferred frame, and a medium model of space. Each gets a plain-language summary, its core claim, what it predicts differently, current experimental limits and its status. Opens with a log-scale chart of how tightly experiments pin down any deviation from relativity, followed by a scorecard grid.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120c1f);--ink:light-dark(#1a1428,#eee9f7);--soft:light-dark(#5b5470,#b3aac8);
+--field:#2b1d4e;--fieldink:#f3eefc;--lilac:light-dark(#efeafb,#1d1433);--rule:light-dark(#ddd6ee,#33284d);
+--acc:light-dark(#d9411e,#ff7a5c);--card:light-dark(#f8f6fd,#181029);
+--ok:light-dark(#d7f0df,#16382a);--okt:light-dark(#11552e,#8fe0ae);
+--bd:light-dark(#fdf0c9,#3a2f10);--bdt:light-dark(#6b4d00,#f2cf6b);
+--no:light-dark(#fbdcd6,#45161a);--not:light-dark(#8a1c0e,#ff9c8a);
+--na:light-dark(#ece9f2,#241c36);--nat:light-dark(#4f4862,#b3aac8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+a{color:var(--acc);text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:20px;margin:1.2em 0 .3em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding-block:clamp(28px,4vw,60px)}
+p{max-width:72ch}
+header{background:var(--field);color:var(--fieldink);padding:clamp(28px,4vw,52px) 0 clamp(24px,3vw,40px)}
+header p{color:#d9d0ef;font-size:18px;margin:.3em 0}
+header a{color:#ffb3a1}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kicker{font-size:15px;color:#c8bde6;margin-bottom:10px}
+.chart{background:#22163f;border-radius:14px;padding:18px 18px 12px}
+.chart h2{font-size:19px;color:#fff;margin:0 0 4px}
+.chart .sub{font-size:14px;color:#c8bde6;margin:0 0 12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;margin:0 0 11px}
+.row .lab{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;color:#eee9f7;flex-wrap:wrap}
+.row .lab b{font-weight:600}.row .lab span{color:#ffb3a1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:14px;background:#3a2b63;border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:#ff7a5c;border-radius:7px}
+.row small{font-size:13px;color:#b3aac8}
+.axis{position:relative;height:26px;font-size:13px;color:#b3aac8;border-top:1px solid #3a2b63}.axis span{position:absolute;top:6px;transform:translateX(-50%);white-space:nowrap}.axis span:first-child{transform:none}
+nav.scroll{display:flex;gap:4px;padding-block:8px;white-space:nowrap;border-bottom:1px solid var(--rule);background:var(--bg)}
+nav.scroll a{padding:10px 12px;border-radius:8px;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center;color:var(--ink)}
+nav.scroll a:hover{background:var(--lilac)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.plain{background:var(--lilac)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.cols>div{background:var(--bg);border-radius:12px;padding:16px 18px}
+.cols h3{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700}
+td.t{font-weight:600}
+.c{border-radius:6px;padding:2px 8px;display:inline-block;font-size:13.5px;font-weight:600;white-space:nowrap}
+.P{background:var(--ok);color:var(--okt)}.B{background:var(--bd);color:var(--bdt)}.F{background:var(--no);color:var(--not)}.N{background:var(--na);color:var(--nat)}
+.key{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;color:var(--soft);margin:10px 0 14px}
+.th{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+article{background:var(--card);border-radius:14px;padding:20px 22px;border:1px solid var(--rule)}
+article h3{margin:0 0 2px;font-size:23px}
+article .yr{color:var(--soft);font-size:14.5px;margin:0 0 10px}
+article .pl{background:var(--lilac);border-radius:10px;padding:10px 14px;margin:0 0 12px}
+article dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+article dt{font-weight:600;font-size:14.5px;color:var(--soft)}
+article dd{margin:0}
+article .st{margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14.5px}
+article .brk{margin-top:10px;border-left:3px solid var(--acc);padding:4px 0 4px 12px;font-size:15px}
+article.mine{border:2px solid var(--acc)}
+.tests{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.test{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px 24px;padding:14px 0;border-bottom:1px solid var(--rule)}
+@media(max-width:700px){.test{grid-template-columns:minmax(0,1fr)}}
+.test b{font-family:"Space Grotesk",Inter,sans-serif;font-size:18px}
+.big{font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(22px,2.6vw,30px);color:var(--acc);font-weight:700;display:block;line-height:1.2}
+footer{background:var(--field);color:#d9d0ef;font-size:15px}
+footer a{color:#ffb3a1}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-weight:500}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+<div class="wrap hero">
+<div>
+<div class="kicker">Lorentz vs. Einstein · comparison page</div>
+<h1>Nine theories of space, one scoreboard</h1>
+<p>Every theory here reproduces what has been measured so far. They differ in <b>what space is</b> and in <b>where a difference could still hide</b>. The chart shows how small that hiding place already is.</p>
+<p>The short answer: Lorentz ether theory and special relativity make the same predictions. The theories that can be told apart are the ones that give the medium (the "aether") its own behaviour: Einstein-aether, Hořava, the SME, analogue gravity, and the medium model. Each of those has a number, and experiments keep pushing that number toward zero.</p>
+<p style="font-size:15px">Wording used throughout: "observed X; theory Y predicts it." A theory never "causes" an observation.</p>
+</div>
+<div class="chart" role="figure" aria-labelledby="ch-t">
+<h2 id="ch-t">How closely nature matches relativity</h2>
+<p class="sub">Longer bar = tighter limit on any deviation. Scale is powers of ten, from 1 down to 10<sup>−35</sup>.</p>
+<div id="bars"></div>
+<div class="axis"><span style="left:0">1</span><span style="left:28.6%">10<sup>−10</sup></span><span style="left:57.1%">10<sup>−20</sup></span><span style="left:85.7%">10<sup>−30</sup></span></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll wrap" aria-label="Sections">
+<a href="#plain">The idea in plain words</a><a href="#score">Scorecard</a><a href="#theories">The nine theories</a><a href="#decide">Tests that could decide</a><a href="#breaks">Where the math breaks</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band plain" id="plain">
+<div class="wrap">
+<h2>The idea in plain words</h2>
+<div class="cols">
+<div><h3>Two ways to read the same facts</h3><p>Moving clocks run slow and moving rulers get shorter. That is observed (muon lifetimes, particle accelerators, GPS). Einstein says space and time themselves are mixed by motion, so there is no special "at rest". Lorentz says there is a medium at rest, and moving matter is squeezed and slowed by it. Both give the same equation, the <b>Lorentz factor</b> γ = 1/√(1 − v²/c²), where v is speed and c is light speed.</p></div>
+<div><h3>When a medium becomes testable</h3><p>A medium that never shows itself cannot be tested. Think of a river so smooth you can never feel the current. Modern versions let the medium do something: carry waves, have a grain size, push on spinning particles, or pick out a direction in the sky. Each "something" is one extra number. Measure it as zero, and that version is in trouble.</p></div>
+<div><h3>How to read the status tags</h3><p><span class="c P">Tested</span> passes every check made so far. <span class="c B">Bounded</span> alive, but its extra numbers must be tiny. <span class="c F">Fails</span> contradicted by data. <span class="c N">Interpretation</span> same predictions as another theory, so no experiment can choose.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="score">
+<div class="wrap">
+<h2>Scorecard: each theory against six kinds of test</h2>
+<p>Rows are theories, columns are families of experiment. Details and numbers are in the theory cards below.</p>
+<div class="key"><span><span class="c P">Pass</span> agrees with data</span><span><span class="c B">Bounded</span> passes only if its extra parameter is tiny</span><span><span class="c F">Fails</span></span><span><span class="c N">None</span> makes no prediction here</span></div>
+<table class="stack" id="grid"><thead><tr><th>Theory</th><th>Moving clocks and rulers</th><th>Gravity, weak field</th><th>Frame dragging and gravity waves</th><th>Preferred-frame searches</th><th>Quantum (Bell)</th><th>Planck scale</th></tr></thead><tbody></tbody></table>
+<p style="font-size:14.5px;color:var(--soft)">"Planck scale" means: does the theory say what happens at the tiniest lengths (about 1.6 × 10<sup>−35</sup> m), where gravity and quantum physics both matter? No theory here has been tested there.</p>
+</div>
+</section>
+
+<section class="band plain" id="theories">
+<div class="wrap">
+<h2>The nine theories</h2>
+<p>Each card has a plain summary, then the core claim, what it predicts that differs, current limits, status, and one place where its idealized math meets a real-world limit.</p>
+<div class="th" id="cards"></div>
+</div>
+</section>
+
+<section class="band" id="decide">
+<div class="wrap">
+<h2>Tests that could actually decide</h2>
+<p>These are the measurements where the theories give different numbers. Most are already running. A null result tightens a bound; a real signal would favour a medium with its own behaviour.</p>
+<div class="tests" id="tests"></div>
+</div>
+</section>
+
+<section class="band plain" id="breaks">
+<div class="wrap">
+<h2>Where the clean math stops matching real physics</h2>
+<div class="cols">
+<div><h3>Infinities</h3><p>General relativity's curvature becomes infinite at the centre of a black hole and at the Big Bang. Bohmian particle speeds blow up at points where the wave function is zero. An infinity in a formula usually means the model has been pushed past where it applies, not that something infinite exists.</p></div>
+<div><h3>Perfect continua</h3><p>Every fluid-like model treats the medium as smooth. Real fluids have a grain: helium has atoms, a BEC has a healing length. Analogue gravity shows the light-cone picture fails exactly there. A medium for space would have the same limit, which is why the grain bounds (smaller than 2 × 10<sup>−36</sup> m for a linear effect) matter so much.</p></div>
+<div><h3>Hidden versus dynamical frames</h3><p>A rest frame that affects nothing makes Lorentz ether theory unfalsifiable: it is a choice of description, not physics. Giving the frame dynamics (Einstein-aether, Hořava) makes it testable, but also exposes it to the bounds in the chart. You cannot have both untestable and predictive.</p></div>
+<div><h3>Fine tuning</h3><p>If Lorentz symmetry is broken at tiny scales, quantum effects tend to leak that breaking up to everyday energies (Collins et al. 2004). Theories with a hidden or emergent frame must explain why the leak is smaller than 10<sup>−18</sup> or so. This is the biggest open problem for every theory with a preferred frame, including the medium model.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="sources">
+<div class="wrap">
+<h2>Sources and related pages</h2>
+<p>Numbers reused from the project's audited pages are marked as such there. Bounds below are quoted from the papers listed; "about" means a rounded value.</p>
+<ul id="src"></ul>
+<h3>Related project pages</h3>
+<ul>
+<li><a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">How objects interact with space</a> (the big-picture page, with the locked hypothesis and kill criteria)</li>
+<li><a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">Deriving the medium</a> (the equations behind the medium model)</li>
+<li><a href="https://claude.ai/artifact/WQyHzycXzAYnuDoAKF82zB">Gravity as a medium</a> (ray tracer and scorecard for scalar media)</li>
+<li><a href="https://claude.ai/artifact/PbUyPzmX28LwtbJ9CNJcoF">Modern Lorentzian aether</a> and <a href="https://claude.ai/artifact/K3FcJqkR3CiWQg8a4ceXPW">Aether hypothesis notes</a></li>
+<li><a href="https://claude.ai/artifact/W6Q57A57Limkd2ywTayci6">Free-thinker research path</a> (reading ladders for each direction)</li>
+</ul>
+</div>
+</section>
+<footer class="band"><div class="wrap">Part of the Lorentz vs. Einstein project. Starting framework: Lorentz ether theory extended with modern field and gravity physics, kept open to challenge.</div></footer>
+
+<script>
+{
+const esc=s=>s;
+const bars=[
+ ["Spin coupled to a cosmic direction","about 9 × 10⁻³⁴",33.05,"Neutron, He/Xe comagnetometer (Allmendinger 2014): b < 8.4×10⁻³⁴ GeV vs neutron mass 0.94 GeV"],
+ ["Light speed, all directions","about 10⁻¹⁸",18,"Rotating cryogenic resonators (Nagel 2015)"],
+ ["Gravity-wave speed vs light","3 × 10⁻¹⁵",14.5,"GW170817 + GRB 170817A, 2017"],
+ ["Preferred-frame gravity, α₂","about 2 × 10⁻⁹",8.7,"Solar spin axis and pulsars"],
+ ["Moving-clock rate (time dilation)","about 2 × 10⁻⁸",7.7,"Li⁺ ions at 0.34c (Botermann 2014)"],
+ ["Light bending, PPN γ − 1","2.3 × 10⁻⁵",4.64,"Cassini radio delay, 2003"]
+];
+document.getElementById('bars').innerHTML=bars.map(b=>`<div class="row"><div class="lab"><b>${b[0]}</b><span>${b[1]}</span></div><div class="bar"><i style="width:${(b[2]/35*100).toFixed(1)}%"></i></div><small>${b[3]}</small></div>`).join('');
+
+const T={P:"Pass",B:"Bounded",F:"Fails",N:"None"};
+const grid=[
+ ["Special relativity","P","N","N","P","N","N"],
+ ["General relativity","P","P","P","P","N","N"],
+ ["Lorentz ether theory","P","N","N","P","N","N"],
+ ["Einstein-aether","P","P","B","B","N","N"],
+ ["Hořava gravity","P","P","B","B","N","B"],
+ ["Standard-Model Extension","B","B","B","B","N","N"],
+ ["Analogue / emergent gravity","P","N","N","B","N","B"],
+ ["Bohmian, preferred frame","P","N","N","P","P","N"],
+ ["Medium model, scalar only","P","P","F","P","N","N"],
+ ["Medium model, full (flow + spin-2)","P","P","P","B","N","B"]
+];
+document.querySelector('#grid tbody').innerHTML=grid.map(r=>`<tr><td class="t">${r[0]}</td>${r.slice(1).map(k=>`<td><span class="c ${k}">${T[k]}</span></td>`).join('')}</tr>`).join('');
+
+const S={T:["P","Tested"],B:["B","Bounded"],F:["F","Fails"],I:["N","Interpretation"],O:["N","Open"]};
+const cards=[
+{n:"Special relativity",y:"Einstein 1905",st:["T"],
+pl:"There is no special state of rest. Space and time are one fabric, and motion tilts how you slice it into \"space\" and \"time\".",
+core:"The laws of physics, and the speed of light c, are the same for every observer moving at steady speed. Lengths and time intervals change with motion by the factor γ = 1/√(1 − v²/c²).",
+diff:"Nothing to compare against at this level; it is the baseline that the other theories must match.",
+lim:"Observed: muons made in the upper air survive to the ground (at γ = 10, a 15 km trip leaves about 10% instead of about 10⁻¹⁰). Observed: light speed the same in all directions to about 1 part in 10¹⁸; moving-clock rate as predicted to about 2 parts in 10⁸. Special relativity predicts all three.",
+brk:"Assumes flat space with no gravity, and perfectly rigid rulers. No real ruler is rigid: a push travels through it at the speed of sound, not instantly."},
+{n:"General relativity",y:"Einstein 1915",st:["T","O"],
+pl:"Mass and energy bend the space-time fabric. Objects in free fall follow the straightest possible paths through that bent fabric, and that is what we see as gravity.",
+core:"Space-time geometry is set by the matter and energy in it (Einstein's field equations). There is no medium and no preferred frame.",
+diff:"Compared with Newton: light bends twice as much, orbits precess, clocks run slow in gravity, spinning masses drag space around them, and gravity carries energy away as waves.",
+lim:"Observed: Mercury's extra precession 42.98″ per century; GR predicts 42.98″. Observed: Cassini light delay gives |γ − 1| < 2.3 × 10⁻⁵. Observed: Gravity Probe B frame dragging 37.2 ± 7.2 mas/yr; GR predicts 39.2. Observed: Hulse–Taylor orbit shrinking matches the gravity-wave prediction to about 0.2%. Observed: LIGO wave shapes and the Event Horizon Telescope ring of Sgr A* (51.8 ± 2.3 µas) fit GR.",
+brk:"Predicts infinite curvature at black-hole centres and at the Big Bang. It also needs dark matter and dark energy (5.84 × 10⁻²⁷ kg/m³) to fit galaxies and cosmic expansion, and it has no accepted quantum version."},
+{n:"Lorentz ether theory",y:"Lorentz 1904, Poincaré 1905",st:["I"],mine:false,
+pl:"Space is filled with a still medium. Things moving through it are physically shortened and their internal clocks slowed, by exactly the amount that hides the motion from any experiment done on board.",
+core:"There is one true rest frame. Moving rulers contract by 1/γ and moving clocks slow by 1/γ because the forces holding matter together obey the same wave laws as light in the medium.",
+diff:"Nothing measurable. It uses the same Lorentz transformation as special relativity, so every prediction is identical. The rest frame is undetectable by construction. The difference is in explanation: contraction is a physical effect on matter, not a property of space-time.",
+lim:"Every test of special relativity is passed equally. The Michelson–Morley null result (1887 onward, now to 10⁻¹⁸) is explained by contraction rather than by the absence of a medium.",
+brk:"As usually stated, it has no gravity. To make it a physical claim rather than a choice of description, the medium has to do something: that is what the next five theories and the medium model add."},
+{n:"Einstein-aether theory",y:"Jacobson & Mattingly 2001",st:["B"],
+pl:"General relativity plus an invisible \"arrow of time\" field that fills space and points in a preferred time direction everywhere. It is a modern aether that can bend, flow and carry waves.",
+core:"Add a unit time-like vector field u to general relativity, with four strength numbers c₁ to c₄. The field picks out a rest frame at each point, and that frame is dynamical: matter can disturb it.",
+diff:"Three kinds of gravitational wave instead of one (spin-2, plus spin-1 and spin-0 waves), each with its own speed. The spin-2 speed is c_T² = 1/(1 − c₁₃), where c₁₃ = c₁ + c₃. Preferred-frame effects α₁ and α₂ in planetary and pulsar orbits. A slightly different G on cosmic scales.",
+lim:"GW170817: gravity waves and light arrived together after 130 million years, giving −3 × 10⁻¹⁵ < c_T − 1 < 7 × 10⁻¹⁶, so |c₁₃| ≤ 10⁻¹⁵ (Oost, Mukohyama, Wang 2018). Pulsar timing cuts the remaining c₁₄ and c₂ window by about another factor of ten (Gupta et al. 2021). Still alive in a narrow region.",
+brk:"Some choices of the c's give negative-energy modes or waves faster than light that would make cosmic rays radiate (vacuum Cherenkov). The allowed region is defined partly by excluding these."},
+{n:"Hořava gravity",y:"Hořava 2009",st:["B","O"],
+pl:"At very short distances, space and time are treated differently: time is a fixed stack of slices, and space within each slice is \"stiffer\". That makes the quantum math of gravity behave. At everyday scales it is meant to look like general relativity.",
+core:"Gravity with a preferred slicing of space-time into moments of \"now\" (a foliation). At high energy, waves obey ω ∝ k³ instead of ω ∝ k (anisotropic scaling with z = 3), which removes the infinities that break ordinary quantum gravity.",
+diff:"At low energy it reduces to a theory with three numbers α, β, λ (the \"khronometric\" theory), similar to Einstein-aether with the vector field forced to point along the slices. Extra spin-0 graviton, preferred-frame effects, and energy-dependent wave speeds at very short wavelengths.",
+lim:"GW170817 forces the spin-2 speed equal to c to about 10⁻¹⁵, which fixes β ≈ 0 (Gümrükçüoğlu, Saravani, Sotiriou 2018). Solar-system α₁, α₂ and cosmological G tests limit α and λ. The \"projectable\" version has been shown to be renormalizable in perturbation theory (Barvinsky et al. 2016).",
+brk:"Some versions have a scalar mode that becomes strongly coupled or unstable as λ → 1, the value needed to match GR. Why the low-energy limit returns Lorentz symmetry so precisely is the fine-tuning problem below."},
+{n:"Standard-Model Extension (SME)",y:"Colladay & Kostelecký 1997–98",st:["B"],
+pl:"Not a theory of what space is, but a complete checklist. It writes down every possible way the laws of physics could favour a direction or a rest frame, with a dial for each one, so experiments can measure every dial.",
+core:"Add every Lorentz-violating term consistent with known particle physics to the Standard Model and to gravity, each with a coefficient (named a, b, c, d and so on, per particle). Lorentz ether theory with a detectable frame, Einstein-aether and Hořava all map onto SME coefficients.",
+diff:"Effects that change as Earth rotates relative to the stars (period 23 h 56 min) and as it orbits the Sun, because the lab turns against any fixed cosmic direction. Different maximum speeds for different particles. Light polarization rotating over cosmic distances.",
+lim:"Every one of hundreds of measured coefficients is consistent with zero (Kostelecký & Russell Data Tables, updated yearly). Examples: neutron spin coupling b < 8.4 × 10⁻³⁴ GeV (Allmendinger et al. 2014); photon speed anisotropy about 10⁻¹⁸; gravity sector bounded by GW170817 and lunar laser ranging.",
+brk:"It is an effective theory, valid only below some energy. It tells you where to look, not why a violation would exist."},
+{n:"Analogue and emergent gravity",y:"Unruh 1981; Volovik 2003; Barceló, Liberati, Visser",st:["B","O"],
+pl:"Sound in a flowing fluid behaves as if it lives in a curved space-time; a fast enough flow even makes a \"dumb hole\" that sound cannot escape. The idea is that our space-time might emerge the same way, from a deeper medium, like waves on a superfluid.",
+core:"Light cones, the speed limit and even curvature arise at low energy from collective behaviour of an underlying quantum medium (Volovik's model: helium-3 in its A phase). Lorentz symmetry is approximate, not fundamental.",
+diff:"At very high energies, wave speed should depend on wavelength (dispersion), as sound does near the atomic scale. Different particle types could have slightly different speed limits unless something keeps them equal. Vacuum energy is naturally near zero in equilibrium, which addresses the cosmological-constant puzzle.",
+lim:"Observed in the lab: Steinhauer's BEC (2016, 2019) shows Hawking-like radiation from an analogue horizon with temperature about 0.35 nK, as the analogue model predicts. For our universe: photon dispersion from LHAASO GRB 221009A pushes any linear effect above about 10 Planck energies (grain smaller than 2 × 10⁻³⁶ m).",
+brk:"The analogue metric works only at wavelengths longer than the fluid's healing length. Getting Einstein's full dynamics (not just the light cone) out of a medium is unsolved, and the Weinberg–Witten theorem blocks simple routes to an emergent spin-2 graviton."},
+{n:"Bohmian mechanics with a preferred frame",y:"de Broglie 1927; Bohm 1952; Valentini",st:["I","O"],
+pl:"Particles always have real positions, steered by the quantum wave like a surfer by a wave. The steering between distant particles acts instantly, so it needs one universal \"now\". That \"now\" is a preferred frame, which links quantum physics back to a Lorentz-style medium.",
+core:"Particle positions follow a guidance equation set by the wave function. For entangled particles the guidance is non-local, which requires a preferred slicing of space-time (a foliation) in the relativistic versions.",
+diff:"In \"quantum equilibrium\" its statistics are identical to standard quantum mechanics, so the preferred frame stays hidden. Valentini's non-equilibrium version could leave marks in the cosmic microwave background or in relic particles from the early universe.",
+lim:"Observed: loophole-free Bell violations (2015). Any \"spooky speed\" in a chosen frame must exceed 1.38 × 10⁴ c (Yin et al. 2013), and any finite speed would allow signalling (Bancal et al. 2012), which points to an instantaneous link. No non-equilibrium signal seen yet.",
+brk:"The guidance velocity diverges where the wave function is zero. A full relativistic field version exists but is less developed than the particle version."},
+{n:"Medium model (this project)",y:"Locked hypothesis, December 2026",st:["B","O"],mine:true,
+pl:"Space is a physical medium. Gravity is the medium becoming \"thicker\" near mass, like glass with a higher index, which slows light and clocks. Add flow (the medium falling inward) and shear (twisting), and it behaves like general relativity in different words.",
+core:"Lorentz ether theory extended with quantum fields as the medium and gravity as an index n = e^(2GM/rc²), with ε = μ = n so the impedance Z₀ = 376.73 Ω is unchanged. A flowing version with inflow speed v = √(2GM/r) reproduces the Schwarzschild metric exactly. A spin-2 (shearing) medium reproduces GR (Feynman–Deser route).",
+diff:"Scalar-only version: black-hole shadow 2e·GM/c² instead of 3√3·GM/c², which is 4.6% larger (Sgr A* about 52.7 vs 50.4 µas); neutron-star surface redshift factor 0.842 vs GR 0.810; no event horizon. Full version: identical to GR unless the medium has a grain, a detectable rest frame (the CMB frame, Sun moving at 369.8 km/s) or its own flow law.",
+lim:"Scalar-only: passes Mercury and light bending (PPN γ = β = 1) but fails Gravity Probe B frame dragging and LIGO's two-polarization waves, so it is ruled out alone. Full version: grain smaller than 2 × 10⁻³⁶ m (linear) or 2.9 × 10⁻²⁸ m (quadratic) from LHAASO; frame effects held by the same bounds as Einstein-aether and the SME.",
+brk:"The EHT ring size depends on modelling the glowing gas, with uncertainty near 10%, so the 4.6% shadow difference cannot yet be read off. With spin-2 added, it is an interpretation of GR until one of the kill criteria K1 to K6 finds an extra effect."}
+];
+document.getElementById('cards').innerHTML=cards.map(c=>`<article${c.mine?' class="mine"':''}><h3>${c.n}</h3><p class="yr">${c.y}</p><p class="pl">${c.pl}</p><dl><dt>Core claim</dt><dd>${c.core}</dd><dt>What it predicts that differs</dt><dd>${c.diff}</dd><dt>Current tests and limits</dt><dd>${c.lim}</dd></dl><div class="st">Status: ${c.st.map(k=>`<span class="c ${S[k][0]}">${S[k][1]}</span>`).join('')}</div><p class="brk"><b>Where the math meets reality:</b> ${c.brk}</p></article>`).join('');
+
+const tests=[
+["Sidereal (star-day) signal","Precision spin and clock experiments that turn with Earth","Any fixed cosmic direction would make a signal repeat every 23 h 56 min. Already below about 10⁻³³ of the neutron's mass-energy. Separates: SME, detectable-frame aether, medium-model frame."],
+["Black-hole shadow size","Event Horizon Telescope and its successors","Scalar medium about 52.7 µas vs GR 50.4 µas for Sgr A*. Needs better gas modelling or a sharper photon-ring measurement to resolve 4.6%."],
+["Energy-dependent light speed","Gamma-ray bursts (Fermi, LHAASO)","A grainy medium would delay high-energy photons. LHAASO: linear scale above about 1.0 × 10²⁰ GeV, quadratic above 6.9 × 10¹¹ GeV. Separates: analogue gravity, Hořava at short wavelengths, a grainy medium."],
+["Extra gravity-wave polarizations","LIGO–Virgo–KAGRA network","GR and the full medium model have two (h₊, h×). Einstein-aether and Hořava add spin-0 and spin-1 modes. Current data favour pure tensor waves."],
+["CMB frame vs matter frame","CMB dipole vs quasar and radio-galaxy counts","Sun moves 369.8 km/s relative to the CMB. Quasar counts show a dipole about twice the expected size (Secrest et al. 2021). If real, the \"rest frame\" is not unique, which matters for any medium theory."],
+["Quantum non-equilibrium","CMB fluctuations at the largest scales","Bohmian non-equilibrium would suppress power on the largest scales. A positive result would point to a real preferred \"now\"."]
+];
+document.getElementById('tests').innerHTML=tests.map(t=>`<div class="test"><div><b>${t[0]}</b><br><span style="color:var(--soft)">${t[1]}</span></div><div>${t[2]}</div></div>`).join('');
+
+const src=[
+["Abbott et al. 2017, GW170817 and GRB 170817A","https://arxiv.org/abs/1710.05834"],
+["Oost, Mukohyama, Wang 2018, Einstein-aether after GW170817","https://arxiv.org/abs/1802.04303"],
+["Gupta et al. 2021, binary pulsar limits on Einstein-aether","https://arxiv.org/abs/2104.04596"],
+["Gümrükçüoğlu, Saravani, Sotiriou 2018, Hořava gravity after GW170817","https://arxiv.org/abs/1711.08845"],
+["Kostelecký & Russell, Data Tables for Lorentz and CPT violation","https://arxiv.org/abs/0801.0287"],
+["Will, The Confrontation between GR and Experiment (Living Reviews)","https://arxiv.org/abs/1403.7377"],
+["Collins et al. 2004, Lorentz invariance and quantum gravity","https://arxiv.org/abs/gr-qc/0403053"],
+["Barceló, Liberati, Visser, Analogue Gravity (Living Reviews)","https://arxiv.org/abs/gr-qc/0505065"],
+["Yin et al. 2013, lower bound on the speed of spooky action","https://arxiv.org/abs/1303.0614"],
+["Cao et al. (LHAASO) 2024, Lorentz invariance from GRB 221009A","https://arxiv.org/abs/2402.06009"]
+];
+document.getElementById('src').innerHTML=src.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
+}
+</script>
+</body>
+</html>
