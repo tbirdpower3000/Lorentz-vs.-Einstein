@@ -140,3 +140,25 @@ print(f"geodetic (gamma+1/2) = {geo:.1f} mas/yr (clock third {geo/3:.1f}, space 
 print(f"frame dragging {lt:.2f} x cos16.8 = {lt*math.cos(math.radians(16.8)):.2f} mas/yr; published 39.2, measured 37.2 +- 7.2")
 print(f"Nordstrom (gamma=-1): {(-1+0.5)/1.5*6606.1:.0f} mas/yr; still medium frame dragging 0 is {37.2/7.2:.1f} sigma off")
 print(f"U/c^2 = {GM/(r*c*c):.3e}, g0i ~ 2GJ/(c^3 r^2) = {2*G*Ie*omE/(c**3*r*r):.2e}, swirl 2GJ/(c^2 r^3) = {2*G*Ie*omE/(c*c*r**3):.2e} rad/s")
+
+print("\n# 15. Whirlpool: gyroscope = half the curl of the medium swirl w = 2G(J x r)/(c^2 r^3) (sympy)")
+try:
+    import sympy as sp
+    x, y, z, Gs, cs, Js = sp.symbols('x y z G c J', positive=True)
+    rr = sp.sqrt(x**2+y**2+z**2); Jv = sp.Matrix([0, 0, Js]); Rv = sp.Matrix([x, y, z])
+    w = 2*Gs*Jv.cross(Rv)/(cs**2*rr**3)
+    curl = sp.Matrix([sp.diff(w[2], y)-sp.diff(w[1], z), sp.diff(w[0], z)-sp.diff(w[2], x), sp.diff(w[1], x)-sp.diff(w[0], y)])
+    target = (Gs/cs**2)*(3*(Jv.dot(Rv)/rr)*Rv/rr - Jv)/rr**3
+    ok("1/2 curl w = GR frame-dragging rate", sp.simplify(curl/2-target) == sp.zeros(3, 1))
+except ImportError:
+    print("sympy not installed: skipped symbolic check")
+Jn = Ie*omE
+print(f"swirl speed at surface {2*G*Jn/(c*c*6.371e6**2)*1e6:.3f} um/s, at GP-B {2*G*Jn/(c*c*r**2)*1e6:.3f} um/s; equatorial gyro rate {G*Jn/(c*c*r**3):.2e} rad/s")
+print(f"GP-B swirl strength k = {37.2/39.2:.3f} +- {7.2/39.2:.3f}")
+
+print("\n# 16. Muon g-2 storage ring")
+a_mu = 0.00116592; mmu_GeV = 0.1056583755; e = 1.602176634e-19; m_mu = 1.883531627e-28; B = 1.4513
+gm = math.sqrt(1+1/a_mu); p = mmu_GeV*math.sqrt(gm*gm-1)
+print(f"magic gamma {gm:.3f}, p {p:.4f} GeV/c, radius {p*1e9*e/c/(e*B):.3f} m")
+fa = a_mu*e*B/m_mu/(2*math.pi); fc = e*B/(m_mu*gm)/(2*math.pi)
+print(f"f_a {fa/1e3:.1f} kHz, f_c {fc/1e6:.3f} MHz, slip per lap 360*a*gamma = {360*a_mu*gm:.3f} deg (= 360 f_a/f_c {360*fa/fc:.3f})")

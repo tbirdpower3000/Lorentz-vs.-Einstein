@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Circle and square of c</title>
-<meta name="claude:search" content="An interactive explainer built from a pencil sketch of a circle of radius c inside a square, with E = mc² and 1/c² = μ0ε0. Drag a speed slider to see the circle work as the speed circle of special relativity, the energy-momentum triangle, and the hyperbola of rapidity in a spacetime diagram. Further sections read the circle as the wave rule of a medium, test how a grainy space would nudge light off its point, map circles around a star for a still and a flowing medium, turn a muon decay length into a point on the arc, place the force carriers on it by mass, and turn the circle into a rotatable 3D speed sphere showing the Thomas–Wigner twist of two boosts, a closed-loop trip whose gyroscope turn equals the enclosed area, and Gravity Probe B read through the metric tensor.">
+<meta name="claude:search" content="An interactive explainer built from a pencil sketch of a circle of radius c inside a square, with E = mc² and 1/c² = μ0ε0. Drag a speed slider to see the circle work as the speed circle of special relativity, the energy-momentum triangle, and the hyperbola of rapidity in a spacetime diagram. Further sections read the circle as the wave rule of a medium, test how a grainy space would nudge light off its point, map circles around a star for a still and a flowing medium, turn a muon decay length into a point on the arc, place the force carriers on it by mass, and turn the circle into a rotatable 3D speed sphere showing the Thomas–Wigner twist of two boosts, a closed-loop trip whose gyroscope turn equals the enclosed area, Gravity Probe B read through the metric tensor, frame dragging as a whirlpool in the medium, and a muon storage ring.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Inter:wght@400;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -64,7 +64,7 @@ footer{font-size:14px;color:var(--soft)}
 </head>
 <body>
 <nav class="scroll" aria-label="Sections">
-<a href="#sketch">The sketch</a><a href="#labels">Equations</a><a href="#speed">Speed circle</a><a href="#sphere">3D sphere</a><a href="#loop">Closed loop</a><a href="#gpb">Gravity Probe B</a><a href="#energy">Energy triangle</a><a href="#hyperbola">The true geometry</a><a href="#square">The square and π/4</a><a href="#medium">μ0ε0 as the medium</a><a href="#waves">Wave rule and grain</a><a href="#gravmap">Gravity map</a><a href="#muon">Your muons</a><a href="#forces">Forces</a><a href="#next">Next</a><a href="#checks">Checks</a>
+<a href="#sketch">The sketch</a><a href="#labels">Equations</a><a href="#speed">Speed circle</a><a href="#sphere">3D sphere</a><a href="#loop">Closed loop</a><a href="#gpb">Gravity Probe B</a><a href="#whirl">Whirlpool</a><a href="#ring">Storage ring</a><a href="#energy">Energy triangle</a><a href="#hyperbola">The true geometry</a><a href="#square">The square and π/4</a><a href="#medium">μ0ε0 as the medium</a><a href="#waves">Wave rule and grain</a><a href="#gravmap">Gravity map</a><a href="#muon">Your muons</a><a href="#forces">Forces</a><a href="#next">Next</a><a href="#checks">Checks</a>
 </nav>
 
 <header class="band" id="sketch">
@@ -200,6 +200,52 @@ footer{font-size:14px;color:var(--soft)}
 <h3 style="margin-top:12px">Frame-dragging turn (mas/yr)</h3><div class="bars" id="gb2" style="--w:9em"></div>
 <div class="read" id="gread"></div>
 </div>
+</div>
+</div>
+</section>
+
+<section class="band" id="whirl">
+<div class="wrap two">
+<div>
+<h2>Frame dragging is a whirlpool, and a gyroscope is a paddle wheel</h2>
+<p class="plain"><b>In plain words:</b> drop a tiny paddle wheel into a swirling stream and it spins. In fluids it spins at exactly half the stream's local "swirliness" (its vorticity). Read the flow part of the metric as the medium's velocity, and a gyroscope does the same thing: it turns at half the medium's vorticity.</p>
+<p>Take the flow part of the metric around a spinning body, g<sub>0i</sub> = −2G(J × r)<sub>i</sub>/(c³r³), and read it as a medium velocity w = −c·g<sub>0i</sub> = 2G(J × r)/(c²r³). Then the gyroscope's turn rate is</p>
+<div class="eq">Ω = ½ ∇ × w = (G/c²r³)[3(J·r̂)r̂ − J]</div>
+<p>This is exactly the general-relativity frame-dragging formula (checked symbolically). Averaged over GP-B's polar orbit it gives GJ/(2c²r³) = 40.8 mas/yr, or 39.1 along the measuring axis. The swirl this needs is tiny: at Earth's surface the medium would circle at <b>0.21 µm/s</b>, and at GP-B's height at 0.18 µm/s, falling off as 1/r².</p>
+<p><b>So GP-B measured the swirl.</b> Its 37.2 ± 7.2 mas/yr says Earth drags the medium at <b>0.95 ± 0.18</b> times the GR amount. Laser-ranged satellites (LAGEOS, LARES) report agreement at the few-percent level. A still medium (0×) is out by 5.2σ.</p>
+<p class="flag"><b>Limit:</b> this is the weak-field, slowly-rotating limit. It is the same mathematics as GR's gravitomagnetism, so it is an interpretation unless the medium's swirl is tied to something besides the body's spin J. It also needs the medium to be dragged by mass-energy currents of every kind equally; a test of that would be new.</p>
+</div>
+<div class="fig">
+<svg id="wsvg" viewBox="-150 -150 300 300" role="img" aria-label="Swirl of the medium around a spinning Earth, seen from above the north pole"></svg>
+<label for="ws">Swirl strength, as a multiple of general relativity: <b id="wso"></b></label>
+<input id="ws" type="range" min="0" max="2" step="0.01" value="1">
+<label for="wr">Orbit radius from Earth's centre: <b id="wro"></b></label>
+<input id="wr" type="range" min="6600" max="42200" step="10" value="7027">
+<div class="read" id="wread"></div>
+<div class="bars" id="wbar" style="--w:9em;margin-top:10px"></div>
+<p style="font-size:14px;color:var(--soft)">View from above the north pole. Arrow length is proportional to swirl speed, hugely magnified. The GP-B readouts scale the published 39.2 mas/yr by your swirl strength and by (r<sub>GP-B</sub>/r)³ for other orbits; GP-B's orbit is about 7027 km from Earth's centre (642 km up).</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="ring">
+<div class="wrap two">
+<div>
+<h2>A muon storage ring: the loop twist in real hardware</h2>
+<p class="plain"><b>In plain words:</b> a muon is a tiny spinning magnet. Send it round a ring and both its direction of travel and its spin turn. If nature were perfectly simple they would turn together forever. They don't quite, and measuring the slow slip between them is one of the most precise tests in physics.</p>
+<p>At Fermilab, muons circle a 7.112 m ring in a 1.45 T field. On each lap the momentum turns 360°, which makes the muon's speed trace a circle on the speed disc above. So the spin also picks up the Thomas twist from the closed-loop section. With the twist included, the spin turns 360°·(1 + aγ) per lap, where a = (g − 2)/2 ≈ 0.00116592 is the muon's magnetic anomaly.</p>
+<div class="eq">spin ahead of momentum per lap = 360° · aγ</div>
+<p>For a perfectly simple magnet (g = 2, a = 0) the Thomas twist is exactly what keeps spin locked to momentum. The ring runs at the <b>magic</b> momentum 3.094 GeV/c (γ = 29.30). That is where the electric-field term, which carries the factor a − 1/(γ² − 1), vanishes, so the focusing electrodes do not disturb the spin. Then the spin slips 12.3° per lap, a slip frequency of 229 kHz against a lap frequency of 6.70 MHz. Measuring it gives a to better than one part in a million (published final result, 2025).</p>
+<p class="flag"><b>Limit:</b> the ring tests the Lorentz-matrix kinematics (this page's loop twist) together with quantum electrodynamics and the Standard Model. Any medium has to reproduce it exactly, and Lorentz ether theory does, because it uses the same transformations.</p>
+</div>
+<div class="fig">
+<svg id="rsvg" viewBox="-150 -150 300 300" role="img" aria-label="Storage ring with the momentum and spin arrows of one muon"></svg>
+<label for="rl">Laps completed: <b id="rlo"></b></label>
+<input id="rl" type="range" min="0" max="30" step="0.05" value="4">
+<div class="ctl" role="group" aria-label="Magnetic moment"><button id="rg2" aria-pressed="false">If g were exactly 2</button><button id="rgm" aria-pressed="true">Real muon (a = 0.00116592)</button></div>
+<label for="rgam">Muon γ (magic is 29.30): <b id="rgo"></b></label>
+<input id="rgam" type="range" min="2" max="60" step="0.01" value="29.3">
+<div class="read" id="rread"></div>
 </div>
 </div>
 </section>
@@ -473,6 +519,36 @@ function grain(){
 $('gE').addEventListener('input',grain);$('gL').addEventListener('input',grain);
 document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{$('gL').value=b.dataset.l;grain()}));
 grain();
+
+{const GJ=6.67430e-11*8.034e37*7.2921159e-5,C2=299792458**2,RE=6.371e6,RG=7027.4e3;
+ function whirl(){const k=+$('ws').value,r=+$('wr').value*1e3;
+  $('wso').textContent=k.toFixed(2)+'×';$('wro').textContent=(r/1e3).toFixed(0)+' km';
+  const w=k*2*GJ/(C2*r*r),fd=k*39.2*(RG/r)**3,vort=2*k*GJ/(C2*r**3);
+  let g=`<circle r="42" fill="var(--blue)" opacity=".85"/><text y="4" text-anchor="middle" font-size="11" fill="#fff">Earth</text>`;
+  const orbR=42*r/RE;
+  g+=`<circle r="${Math.min(145,orbR)}" fill="none" stroke="var(--red)" stroke-dasharray="4 4"/>`;
+  for(const rr of [55,75,100,130])for(let a=0;a<360;a+=30){const t=(a+rr)*Math.PI/180,x=rr*Math.cos(t),y=rr*Math.sin(t),sp=k*2*GJ/(C2*(rr/42*RE)**2)*1.2e8,L=Math.min(34,sp);
+   const dx=-Math.sin(t)*L,dy=Math.cos(t)*L;g+=`<line x1="${x}" y1="${y}" x2="${x+dx}" y2="${y+dy}" stroke="var(--ink)" stroke-width="1.6"/><circle cx="${x+dx}" cy="${y+dy}" r="1.8" fill="var(--ink)"/>`}
+  $('wsvg').innerHTML=g;
+  $('wread').innerHTML=[['swirl speed at this radius',(w*1e6).toFixed(3)+' µm/s'],['gyroscope turn rate (equator, ½ vorticity)',fmt(vort/2,2)+' rad/s'],['frame dragging, GP-B-type orbit',fd.toFixed(1)+' mas/yr']].map(([a,b])=>`<div><b style="font-size:18px">${b}</b><span>${a}</span></div>`).join('');
+  $('wbar').innerHTML=[['at GP-B, k×39.2',k*39.2,''],['measured',37.2,'r']].map(([a,v,c])=>`<div><span>${a}</span><i class="${c}" style="width:${(v/80*100).toFixed(1)}%"></i><span>${v.toFixed(1)}${c?' ± 7.2':''}</span></div>`).join('');}
+ ['ws','wr'].forEach(i=>$(i).addEventListener('input',whirl));whirl();
+
+ let g2=false;const A=0.00116592;
+ function ring(){const L=+$('rl').value,G=+$('rgam').value,a=g2?0:A;
+  $('rlo').textContent=L.toFixed(2);$('rgo').textContent=G.toFixed(2);
+  const th=2*Math.PI*L,slip=2*Math.PI*a*G*L,R0=110;
+  const x=R0*Math.cos(th),y=-R0*Math.sin(th),pd=th+Math.PI/2,sd=pd+slip;
+  const ar=(ang,c,len)=>{const dx=Math.cos(ang)*len,dy=-Math.sin(ang)*len;return `<line x1="${x}" y1="${y}" x2="${x+dx}" y2="${y+dy}" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/><circle cx="${x+dx}" cy="${y+dy}" r="4" fill="${c}"/>`};
+  let h=`<circle r="${R0}" fill="none" stroke="var(--soft)" stroke-width="10" opacity=".35"/><text y="4" text-anchor="middle" font-size="11" fill="var(--soft)">7.112 m ring, 1.45 T</text>`;
+  h+=ar(pd,'var(--blue)',34)+ar(sd,'var(--red)',30)+`<circle cx="${x}" cy="${y}" r="6" fill="var(--ink)"/>`;
+  h+=`<text x="-140" y="140" font-size="10" fill="var(--blue)">blue: momentum</text><text x="40" y="140" font-size="10" fill="var(--red)">red: spin</text>`;
+  $('rsvg').innerHTML=h;
+  const eterm=a-1/(G*G-1),slipdeg=((slip*180/Math.PI)%360+360)%360,p=0.1056583755*Math.sqrt(G*G-1);
+  $('rread').innerHTML=[['spin ahead of momentum',slipdeg.toFixed(1)+'°'],['slip per lap 360°·aγ',(360*a*G).toFixed(2)+'°'],['momentum',p.toFixed(3)+' GeV/c'],['electric-field factor a − 1/(γ²−1)',fmt(eterm,2)+(Math.abs(eterm)<2e-6?' (magic)':'')],['Thomas twist per lap 360°(γ−1)',(360*(G-1)).toFixed(0)+'°']].map(([k,v])=>`<div><b style="font-size:18px">${v}</b><span>${k}</span></div>`).join('');}
+ const rg=v=>{g2=v;$('rg2').setAttribute('aria-pressed',v);$('rgm').setAttribute('aria-pressed',!v);ring()};
+ $('rg2').addEventListener('click',()=>rg(true));$('rgm').addEventListener('click',()=>rg(false));
+ ['rl','rgam'].forEach(i=>$(i).addEventListener('input',ring));ring();}
 
 {const bst=b=>{const bb=b[0]*b[0]+b[1]*b[1]+b[2]*b[2],g=1/Math.sqrt(1-bb),L=[[g,-g*b[0],-g*b[1],-g*b[2]],[0,0,0,0],[0,0,0,0],[0,0,0,0]];for(let i=0;i<3;i++){L[i+1][0]=-g*b[i];for(let j=0;j<3;j++)L[i+1][j+1]=(i===j?1:0)+(bb>0?(g-1)*b[i]*b[j]/bb:0)}return L};
  const mm=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s+A[i][k]*B[k][j],0)));
