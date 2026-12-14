@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bell tests and a preferred now</title>
+<meta name="claude:search" content="An explainer on Bell experiments and how a medium with a real, instantaneous 'now' (Bohmian mechanics with a preferred foliation) reproduces the measured quantum correlations. It has an interactive spacetime diagram, a two-lab Bell simulator comparing a local model with a 'now'-ordered model, a speed-bound calculator, and a comparison with standard quantum mechanics and other interpretations. Also called the CHSH inequality, quantum nonlocality, spooky action at a distance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1215);--ink:light-dark(#15181c,#e9ecef);--mute:light-dark(#5a626b,#9aa3ad);
+--band:light-dark(#eef2f4,#171c21);--rule:light-dark(#d5dbe0,#2a3138);
+--red:light-dark(#c8102e,#ff5a6e);--teal:light-dark(#0b5d63,#5cc3c9);--deep:light-dark(#10262a,#0a1a1d);--on:#f3f7f8;
+--ok:light-dark(#11704a,#57d39b);--warn:light-dark(#9a5b00,#f2b04b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em}html{scroll-padding-top:72px}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700}
+h3{font-size:20px;font-weight:700;margin-top:1.4em}
+p{max-width:70ch}
+a{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--rule)}
+section.band{background:var(--band)}
+.hero{background:var(--deep);color:var(--on);padding:40px 0 36px}
+.hero p{color:#c9d6d9}
+.hero .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center}
+@media(max-width:900px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+.lede{font-size:18px}
+.nav{display:flex;gap:18px;white-space:nowrap;padding:12px 20px;border-bottom:1px solid var(--rule);background:var(--bg);font-size:14.5px}
+.nav a{color:var(--ink);text-decoration:none}.nav a:hover{color:var(--red)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.plain{border-inline-start:4px solid var(--teal);background:var(--band);padding:16px 20px;margin:20px 0;max-width:78ch}
+section.band .plain{background:var(--bg)}
+.plain b:first-child{display:block;font-family:Archivo,sans-serif;margin-bottom:4px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid currentColor;margin-inline-end:6px;white-space:nowrap}
+.obs{color:var(--ok)}.mod{color:var(--teal)}.open{color:var(--warn)}.out{color:var(--red)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
+.eq{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:19px;background:var(--band);padding:12px 16px;border-radius:6px;overflow-x:auto;white-space:nowrap}
+section.band .eq{background:var(--bg)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:Archivo,sans-serif;font-weight:700}
+.big{font-family:Archivo,sans-serif;font-size:44px;font-weight:800;line-height:1;color:var(--red)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:20px;margin:24px 0}
+.figs div span{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.bars .row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 7em;gap:10px;align-items:center;padding:6px 0;font-size:15px}
+.bars .track{height:18px;background:var(--band);position:relative;border-radius:3px}
+section.band .bars .track{background:var(--bg)}
+.bars .fill{height:100%;background:var(--teal);border-radius:3px}
+.bars .fill.q{background:var(--red)}
+.bars .mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+@media(max-width:600px){.bars .row{grid-template-columns:minmax(0,1fr) 5.5em}.bars .track{grid-column:1/-1;order:3}}
+label{font-size:14.5px;font-weight:600;display:block;margin:10px 0 4px}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+input[type=number],select{font:16px Inter,sans-serif;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:0;background:var(--red);color:#fff;cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.panel{border:1px solid var(--rule);border-radius:8px;padding:18px;background:var(--bg)}
+.hero .panel{background:#0c1f22;border-color:#24464a}
+.hero label{color:#dbe6e8}
+.out-line{font-family:Archivo,sans-serif;font-size:18px;margin-top:8px}
+svg text{font-family:Inter,sans-serif}
+.steps{counter-reset:s;list-style:none;padding:0;max-width:78ch}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font:700 15px Archivo,sans-serif;display:grid;place-items:center}
+.req{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.req div{border-top:3px solid var(--teal);padding-top:10px}
+.small{font-size:13.5px;color:var(--mute)}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:32px}
+.callout{background:var(--red);color:#fff;padding:20px 24px;border-radius:8px;max-width:80ch}
+.callout a{color:#fff}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap grid">
+<div>
+<h1>A medium with a real "now" can explain Bell's correlations, but only if its influence is instantaneous and hidden</h1>
+<p class="lede">Bell experiments show that distant measurement results agree more often than any local mechanism allows. A medium that keeps one true "now" across space can produce exactly the quantum numbers. The price: the link has to act at once along that "now", not travel like a wave, and nobody can ever use it to send a signal.</p>
+<p class="small" style="color:#9fb3b7">Part 4 of the locked hypothesis ("a preferred now for quantum mechanics") and kill criterion K5. Every number on this page is checked by <code>bell_verify.py</code>.</p>
+</div>
+<div class="panel">
+<svg id="st" width="100%" height="330" style="display:block" role="img" aria-label="Spacetime diagram of a Bell test with light cones and a tilting line of simultaneity"></svg>
+<label for="beta">Observer's speed relative to the medium: <span id="bv">0</span> c</label>
+<input id="beta" type="range" min="-0.6" max="0.6" step="0.01" value="0.3">
+<div class="out-line" id="order"></div>
+<p class="small" style="color:#9fb3b7;margin:6px 0 0">Two clicks, A and B, sit outside each other's light cones. Tilt the observer's frame and the order of the clicks flips. The medium's "now" (red) never tilts: it fixes one real order.</p>
+</div>
+</div>
+</header>
+
+<nav class="nav scroll" aria-label="Sections">
+<a href="#plain">In plain words</a><a href="#chsh">The CHSH math</a><a href="#exp">Real experiments</a><a href="#how">How the medium does it</a><a href="#sim">Bell simulator</a><a href="#wave">Why not a wave</a><a href="#needs">What it needs</a><a href="#compare">Against standard QM</a><a href="#tests">Tests and K5</a><a href="#src">Sources</a>
+</nav>
+
+<section id="plain">
+<div class="wrap">
+<h2>In plain words: gloves, coins and a shared clock</h2>
+<div class="two">
+<div>
+<p><b>The glove picture (local).</b> Put one glove of a pair in each of two boxes and mail them apart. Open one, see a left glove, and you know the other is right. Nothing travelled; the answer was packed at the start. Bell called this "local hidden variables".</p>
+<p><b>Why gloves fail.</b> In a Bell test each lab picks, at the last moment and at random, which question to ask its particle (which angle to measure). Bell proved in 1964 that if every answer is packed in advance, a certain score <b>S</b> can never exceed 2. Quantum mechanics predicts up to <b>2√2 ≈ 2.83</b>. Experiments get well above 2.</p>
+</div>
+<div>
+<p><b>The shared-clock picture (this page).</b> Suppose space is a medium with one true "now". When lab A measures first in that "now", the medium at once updates what lab B's particle will do. That reproduces the quantum score exactly.</p>
+<p><b>The catch.</b> The update cannot be seen or used. Each lab alone always sees a 50/50 coin flip, whatever the other lab does. The pattern only appears when the two records are brought together afterwards, at light speed or slower.</p>
+</div>
+</div>
+<div class="plain"><b>Symbols used on this page</b>
+<b style="display:inline;font-family:inherit">a, a′</b> and <b style="display:inline;font-family:inherit">b, b′</b>: the two angle choices at lab A and lab B. <b style="display:inline;font-family:inherit">A, B</b>: the results, each +1 or −1. <b style="display:inline;font-family:inherit">E(a,b)</b>: the average of A×B over many runs (+1 always agree, −1 always disagree, 0 no link). <b style="display:inline;font-family:inherit">S</b>: the CHSH score built from four E values. <b style="display:inline;font-family:inherit">λ</b>: whatever hidden information the particles carry. <b style="display:inline;font-family:inherit">ψ</b>: the quantum wavefunction. <b style="display:inline;font-family:inherit">foliation</b>: a stack of "now" slices filling spacetime, like pages in a book. <b style="display:inline;font-family:inherit">c</b>: light speed, 299 792 458 m/s.</div>
+<p><span class="tag obs">Observed</span> means measured in a lab. <span class="tag mod">Model</span> means what the medium idea says. <span class="tag open">Open</span> means not settled. <span class="tag out">Ruled out</span> means excluded by data.</p>
+</div>
+</section>
+
+<section id="chsh" class="band">
+<div class="wrap">
+<h2>The CHSH math: why 2 is the local ceiling and 2√2 is the quantum one</h2>
+<div class="two">
+<div>
+<h3>Step 1. The score</h3>
+<div class="eq">S = | E(a,b) − E(a,b′) + E(a′,b) + E(a′,b′) |</div>
+<p>Clauser, Horne, Shimony and Holt (1969) wrote Bell's idea in this form so it could be tested with real, imperfect detectors.</p>
+<h3>Step 2. Any local model gives S ≤ 2</h3>
+<p>If the answers are packed in advance, each run has fixed values A(a), A(a′), B(b), B(b′), each ±1. Then</p>
+<div class="eq">A(a)[B(b) − B(b′)] + A(a′)[B(b) + B(b′)]</div>
+<p>One bracket is 0 and the other is ±2, so every run scores exactly ±2. An average of numbers that are each ±2 cannot pass 2. The script checks all 16 ways to pack the answers: the maximum is 2. Mixing strategies with a hidden λ only averages them, so the ceiling stays 2.</p>
+</div>
+<div>
+<h3>Step 3. Quantum mechanics gives up to 2√2</h3>
+<p>For two spin-½ particles in the singlet state, the predicted correlation is</p>
+<div class="eq">E(a,b) = −cos(a − b)</div>
+<p>Pick a = 0°, a′ = 90°, b = 45°, b′ = 135°. Then the four terms are −0.7071, +0.7071, −0.7071, −0.7071 with the signs in S, giving</p>
+<div class="eq">S = 4 × 0.7071 = 2√2 = 2.8284</div>
+<p>Tsirelson (1980) proved no quantum state does better: the largest eigenvalue of the CHSH operator is 2√2. The script computes it as 2.828427.</p>
+<h3>Step 4. Nothing can exceed 4</h3>
+<p>Four terms each between −1 and +1 cap S at 4. Quantum theory sits between the local ceiling (2) and that logical ceiling, and no experiment has found anything above 2√2.</p>
+</div>
+</div>
+<h3>The scores, measured</h3>
+<div class="bars" id="bars"></div>
+<p class="small">Bars run from 0 to 3. Black ticks mark 2 (local ceiling) and 2.83 (quantum ceiling). Real experiments land below 2.83 because of detector noise and imperfect entanglement. What matters is the gap above 2 in units of the error. Some tests report a p-value instead of S; those are in the table below.</p>
+</div>
+</section>
+
+<section id="exp">
+<div class="wrap">
+<h2>Real Bell experiments: every loophole closed, all agree with quantum theory</h2>
+<p>A "loophole" is a way a local model could still sneak through: slow setting choices (locality), lost particles (detection), or settings that are not really free (freedom of choice). Since 2015 tests have closed the first two at once.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Year</th><th>Who, where</th><th>Separation</th><th>What it closed</th><th>Result</th></tr></thead>
+<tbody id="exptab"></tbody>
+</table>
+</div>
+<div class="figs">
+<div><div class="big">2.1σ</div><span>Hensen 2015: (2.42 − 2) / 0.20. Only 245 runs, so p = 0.039, but first with both main loopholes closed</span></div>
+<div><div class="big">22.6σ</div><span>Storz 2023: (2.0747 − 2) / 0.0033, about a million runs on superconducting qubits 30 m apart</span></div>
+<div><div class="big">7.8 Gyr</div><span>Rauch 2018: settings picked by quasar light emitted 7.78 and 12.21 billion years ago</span></div>
+<div><div class="big">2022</div><span>Nobel Prize to Aspect, Clauser and Zeilinger for these experiments</span></div>
+</div>
+<p><span class="tag obs">Observed</span> Local hidden variables are ruled out, apart from the "superdeterminism" escape (settings secretly correlated with the particles since the Big Bang), which no experiment can fully close. <span class="tag out">Ruled out</span> the glove picture. What the experiments do <i>not</i> decide is what replaces it. That is where the medium comes in.</p>
+</div>
+</section>
+
+<section id="how" class="band">
+<div class="wrap">
+<h2>How a medium with a "now" does it: Bohmian mechanics on a foliation</h2>
+<div class="plain"><b>Plain version</b>Think of the particles as boats and the wavefunction as the water's current. Each boat goes where the current at its position pushes it. For two entangled particles the current lives in a combined space, so the push on boat A depends on where boat B is <i>right now</i>. "Right now" needs a real clock across space. The medium provides it.</div>
+<div class="two">
+<div>
+<h3>The guidance equation</h3>
+<p>In Bohmian mechanics (de Broglie 1927, Bohm 1952) particles always have positions Q₁, Q₂, … and the wavefunction guides them:</p>
+<div class="eq">dQₖ/dt = (ħ/mₖ) Im[ ∇ₖψ / ψ ](Q₁, Q₂, …, t)</div>
+<p>Read it left to right: the speed of particle k equals ħ/m times the imaginary part of the slope of ψ, divided by ψ, evaluated at <i>all</i> particle positions at the same time t.</p>
+<h3>Where the nonlocality comes from</h3>
+<p>If ψ factorizes, ψ = φ(Q₁)χ(Q₂), then ∇₁ψ/ψ = ∇₁φ/φ and particle 1's speed ignores particle 2. Local. If ψ is entangled it does not factorize, and particle 1's speed depends on where particle 2 is at the same t. That "same t" is the reason the theory needs a preferred set of "now" slices, a foliation.</p>
+</div>
+<div>
+<h3>One Bell run, step by step, in the medium's frame</h3>
+<ol class="steps">
+<li>The source makes a singlet pair. Each particle has a definite position; the pair shares ψ.</li>
+<li>Lab A's magnet (angle a) acts first on the medium's "now". Particle A's path bends up or down depending on where it sits in its packet: result +1 or −1, each 50%.</li>
+<li>On that same slice, ψ for particle B is now effectively a state anti-aligned with a. Nothing travels; the guidance at B changes at once.</li>
+<li>Lab B's magnet (angle b) then gives B = A with probability sin²((a−b)/2), and B = −A otherwise. That is exactly E(a,b) = −cos(a−b).</li>
+<li>Because positions start out spread as |ψ|² ("quantum equilibrium"), B alone still sees 50/50. Lab B cannot tell that A was measured.</li>
+</ol>
+</div>
+</div>
+<p><span class="tag mod">Model</span> This is the standard result for non-relativistic Bohmian mechanics, extended to relativistic and field settings by putting the "same t" on a foliation (Dürr, Goldstein, Münch-Berndl and Zanghì 1999; Dürr et al. 2014). <span class="tag obs">Observed</span> Its predictions equal ordinary quantum mechanics for every experiment done so far, because quantum equilibrium makes them identical.</p>
+</div>
+</section>
+
+<section id="sim">
+<div class="wrap">
+<h2>Bell simulator: a "now"-ordered medium reaches 2.83; the best local model stalls at 2</h2>
+<div class="two">
+<div class="panel">
+<label for="model">Model</label>
+<select id="model">
+<option value="now">Medium with a "now": A first, B updated at once</option>
+<option value="local">Best local model: shared hidden angle λ, no link</option>
+</select>
+<div class="two" style="gap:12px">
+<div><label for="aa">a (°)</label><input id="aa" type="number" value="0"></div>
+<div><label for="ap">a′ (°)</label><input id="ap" type="number" value="90"></div>
+<div><label for="bb">b (°)</label><input id="bb" type="number" value="45"></div>
+<div><label for="bp">b′ (°)</label><input id="bp" type="number" value="135"></div>
+</div>
+<label for="nn">Runs per setting pair</label>
+<select id="nn"><option>1000</option><option selected>20000</option><option>200000</option></select>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+<button id="go">Run the experiment</button>
+<button id="reset" class="alt">Best angles</button>
+</div>
+</div>
+<div>
+<div class="figs" style="margin-top:0">
+<div><div class="big" id="sOut">–</div><span>Simulated S</span></div>
+<div><div class="big" id="sQ" style="color:var(--teal)">–</div><span>Quantum prediction for these angles</span></div>
+</div>
+<div class="scroll"><table id="simtab"><thead><tr><th>Settings</th><th>E measured</th><th>E quantum</th><th>P(B = +1)</th></tr></thead><tbody></tbody></table></div>
+<p class="small">The last column is lab B's own record. It stays at 0.50 whatever lab A chose, for both models. That is the no-signalling rule: the link is real but cannot carry a message.</p>
+</div>
+</div>
+<details><summary>What the two models do, exactly</summary>
+<p><b>Medium with a "now":</b> A = ±1 at 50%. Then B = A with probability (1 − cos(a − b))/2, else B = −A. This uses lab A's setting at lab B, which is allowed only because the medium has a "now" that orders A before B.</p>
+<p><b>Best local model:</b> both particles carry the same random angle λ. A = sign cos(a − λ), B = −sign cos(b − λ). Each side uses only its own setting. Its correlation is a straight-line (sawtooth) version of −cos, and at the best angles it scores exactly 2. Try any other angles: it never passes 2.</p>
+</details>
+</div>
+</section>
+
+<section id="wave" class="band">
+<div class="wrap">
+<h2>Why the link cannot be a wave: any finite speed leads to signalling</h2>
+<div class="plain"><b>Plain version</b>You might hope the medium carries the update as a very fast wave, say a million times light speed. Bancal and colleagues (2012) proved that any such finite-speed model, with four or more particles, would let you send real messages faster than light. Since no such signalling is seen, the update must be <i>instantaneous</i> on the medium's "now". This is the point flagged on the research-path page: a "now", not a wave.</div>
+<div class="two">
+<div>
+<h3>How experiments bound the speed</h3>
+<p>If the two clicks happen within Δt of each other in the candidate frame, across distance D, an influence would need speed at least</p>
+<div class="eq">V/c ≥ D / (c·Δt)</div>
+<p>When the candidate frame moves at speed βc relative to the lab, with βₚ the part along the baseline (Salart et al. 2008):</p>
+<div class="eq">(V/c)² ≥ 1 + (1 − β²)(1 − ρ²) / (ρ + βₚ)²,&nbsp; ρ = cΔt / D</div>
+<p>Set β = 0 and this reduces to D/(cΔt). The lab doesn't know the frame, so experiments run for 24 hours while Earth's spin sweeps the baseline through every direction.</p>
+<h3>Worked numbers</h3>
+<ul>
+<li>Yin et al. 2013, 15.3 km: reaching 1.38 × 10⁴ c needs the clicks simultaneous within <b>3.7 ns</b> in the candidate frame.</li>
+<li>Earth moves at 369.82 km/s (β = 1.234 × 10⁻³) relative to the CMB. Lab-simultaneous clicks 15.3 km apart can be <b>63 ns</b> apart in the CMB frame. That is why the 24-hour scan matters.</li>
+<li>Yin's quoted bound covers frames in which Earth moves slower than 10⁻³ c. The CMB frame (1.23 × 10⁻³ c) sits just outside that range, where bounds are weaker but still far above c.</li>
+<li>With Δt = 1 ns: baseline perpendicular to the CMB motion gives 5.1 × 10⁴ c; baseline along it gives only 798 c.</li>
+</ul>
+</div>
+<div class="panel">
+<h3 style="margin-top:0">Speed-bound calculator</h3>
+<label for="dD">Distance D (km)</label><input id="dD" type="number" value="15.3" step="0.1" min="0.001">
+<label for="dT">Timing window Δt (ns)</label><input id="dT" type="number" value="3.7" step="0.1" min="0.001">
+<label for="dB">Candidate frame speed (km/s)</label><input id="dB" type="number" value="0" step="1" min="0">
+<label for="dAng">Angle between baseline and frame motion: <span id="angv">90</span>°</label>
+<input id="dAng" type="range" min="0" max="90" value="90">
+<div class="out-line">Lower bound on V: <b id="vOut">–</b></div>
+<p class="small" id="vNote"></p>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="alt" data-p="15.3,3.7,0,90">Yin 2013 (frame at rest)</button>
+<button class="alt" data-p="15.3,1,369.82,0">CMB frame, along baseline</button>
+<button class="alt" data-p="15.3,1,369.82,90">CMB frame, across baseline</button>
+</div>
+</div>
+</div>
+<p><span class="tag obs">Observed</span> No speed limit found: any influence is faster than about 10⁴ c in every frame tested. <span class="tag mod">Model</span> The foliation model predicts V = ∞ on its slices, so it passes every such bound automatically. <span class="tag out">Ruled out</span> finite-speed hidden influences (if no-signalling holds), by Bancal 2012 plus these bounds.</p>
+</div>
+</section>
+
+<section id="needs">
+<div class="wrap">
+<h2>What would have to be true for this explanation to work</h2>
+<div class="req" id="reqs"></div>
+</div>
+</section>
+
+<section id="compare" class="band">
+<div class="wrap">
+<h2>Against standard quantum mechanics and the other readings</h2>
+<p>All of these give the same numbers for every Bell test so far. They differ in what they say is happening and in what could, in principle, show a difference.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Reading</th><th>What the correlation is</th><th>Needs a preferred "now"?</th><th>Could show a difference</th><th>Status</th></tr></thead>
+<tbody id="cmptab"></tbody>
+</table>
+</div>
+<p><b>Fair summary.</b> Standard quantum mechanics predicts the numbers and is silent on mechanism. The medium reading gives a mechanism and fits Lorentz's picture naturally: Lorentz already had a hidden rest frame, and Bohm needs one. The cost is that the frame stays hidden while quantum equilibrium holds, the same position Lorentz ether theory is in for clocks and rods.</p>
+</div>
+</section>
+
+<section id="tests">
+<div class="wrap">
+<h2>What could test it, and a needed fix to kill criterion K5</h2>
+<div class="callout">
+<p style="margin-top:0"><b>Finding.</b> K5 currently says the "now" is out if the measured speed bound "exceeds what the model allows". The model allows any speed up to infinity, so no finite bound can ever trigger K5 as written. That makes part 4 unfalsifiable by speed tests alone. Proposed rewording below.</p>
+</div>
+<h3>Proposed K5</h3>
+<p>Part 4 (a preferred "now" for quantum mechanics) is out if <b>any</b> of these happens: (a) a reliable experiment shows the correlation is <i>not</i> ordered by a single frame, for example a before-before test with all motion states giving the quantum result where a one-frame model predicts otherwise; (b) the frame is pinned (by a sidereal signal or by quantum nonequilibrium) and it is not the one the model names; or (c) the theory cannot be extended to quantum fields and gravity without contradicting tested results. A speed bound stays as a check on finite-speed rivals, not on this model.</p>
+<h3>Real handles on the hidden "now"</h3>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Test</th><th>Idea</th><th>Where it stands</th></tr></thead>
+<tbody id="testtab"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="src" class="band">
+<div class="wrap">
+<h2>Sources and related pages</h2>
+<div class="two">
+<div>
+<h3>Papers</h3>
+<ul id="refs"></ul>
+</div>
+<div>
+<h3>In this project</h3>
+<ul>
+<li><a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">How objects interact with space</a> (the big picture; this page expands part 4)</li>
+<li><a href="https://claude.ai/artifact/W6Q57A57Limkd2ywTayci6">Free-thinker research path</a>, direction 2 (Bell and a Bohmian "now")</li>
+<li><a href="https://claude.ai/artifact/Tm7kgVaVB1H85eNWRRebc4">Competing theories of space</a> (Bohmian + foliation row)</li>
+<li><a href="https://claude.ai/artifact/PbUyPzmX28LwtbJ9CNJcoF">Modern Lorentzian aether</a> (Bell's own Lorentzian view)</li>
+</ul>
+<h3>Check the math yourself</h3>
+<p><code>calculations/bell_verify.py</code> (in the repo) recomputes S for quantum and local models, the Tsirelson bound, a 200,000-run simulation of both models, the speed bounds and the CMB timing offset.</p>
+</div>
+</div>
+</div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+/* bars */
+const bars=[["Local ceiling",2,0,"2"],["Aspect 1982 (Orsay)",2.697,0,"2.697 ± 0.015"],["Weihs 1998 (Innsbruck)",2.73,0,"2.73 ± 0.02"],["Hensen 2015 (Delft)",2.42,0,"2.42 ± 0.20"],["Storz 2023 (Zürich)",2.0747,0,"2.0747 ± 0.0033"],["Quantum ceiling 2√2",2.8284,1,"2.828"]];
+$('bars').innerHTML=bars.map(([n,v,q,t])=>`<div class="row"><span>${n}</span><div class="track"><div class="fill${q?' q':''}" style="width:${v/3*100}%"></div><div class="mark" style="left:${2/3*100}%"></div><div class="mark" style="left:${2.8284/3*100}%"></div></div><b>${t}</b></div>`).join('');
+
+/* experiments */
+const ex=[["1972","Freedman & Clauser, Berkeley","~meters","First test; settings fixed","Violated Bell's inequality, matching QM"],
+["1982","Aspect, Grangier, Roger; Aspect, Dalibard, Roger (Orsay)","12 m","Settings switched during flight (partly)","S = 2.697 ± 0.015"],
+["1998","Weihs et al., Innsbruck","400 m","Locality, with fast random settings","S = 2.73 ± 0.02, about 30σ"],
+["2008","Salart et al., Geneva","18 km","Speed of influence","Faster than ~10⁴ c (frame-dependent)"],
+["2013","Yin et al., Qinghai Lake","15.3 km","Speed of influence, 24 h scan","Faster than 1.38 × 10⁴ c in any frame where Earth moves slower than 10⁻³ c"],
+["2015","Hensen et al., Delft","1.3 km","Locality + detection (electron spins)","S = 2.42 ± 0.20, p = 0.039"],
+["2015","Giustina et al., Vienna","60 m","Locality + detection (photons)","p = 3.74 × 10⁻³¹"],
+["2015","Shalm et al., NIST Boulder","184 m","Locality + detection (photons)","p = 2.3 × 10⁻⁷"],
+["2018","BIG Bell Test collaboration","12 labs","Freedom of choice via 100,000 human volunteers","All 13 tests violated local realism"],
+["2018","Rauch et al., Canary Islands","~1 km","Freedom of choice via quasar light","Settings fixed 7.78 and 12.21 Gyr ago; violation holds"],
+["2023","Storz et al., ETH Zürich","30 m (cryogenic link)","Locality + detection (superconducting qubits)","S = 2.0747 ± 0.0033, p < 10⁻¹⁰⁸"]];
+$('exptab').innerHTML=ex.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+
+/* requirements */
+const rq=[["A real foliation","Spacetime must have one physical stack of \"now\" slices. Candidates: the CMB rest frame, or a foliation set by the universal wavefunction itself (Dürr et al. 2014).","open","Open"],
+["Instantaneous on the slice","Not a fast wave. Bancal 2012 shows any finite speed allows signalling.","mod","Model requirement"],
+["Quantum equilibrium","Particle positions must be spread exactly as |ψ|². This hides the frame and blocks signalling. Valentini showed equilibrium is the only state where signalling vanishes.","mod","Model requirement"],
+["Lorentz symmetry as an appearance","All tested Lorentz invariance must come out statistically, as in Lorentz ether theory. Measured: no preferred-frame effect down to ~10⁻¹⁸ (light) and ~10⁻³⁴ GeV (neutrons).","obs","Consistent so far"],
+["Extension to fields","Must handle particle creation and the Standard Model. Bell-type quantum field theories and field-ontology versions exist but are not complete for the full Standard Model.","open","Partly done"],
+["Compatible with gravity","The foliation has to coexist with curved spacetime. Einstein-aether, Hořava gravity and shape dynamics each carry a preferred slicing, so this links to part 3.","open","Open"]];
+$('reqs').innerHTML=rq.map(([h,p,c,t])=>`<div><h3 style="margin-top:0">${h}</h3><p>${p}</p><span class="tag ${c}">${t}</span></div>`).join('');
+
+/* comparison */
+const cm=[["Standard (textbook) QM","A rule: outcomes are random, joint statistics follow |ψ|². Collapse is not described as a physical process.","No","Nothing beyond QM","Tested: every number correct"],
+["Bohm + preferred foliation (this page)","Real particle paths; entangled guidance acts at once on the medium's slice.","Yes","Quantum nonequilibrium; a frame signal if one is ever found","Same predictions in equilibrium"],
+["Collapse models (GRW, CSL)","The wavefunction physically collapses at random; relativistic versions exist without a frame, others use one.","Some versions","Spontaneous X-ray emission, heating, loss of interference for large objects","Parameters squeezed; parameter-free Diósi–Penrose ruled out (Donadi 2020)"],
+["Many worlds","Every outcome happens; correlations appear when records meet.","No","Nothing beyond QM","Interpretation"],
+["Retrocausal","Future settings influence the past source state, staying inside light cones.","No","Not yet a full theory","Interpretation, open"],
+["Superdeterminism","Settings and particles were correlated from the start; S > 2 without any link.","No","Settings that look random but are not","Cosmic and human-choice tests make it ever more contrived"]];
+$('cmptab').innerHTML=cm.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+
+/* tests */
+const ts=[["Quantum nonequilibrium (Valentini)","If the early universe started out of |ψ|² equilibrium, relics could survive and would allow signalling and reveal the frame. One proposed trace is a power deficit at the largest scales of the CMB.","Open. Large-scale CMB anomalies exist but have ordinary explanations."],
+["Before-before tests","Move the two detectors so that, in each detector's own frame, it measured first. Suarez's multisimultaneity model predicted the correlation would vanish.","Stefanov et al. 2002 saw full correlations, ruling out multisimultaneity. A single-preferred-frame model like this one survives."],
+["Sidereal signal (part 3)","If the medium's frame couples to clocks or spins, a 23 h 56 min modulation appears.","Null so far; couplings below ~10⁻³⁰ in some sectors. Pins nothing yet."],
+["Speed bounds","Closer timing, longer baselines, 24 h scans.","Above 10⁴ c everywhere tested. Kills finite-speed rivals, not this model."],
+["Collapse-model searches","If collapse is physical and uses the frame, it adds tiny noise.","Underground X-ray limits (Donadi 2020) exclude the simplest gravity-collapse model."]];
+$('testtab').innerHTML=ts.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+
+/* refs */
+const rf=[["J. S. Bell, \"On the Einstein Podolsky Rosen paradox\", Physics 1, 195 (1964)",""],
+["Clauser, Horne, Shimony, Holt, Phys. Rev. Lett. 23, 880 (1969)",""],
+["B. S. Tsirelson (Cirel'son), Lett. Math. Phys. 4, 93 (1980)",""],
+["Aspect, Grangier, Roger, Phys. Rev. Lett. 49, 91 (1982)",""],
+["Weihs et al., Phys. Rev. Lett. 81, 5039 (1998)",""],
+["Salart et al., Nature 454, 861 (2008)","https://arxiv.org/abs/0808.3316"],
+["Bancal et al., Nature Physics 8, 867 (2012)","https://arxiv.org/abs/1110.3795"],
+["Yin et al., Phys. Rev. Lett. 110, 260407 (2013)","https://arxiv.org/abs/1303.0614"],
+["Hensen et al., Nature 526, 682 (2015)","https://arxiv.org/abs/1508.05949"],
+["Giustina et al., Phys. Rev. Lett. 115, 250401 (2015)",""],
+["Shalm et al., Phys. Rev. Lett. 115, 250402 (2015)","https://arxiv.org/abs/1511.03189"],
+["Rauch et al., Phys. Rev. Lett. 121, 080403 (2018)","https://arxiv.org/abs/1808.05966"],
+["Storz et al., Nature 617, 265 (2023)","https://doi.org/10.1038/s41586-023-05885-0"],
+["Dürr, Goldstein, Münch-Berndl, Zanghì, \"Hypersurface Bohm–Dirac models\", Phys. Rev. A 60, 2729 (1999)",""],
+["Dürr, Goldstein, Norsen, Struyve, Zanghì, \"Can Bohmian mechanics be made relativistic?\", Proc. R. Soc. A 470, 20130699 (2014)",""],
+["A. Valentini, \"Signal-locality, uncertainty, and the subquantum H-theorem\", Phys. Lett. A 156, 5 (1991)",""],
+["Stefanov, Zbinden, Gisin, Suarez, Phys. Rev. Lett. 88, 120404 (2002)",""],
+["Donadi et al., \"Underground test of gravity-related wave function collapse\", Nature Physics 17, 74 (2021)",""]];
+$('refs').innerHTML=rf.map(([t,u])=>`<li>${u?`<a href="${u}">${t}</a>`:t}</li>`).join('');
+
+/* spacetime diagram */
+const svg=$('st');
+function drawST(){
+ const W=svg.clientWidth||600,H=330,cx=W/2,y0=H-34,s=Math.min(W*0.36,(H-50)/1.2),K=1.15;
+ const beta=+$('beta').value; $('bv').textContent=beta.toFixed(2);
+ const tA=0.70,tB=0.80; // both below 1: A and B are outside each other's light cones
+ const P=(x,t)=>[cx+x*s,y0-t*s];
+ const [ax,ay]=P(-1,tA),[bx,by]=P(1,tB);
+ const line=(x1,t1,x2,t2,st)=>{const[a,b]=P(x1,t1),[c,d]=P(x2,t2);return `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" ${st}/>`};
+ const xe=Math.min(1.25,(W/2-6)/s);
+ const tl=tA+beta*(-xe+1), tr=tA+beta*(xe+1);
+ const d=(tB-tA)-beta*2;
+ let o; if(Math.abs(d)<0.005)o='both at once'; else o=d>0?'A clicks first':'B clicks first';
+ $('order').innerHTML=`Observer's frame: <b>${o}</b>. Medium's "now": <b style="color:#ff6b7d">A clicks first</b>.`;
+ svg.innerHTML=
+ `<rect x="0" y="0" width="${W}" height="${H}" fill="#0c1f22"/>`+
+ `<polygon points="${cx},${y0} ${cx-K*s},${y0-K*s} ${cx+K*s},${y0-K*s}" fill="#5cc3c9" fill-opacity=".08"/>`+
+ line(0,0,-K,K,'stroke="#5cc3c9" stroke-dasharray="4 4"')+line(0,0,K,K,'stroke="#5cc3c9" stroke-dasharray="4 4"')+
+ `<polygon points="${ax},${ay} ${ax-0.4*s},${ay-0.4*s} ${ax+0.4*s},${ay-0.4*s}" fill="#ff5a6e" fill-opacity=".12"/>`+
+ `<polygon points="${bx},${by} ${bx-0.3*s},${by-0.3*s} ${bx+0.3*s},${by-0.3*s}" fill="#5cc3c9" fill-opacity=".15"/>`+
+ line(0,0,-1,tA,'stroke="#c9d6d9" stroke-width="1.5"')+line(0,0,1,tB,'stroke="#c9d6d9" stroke-width="1.5"')+
+ line(-xe,tA,xe,tA,'stroke="#ff5a6e" stroke-width="2.5"')+
+ `<text x="${cx}" y="${ay+18}" fill="#ff6b7d" font-size="13" text-anchor="middle">medium's "now" (through A)</text>`+
+ line(-xe,tl,xe,tr,'stroke="#f3f7f8" stroke-width="1.5" stroke-dasharray="7 5"')+
+ `<text x="${W-8}" y="${Math.max(14,P(xe,tr)[1]-8)}" fill="#f3f7f8" font-size="13" text-anchor="end">observer's "now"</text>`+
+ `<circle cx="${ax}" cy="${ay}" r="7" fill="#ff5a6e"/><circle cx="${bx}" cy="${by}" r="7" fill="#5cc3c9"/>`+
+ `<text x="${ax}" y="${ay-14}" fill="#f3f7f8" font-size="14" text-anchor="middle">A</text>`+
+ `<text x="${bx}" y="${by-14}" fill="#f3f7f8" font-size="14" text-anchor="middle">B</text>`+
+ `<circle cx="${cx}" cy="${y0}" r="6" fill="#f3f7f8"/><text x="${cx}" y="${y0+20}" fill="#c9d6d9" font-size="13" text-anchor="middle">source</text>`+
+ `<text x="10" y="${H-8}" fill="#9fb3b7" font-size="12">time ↑ · space →</text>`;
+}
+const ro=new ResizeObserver(drawST);ro.observe(svg);
+$('beta').addEventListener('input',drawST);
+
+/* simulator */
+const rad=d=>d*Math.PI/180;
+function runSim(){
+ const m=$('model').value,N=+$('nn').value;
+ const a=rad(+$('aa').value),a2=rad(+$('ap').value),b=rad(+$('bb').value),b2=rad(+$('bp').value);
+ const pairs=[["a,b",a,b],["a,b′",a,b2],["a′,b",a2,b],["a′,b′",a2,b2]];
+ const res=pairs.map(([n,x,y])=>{let s=0,nb=0;
+  for(let i=0;i<N;i++){let A,B;
+   if(m==='now'){A=Math.random()<.5?1:-1;B=Math.random()<(1-Math.cos(x-y))/2?A:-A}
+   else{const l=Math.random()*2*Math.PI;A=Math.cos(x-l)>=0?1:-1;B=Math.cos(y-l)>=0?-1:1}
+   s+=A*B;if(B===1)nb++}
+  return [n,s/N,-Math.cos(x-y),nb/N]});
+ const S=Math.abs(res[0][1]-res[1][1]+res[2][1]+res[3][1]);
+ const SQ=Math.abs(res[0][2]-res[1][2]+res[2][2]+res[3][2]);
+ $('sOut').textContent=S.toFixed(3);$('sQ').textContent=SQ.toFixed(3);
+ $('simtab').tBodies[0].innerHTML=res.map(r=>`<tr><td>${r[0]}</td><td>${r[1].toFixed(3)}</td><td>${r[2].toFixed(3)}</td><td>${r[3].toFixed(3)}</td></tr>`).join('');
+}
+$('go').addEventListener('click',runSim);
+$('reset').addEventListener('click',()=>{$('aa').value=0;$('ap').value=90;$('bb').value=45;$('bp').value=135;runSim()});
+runSim();
+
+/* speed bound */
+const C=299792458;
+function vb(){
+ const D=+$('dD').value*1e3,dt=+$('dT').value*1e-9,v=+$('dB').value*1e3,ang=+$('dAng').value;
+ $('angv').textContent=ang;
+ if(!(D>0&&dt>0&&v>=0&&v<C)){$('vOut').textContent='check inputs';return}
+ const be=v/C,bp=be*Math.cos(rad(ang)),rho=C*dt/D;
+ if(rho>=1){$('vOut').textContent='no bound (clicks could be linked at light speed)';$('vNote').textContent='';return}
+ const V=Math.sqrt(1+(1-be*be)*(1-rho*rho)/((rho+bp)**2));
+ $('vOut').textContent=(V>=1000?V.toExponential(2).replace('e+',' × 10^'):V.toFixed(1))+' c';
+ const off=be/Math.sqrt(1-be*be)*D*Math.cos(rad(ang))/C*1e9;
+ $('vNote').textContent=`Light needs ${(D/C*1e9).toFixed(0)} ns to cross D. Frame tilt shifts the clicks by up to ${off.toFixed(1)} ns along this direction.`;
+}
+['dD','dT','dB','dAng'].forEach(i=>$(i).addEventListener('input',vb));
+document.querySelectorAll('[data-p]').forEach(bt=>bt.addEventListener('click',()=>{const[p1,p2,p3,p4]=bt.dataset.p.split(',');$('dD').value=p1;$('dT').value=p2;$('dB').value=p3;$('dAng').value=p4;vb()}));
+vb();
+}
+</script>
+</body>
+</html>
