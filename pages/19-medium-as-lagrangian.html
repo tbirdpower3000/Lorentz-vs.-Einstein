@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The medium as a Lagrangian</title>
+<meta name="claude:search" content="A step-by-step starter workbook on the Lagrangian toolkit of physics: action, the Euler-Lagrange recipe, Noether's theorem, field Lagrangians and stress-energy. It then rewrites a medium model of space (a wave field, Maxwell's equations, gravity as a refractive index, a flowing medium and a grain term) in that language and sets it beside general relativity, Einstein-aether and Hořava gravity. Opens with an interactive thrown-ball demo where you bend the path and watch the action rise. Every derivation is checked with sympy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120c1f);--ink:light-dark(#1a1428,#eee9f7);--soft:light-dark(#5b5470,#b3aac8);
+--field:#2b1d4e;--fieldink:#f3eefc;--lilac:light-dark(#efeafb,#1d1433);--rule:light-dark(#ddd6ee,#33284d);
+--acc:light-dark(#d9411e,#ff7a5c);--card:light-dark(#f8f6fd,#181029);
+--ok:light-dark(#d7f0df,#16382a);--okt:light-dark(#11552e,#8fe0ae);
+--bd:light-dark(#fdf0c9,#3a2f10);--bdt:light-dark(#6b4d00,#f2cf6b);
+--no:light-dark(#fbdcd6,#45161a);--not:light-dark(#8a1c0e,#ff9c8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll,.eq{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+a{color:var(--acc);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:20px;margin:1.3em 0 .35em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding-block:clamp(28px,4vw,56px)}
+.band+.band{border-top:1px solid var(--rule)}
+p,li{max-width:74ch}
+header{background:var(--field);color:var(--fieldink);padding:clamp(28px,4vw,52px) 0 clamp(24px,3vw,40px)}
+header p{color:#d9d0ef;font-size:18px;margin:.35em 0}
+header a{color:#ffb3a1}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kicker{font-size:15px;color:#c8bde6;margin-bottom:10px}
+.demo{background:#22163f;border-radius:14px;padding:16px 18px 14px;color:#eee9f7}
+.demo h2{font-size:19px;color:#fff;margin:0 0 4px}
+.demo .sub{font-size:14px;color:#c8bde6;margin:0 0 8px}
+#path{width:100%;height:260px;display:block}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 18px;margin-top:8px}
+@media(max-width:520px){.ctl{grid-template-columns:minmax(0,1fr)}}
+.ctl label{font-size:14px;color:#d9d0ef;display:grid;gap:2px}
+.ctl output{color:#ffb3a1;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:#ff7a5c}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.read div{background:#2d1f52;border-radius:10px;padding:8px 10px;font-size:13.5px;color:#c8bde6}
+.read b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:21px;color:#fff;font-variant-numeric:tabular-nums}
+.read .hot b{color:#ff9c80}
+.dbar{height:12px;background:#3a2b63;border-radius:6px;overflow:hidden;margin-top:10px}
+.dbar i{display:block;height:100%;width:0;background:#ff7a5c;border-radius:6px}
+.demo button{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border-radius:9px;border:1px solid #6a5a99;background:#2d1f52;color:#fff;cursor:pointer;margin-top:10px}
+nav.scroll{display:flex;gap:4px;padding-block:8px;white-space:nowrap;border-bottom:1px solid var(--rule);background:var(--bg)}
+nav.scroll a{padding:10px 12px;border-radius:8px;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center;color:var(--ink)}
+nav.scroll a:hover{background:var(--lilac)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.plain{background:var(--lilac);border-radius:12px;padding:14px 18px;margin:12px 0}
+.plain b:first-child{font-family:"Space Grotesk",Inter,sans-serif}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:14px 0}
+.cols>div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.cols h3{margin-top:0}
+.cols.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.eq{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;margin:10px 0}
+.chk{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:14.5px;margin:8px 0}
+.tag{border-radius:6px;padding:2px 8px;display:inline-block;font-size:13.5px;font-weight:600;white-space:nowrap}
+.P{background:var(--ok);color:var(--okt)}.B{background:var(--bd);color:var(--bdt)}.F{background:var(--no);color:var(--not)}
+.brk{border-left:3px solid var(--acc);padding:4px 0 4px 12px;margin:12px 0;font-size:15.5px}
+.step{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,40px)}
+@media(max-width:900px){.step{grid-template-columns:minmax(0,1fr)}}
+.side{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;align-self:start}
+.side h3{margin-top:0}
+.big{font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(22px,2.6vw,30px);color:var(--acc);font-weight:700;display:block;line-height:1.2}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.flow span{background:var(--card);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;font-size:14.5px}
+.flow span.on{border-color:var(--acc);color:var(--acc);font-weight:600}
+@media(max-width:600px){.eq{padding:8px 8px;font-size:15px}}
+footer{background:var(--field);color:#d9d0ef;font-size:15px}
+footer a{color:#ffb3a1}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header>
+<div class="wrap hero">
+<div>
+<div class="kicker">Starter workbook · part of the "space as a medium" project</div>
+<h1>The medium, written as a Lagrangian</h1>
+<p>Physicists write every serious theory as one line called a Lagrangian. It holds the whole theory: the equations of motion, what is conserved, and how one theory compares with another. This workbook teaches the toolkit from a thrown ball upward, then rewrites our medium model in it.</p>
+<p><b>Where it lands.</b> The medium's pieces map onto the standard toolkit cleanly. The wave field gives contraction and slower clocks. Maxwell's equations are the medium's elasticity. The gravity index becomes a field with its own Lagrangian. The flowing medium is exactly the "shift" in Hořava gravity, and its flow law <i>u</i> = √(2GM/r) falls out of one constraint equation. All derivations were re-done in sympy (<a href="#check">script</a>).</p>
+<p>Companion pages: <a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">Deriving the medium</a> · <a href="https://claude.ai/artifact/Tm7kgVaVB1H85eNWRRebc4">Competing theories</a> · <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">Big picture</a></p>
+</div>
+<div class="demo" aria-label="Action principle demo">
+<h2>Bend the ball's path and watch the action</h2>
+<p class="sub">A 1 kg ball thrown up at 9.8 m/s lands 2 s later. The dashed curve is the real path. Bend the trial path (orange) with the sliders: its action S only goes up. Nature picks the path where small bends don't change S.</p>
+<svg id="path" role="img" aria-label="Height against time for the real and trial paths"></svg>
+<div class="ctl">
+<label for="a1">Bend, one hump: <output id="o1">0.0 m</output><input id="a1" type="range" min="-3" max="3" step="0.1" value="1.2"></label>
+<label for="a2">Bend, two humps: <output id="o2">0.0 m</output><input id="a2" type="range" min="-2" max="2" step="0.1" value="0"></label>
+</div>
+<div class="read">
+<div>Action, real path<b id="s0">0</b>J·s</div>
+<div>Action, trial path<b id="s1">0</b>J·s</div>
+<div class="hot">Extra action ΔS<b id="ds">0</b>J·s</div>
+</div>
+<div class="dbar"><i id="dbar"></i></div>
+<button id="reset" type="button">Back to the real path</button>
+</div>
+</div>
+</header>
+
+<nav class="scroll wrap" aria-label="Sections">
+<a href="#toolkit">Toolkit</a><a href="#s1">1 Ball</a><a href="#s2">2 Fast particle</a><a href="#s3">3 Noether</a><a href="#s4">4 Wave field</a><a href="#s5">5 Maxwell</a><a href="#s6">6 Gravity index</a><a href="#s7">7 Flow</a><a href="#s8">8 Slices</a><a href="#s9">9 Grain</a><a href="#side">Side by side</a><a href="#open">Open</a><a href="#check">Checks</a>
+</nav>
+
+<section class="band" id="toolkit"><div class="wrap">
+<h2>The toolkit in four ideas</h2>
+<div class="cols">
+<div><h3>1. The Lagrangian, L</h3><p>Motion energy minus stored energy: <i>L</i> = <i>T</i> − <i>V</i>. For a ball, <i>T</i> = ½<i>mv</i>² and <i>V</i> = <i>mgh</i>. It is a bookkeeping rule, not a quantity you measure with a meter.</p></div>
+<div><h3>2. The action, S</h3><p>Add <i>L</i> up over the whole trip: <i>S</i> = ∫<i>L</i> d<i>t</i>. Units: joule-seconds, the same as Planck's constant ħ. Every path from start to finish gets its own S.</p></div>
+<div><h3>3. Stationary action</h3><p>The real path is the one where a tiny bend changes S by zero (to first order), like the bottom of a bowl. That is the whole law. Often it is a minimum, as in the demo; in general it is "flat", not always lowest.</p></div>
+<div><h3>4. Euler–Lagrange recipe</h3><p>"Flat S" turns into one equation you can apply to any <i>L</i>: <span class="km">\frac{d}{dt}\frac{\partial L}{\partial \dot q}=\frac{\partial L}{\partial q}</span>. The left side is "rate of change of momentum", the right side is "force".</p></div>
+</div>
+<div class="plain"><b>Why physicists like it.</b> You never handle forces or frames directly. You write down what energies exist and how they depend on positions and speeds. The recipe gives the motion, and Noether's theorem (step 3) gives the conserved quantities for free. Two theories can then be compared term by term, which is exactly what step 10 does with our medium.</div>
+<h3>Symbols used on this page</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Symbol</th><th>Name</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><span class="km">\dot q</span></td><td>dot</td><td>Rate of change in time, d<i>q</i>/d<i>t</i> (a speed if <i>q</i> is a position)</td></tr>
+<tr><td><span class="km">\partial</span></td><td>partial</td><td>Rate of change in one variable with the others held fixed</td></tr>
+<tr><td><span class="km">\mathcal L</span></td><td>Lagrangian density</td><td>Lagrangian per unit volume, used for fields that fill space</td></tr>
+<tr><td><span class="km">\phi</span></td><td>phi</td><td>A field: one number at every point and time (the medium's displacement)</td></tr>
+<tr><td><span class="km">\gamma</span></td><td>gamma</td><td>1/√(1 − v²/c²), the speed factor</td></tr>
+<tr><td><i>U</i></td><td>index exponent</td><td>GM/(rc²); the medium's index is n = e<sup>2U</sup></td></tr>
+<tr><td><i>u</i></td><td>flow speed</td><td>Speed of the medium's inflow toward a mass</td></tr>
+<tr><td><i>N</i>, <i>N<sup>i</sup></i></td><td>lapse, shift</td><td>Clock rate and flow of the "now" slices (step 8)</td></tr>
+<tr><td><i>K<sub>ij</sub></i></td><td>extrinsic curvature</td><td>How fast the slices stretch; for a flowing medium it is the flow's strain rate</td></tr>
+<tr><td>ξ</td><td>xi</td><td>Grain length of the medium (step 9)</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="s1"><div class="wrap step">
+<div>
+<h2>Step 1. A thrown ball</h2>
+<div class="plain"><b>Plain version.</b> Write the ball's two energies, subtract, and feed the result to the recipe. Out comes "falls with acceleration g". No force diagram needed.</div>
+<div class="eq"><span class="kd">\begin{gathered}L=\tfrac12 m\dot h^2-mgh\\ \Rightarrow\;\frac{d}{dt}(m\dot h)=-mg\;\Rightarrow\;\ddot h=-g\end{gathered}</span></div>
+<p>The demo above computes S numerically. For a bend of size ε shaped like one hump, sin(π<i>t</i>/<i>T</i>), the extra action is exact:</p>
+<div class="eq"><span class="kd">\begin{gathered}\Delta S=S(\text{real}+\varepsilon\,\text{hump})-S(\text{real})\\=\frac{m\pi^2\varepsilon^2}{4T}\;\ge 0\end{gathered}</span></div>
+<p>No term in ε alone survives. That missing linear term is what "stationary" means: to first order, a small bend costs nothing.</p>
+<div class="chk"><span class="tag P">sympy: PASS</span> Euler–Lagrange gives ḧ = −g; ΔS = mπ²ε²/(4T)</div>
+</div>
+<aside class="side">
+<h3>Physics check</h3>
+<p>Exact for a point mass in uniform gravity with no air. The demo's ε = 1.2 m bend costs 1 × π² × 1.44 / 8 ≈ 1.78 J·s.</p>
+<p>Why ħ shows up: quantum mechanics adds up every path with weight e<sup>iS/ħ</sup>. Paths with ΔS far above ħ ≈ 1.05×10⁻³⁴ J·s cancel out, which is why a ball follows one path and an electron does not.</p>
+</aside>
+</div></section>
+
+<section class="band" id="s2"><div class="wrap step">
+<div>
+<h2>Step 2. A particle moving fast</h2>
+<div class="plain"><b>Plain version.</b> Replace ½mv² with one square-root term. At low speed it gives back ½mv²; near c it gives the γ factors. This is your p = mv work from the start of the project, now in its exact form.</div>
+<div class="eq"><span class="kd">L=-mc^2\sqrt{1-v^2/c^2}</span></div>
+<div class="eq"><span class="kd">\begin{gathered}p=\frac{\partial L}{\partial v}=\gamma m v,\qquad E=pv-L=\gamma mc^2\\ E^2=p^2c^2+m^2c^4\end{gathered}</span></div>
+<div class="eq"><span class="kd">L\approx -mc^2+\tfrac12 mv^2+\frac{mv^4}{8c^2}+\dots</span></div>
+<p>The constant −mc² does not change the motion (the recipe only sees derivatives), but it is the rest energy. The next term is the ordinary ½mv².</p>
+<div class="chk"><span class="tag P">sympy: PASS</span> p = γmv, E = γmc², E² = p²c² + m²c⁴, low-speed series</div>
+</div>
+<aside class="side">
+<h3>Medium reading</h3>
+<p>In Lorentz's picture this square root is not "geometry". It is what you get when the particle is itself a wave pattern in the medium (step 4): its energy and momentum follow the medium's wave speed c.</p>
+<p><b>Observed:</b> γ = 7,250 protons at the LHC behave exactly as E = γmc² says. <b>Both models</b> (Einstein, Lorentz) predict it.</p>
+</aside>
+</div></section>
+
+<section class="band" id="s3"><div class="wrap step">
+<div>
+<h2>Step 3. Noether: symmetry gives conservation</h2>
+<div class="plain"><b>Plain version.</b> If the rules don't change when you shift the clock, energy is conserved. If they don't change when you slide sideways, momentum is conserved. If they don't change when you turn, angular momentum is conserved. Emmy Noether proved this in 1918.</div>
+<div class="eq"><span class="kd">\frac{\partial L}{\partial t}=0\;\Rightarrow\;E=\dot q\frac{\partial L}{\partial\dot q}-L\;\text{is constant}</span></div>
+<table class="stack">
+<thead><tr><th>Shift that changes nothing</th><th>Conserved quantity</th><th>Medium question</th></tr></thead>
+<tbody>
+<tr><td>Time</td><td>Energy</td><td>Holds if the medium is not changing in time</td></tr>
+<tr><td>Position</td><td>Momentum</td><td>Holds if the medium is the same everywhere</td></tr>
+<tr><td>Rotation</td><td>Angular momentum</td><td>Holds if the medium has no built-in direction</td></tr>
+<tr><td>Boost (change of speed)</td><td>Centre of energy moves steadily</td><td>Exactly where a medium could differ: a frame that does something breaks this one</td></tr>
+</tbody></table>
+<div class="chk"><span class="tag P">sympy: PASS</span> dE/dt = 0 on the equation of motion for L = ½mq̇² − V(q)</div>
+</div>
+<aside class="side">
+<h3>Why this matters for the medium</h3>
+<p>The test for a "frame that does something" (model part 3) is a broken boost symmetry. Noether says that would show up as a small non-conservation in boosted experiments, or a direction signal that repeats every sidereal day. Current limits push any such term below about 10⁻¹⁸ for light and 10⁻³³ GeV for neutrons (<a href="https://claude.ai/artifact/Tm7kgVaVB1H85eNWRRebc4">comparison page</a>).</p>
+</aside>
+</div></section>
+
+<section class="band" id="s4"><div class="wrap step">
+<div>
+<h2>Step 4. A field that fills space: the medium itself</h2>
+<div class="plain"><b>Plain version.</b> A field is a medium with a value at every point, like the sideways displacement of a long string. You write a Lagrangian <i>per metre</i> (a density, ℒ) and add it over space and time. The same recipe now gives a wave equation.</div>
+<p><b>String with density ρ and tension T:</b></p>
+<div class="eq"><span class="kd">\begin{gathered}\mathcal L=\tfrac12\rho\,\phi_t^2-\tfrac12 T\,\phi_x^2\\ \Rightarrow\;\rho\,\phi_{tt}=T\,\phi_{xx},\qquad c=\sqrt{T/\rho}\end{gathered}</span></div>
+<p><b>Add a restoring "stiffness" and you get the medium of the workbook</b> (sine-Gordon, written with c = 1):</p>
+<div class="eq"><span class="kd">\begin{gathered}\mathcal L=\tfrac12\phi_t^2-\tfrac12\phi_x^2-\mu^2(1-\cos\phi)\\ \Rightarrow\;\phi_{tt}-\phi_{xx}+\mu^2\sin\phi=0\end{gathered}</span></div>
+<p>It has a particle-like knot (a kink) that solves the equation exactly while moving at speed <i>u</i>:</p>
+<div class="eq"><span class="kd">\begin{gathered}\phi=4\arctan e^{\mu\gamma(x-ut)}\\ \text{width}=\frac{1}{\mu\gamma},\qquad E_0=8\mu\end{gathered}</span></div>
+<p>The width shrinks by γ: length contraction, made by the medium. Its internal oscillations (breathers) slow by γ: a slower clock. Its energy is γE₀: E = γmc². These were simulated in the <a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">Deriving the medium</a> workbook; here they come from one line.</p>
+<h3>Noether for fields: the stress-energy</h3>
+<div class="eq"><span class="kd">\begin{gathered}\mathcal E=\tfrac12\phi_t^2+\tfrac12\phi_x^2+\mu^2(1-\cos\phi)\\ S=-\phi_t\phi_x,\qquad \partial_t\mathcal E+\partial_x S=0\end{gathered}</span></div>
+<p>Energy density ℰ and energy flow S obey a continuity law: energy moves through the medium but is never lost. In 3D these collect into the stress-energy tensor T<sup>μν</sup>, which is what gravity couples to in step 6.</p>
+<div class="chk"><span class="tag P">sympy: PASS</span> wave equation; sine-Gordon equation; moving kink solves it; ∂ₜℰ + ∂ₓS = 0; E₀ = 8μ</div>
+</div>
+<aside class="side">
+<h3>Physics check</h3>
+<p><b>Observed:</b> kinks in long Josephson junctions (fluxons) contract as their speed nears the junction's own wave speed (Laub et al. 1995). That is a real lab medium showing Lorentz contraction with its own "c".</p>
+<p><b>Where the idealization breaks:</b> a real string has a smallest scale (atoms). Its waves stop obeying one c at short wavelength. Step 9 adds that grain to our medium's Lagrangian.</p>
+</aside>
+</div></section>
+
+<section class="band" id="s5"><div class="wrap step">
+<div>
+<h2>Step 5. Maxwell: the medium's elasticity</h2>
+<div class="plain"><b>Plain version.</b> Light's Lagrangian has the same shape as the string's: a "motion" term with ε₀ (like density) minus a "stretch" term with 1/μ₀ (like tension). Its wave speed is therefore c = 1/√(μ₀ε₀), the same way the string's is √(T/ρ).</div>
+<div class="eq"><span class="kd">\begin{gathered}\mathcal L=\frac{\varepsilon_0}{2}E^2-\frac{1}{2\mu_0}B^2-\rho_q V+\mathbf J\cdot\mathbf A\\ \mathbf E=-\nabla V-\dot{\mathbf A},\qquad\mathbf B=\nabla\times\mathbf A\end{gathered}</span></div>
+<p>Varying V gives Gauss's law; varying <b>A</b> gives the Ampère–Maxwell law. The other two Maxwell equations come free from writing E and B through the potentials.</p>
+<div class="eq"><span class="kd">\begin{gathered}\varepsilon_0\nabla\cdot\mathbf E=\rho_q\\ \frac{1}{\mu_0}\nabla\times\mathbf B-\varepsilon_0\dot{\mathbf E}=\mathbf J\end{gathered}</span></div>
+<table class="stack">
+<thead><tr><th>String</th><th>Light</th><th>Role</th></tr></thead>
+<tbody><tr><td>ρ (kg/m)</td><td>ε₀</td><td>Inertia of the medium</td></tr><tr><td>T (N)</td><td>1/μ₀</td><td>Stiffness of the medium</td></tr><tr><td>√(T/ρ)</td><td>1/√(μ₀ε₀) = 299,792,458 m/s</td><td>Wave speed</td></tr><tr><td>√(Tρ)</td><td>√(ε₀/μ₀) = 1/376.73 Ω</td><td>Impedance</td></tr></tbody></table>
+<div class="chk"><span class="tag P">sympy: PASS</span> full 3D Euler–Lagrange in V, Aₓ, A_y, A_z gives Gauss and Ampère–Maxwell</div>
+</div>
+<aside class="side">
+<h3>Medium reading vs. tests</h3>
+<p>This is the same as the textbook ℒ = −¼F<sub>μν</sub>F<sup>μν</sup>. The medium story and the field story use the identical Lagrangian, so <b>no experiment on light alone can tell them apart</b>. A difference needs an extra term, such as a frame-dependent one (step 10, SME) or a grain (step 9).</p>
+</aside>
+</div></section>
+
+<section class="band" id="s6"><div class="wrap step">
+<div>
+<h2>Step 6. Gravity as the medium's index</h2>
+<div class="plain"><b>Plain version.</b> Near a mass the medium gets "optically thicker": index n = e<sup>2U</sup> with U = GM/(rc²). Two Lagrangians describe this. One says how a particle moves in the thick medium. The other says how mass makes the medium thick.</div>
+<h3>(a) A particle in the medium</h3>
+<div class="eq"><span class="kd">\begin{gathered}L=-mc\sqrt{e^{-2U}c^2-e^{2U}v^2}\\ \approx\;-mc^2+\tfrac12 mv^2-m\Phi,\qquad \Phi=-\frac{GM}{r}\end{gathered}</span></div>
+<p>Slow particle, weak field: Newton's gravity appears as the first correction. The e<sup>−U</sup> on the clock term is the slower clock near mass; the e<sup>U</sup> on the ruler term is the shorter ruler.</p>
+<h3>(b) Light in the medium</h3>
+<p>Light follows Fermat's least-time rule with index n. The bend is the sideways change of n added along the ray:</p>
+<div class="eq"><span class="kd">\begin{gathered}\delta=\int\frac{\partial n}{\partial b}\,dx=\frac{4GM}{c^2 b}\\ =1.751''\text{ at the Sun's edge}\end{gathered}</span></div>
+<h3>(c) How mass makes the index: a field Lagrangian</h3>
+<div class="eq"><span class="kd">\begin{gathered}\mathcal L=-\frac{c^4}{8\pi G}(\nabla U)^2-\rho\,c^2e^{-U}\\ \Rightarrow\;\nabla^2U=-\frac{4\pi G}{c^2}\rho\,e^{-U}\end{gathered}</span></div>
+<p>Outside the mass U = GM/(rc²) exactly. The source is ρc²e<sup>−U</sup>: the mass's energy <i>as seen after redshift</i>. Gravity couples to energy, including the energy change that gravity itself causes. That is your "self-interaction creates gravity" idea, written as one term.</p>
+<div class="chk"><span class="tag P">sympy: PASS</span> Newton limit; 4GM/(c²b); field equation; U = GM/rc² solves it outside</div>
+</div>
+<aside class="side">
+<h3>Physics check</h3>
+<p><b>Passes:</b> light bending (PPN γ = 1), Mercury (β = 1), clock rates (GPS 38.5 µs/day).</p>
+<p><b>Fails:</b> this static scalar index has no frame dragging and makes scalar gravitational waves. Gravity Probe B measured 37.2 ± 7.2 mas/yr of frame dragging, and LIGO/Virgo favor tensor waves. Kill criterion K2 applies. Step 7 adds the fix.</p>
+<p><b>Honest scope:</b> (c) is a toy for the static case. It is not yet a full relativistic field theory; step 10 shows what the full version looks like.</p>
+</aside>
+</div></section>
+
+<section class="band" id="s7"><div class="wrap step">
+<div>
+<h2>Step 7. A flowing medium (the river picture)</h2>
+<div class="plain"><b>Plain version.</b> Instead of thickening, let the medium flow into the mass like a river into a drain, at speed u. A particle feels only its speed <i>relative to the local medium</i>, v − u. Newton's gravity then comes from the medium's own flow energy.</div>
+<div class="eq"><span class="kd">\begin{gathered}L=-mc\sqrt{c^2-(\mathbf v-\mathbf u)^2}\\ \approx\;-mc^2+\tfrac12 m(\mathbf v-\mathbf u)^2\end{gathered}</span></div>
+<div class="eq"><span class="kd">\begin{gathered}\tfrac12 m(\mathbf v-\mathbf u)^2=\tfrac12 mv^2-m\,\mathbf v\cdot\mathbf u+\tfrac12 mu^2\\ u=\sqrt{2GM/r}\;\Rightarrow\;\tfrac12 mu^2=\frac{GMm}{r}\end{gathered}</span></div>
+<p>The last term is exactly minus Newton's potential energy. The middle term looks like it should matter, but u is the slope of a hill-shaped function f(r) = −2√(2GMr), so m<b>v</b>·<b>u</b> = d(mf)/dt. A full time derivative adds nothing to the action's "flatness", so it drops out of the motion.</p>
+<p>The inflow speed u = √(2GM/r) is the escape speed. It reaches c at r = 2GM/c², the event horizon: there the river flows inward faster than light can swim.</p>
+<div class="chk"><span class="tag P">sympy: PASS</span> low-speed form; ½mu² = GMm/r; the cross term is a total derivative</div>
+</div>
+<aside class="side">
+<h3>Physics check</h3>
+<p><b>Exact, not approximate:</b> the full flowing-medium line element is the Painlevé–Gullstrand form of the Schwarzschild solution (Ricci = 0 checked in the earlier workbook). So the river medium reproduces every GR test for a non-spinning mass.</p>
+<p><b>Spin:</b> a twisting flow around a spinning mass gives frame dragging (the Kerr "river" of Hamilton and Lisle 2008). This is what fixes K2.</p>
+</aside>
+</div></section>
+
+<section class="band" id="s8"><div class="wrap step">
+<div>
+<h2>Step 8. Slices of "now": lapse, shift, and the flow law</h2>
+<div class="plain"><b>Plain version.</b> Cut spacetime into a stack of "now" slices, the medium's preferred present. Three things describe the stack: how fast clocks tick between slices (lapse N), how the medium drifts across a slice (shift N<sup>i</sup>), and the shape of each slice (h<sub>ij</sub>). This cut is called ADM, and Hořava gravity is built on it.</div>
+<table class="stack">
+<thead><tr><th>Medium version</th><th>Lapse N</th><th>Shift N<sup>i</sup></th><th>Slice shape</th></tr></thead>
+<tbody>
+<tr><td>Still medium with index (step 6)</td><td>e<sup>−U</sup> (slower clocks)</td><td>0</td><td>e<sup>2U</sup> × flat (shorter rulers)</td></tr>
+<tr><td>Flowing medium (step 7)</td><td>1 (clocks of the medium tick normally)</td><td>u, the flow</td><td>flat</td></tr>
+</tbody></table>
+<p>The rate at which a slice stretches is called the extrinsic curvature K<sub>ij</sub>. For the flowing medium it is simply the flow's <b>strain rate</b>: for an inflow u(r), K<sub>rr</sub> = u′ and K<sub>θθ</sub> = K<sub>φφ</sub> = u/r (measured along each direction). Einstein's equations then include one constraint per slice, which with flat slices reads:</p>
+<div class="eq"><span class="kd">\begin{gathered}K^2-K_{ij}K^{ij}=16\pi G\rho\\ \Rightarrow\;\frac{2}{r^2}\frac{d}{dr}\!\left(r\,u^2\right)=16\pi G\rho\end{gathered}</span></div>
+<div class="eq"><span class="kd">\begin{gathered}\text{empty space: } r\,u^2=\text{const}=2GM\\ \Rightarrow\;u=\sqrt{2GM/r}\\ \text{inside matter: } r\,u^2=2G\,m(r)\end{gathered}</span></div>
+<p><b>The flow law is derived, not assumed.</b> The constant 2GM is fixed by matching Newton far away; m(r) is the mass enclosed within radius r.</p>
+<div class="chk"><span class="tag P">sympy: PASS</span> K² − KᵢⱼKⁱʲ = (2/r²)(ru²)′; vacuum gives u = √(2GM/r); matter gives ru² = 2Gm(r); g<sub>tt</sub> = c² − u² matches Schwarzschild</div>
+</div>
+<aside class="side">
+<h3>What this buys</h3>
+<p>The medium's "preferred now" (model part 4) and its flow (part 2) are both exactly the variables of Hořava gravity. Our model can therefore be written as a choice of Hořava parameters rather than as a new theory from scratch.</p>
+<span class="big">u = √(2GM/r)</span>
+<p>Flow speed at Earth's surface: 11.2 km/s. At the Sun's surface: 618 km/s.</p>
+</aside>
+</div></section>
+
+<section class="band" id="s9"><div class="wrap step">
+<div>
+<h2>Step 9. A grainy medium</h2>
+<div class="plain"><b>Plain version.</b> A real medium has a smallest piece, a grain of size ξ. Add one term that "notices" bending on scales near ξ. Short waves (high energy photons) then travel at a slightly different speed.</div>
+<div class="eq"><span class="kd">\begin{gathered}\mathcal L=\frac{1}{2c^2}\phi_t^2-\tfrac12\phi_x^2-\frac{\xi^2}{2}\phi_{xx}^2\\ \Rightarrow\;\omega^2=c^2k^2(1+\xi^2k^2)\\ \frac{v_g}{c}\approx1+\tfrac32\xi^2k^2\end{gathered}</span></div>
+<p>With this sign the short waves run ahead; the opposite sign makes them lag. Either way the size is (3/2)(ξk)², which is the standard "quadratic" form (3/2)(E/E<sub>QG,2</sub>)² with ξ = ħc/E<sub>QG,2</sub>. Published gamma-ray-burst limits (for the lagging sign) then give:</p>
+<table class="stack">
+<thead><tr><th>Burst</th><th>Limit on E<sub>QG,2</sub></th><th>Largest grain ξ</th></tr></thead>
+<tbody>
+<tr><td>GRB 090510 (Fermi, Vasileiou et al. 2013)</td><td>1.3×10¹¹ GeV</td><td>1.5×10⁻²⁷ m</td></tr>
+<tr><td>GRB 221009A (LHAASO 2024)</td><td>7.3×10¹¹ GeV</td><td><b>2.7×10⁻²⁸ m</b></td></tr>
+</tbody></table>
+<p>For a simple cubic lattice the spacing is ℓ = √12 ξ, so the LHAASO limit reads ℓ &lt; 9.3×10⁻²⁸ m, the same number as the <a href="https://claude.ai/artifact/Hn1YEKSAKnA2c341r2pmYx">Grain-size prediction</a> page. At the limit, a 31 GeV photon's speed differs from c by only 2.7×10⁻²¹. (The earlier rough estimate of ~10⁻²⁶ m in the Deriving the medium workbook is superseded.)</p>
+<div class="chk"><span class="tag P">sympy: PASS</span> dispersion relation and group-speed series</div>
+</div>
+<aside class="side">
+<h3>Physics check</h3>
+<p>A linear term (∝ E/E<sub>Planck</sub>) is already ruled out (kill criterion K4). This quadratic term is the leading one still allowed. Hořava gravity has terms of this exact kind (higher spatial derivatives), so a grain fits the standard toolkit.</p>
+<p>The full prediction (cosmological delay, what happens if matter feels the same grain) is worked out on the <a href="https://claude.ai/artifact/Hn1YEKSAKnA2c341r2pmYx">Grain-size prediction</a> page. If matter feels the grain too, cosmic rays push it far smaller still.</p>
+</aside>
+</div></section>
+
+<section class="band" id="side" style="background:var(--lilac)"><div class="wrap">
+<h2>Side by side: four actions</h2>
+<p>Every theory below is "GR's action plus extra terms". The extra terms are exactly where a medium could show itself. Signature (+,−,−,−); R is spacetime curvature, g its determinant.</p>
+<div class="cols wide">
+<div><h3>General relativity</h3><div class="eq"><span class="kd">S=\frac{c^4}{16\pi G}\int R\sqrt{-g}\,d^4x+S_{\text{matter}}</span></div><p>No preferred frame, no extra fields. <span class="tag P">Tested</span></p></div>
+<div><h3>Einstein-aether</h3><div class="eq"><span class="kd">\begin{gathered}S=\frac{c^4}{16\pi G}\int\!\sqrt{-g}\,\big(R-K^{ab}{}_{mn}\nabla_a u^m\nabla_b u^n\\ +\lambda(u^au_a-1)\big)\,d^4x\end{gathered}</span></div><p>u<sup>a</sup> is the medium's velocity everywhere, a unit time-pointing arrow. K holds four constants c₁…c₄ that set how stiff the medium is to shear, expansion, twist and acceleration. <span class="tag B">Bounded</span></p></div>
+<div><h3>Hořava gravity</h3><div class="eq"><span class="kd">\begin{gathered}S=\frac{M_P^2}{2}\int\! N\sqrt h\,\big(K_{ij}K^{ij}-\lambda K^2\\ +\xi_H R^{(3)}+\eta\, a_ia^i+\text{higher}\big)\,dt\,d^3x\end{gathered}</span></div><p>Built on the slices of step 8; a<sub>i</sub> = ∂<sub>i</sub> ln N. GR is λ = ξ<sub>H</sub> = 1, η = 0, no higher terms. "Higher" are the grain terms of step 9. <span class="tag B">Bounded</span></p></div>
+<div style="border:2px solid var(--acc)"><h3>Our medium</h3><div class="eq"><span class="kd">\begin{gathered}S=S_{\text{flow}}[N{=}1,\,N^i{=}u^i,\,h_{ij}{=}\delta_{ij}]\\ +S_{\text{Maxwell}}+S_{\text{fields}}+S_{\xi}\end{gathered}</span></div><p>Flow part = Hořava's kinetic term K<sub>ij</sub>K<sup>ij</sup> − λK² read as the flow's strain energy, with λ = 1. Matter = the wave fields of steps 4–5. Grain = step 9. <span class="tag B">Open: parameters</span></p></div>
+</div>
+<h3>Dictionary</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Medium idea</th><th>Einstein-aether</th><th>Hořava</th><th>Current bound</th></tr></thead>
+<tbody>
+<tr><td>Medium's velocity / rest frame</td><td>u<sup>a</sup></td><td>normal to the slices</td><td>Direction signal below ~10⁻¹⁸ (light), ~10⁻³³ GeV (neutrons)</td></tr>
+<tr><td>Flow into a mass</td><td>part of u<sup>a</sup> near the mass</td><td>shift N<sup>i</sup></td><td>Matches GR tests when λ = 1</td></tr>
+<tr><td>Clock rate set by index</td><td>lapse in the static solution</td><td>lapse N</td><td>Clock tests: GPS, Gravity Probe A</td></tr>
+<tr><td>Stiffness to shear and expansion</td><td>c₁, c₂, c₃, c₄</td><td>λ − 1, ξ<sub>H</sub> − 1, η</td><td>Gravity-wave speed: |c₁₃| ≤ 10⁻¹⁵; α₂ ≲ 2×10⁻⁹</td></tr>
+<tr><td>Grain size</td><td>none (needs extra terms)</td><td>higher spatial derivatives</td><td>Quadratic grain ξ &lt; 2.7×10⁻²⁸ m (light only)</td></tr>
+<tr><td>Preferred "now"</td><td>slices orthogonal to u (if twist-free)</td><td>built in</td><td>Entanglement "speed" above ~10⁴ c</td></tr>
+</tbody></table></div>
+<div class="brk"><b>The honest result.</b> With λ = 1, η = 0 and no grain, our medium's flow part is general relativity in its Painlevé–Gullstrand slicing. That is a strong check (it passes every test GR passes) and a warning: on the overall rule from the big-picture page, it would be an <i>interpretation</i>. It becomes a competing theory only through a measurable λ − 1, c₁…c₄, or ξ.</div>
+</div></section>
+
+<section class="band" id="open"><div class="wrap">
+<h2>What is still open, and exercises</h2>
+<div class="cols">
+<div><h3>Open 1: one parameter</h3><p>Pick which knob the medium actually turns: λ − 1 (compression stiffness), c₁₃ (shear), or ξ (grain). Each has a different signal. The workbook can't choose for you; the physics of the grain should.</p></div>
+<div><h3>Open 2: spin-2 waves</h3><p>Gravitational waves need the slices' shape h<sub>ij</sub> to ripple, not only the flow. In the Lagrangian that is the K<sub>ij</sub>K<sup>ij</sup> term with h<sub>ij</sub> free (Fierz–Pauli). Steps 6–8 fix h<sub>ij</sub>; a full medium must let it move.</p></div>
+<div><h3>Open 3: vacuum energy</h3><p>Every field in step 4 has zero-point energy. In this toolkit it is a constant term in ℒ that gravity should feel, and it is 10¹²⁰ too large. The "Vacuum energy" thread tests whether a medium can cancel it.</p></div>
+</div>
+<h3>Exercises</h3>
+<ol>
+<li>Write L for a pendulum of length ℓ (angle θ) and get θ̈ = −(g/ℓ) sin θ.</li>
+<li>From L = −mc²√(1 − v²/c²), show that at 0.1c the kinetic energy (γ − 1)mc² is about 0.76% above ½mv².</li>
+<li>Show that the string's energy density is ½ρφ<sub>t</sub>² + ½Tφ<sub>x</sub>² using Noether's formula.</li>
+<li>Repeat step 8 with u = A r<sup>p</sup>. Show empty space forces p = −1/2.</li>
+<li>Flip the sign of the grain term in step 9. Which photons arrive first now?</li>
+</ol>
+</div></section>
+
+<section class="band" id="check"><div class="wrap">
+<h2>How this was checked</h2>
+<p>Every equation marked "sympy: PASS" was re-derived symbolically by the script <code>calculations/lagrangian_workbook_verify.py</code> in the project repository (Python 3, sympy 1.14). It runs 22 checks and prints PASS for each; one AssertionError would stop it. Numbers (1.751″, the grain limits 1.5×10⁻²⁷ m and 2.7×10⁻²⁸ m, 2.7×10⁻²¹) are printed by the same script.</p>
+<div class="flow"><span>Ball</span><span>Fast particle</span><span>Noether</span><span>Wave field</span><span>Maxwell</span><span>Gravity index</span><span>Flow</span><span>Slices</span><span>Grain</span><span class="on">Side by side</span></div>
+<p>Sources for the bounds are listed on the <a href="https://claude.ai/artifact/Tm7kgVaVB1H85eNWRRebc4">Competing theories</a> page. Background reading: Jacobson, "Einstein-aether gravity: a status report" (2008); Hořava, "Quantum gravity at a Lifshitz point" (2009); Hamilton and Lisle, "The river model of black holes" (2008); Taylor, <i>Classical Mechanics</i>, ch. 6–7, for the toolkit itself.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p>Tags: <b>observed</b> means measured; <b>predicts</b> means what a model says. We never say "relativity causes X".</p>
+<p><a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">Big picture</a> · <a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">Deriving the medium</a> · <a href="https://claude.ai/artifact/WQyHzycXzAYnuDoAKF82zB">Gravity as a medium</a> · <a href="https://claude.ai/artifact/Tm7kgVaVB1H85eNWRRebc4">Competing theories</a></p>
+</div></footer>
+
+<script>
+{
+const g=9.8,v0=9.8,T=2,m=1,N=400;
+const svg=document.getElementById('path'),a1=document.getElementById('a1'),a2=document.getElementById('a2');
+const h0=t=>v0*t-g*t*t/2;
+const trial=(t,A,B)=>h0(t)+A*Math.sin(Math.PI*t/T)+B*Math.sin(2*Math.PI*t/T);
+function action(A,B){let s=0;const dt=T/N;for(let i=0;i<N;i++){const t=(i+.5)*dt,e=1e-5;const hd=(trial(t+e,A,B)-trial(t-e,A,B))/(2*e);s+=(0.5*m*hd*hd-m*g*trial(t,A,B))*dt}return s}
+const S0=action(0,0);
+function draw(){
+const W=svg.clientWidth||600,H=svg.clientHeight||260,A=+a1.value,B=+a2.value;
+document.getElementById('o1').textContent=A.toFixed(1)+' m';document.getElementById('o2').textContent=B.toFixed(1)+' m';
+const pl=40,pr=10,pt=10,pb=28,ymin=-2.5,ymax=8.5;
+const X=t=>pl+(W-pl-pr)*t/T,Y=h=>pt+(H-pt-pb)*(ymax-h)/(ymax-ymin);
+const line=f=>{let d='';for(let i=0;i<=80;i++){const t=T*i/80;d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(f(t)).toFixed(1)}return d};
+let grid='';for(let h=0;h<=8;h+=2)grid+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(h)}" y2="${Y(h)}" stroke="#3a2b63"/><text x="${pl-6}" y="${Y(h)+4}" fill="#b3aac8" font-size="12" text-anchor="end">${h} m</text>`;
+for(let t=0;t<=2;t+=.5)grid+=`<text x="${X(t)}" y="${H-8}" fill="#b3aac8" font-size="12" text-anchor="middle">${t} s</text>`;
+const tm=T*0.62;
+svg.innerHTML=grid+`<line x1="${pl}" x2="${W-pr}" y1="${Y(0)}" y2="${Y(0)}" stroke="#8d7fc0" stroke-width="2"/>`+
+`<path d="${line(h0)}" fill="none" stroke="#c8bde6" stroke-width="2" stroke-dasharray="6 5"/>`+
+`<path d="${line(t=>trial(t,A,B))}" fill="none" stroke="#ff7a5c" stroke-width="3"/>`+
+`<circle cx="${X(tm)}" cy="${Y(trial(tm,A,B))}" r="7" fill="#ffd6c9"/>`+
+`<text x="${X(T*0.5)}" y="${Y(h0(T*0.5))-10}" fill="#c8bde6" font-size="12.5" text-anchor="middle">real path</text>`;
+const S1=action(A,B),dS=S1-S0;
+document.getElementById('s0').textContent=S0.toFixed(2);
+document.getElementById('s1').textContent=S1.toFixed(2);
+document.getElementById('ds').textContent='+'+Math.max(0,dS).toFixed(2);
+document.getElementById('dbar').style.width=Math.min(100,dS/25*100)+'%';
+}
+a1.addEventListener('input',draw);a2.addEventListener('input',draw);
+document.getElementById('reset').addEventListener('click',()=>{a1.value=0;a2.value=0;draw()});
+const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+const go=()=>{if(!window.katex)return;
+document.querySelectorAll('.km').forEach(e=>{try{katex.render(e.textContent,e,{throwOnError:false})}catch(_){}});
+document.querySelectorAll('.kd').forEach(e=>{try{katex.render(e.textContent,e,{throwOnError:false,displayMode:true})}catch(_){}});};
+if(window.katex)go();else window.addEventListener('load',go);
+}
+</script>
+</body>
+</html>
