@@ -233,7 +233,7 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
   <span class="eq">c<sub>local</sub> = c/n,  Z = Z₀ (unchanged),  E<sub>far</sub> = E₀/√n</span>
   <p>With n = e<sup>2GM/rc²</sup>, a body's rest energy as counted from far away is E<sub>far</sub> = mc²·e<sup>−GM/rc²</sup> ≈ mc²(1 − GM/rc²). That is the gravitational redshift, and the energy it loses on the way down, mc² · GM/rc² = GMm/r, is Newton's potential energy. <span class="tag d">derived in the toy model</span> <span class="tag s">speculative for the real vacuum</span></p>
   <div class="read" id="zred"></div>
-  <p class="mut" style="font-size:14px">The neutron-star line shows where this static-medium rule (e<sup>−u</sup>) and general relativity (√(1 − 2u)) part ways: 0.842 vs 0.810. Neither has been measured cleanly for a neutron star yet.</p>
+  <p class="mut" style="font-size:14px">Both columns are at the same measured (areal) radius R. The static medium's own radius coordinate r is smaller, R = r·e<sup>GM/rc²</sup>, so its factor is e<sup>−GM/rc²</sup> evaluated at that r. The two models agree through second order in GM/Rc² and differ only at third order (about u³/6): 0.808 vs 0.810 for the neutron star, 0.705 vs 0.712 for a heavy 2.07 M☉, 12.4 km star. Neither has been measured cleanly for a neutron star yet, so the black-hole shadow (+4.6%) is the sharper strong-field test.</p>
   <h3>Exercises</h3>
   <details class="ex"><summary>2b.1 Why does the vacuum impedance Z₀ not change near a mass under this rule? Why does that matter?</summary><div class="ans">Z = √(μ/ε) = √(nμ₀/nε₀) = Z₀. The n cancels. A wave crossing a region where the impedance changes partly reflects, like light off glass. Equal scaling means gravity bends light without reflecting it, which is what we see.</div></details>
   <details class="ex"><summary>2b.2 Show that E<sub>far</sub> = E₀/√n follows from E₀ = 8√(TV) with T → T/n and V fixed.</summary><div class="ans">8√((T/n)V) = 8√(TV)/√n = E₀/√n. With n = e<sup>2u</sup>, 1/√n = e<sup>−u</sup> ≈ 1 − u, u = GM/rc².</div></details>
@@ -355,7 +355,7 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
   <h3>5b · A frame that does something</h3>
   <p>If any matter couples to motion through the medium with strength ε, clock-comparison experiments see a sidereal signal. The tightest bounds (neutron spin, Hughes–Drever type) push ε below about 10⁻³⁰. <span class="tag m">measured</span> Your model has to <i>predict</i> ε for this to be a test.</p>
   <h3>5c · Strong field</h3>
-  <p>The static index (4c) and the flowing river (4d) agree with each other and with GR in the solar system but differ near compact objects: the static medium's black-hole shadow is 4.6% larger (Sgr A* 52.7 vs 50.4 µas) and its neutron-star redshift factor is 0.842 vs 0.810. The flowing version is identical to GR.</p>
+  <p>The static index (4c) and the flowing river (4d) agree with each other and with GR in the solar system but differ near compact objects: the static medium's black-hole shadow is 4.6% larger (Sgr A* 52.7 vs 50.4 µas) while its neutron-star surface redshift, compared at the same radius, differs only at third order (0.808 vs 0.810 for 1.4 M☉, 12 km). The flowing version is identical to GR.</p>
   <h3>How the steps map onto your kill criteria</h3>
   <table class="stack">
    <thead><tr><th>Kill criterion</th><th>Workbook step</th><th>Status</th></tr></thead>
@@ -706,8 +706,9 @@ setMode('K');requestAnimationFrame(frame);
 const mu0=1.25663706127e-6,eps0=8.8541878188e-12,c=299792458,G=6.6743e-11;
 function emc(){const m=+$('mkg').value||0;const E=m/(mu0*eps0);$('eout').textContent=fmt(E)+' J';$('eout2').textContent='≈ '+fmt(E/4.184e15,2)+' megatons of TNT';}
 $('mkg').oninput=emc;emc();
-const bodies=[['Earth surface',5.972e24,6.371e6],['Sun surface',1.989e30,6.957e8],['White dwarf (0.6 M☉, 8,700 km)',0.6*1.989e30,8.7e6],['Neutron star (1.4 M☉, 12 km)',1.4*1.989e30,1.2e4]];
-$('zred').innerHTML=bodies.map(([n,M,R])=>{const u=G*M/(R*c*c);return`<div>${n}<b>${u<1e-3?'1 − '+fmt(u,2):Math.exp(-u).toFixed(3)}</b>E<sub>far</sub>/mc² (GR: ${u<1e-3?'same':Math.sqrt(1-2*u).toFixed(3)})</div>`}).join('');
+const bodies=[['Earth surface',5.972e24,6.371e6],['Sun surface',1.989e30,6.957e8],['White dwarf (0.6 M☉, 8,700 km)',0.6*1.989e30,8.7e6],['Neutron star (1.4 M☉, 12 km)',1.4*1.989e30,1.2e4],['Heavy neutron star (2.07 M☉, 12.4 km)',2.07*1.989e30,1.24e4]];
+const isoR=(k,R)=>{let lo=1,hi=R;for(let i=0;i<200;i++){const m=(lo+hi)/2;m*Math.exp(k/m)>R?hi=m:lo=m}return lo};
+$('zred').innerHTML=bodies.map(([n,M,R])=>{const u=G*M/(R*c*c),k=G*M/(c*c),ui=k/isoR(k,R);return`<div>${n}<b>${u<1e-3?'1 − '+fmt(u,2):Math.exp(-ui).toFixed(3)}</b>E<sub>far</sub>/mc² (GR: ${u<1e-3?'same':Math.sqrt(1-2*u).toFixed(3)})</div>`}).join('');
 
 /* ---------- scaling bars ---------- */
 function bars(){const n=+$('ns').value;$('nv').textContent=n.toFixed(2);

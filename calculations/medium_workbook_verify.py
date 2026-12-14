@@ -209,3 +209,14 @@ print('7f MacCullagh c from K=1/mu0, rho=eps0:',math.sqrt((1/mu0)/eps0))
 # dark energy: w=-1 -> P = -rho c^2 ; rho_Lambda
 H0=67.4e3/3.0857e22;Om=0.685;rc=3*H0**2/(8*math.pi*Gn)
 print('7f rho_crit kg/m3',rc,' rho_L c^2 J/m3',Om*rc*c**2,' P_L Pa',-Om*rc*c**2)
+# Neutron-star redshift at the same areal radius R: static medium R = r_iso*exp(GM/(r_iso c^2)), factor exp(-GM/(r_iso c^2)); GR sqrt(1-2GM/(Rc^2))
+def _iso(k,R):
+    lo,hi=1.0,R
+    for _ in range(200):
+        m=(lo+hi)/2
+        if m*math.exp(k/m)>R: hi=m
+        else: lo=m
+    return lo
+for _m,_R in [(1.4,12e3),(1.4,13e3),(2.07,12.4e3)]:
+    _k=6.6743e-11*_m*1.989e30/2.99792458e8**2
+    print('NS',_m,_R,'medium',round(math.exp(-_k/_iso(_k,_R)),4),'GR',round(math.sqrt(1-2*_k/_R),4))
