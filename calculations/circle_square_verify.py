@@ -91,3 +91,8 @@ for name, m in [("photon", 0), ("pion", 139.57039), ("W", 80369.2), ("Z", 91188.
     th = 90 if m == 0 else math.degrees(math.atan(100e3/m))
     rng = float('inf') if m == 0 else hbarc/m
     print(f"{name}: theta={th:.2f} deg  range={rng:.4g} fm")
+
+print("\n# 11. Near-light cases: angle, gas proton KE, CMB ahead")
+for b in [0.5, 0.9, 0.99, 0.999]:
+    g = 1/math.sqrt(1-b*b)
+    print(b, round(math.degrees(math.asin(b)), 2), round((g-1)*938.27208816, 1), "MeV", round(2.7255*math.sqrt((1+b)/(1-b)), 2), "K")

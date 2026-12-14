@@ -137,7 +137,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 
 | Date | Change |
 |------|--------|
-| 2026-12-14 | Added the Circle and square of c page (speed circle, energy triangle, rapidity) and its check script. |
+| 2026-12-14 | Added the Circle and square of c page (speed circle, energy triangle, rapidity, wave rule and grain, gravity map of circles, muon point, force carriers) and its check script. Re-snapshotted the simulator, which gains a Speed circle tab. |
 | 2026-12-14 | Added the Competing theories of space comparison page (row 17). |
 | 2026-12-14 | Added the Free-thinker research path page (page 16). |
 | 2026-12-13 | Revised the Seismograph of the forces page after an independent review: nine corrections (gravity's strength with energy, strong coupling at 1 GeV, mass-radius attribution, clock tests), W, Z and Higgs decay added to the seismogram, and new material on contraction, bag pressure, shear and kill criteria. |

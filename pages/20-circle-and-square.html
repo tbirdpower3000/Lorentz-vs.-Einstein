@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Circle and square of c</title>
-<meta name="claude:search" content="An interactive explainer built from a pencil sketch of a circle of radius c inside a square, with E = mc² and 1/c² = μ0ε0. Drag a speed slider to see the circle work as the speed circle of special relativity, the energy-momentum triangle, and the hyperbola of rapidity in a spacetime diagram. Further sections read the circle as the wave rule of a medium, test how a grainy space would nudge light off its point, map circles around a star for a still and a flowing medium, and turn a muon decay length into a point on the arc.">
+<meta name="claude:search" content="An interactive explainer built from a pencil sketch of a circle of radius c inside a square, with E = mc² and 1/c² = μ0ε0. Drag a speed slider to see the circle work as the speed circle of special relativity, the energy-momentum triangle, and the hyperbola of rapidity in a spacetime diagram. Further sections read the circle as the wave rule of a medium, test how a grainy space would nudge light off its point, map circles around a star for a still and a flowing medium, turn a muon decay length into a point on the arc, and place the force carriers on it by mass.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Inter:wght@400;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -64,7 +64,7 @@ footer{font-size:14px;color:var(--soft)}
 </head>
 <body>
 <nav class="scroll" aria-label="Sections">
-<a href="#sketch">The sketch</a><a href="#labels">Equations</a><a href="#speed">Speed circle</a><a href="#energy">Energy triangle</a><a href="#hyperbola">The true geometry</a><a href="#square">The square and π/4</a><a href="#medium">μ0ε0 as the medium</a><a href="#waves">Wave rule and grain</a><a href="#gravmap">Gravity map</a><a href="#muon">Your muons</a><a href="#next">Next</a><a href="#checks">Checks</a>
+<a href="#sketch">The sketch</a><a href="#labels">Equations</a><a href="#speed">Speed circle</a><a href="#energy">Energy triangle</a><a href="#hyperbola">The true geometry</a><a href="#square">The square and π/4</a><a href="#medium">μ0ε0 as the medium</a><a href="#waves">Wave rule and grain</a><a href="#gravmap">Gravity map</a><a href="#muon">Your muons</a><a href="#forces">Forces</a><a href="#next">Next</a><a href="#checks">Checks</a>
 </nav>
 
 <header class="band" id="sketch">
@@ -109,10 +109,18 @@ footer{font-size:14px;color:var(--soft)}
 <div>
 <h3>Where the chosen speed spends its budget</h3>
 <div class="bars" id="budget"></div>
-<p style="font-size:15px;color:var(--soft)">Bars show v/c and (c/γ)/c for the slider's speed. Their squares always add to 1.</p>
+<p style="font-size:15px;color:var(--soft)">Bars show v/c and (c/γ)/c for the slider's speed. Their squares always add to 1. The same circle is a tab in the <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m#speed-circle">physics simulator</a>, sharing its speed with every other tab; terms are in the <a href="https://claude.ai/artifact/K3KDMiTZxyiajwG9PCTYNF#t-speed-circle">glossary</a>.</p>
 <h3 style="margin-top:22px">Landmarks on the quarter arc</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>Point</th><th>v/c</th><th>Clock rate 1/γ</th><th>Angle θ</th></tr></thead><tbody id="marks"></tbody></table></div>
 <p style="font-size:15px;color:var(--soft)">sin θ = v/c, cos θ = 1/γ. The chord's midpoint is the 45° point, β = 1/√2 = 0.707, γ = √2.</p>
+<h3 style="margin-top:22px">The near-light study's cases on the arc</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Speed</th><th>Angle θ</th><th>Gas hits as protons of</th><th>CMB ahead</th></tr></thead><tbody>
+<tr><td>0.5c</td><td>30.00°</td><td>145 MeV</td><td>4.72 K</td></tr>
+<tr><td>0.9c</td><td>64.16°</td><td>1.21 GeV</td><td>11.9 K</td></tr>
+<tr><td>0.99c</td><td>81.89°</td><td>5.71 GeV</td><td>38.5 K</td></tr>
+<tr><td>0.999c</td><td>87.44°</td><td>20.0 GeV</td><td>122 K</td></tr>
+</tbody></table></div>
+<p style="font-size:15px;color:var(--soft)">What a body meets at each speed is worked out on <a href="https://claude.ai/artifact/HxEbqhKbtRmZW5GnVhWNib">Near-light bodies and space</a>: interstellar hydrogen arrives with kinetic energy (γ − 1)·938 MeV per proton, and the 2.7255 K microwave background ahead is Doppler-heated by √((1+β)/(1−β)). The last 6° of arc hold everything from 0.99c up.</p>
 </div>
 </div>
 </section>
@@ -249,21 +257,39 @@ footer{font-size:14px;color:var(--soft)}
 </div>
 </section>
 
-<section class="band" id="next">
+<section class="band" id="forces">
+<div class="wrap two">
+<div>
+<h2>Force carriers on the arc: the mc² leg sets the range</h2>
+<p class="plain"><b>In plain words:</b> a force is carried by a particle. If that particle has mass, it can only travel a short way before it has to be paid back, so the force reaches only a short distance.</p>
+<p>Give every carrier the same momentum and place it on the circle with tan θ = pc/mc². Massless carriers (photon, gluon, graviton) all sit at the light point. Heavy ones (W, Z, Higgs) sit well up the arc, because their mc² leg is tall. The reach of the force is about ħc/mc², the length that matches that leg:</p>
+<div class="eq">range ≈ ħc / mc² &nbsp; (ħc = 197.3 MeV·fm)</div>
+<p>This is the same channel picture as the <a href="https://claude.ai/artifact/2oSfDZWDY99q6r4HCVCo9Q">Seismograph of the forces</a>: each channel is one place on the circle. The gluon is massless, yet the strong force is short-range; that comes from confinement, not from a mass leg, and the pion (1.41 fm) carries the leftover force between protons and neutrons.</p>
+</div>
+<div class="fig">
+<label for="fP">Shared momentum pc: <b id="fPo"></b></label>
+<input id="fP" type="range" min="-1" max="3" step="0.05" value="2">
+<svg id="farc" viewBox="-20 -132 200 160" style="max-width:380px;margin:8px auto" role="img" aria-label="Quarter arc with force carriers placed by mass"></svg>
+<div class="scroll"><table class="stack"><thead><tr><th>Carrier</th><th>mc² (GeV)</th><th>Angle θ</th><th>Range (fm)</th></tr></thead><tbody id="ftab"></tbody></table></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="next">
 <div class="wrap">
 <h2>What the sketch can become next</h2>
 <div class="verdict">
 <article><h3>A speed sphere</h3><p>Add a second space direction: (vx, vy, c/γ) on a sphere of radius c. Combining two boosts in different directions then shows Thomas–Wigner rotation, a measured effect (it sets the Thomas precession of atomic spin, a factor of ½ in fine structure).</p></article>
 <article><h3>A swirling river</h3><p>Add sideways swirl to the flowing circles to draw a spinning black hole (the Kerr "river" of Hamilton and Lisle, 2008). That is the picture the frame-dragging test K2 needs.</p></article>
-<article><h3>Force carriers on the arc</h3><p>Give every carrier the same momentum and place it by tan θ = pc/mc². The photon sits at the light point; the W, Z and Higgs sit high on the arc, and their tall mc² leg (range ≈ ħc/mc², about 0.002 fm) is why their forces are short-range.</p></article>
+<article><h3>Adding speeds on the arc</h3><p>Two boosts combine by adding rapidities, not angles. Drawing that as a "walk" along the arc would show why no number of boosts reaches the light point: five boosts of 0.5c give 0.992c, θ = 82.7°.</p></article>
 </div>
 </div>
 </section>
 
-<section class="band alt" id="checks">
+<section class="band" id="checks">
 <div class="wrap">
 <h2>How these numbers were checked</h2>
-<p>Every number on this page comes from one script, <code>verify_circle_square.py</code>, saved with the page. It uses c exact, μ0 = 1.25663706127 × 10⁻⁶ N/A² and ε0 = 8.8541878188 × 10⁻¹² F/m (CODATA 2022), and confirms: μ0ε0c² = 1 to 10⁻⁹; chord = centre-to-corner = c√2; β² + 1/γ² = 1, θ = gd(φ), γ = cosh φ, βγ = sinh φ at nine speeds; rapidities add (0.6c ⊕ 0.6c = 0.882c); the energy triangle for electron and proton; and the gravity-index radii. Added checks: the grain slowdown (Δv/c = 8.4 × 10⁻³² at 10 TeV for a Planck grain), the still and flowing circles at seven distances (flow reaches c at 2GM/c²), and the muon βγ = L/659 m (659 m gives 45°, 25 km gives 88.5° and about 4 GeV).</p>
+<p>Every number on this page comes from one script, <code>verify_circle_square.py</code>, saved with the page. It uses c exact, μ0 = 1.25663706127 × 10⁻⁶ N/A² and ε0 = 8.8541878188 × 10⁻¹² F/m (CODATA 2022), and confirms: μ0ε0c² = 1 to 10⁻⁹; chord = centre-to-corner = c√2; β² + 1/γ² = 1, θ = gd(φ), γ = cosh φ, βγ = sinh φ at nine speeds; rapidities add (0.6c ⊕ 0.6c = 0.882c); the energy triangle for electron and proton; and the gravity-index radii. Added checks: the grain slowdown (Δv/c = 8.4 × 10⁻³² at 10 TeV for a Planck grain), the still and flowing circles at seven distances (flow reaches c at 2GM/c²), the muon βγ = L/659 m (659 m gives 45°, 25 km gives 88.5° and about 4 GeV), and the carriers' angles and ranges (W 0.00246 fm, Z 0.00216 fm, Higgs 0.00158 fm, pion 1.41 fm).</p>
 <footer><p>Built from a pencil sketch: E = mc², m = E(μ0ε0), 1/c² = μ0ε0, r = c, a circle of radius c in a square of side 2c. Part of the "How objects interact with space" project.</p></footer>
 </div>
 </section>
@@ -384,12 +410,17 @@ grain();
  $('gtab').innerHTML=xs.map(x=>{const n=Math.exp(2/x),u=Math.sqrt(2/x);return `<tr><td>${x}</td><td>${(1/n).toFixed(3)}c</td><td>${u.toFixed(3)}c</td><td>${(1-u>=0?'+':'')+(1-u).toFixed(3)}c</td><td>${(1+u).toFixed(3)}c inward</td></tr>`}).join('');}
 
 const arc=(pts,big=100)=>{let a=`<path d="M0 -${big} A${big} ${big} 0 0 1 ${big} 0" fill="none" stroke="var(--soft)" stroke-width="2"/><line x1="0" y1="0" x2="0" y2="-${big}" stroke="var(--line)"/><line x1="0" y1="0" x2="${big}" y2="0" stroke="var(--line)"/><line x1="0" y1="-${big}" x2="${big}" y2="0" stroke="var(--blue)" stroke-dasharray="4 3" opacity=".6"/>`;
-  pts.forEach(p=>{const x=big*Math.sin(p.t),y=-big*Math.cos(p.t);a+=`<line x1="0" y1="0" x2="${x}" y2="${y}" stroke="${p.c}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="4.5" fill="${p.c}"/><text x="${x-8}" y="${y-9+(p.dy||0)}" text-anchor="end" font-size="10" fill="var(--ink)">${p.n}</text>`});
+  pts.forEach(p=>{const x=big*Math.sin(p.t),y=-big*Math.cos(p.t);a+=`<line x1="0" y1="0" x2="${x}" y2="${y}" stroke="${p.c}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="4.5" fill="${p.c}"/><text x="${p.out?big*1.1*Math.sin(p.t)+2:x-8}" y="${p.out?-big*1.1*Math.cos(p.t)+(p.dy||0):y-9+(p.dy||0)}" text-anchor="${p.out?"start":"end"}" font-size="10" fill="var(--ink)">${p.n}</text>`});
   return a+`<text x="-4" y="-${big+6}" font-size="9" fill="var(--soft)">rest</text><text x="${big-10}" y="12" font-size="9" fill="var(--soft)">light</text>`};
 function muon(){const L=+$('mL').value;if(!(L>0))return;const bg=L/658.638,g=Math.sqrt(1+bg*bg),t=Math.atan(bg);
   $('marc').innerHTML=arc([{t,n:'your muons',c:'var(--red)'}]);
   $('mread').innerHTML=[['βγ = L/659 m',fmt(bg)],['γ',fmt(g)],['angle θ',(t*180/Math.PI).toFixed(2)+'°'],['muon energy',(g*0.1056584).toFixed(3)+' GeV']].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('')}
 $('mL').addEventListener('input',muon);muon();
+const C=[['photon, gluon',0,10],['pion',0.13957039,-4],['W',80.3692,4],['Z',91.188,-4],['Higgs',125.2,-2]];
+function forces(){const P=10**+$('fP').value;$('fPo').textContent=P<1?(P*1000).toFixed(0)+' MeV':P.toPrecision(3)+' GeV';
+  $('farc').innerHTML=arc(C.map(([n,m,dy],i)=>({n,dy,out:1,t:m?Math.atan(P/m):Math.PI/2,c:m?(m>1?'var(--red)':'var(--blue)'):'var(--ink)'})));
+  $('ftab').innerHTML=C.map(([n,m])=>`<tr><td>${n}</td><td>${m}</td><td>${(m?Math.atan(P/m)*180/Math.PI:90).toFixed(2)}°</td><td>${m?(0.1973269804/m).toPrecision(3):'unlimited'}</td></tr>`).join('')}
+$('fP').addEventListener('input',forces);forces();
 
 
 }

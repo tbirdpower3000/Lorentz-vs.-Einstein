@@ -75,7 +75,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <h1>Space physics simulator</h1>
 <p>Type a value or drag a slider; every result updates with its formula beside it. Speed is shared across tabs. Red flags mark where the idealized model stops matching real matter or measurement. Companion pages: <a href="https://claude.ai/artifact/Rt5ve3YBidnT13eQyeQFja">derivatives and limits flow chart</a> · <a href="https://claude.ai/artifact/HxEbqhKbtRmZW5GnVhWNib">near-light bodies and space</a>.</p>
 <nav class="tabs" id="tabs">
-<a href="#kinematics">Kinematics</a><a href="#sheet">Thin sheet</a><a href="#interferometers">Light clock · MM · Sagnac</a><a href="#disk-spin">Spinning disk</a><a href="#medium">Near-light medium</a><a href="#gravity">Gravity</a><a href="#muon">Muons</a><a href="#aether-test">Aether direction test</a><a href="#strong-gravity">Strong-gravity test</a>
+<a href="#kinematics">Kinematics</a><a href="#sheet">Thin sheet</a><a href="#interferometers">Light clock · MM · Sagnac</a><a href="#disk-spin">Spinning disk</a><a href="#medium">Near-light medium</a><a href="#gravity">Gravity</a><a href="#muon">Muons</a><a href="#aether-test">Aether direction test</a><a href="#strong-gravity">Strong-gravity test</a><a href="#speed-circle">Speed circle</a>
 </nav>
 </div></header>
 
@@ -253,9 +253,26 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 </div>
 </div>
 </section>
+<!-- SPEED CIRCLE -->
+<section id="s-speed-circle" hidden>
+<h2>Speed circle: where this speed sits on the arc</h2>
+<p class="lead">Put speed through space across and clock rate × c up. Every speed lands on a circle of radius c, because v² + (c/γ)² = c² exactly. Top: at rest. Right: light. The same picture, scaled by γmc, is the energy triangle E² = (pc)² + (mc²)². Full explanation: <a href="https://claude.ai/artifact/9tWF7CBqQ4JS4mUuAR222t">Circle and square of c</a>.</p>
+<div class="grid">
+<div>
+<div class="card"><h3>Speed</h3><div class="spd" data-k="cir"></div></div>
+<div class="card"><h3>Model limits</h3><ul class="flags" id="fl-cir"></ul></div>
+</div>
+<div>
+<div class="card"><div class="big" id="big-cir"></div>
+<svg id="g-cir" viewBox="-135 -140 270 285" style="width:100%;max-width:420px;display:block;margin:0 auto" role="img" aria-label="Speed circle with the current speed marked"></svg>
+<p class="note">Blue leg: v. Red leg: c/γ, the moving clock's tick rate. Dashed chord: c√2 from rest to light; its midpoint is β = 0.707, γ = √2. Near c the point hugs the light end; the table gives the exact gap.</p></div>
+<div class="card scroll"><table class="stack" id="t-cir"></table></div>
+</div>
+</div>
+</section>
 </main>
 
-<footer><div class="wrap">Version 4, 13 December 2026 (aether direction and strong-gravity test tabs added). SI units throughout; constants CODATA 2022 (c, G, mₚ, mₑ, e) and Planck/FIRAS for the CMB (T₀ = 2.7255 K). Inputs are remembered in this browser. Ask in the project to add formulas or tabs.</div></footer>
+<footer><div class="wrap">Version 5, 14 December 2026 (speed circle tab added; version 4 added the aether direction and strong-gravity tabs). SI units throughout; constants CODATA 2022 (c, G, mₚ, mₑ, e) and Planck/FIRAS for the CMB (T₀ = 2.7255 K). Inputs are remembered in this browser. Ask in the project to add formulas or tabs.</div></footer>
 
 <script>
 {
@@ -595,7 +612,21 @@ function bh(){const o=S.bh,M=o.M*Ms,D=o.D*3.0857e16,tg=G*M/(c*c*D)/(Math.PI/180/
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h}
 
 /* ---------- routing / update ---------- */
-const TABS=['kinematics','sheet','interferometers','disk-spin','medium','gravity','muon','aether-test','strong-gravity'],RUN={kinematics:kin,sheet,interferometers:inter,'disk-spin':disk,medium:med,gravity:grav,muon,'aether-test':aeth,'strong-gravity':bh};
+/* ---------- SPEED CIRCLE ---------- */
+function cir(){const k=K(),th=Math.atan(k.bg),gap=Math.atan(1/k.bg),S0=100,px=S0*Math.sin(th),py=-S0*Math.cos(th),mpc=938.27208816;
+ big('big-cir',[['Angle from rest θ',fmt(th*180/Math.PI,'°',6),1],['Gap to the light point',fmt(gap*180/Math.PI,'°',3)],['Clock rate 1/γ',fmt(1/k.g)]]);
+ let h=`<rect x="-100" y="-100" width="200" height="200" fill="none" stroke="var(--line)" stroke-width="1.5"/><circle r="100" fill="none" stroke="var(--mute)" stroke-width="2"/>`;
+ h+=`<line x1="0" y1="0" x2="0" y2="-100" stroke="var(--mute)" stroke-dasharray="4 3"/><line x1="0" y1="0" x2="100" y2="0" stroke="var(--mute)" stroke-dasharray="4 3"/><line x1="0" y1="-100" x2="100" y2="0" stroke="var(--vio)" stroke-dasharray="4 3"/>`;
+ h+=`<line x1="0" y1="${py}" x2="${px}" y2="${py}" stroke="var(--vio)" stroke-width="2.5"/><line x1="${px}" y1="0" x2="${px}" y2="${py}" stroke="#ff4d2e" stroke-width="2.5"/><line x1="0" y1="0" x2="${px}" y2="${py}" stroke="var(--ink)" stroke-width="2"/><circle cx="${px}" cy="${py}" r="5" fill="var(--ink)"/>`;
+ h+=`<text x="0" y="-108" text-anchor="middle">at rest</text><text x="104" y="16" text-anchor="end">light</text><text x="0" y="122" text-anchor="middle">across: v · up: c/γ · radius c</text>`;
+ $('g-cir').innerHTML=h;
+ table('t-cir',['On the circle',['v/c = sin θ',fmt(k.b,'',8),'horizontal leg ÷ c'],['1 − v/c',fmt(k.omb),'how far from light speed'],['Clock rate 1/γ = cos θ',fmt(1/k.g,'',8),'vertical leg ÷ c'],['θ',fmt(th*180/Math.PI,'°',8),'atan(βγ)'],['90° − θ',fmt(gap*180/Math.PI,'°',4),'atan(1/βγ)'],
+ 'On the hyperbola',['Rapidity φ',fmt(k.phi,'',6),'asinh(βγ); rapidities add'],['γ = cosh φ',fmt(k.g,'',8),''],['βγ = sinh φ = tan θ',fmt(k.bg,'',8),'θ = gd(φ), the Gudermannian'],
+ 'Energy triangle for one proton',['Rest leg mc²',fmt(mpc,'MeV',7),'vertical'],['Momentum leg pc',fmt(k.bg*mpc,'MeV',6),'βγ mc²'],['Total E (hypotenuse)',fmt(k.g*mpc,'MeV',6),'γ mc²'],['Kinetic E − mc²',fmt(k.g1*mpc,'MeV',6),'(γ − 1) mc²']]);
+ flags('fl-cir',[['ok','Exact: β² + (1/γ)² = 1 at every speed, and the circle scaled by γmc is E² = (pc)² + (mc²)².'],
+ ['w','The circle is Euclidean bookkeeping. Angles θ do not add when speeds combine; rapidities φ do (0.6c ⊕ 0.6c = 0.882c). The true spacetime geometry is the hyperbola.'],
+ ['w','Lorentz reading (clock slowed by motion through the medium) and Einstein reading (frame geometry) give the same circle; this tab does not tell them apart.']])}
+const TABS=['kinematics','sheet','interferometers','disk-spin','medium','gravity','muon','aether-test','strong-gravity','speed-circle'],RUN={kinematics:kin,sheet,interferometers:inter,'disk-spin':disk,medium:med,gravity:grav,muon,'aether-test':aeth,'strong-gravity':bh,'speed-circle':cir};
 let cur=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'kinematics';
 function show(){TABS.forEach(t=>{$('s-'+t).hidden=t!==cur});document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+cur));upd()}
 function upd(){try{RUN[cur]()}catch(e){console.error(e)}save()}
