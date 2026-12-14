@@ -82,7 +82,7 @@ footer{padding:30px 0 60px;font-size:14px;color:var(--mute)}
 <div class="read" id="read"></div>
 </figure>
 </div></header>
-<nav class="scroll" aria-label="Sections"><a href="#how">How it works</a><a href="#dxdy">Δy and Δx</a><a href="#balloon">Balloon</a><a href="#glider">Glider</a><a href="#science">Science payload</a><a href="#track">Tracking and radio</a><a href="#rules">Rules</a><a href="#site">Where to launch</a><a href="#sim">Simulate in GEO-VR</a><a href="#parts">Parts and costs</a><a href="#plan">Plan</a><a href="#sources">Sources</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="#how">How it works</a><a href="#dxdy">Δy and Δx</a><a href="#balloon">Balloon</a><a href="#glider">Glider</a><a href="#bays">Payload bays</a><a href="#science">Science payload</a><a href="#track">Tracking and radio</a><a href="#rules">Rules</a><a href="#site">Where to launch</a><a href="#sim">Simulate in GEO-VR</a><a href="#parts">Parts and costs</a><a href="#plan">Plan</a><a href="#sources">Sources</a></nav>
 <main class="wrap">
 
 <section id="how">
@@ -150,7 +150,7 @@ Release higher, not lower. Every extra kilometer of height is worth about 9–12
 </section>
 
 <section id="glider">
-<h2>The glider: a 1.2 m foam flying wing, 1.56 kg</h2>
+<h2>The glider: a 1.2 m foam flying wing, 1.67 kg</h2>
 <div class="two">
 <div>
 <h3>Build</h3>
@@ -166,9 +166,51 @@ Release higher, not lower. Every extra kilometer of height is worth about 9–12
 <div>
 <h3>Mass and power budget</h3>
 <table class="stack"><thead><tr><th>Item</th><th class="n">Mass</th><th class="n">Power</th></tr></thead><tbody id="mass"></tbody><tfoot><tr><td>Total</td><td class="n" id="mt"></td><td class="n" id="pt"></td></tr></tfoot></table>
-<p class="small">Limit 1,814 g (4 lb) keeps the payload clear of the Part 101 rules. Margin: <b id="mm"></b>. Avionics at <span id="pa"></span> for a 4.5-hour flight need <b id="wh"></b>. Six lithium AA cells give about 27 Wh. The motor pack is kept for flying only.</p>
+<p class="small">Limit 1,814 g (4 lb) keeps the payload clear of the Part 101 rules. Margin: <b id="mm"></b>. Avionics at <span id="pa"></span> for a 5.5-hour flight (summer, circling down over home) need <b id="wh"></b>. Six lithium AA cells give about 27 Wh. The motor pack is kept for flying only.</p>
 </div>
 </div>
+</section>
+
+<section id="bays">
+<h2>Swap-in payload bays: one mount, one plug</h2>
+<p>The glider has four bays. Every module uses the same tray, fixings and plug, so you can change an experiment without rewiring or re-trimming the aircraft.</p>
+<svg viewBox="0 0 680 380" role="img" aria-label="Top view of the glider showing the four bays: nose bay at the front of the pod, centre bay under the pod, and one bay in each wing, all but the nose on the dashed balance line." style="width:100%;max-width:680px;height:auto;display:block;margin:8px auto">
+<style>.w{fill:var(--soft);stroke:var(--mute);stroke-width:1.2}.pod{fill:var(--bg);stroke:var(--mute);stroke-width:1.2}.bay{fill:#ff6a13;fill-opacity:.85;stroke:#b84300;stroke-width:1}.cg{stroke:var(--sky);stroke-width:1.5;stroke-dasharray:6 5}.lb{font:13px system-ui,sans-serif;fill:var(--ink)}.lm{font:12px system-ui,sans-serif;fill:var(--mute)}</style>
+<polygon class="w" points="355,130 640,270 640,350 355,290"/><polygon class="w" points="325,130 40,270 40,350 325,290"/>
+<rect class="pod" x="317" y="40" width="46" height="272" rx="23"/>
+<line class="cg" x1="20" y1="217" x2="660" y2="217"/>
+<rect x="330" y="78" width="20" height="25" rx="3" class="bay"/><rect x="320" y="187" width="40" height="60" rx="3" class="bay"/><rect x="188" y="202" width="65" height="30" rx="3" class="bay"/><rect x="428" y="202" width="65" height="30" rx="3" class="bay"/>
+<text class="lb" x="374" y="95">Nose bay: camera, ≤40 g (ballast to 40 g)</text>
+<text class="lb" x="374" y="261">Centre bay: cosmic-ray pair, ≤200 g</text>
+<text class="lb" x="220" y="193" text-anchor="middle">Left wing: Geiger, ≤90 g</text>
+<text class="lb" x="460" y="193" text-anchor="middle">Right wing: air sensors, ≤90 g</text>
+<text class="lm" x="24" y="235">balance line</text>
+<text class="lm" x="340" y="372" text-anchor="middle">Top view, to scale (1.2 m span). Nose up.</text>
+</svg>
+<div class="two">
+<div>
+<h3>The bays</h3>
+<table class="stack"><thead><tr><th>Bay</th><th class="n">Inside (mm)</th><th class="n">Max</th><th>Planned module</th></tr></thead><tbody>
+<tr><td>Nose</td><td class="n">50 × 40 × 35</td><td class="n">40 g</td><td>Camera, 15 g, 0.3 W on average (records about a quarter of the time)</td></tr>
+<tr><td>Centre (pod + belly fairing)</td><td class="n">110 × 75 × 55</td><td class="n">200 g</td><td>Cosmic-ray pair (two stacked scintillators), 160 g, 0.54 W</td></tr>
+<tr><td>Left wing (flush hatch)</td><td class="n">130 × 60 × 20</td><td class="n">90 g</td><td>Geiger tube module, 60 g, 0.15 W</td></tr>
+<tr><td>Right wing (vented hatch)</td><td class="n">130 × 60 × 20</td><td class="n">90 g</td><td>Air sensors (pressure, temperature, humidity) and magnetometer, 20 g, 0.16 W</td></tr>
+</tbody></table>
+<p class="small">The wing is about 26 mm thick at the bay (10% of a 0.26 m chord), so a wing bay is 20 mm deep, between the skins, with the spar just behind it. The magnetometer sits in the wing, well away from the motor.</p>
+</div>
+<div>
+<h3>The rules that keep it flying straight</h3>
+<ul>
+<li><b>Balance.</b> A flying wing has no tail to fix a trim change. The centre and wing bays sit on the balance line (about 20% of the mean chord, 0.17 m behind the root's leading edge), so a module there doesn't change the pitch trim. The nose bay is ahead of the line, so it is always made up to 40 g with ballast.</li>
+<li><b>Left and right match within 10 g.</b> Otherwise the lighter side gets ballast. The planned load-out needs 25 g in the nose and 30 g in the right wing.</li>
+<li><b>Power: 1.4 W for all bays together.</b> The six lithium AA cells (about 27 Wh, 80% usable in the cold) must last a 5.5-hour summer flight. The rest of the avionics draw 2.45 W, which leaves about 1.48 W for the bays; the limit is rounded down. The planned modules draw 1.15 W. A module that needs more brings its own cells.</li>
+<li><b>Mount.</b> A printed tray on two locating pins and one nylon thumbscrew. The lid is the tray's outer face, flush with the foam. Each bay is vented, so it doesn't bulge at 10 hPa.</li>
+<li><b>Plug.</b> A JST-GH 4-pin plug (5 V, ground, serial out, serial in) to the logger. On power-up each module sends one line, <code>BAY,id,grams,milliwatts</code>, so the flight log records what flew.</li>
+<li><b>Weight.</b> Trays, hatches and leads weigh 40 g. With the planned modules and ballast the glider weighs 1,668 g, leaving 146 g under the 4 lb limit.</li>
+</ul>
+</div>
+</div>
+<p class="tie"><b>Checked in code.</b> GEO-VR's <code>src/hab/bays.js</code> refuses a load-out that doesn't fit its bay, is too heavy, is out of balance or draws too much power, and explains why in plain words. The extra weight helps in winter: in the model the 1.67 kg build ends its glide 13.0 km short, against 16.8 km for the 1.56 kg build without bays, because a heavier glider flies faster into the headwind.</p>
 </section>
 
 <section id="science">
@@ -204,7 +246,7 @@ Release higher, not lower. Every extra kilometer of height is worth about 9–12
 <section id="rules">
 <h2>The rules: the balloon is legal today, the drop needs FAA permission</h2>
 <table class="stack"><thead><tr><th>Part</th><th>Rule (verified Dec 2026)</th><th>What it means here</th></tr></thead><tbody>
-<tr><td>Balloon, 14 CFR 101.1(a)(4)</td><td>Part 101's balloon rules apply if any one package weighs more than 4 lb with more than 3 oz/in² on its smallest face, any package is over 6 lb, the payload totals over 12 lb, or the line needs more than 50 lb of force to separate.</td><td><span class="ok">Exempt</span> with a 1.56 kg (3.4 lb) glider and a light line. Then 101.33–101.39 (cut-downs, radar reflector, ATC notices, position reports) don't apply.</td></tr>
+<tr><td>Balloon, 14 CFR 101.1(a)(4)</td><td>Part 101's balloon rules apply if any one package weighs more than 4 lb with more than 3 oz/in² on its smallest face, any package is over 6 lb, the payload totals over 12 lb, or the line needs more than 50 lb of force to separate.</td><td><span class="ok">Exempt</span> with a 1.67 kg (3.7 lb) glider and a light line. Then 101.33–101.39 (cut-downs, radar reflector, ATC notices, position reports) don't apply.</td></tr>
 <tr><td>101.7 (always applies)</td><td>Don't operate in a way that creates a hazard to other people or their property. Don't drop objects if that creates a hazard.</td><td>Launch clear of airports and crowds, in good weather. Calling the local ATC facility before launch is optional when exempt, but it is good practice.</td></tr>
 <tr><td>Recreational drone (49 USC 44809)</td><td>Pass TRUST (free) and register if over 250 g. Broadcast Remote ID. Fly at or below 400 ft in Class G airspace, within visual line of sight. Controlled airspace needs LAANC authorization.</td><td>Fine for the low test flights. <span class="no">Not</span> a glider released at 28 km.</td></tr>
 <tr><td>Part 107 (commercial or certified)</td><td>Pass the knowledge test ($175). The 400 ft limit (107.51) and visual line of sight (107.31) can be waived. Controlled airspace needs authorization.</td><td>The legal route to a high release is a Part 107 certificate plus waivers of 107.31 and 107.51, and approval to pass through Class A airspace (18,000–60,000 ft). Expect a long review and possibly a no for a hobbyist. A partner with a Certificate of Authorization, such as a university, is the likelier route.</td></tr>
@@ -326,11 +368,11 @@ const ro=new ResizeObserver(draw);ro.observe(svg);
 document.getElementById('atm').innerHTML=[0,5,10,15,20,25,30].map(km=>{const[T,p,rho]=isa(km*1000);const[v,s,,LD]=polar(km*1000,0.6);return`<tr><td>${km} km</td><td>${(T-273.15).toFixed(0)} °C</td><td>${(p/100).toFixed(0)} hPa</td><td>${rho.toFixed(3)} kg/m³</td><td>${v.toFixed(0)} m/s</td><td>${s.toFixed(1)} m/s</td><td>${LD.toFixed(1)}</td></tr>`}).join('');
 document.getElementById('winds').innerHTML=[0,5,10,12,16,20,25,30].map(km=>{const a=wind(PROF.w,km*1000),b=wind(PROF.s,km*1000);const bar=(u,col)=>`<div class="t"><div class="b" style="width:${Math.abs(u)/50*80}%;background:${col}"><span>${u>0?'+':''}${u.toFixed(0)} m/s</span></div></div>`;return`<div class="r"><span>${km} km winter</span>${bar(a,'var(--sky)')}</div><div class="r"><span>${km} km summer</span>${bar(b,u=b<0?'var(--red)':'var(--grn)')}</div>`}).join('');
 // mass and power
-const M=[['Foam flying wing 1.1–1.2 m, servos, linkages',520,0.4],['Flight controller (ArduPilot)',35,1.0],['GPS + compass',25,0.3],['Airspeed sensor + pitot',20,0.2],['RC receiver (ELRS)',5,0.1],['Motor, ESC, folding prop',105,0],['Motor battery: Li-ion 2S2P 18650, 50 Wh',210,0],['Avionics battery: 6 lithium AA, ~27 Wh',93,0],['APRS tracker + antenna',30,0.2],['LoRa backup tracker + own cell',55,0.15],['Muon pair (2 bare CosmicWatch-type)',160,0.54],['Geiger tube module',60,0.15],['Pressure/temp/humidity + logger + SD',15,0.15],['Magnetometer',5,0.01],['Camera (record in bursts)',15,1.2],['Foam insulation + heater pad',60,0],['Emergency parachute + deploy servo',75,0],['Release hook servo + burn-wire',15,0],['Wiring, connectors, tape',60,0]];
+const M=[['Foam flying wing 1.1–1.2 m, servos, linkages',520,0.4],['Flight controller (ArduPilot)',35,1.0],['GPS + compass',25,0.3],['Airspeed sensor + pitot',20,0.2],['RC receiver (ELRS)',5,0.1],['Motor, ESC, folding prop',105,0],['Motor battery: Li-ion 2S2P 18650, 50 Wh',210,0],['Avionics battery: 6 lithium AA, ~27 Wh',93,0],['APRS tracker + antenna',30,0.2],['LoRa backup tracker + own cell',55,0.15],['Logger and bay hub (Pico + SD)',10,0.1],['Centre bay: cosmic-ray pair (2 CosmicWatch-type)',160,0.54],['Left wing bay: Geiger tube module',60,0.15],['Right wing bay: air sensors + magnetometer',20,0.16],['Nose bay: camera (records about 1/4 of the time)',15,0.3],['Bay trays, hatches, plugs',40,0],['Trim ballast (nose 25 g, right wing 30 g)',55,0],['Foam insulation + heater pad',60,0],['Emergency parachute + deploy servo',75,0],['Release hook servo + burn-wire',15,0],['Wiring, connectors, tape',60,0]];
 document.getElementById('mass').innerHTML=M.map(a=>`<tr><td>${a[0]}</td><td class="n">${a[1]} g</td><td class="n">${a[2]?a[2]+' W':'–'}</td></tr>`).join('');
 const mt=M.reduce((s,a)=>s+a[1],0),pt=M.reduce((s,a)=>s+a[2],0);
 document.getElementById('mt').textContent=mt.toLocaleString()+' g';document.getElementById('pt').textContent=pt.toFixed(1)+' W';
-document.getElementById('mm').textContent=(1814-mt)+' g';document.getElementById('pa').textContent=pt.toFixed(1)+' W';document.getElementById('wh').textContent=(pt*4.5).toFixed(0)+' Wh';
+document.getElementById('mm').textContent=(1814-mt)+' g';document.getElementById('pa').textContent=pt.toFixed(1)+' W';document.getElementById('wh').textContent=(pt*5.5).toFixed(0)+' Wh';
 const C=[['1,200 g latex balloon','Kaymont / Hwoyee / Totex',[110,160]],['Helium, ~160 ft³ (or hydrogen cylinder + regulator)','Local welding/gas supplier',[200,400]],['Filler, scale, line, swivel','Balloon fill kit',[40,70]],['Foam flying wing kit','1.1–1.2 m EPP/EPO wing',[100,180]],['Flight controller + GPS + airspeed','Wing-type ArduPilot board, M10 GPS, digital pitot',[150,220]],['Motor, ESC, folding prop, servos','2212-size motor, 30 A ESC',[70,110]],['Batteries','Li-ion 18650 pack + lithium AA',[50,80]],['RC transmitter + receiver','ExpressLRS radio',[100,180]],['APRS tracker','LightAPRS-class board',[80,120]],['LoRa trackers (air + ground)','ESP32 LoRa boards, 915 MHz',[60,90]],['Ground station','RTL-SDR, handheld radio, Yagi antenna',[90,160]],['Science: 2 muon detectors','CosmicWatch builds',[200,300]],['Science: Geiger, sensors, logger, magnetometer','SBM-20 module, BME280, Pico + SD, RM3100',[90,140]],['Camera','Small action/FPV camera',[40,100]],['Parachutes + release','0.9 m chute, servo hook, nichrome',[60,100]],['Licenses','FCC $35 + exam, TRUST free, FAA registration $5',[40,55]]];
 document.getElementById("plist").innerHTML=C.map(a=>`<tr><td>${a[0]}</td><td>${a[1]}</td><td class="n">$${a[2][0]}–${a[2][1]}</td></tr>`).join('');
 const lo=C.reduce((s,a)=>s+a[2][0],0),hi=C.reduce((s,a)=>s+a[2][1],0);
