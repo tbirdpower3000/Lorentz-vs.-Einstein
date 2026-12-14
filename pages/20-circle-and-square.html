@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circle and square of c</title>
+<meta name="claude:search" content="An interactive explainer built from a pencil sketch of a circle of radius c inside a square, with E = mc² and 1/c² = μ0ε0. Drag a speed slider to see the circle work as the speed circle of special relativity, the energy-momentum triangle, and the hyperbola of rapidity in a spacetime diagram. Each label on the sketch is checked against geometry and units.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Inter:wght@400;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14171a);--ink:light-dark(#1d1d1f,#eef0f2);--soft:light-dark(#5d636b,#a9b0b8);--line:light-dark(#d9dde2,#2c3238);--panel:light-dark(#f3f5f8,#1b1f23);--blue:light-dark(#1f5fbf,#7fb0ff);--red:light-dark(#d42a3c,#ff6b7a);--fill:light-dark(#e6eefb,#1d2a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0 0 .45em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(25px,3vw,34px);font-weight:700}
+h3{font-size:19px;font-weight:600}
+p{margin:0 0 .9em;max-width:68ch}
+a{color:var(--blue)}
+.lead{font-size:18px;max-width:70ch}
+.hand{font-family:Kalam,cursive}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px;white-space:nowrap}
+nav.scroll a{flex:none;text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+svg{display:block;width:100%;height:auto}
+.fig{background:var(--panel);border-radius:14px;padding:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+button,select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:6px}
+.read div{border-top:2px solid var(--line);padding-top:6px}
+.read b{display:block;font:600 22px "Inter Tight",sans-serif}
+.read span{font-size:14px;color:var(--soft)}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:18px}
+.verdict article{background:var(--panel);border-radius:12px;padding:16px}
+.verdict h3{display:flex;justify-content:space-between;gap:8px}
+.ok{color:var(--blue)}.fix{color:var(--red)}
+.tag{font:600 13px Inter,sans-serif;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.eq{font:600 clamp(18px,2.4vw,24px) "Inter Tight",sans-serif;background:var(--fill);border-radius:10px;padding:12px 16px;margin:10px 0 14px;overflow-x:auto}
+.plain{border-left:4px solid var(--blue);padding:4px 0 4px 14px;margin:0 0 16px}
+.flag{border-left:4px solid var(--red);padding:4px 0 4px 14px;margin:0 0 16px;font-size:15.5px}
+.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.bars i{display:block;height:16px;border-radius:4px;background:var(--blue)}
+.bars i.r{background:var(--red)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.alt{background:var(--panel)}
+pre{overflow-x:auto;background:var(--panel);padding:12px;border-radius:10px;font-size:14px}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="scroll" aria-label="Sections">
+<a href="#sketch">The sketch</a><a href="#labels">Equations</a><a href="#speed">Speed circle</a><a href="#energy">Energy triangle</a><a href="#hyperbola">The true geometry</a><a href="#square">The square and π/4</a><a href="#medium">μ0ε0 as the medium</a><a href="#next">What it can become</a><a href="#checks">Checks</a>
+</nav>
+
+<header class="band" id="sketch">
+<div class="wrap hero">
+<div>
+<h1>Your circle of radius c is a real picture of motion</h1>
+<p class="lead">Read the circle as a <b>speed circle</b>: across is your speed through space, up is how fast your clock ticks (times c). Every moving thing sits on this circle, because v² + (c/γ)² = c² holds exactly. The top is "at rest", the right-hand point is "light". The drawing shows its true lengths: chord <b>c√2</b>, quarter arc <b>πc/2</b>, and c² + c² = (c√2)² on the squares of the legs.</p>
+<label for="beta">Speed through space, v/c: <b id="bOut">0.600</b></label>
+<input id="beta" type="range" min="0" max="0.999" step="0.001" value="0.6">
+<div class="ctl" id="presets" aria-label="Speed presets"></div>
+<div class="read" id="read"></div>
+<p style="margin-top:14px;font-size:15px;color:var(--soft)">Energy for <select id="part" aria-label="Particle"><option value="0.51099895">an electron</option><option value="938.27208816" selected>a proton</option><option value="5.6095886e29">a 1 kg ball</option></select> appears in the readout and in the energy triangle below.</p>
+</div>
+<div class="fig">
+<svg id="circ" viewBox="-135 -135 270 275" role="img" aria-label="Circle of radius c inside a square of side 2c, with the moving point for the chosen speed"></svg>
+</div>
+</div>
+</header>
+
+<section class="band alt" id="labels">
+<div class="wrap">
+<h2>The equations on the sketch</h2>
+<div class="verdict" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))">
+<article><h3><span>E = mc²</span><span class="tag ok">correct</span></h3><p>Rest energy. Tested to about 1 part in 10⁷ by weighing nuclei before and after they give off gamma rays (Rainville et al., Nature 2005).</p></article>
+<article><h3><span>1/c² = μ0ε0</span><span class="tag ok">correct</span></h3><p>μ0ε0 = 1.11265 × 10⁻¹⁷ s²/m². In 1856 Weber and Kohlrausch measured this ratio from electrical experiments alone, and Maxwell in 1861 saw that it matched light (310,740 km/s against Fizeau's 314,858 km/s). Since 2019 SI fixes c exactly, so today it holds by definition.</p></article>
+<article><h3><span>m = E(μ0ε0)</span><span class="tag ok">correct</span></h3><p>It follows from the two above: m = E/c² = E·μ0ε0. Units: J·s²/m² = kg. So 1 J has a mass of 1.113 × 10⁻¹⁷ kg, and charging a 1 kWh battery adds 4.0 × 10⁻¹¹ kg (0.04 µg).</p></article>
+<article><h3><span>r = c</span><span class="tag ok">a speed circle</span></h3><p>c is a speed, so a circle of radius c lives in a <b>velocity</b> diagram: across is v, up is c/γ. That is the speed circle drawn above. (In units where c = 1 the drawing still works, with radius 1.)</p></article>
+</div>
+</div>
+</section>
+
+<section class="band" id="speed">
+<div class="wrap two">
+<div>
+<h2>The circle is a light clock, seen from the medium</h2>
+<p class="plain"><b>In plain words:</b> everything has a speed "budget" of c. Spend some of it moving through space and less is left for your clock to tick. Spend all of it (light) and nothing is left: a photon's clock never ticks.</p>
+<p>Build a clock from a light pulse bouncing between two mirrors. In the medium's rest frame (Lorentz's picture) the pulse always moves at c. If the clock moves sideways at v, the pulse travels a slanted path. Its speed c is the hypotenuse, v is one leg, and the part left for going up and down between the mirrors is the other leg:</p>
+<div class="eq">v² + (c/γ)² = c² &nbsp;⇔&nbsp; β² + (1/γ)² = 1</div>
+<p>with β = v/c and γ = 1/√(1 − β²). That leg, c/γ, is exactly how fast the moving clock ticks compared with one at rest. So the circle, with its two radii, is that triangle: radius c is the light pulse, the horizontal leg is v, the vertical leg is c/γ. Muons from cosmic rays at β ≈ 0.995 tick about 10 times slower, which is why they reach the ground.</p>
+<p class="flag"><b>Limit:</b> this circle is ordinary (Euclidean) bookkeeping of a fact that lives in spacetime's Minkowski geometry. The angle on the circle does not add when you combine speeds. The quantity that adds is rapidity, on the hyperbola further down. Lorentz's medium reading and Einstein's frame reading give the same numbers here: observed slower clocks; both models predict them.</p>
+</div>
+<div>
+<h3>Where the chosen speed spends its budget</h3>
+<div class="bars" id="budget"></div>
+<p style="font-size:15px;color:var(--soft)">Bars show v/c and (c/γ)/c for the slider's speed. Their squares always add to 1.</p>
+<h3 style="margin-top:22px">Landmarks on the quarter arc</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Point</th><th>v/c</th><th>Clock rate 1/γ</th><th>Angle θ</th></tr></thead><tbody id="marks"></tbody></table></div>
+<p style="font-size:15px;color:var(--soft)">sin θ = v/c, cos θ = 1/γ. The chord's midpoint is the 45° point, β = 1/√2 = 0.707, γ = √2.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="energy">
+<div class="wrap two">
+<div>
+<h2>Scale the circle and you get E² = (pc)² + (mc²)²</h2>
+<p class="plain"><b>In plain words:</b> energy is a right triangle. One leg is the energy of the mass itself, the other is the energy of motion's push (momentum), and the long side is the total.</p>
+<p>Take the point on the speed circle, (v, c/γ), and multiply both legs by γm. You get (γmv, mc) = (p, mc), whose length is γmc = E/c. Multiply by c once more:</p>
+<div class="eq">(pc)² + (mc²)² = E²</div>
+<p>So the energy triangle is the same shape as the speed triangle, blown up by γmc. Same angle θ: sin θ = pc/E = v/c and cos θ = mc²/E = 1/γ. For light, m = 0, the vertical leg vanishes and E = pc: the right-hand point of your circle.</p>
+<p>This is where E = mc² sits in the drawing: <b>mc² is the vertical leg</b>, the one that never changes for a given particle. The hypotenuse grows as you speed up.</p>
+<p class="flag"><b>Limit:</b> m here is the invariant (rest) mass. "Relativistic mass" γm is the hypotenuse divided by c²; modern physics avoids that name because it hides the triangle.</p>
+</div>
+<div class="fig">
+<svg id="tri" viewBox="0 0 320 250" role="img" aria-label="Energy-momentum right triangle for the chosen particle and speed"></svg>
+<div class="read" id="eread"></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="hyperbola">
+<div class="wrap two">
+<div>
+<h2>The true geometry is a hyperbola, and your dashed corner line is light</h2>
+<p class="plain"><b>In plain words:</b> on a spacetime chart with distance across and time (× c) up, light moves along 45° lines. Your dashed line from the centre to the corner is exactly one of these. A clock that ticks one second traces a curve that bends toward that line but never reaches it.</p>
+<p>In spacetime the "distance" that every observer agrees on is c²t² − x², with a minus sign. Points at a fixed value of it lie on a <b>hyperbola</b>, not a circle. A clock that has ticked τ sits at</p>
+<div class="eq">ct = cτ·cosh φ, &nbsp; x = cτ·sinh φ, &nbsp; cosh²φ − sinh²φ = 1</div>
+<p>where φ is the <b>rapidity</b>: β = tanh φ, γ = cosh φ, βγ = sinh φ. Rapidities simply add: two boosts of 0.6c give φ = 2 × 0.693, which is 0.882c, not 1.2c.</p>
+<p><b>The bridge between your circle and the hyperbola</b> is one exact function, the Gudermannian θ = gd(φ):</p>
+<div class="eq">sin θ = tanh φ, &nbsp; cos θ = 1/cosh φ, &nbsp; tan θ = sinh φ</div>
+<p>So the angle on your circle is the rapidity squeezed into a finite range. All of rapidity, from 0 to infinity, fits on the finite quarter arc of length πc/2. That is the honest reason the arc is special: it is the whole of possible motion, compressed.</p>
+</div>
+<div class="fig">
+<svg id="mink" viewBox="-150 -14 300 190" role="img" aria-label="Spacetime diagram with light lines at 45 degrees and the hyperbola of one tick of proper time"></svg>
+<div class="read" id="hread"></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="square">
+<div class="wrap two">
+<div>
+<h2>The square marks the states nature never allows</h2>
+<p>Read on the speed circle, the square's corner (c, c) would mean moving at light speed <i>and</i> ticking at the full rate at once. The corners lie outside the circle, so no object can be there. The square is the box of "each leg at most c"; the circle is the real rule that the legs share one budget.</p>
+<div class="bars" id="areas"></div>
+<p>Circle ÷ square = π/4 = 0.785. Corner gap along the diagonal = (√2 − 1)c = 0.414c.</p>
+<p class="flag"><b>Limit:</b> π/4 is pure geometry. No measured quantity in physics is known to equal it because of this drawing, so treat any meaning given to it as a hypothesis to test, not a result.</p>
+</div>
+<div>
+<h3>All the lengths and areas of your drawing (radius c)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>Value</th><th>Number</th></tr></thead><tbody id="geo"></tbody></table></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="medium">
+<div class="wrap two">
+<div>
+<h2>μ0ε0 is the medium's setting for the circle's size</h2>
+<p class="plain"><b>In plain words:</b> μ0 says how strongly space "answers" a current with a magnetic field, ε0 how strongly it answers a charge with an electric field. Together they fix how fast a wave moves through it, just as stiffness and density fix the speed of sound.</p>
+<div class="eq">c = 1/√(μ0ε0) = 299,792,458 m/s, &nbsp; Z0 = √(μ0/ε0) = 376.73 Ω</div>
+<p>In Lorentz's reading, μ0 and ε0 are properties of the medium, and the speed circle's radius is set by them. In the standard reading, they are unit conversion constants. Today no experiment tells these readings apart.</p>
+<p>In this project's gravity-as-medium model the index is n = e^(2GM/rc²), so near a mass the circle, as seen from far away, shrinks to radius c/n:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Place</th><th>2GM/rc²</th><th>Shrink 1 − 1/n</th><th>Radius c/n</th></tr></thead><tbody id="grav"></tbody></table></div>
+<p class="flag"><b>Limit:</b> a local observer still measures c, because their rulers and clocks shrink with the medium. The far-away number matches general relativity's coordinate speed of light, which is tested (Shapiro delay, Cassini 2003). The strong-field case differs from relativity (this model's 52.7 µas shadow against 50.4 µas), and that is still open. Strong fields also change μ0ε0 slightly through vacuum polarization (Euler–Heisenberg, Δn ≈ 4 × 10⁻²⁴ B² with B in tesla): real but tiny.</p>
+</div>
+<div>
+<h3>What this adds to the locked hypothesis</h3>
+<p>The circle gives part 2 (gravity as the medium's index) a picture: <b>depth in a gravity well is a smaller speed circle</b>. Everything on this page (clock rates, the energy triangle, rapidity) then scales with the local radius c/n. This is the same content as the gravity-medium page, drawn your way.</p>
+<p>It does not settle the open parts. The flowing, sheared medium needed for frame dragging (kill criterion K2) has no place on a single circle yet; it would need the circle to tilt and drift from place to place.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="next">
+<div class="wrap">
+<h2>What the sketch can become next</h2>
+<div class="verdict">
+<article><h3>A speed sphere</h3><p>Add a second space direction: (vx, vy, c/γ) on a sphere of radius c. Combining two boosts in different directions then shows Thomas–Wigner rotation, a measured effect (it sets the Thomas precession of atomic spin, a factor of ½ in fine structure).</p></article>
+<article><h3>A map of the medium</h3><p>Draw one circle per place, radius c/n(r), around a star. That is a picture of the gravity index you can check against light bending (1.75″ at the Sun's edge) and clock rates (GPS, 38 µs/day).</p></article>
+<article><h3>A tilted circle for flow</h3><p>If the medium flows at u, the circle's centre shifts by u (the "river" model of a black hole). That is how a medium picture can hope to pass the frame-dragging test K2, and it is a well-defined next workbook step.</p></article>
+</div>
+</div>
+</section>
+
+<section class="band" id="checks">
+<div class="wrap">
+<h2>How these numbers were checked</h2>
+<p>Every number on this page comes from one script, <code>verify_circle_square.py</code>, saved with the page. It uses c exact, μ0 = 1.25663706127 × 10⁻⁶ N/A² and ε0 = 8.8541878188 × 10⁻¹² F/m (CODATA 2022), and confirms: μ0ε0c² = 1 to 10⁻⁹; chord = centre-to-corner = c√2; β² + 1/γ² = 1, θ = gd(φ), γ = cosh φ, βγ = sinh φ at nine speeds; rapidities add (0.6c ⊕ 0.6c = 0.882c); the energy triangle for electron and proton; and the gravity-index radii.</p>
+<footer><p>Built from a pencil sketch: E = mc², m = E(μ0ε0), 1/c² = μ0ε0, r = c, a circle of radius c in a square of side 2c. Part of the "How objects interact with space" project.</p></footer>
+</div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=(x,d=3)=>Math.abs(x)>=1e5||(Math.abs(x)<1e-3&&x!==0)?x.toExponential(d-1).replace('e+','e').replace(/e(-?\d+)/,' × 10^$1').replace(/\^(-?\d+)/,(m,e)=>e.split('').map(ch=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(ch)]??'⁻').join('')):x.toFixed(d);
+const S=100;
+
+function draw(){
+  const b=+$('beta').value, g=1/Math.sqrt(1-b*b), th=Math.asin(b), phi=Math.atanh(b);
+  $('bOut').textContent=b.toFixed(3);
+  const px=S*b, py=-S/g; // svg y down
+  const red='var(--red)',blue='var(--blue)',ink='var(--ink)',soft='var(--soft)';
+  let s='';
+  // squares on the two legs (c x c each) and on the chord (side c√2)
+  s+=`<rect x="-${S}" y="-${S}" width="${S}" height="${S}" fill="var(--fill)"/><text x="-52" y="-12" text-anchor="middle" class="hand" font-size="13" fill="${blue}">c × c = c²</text>`;
+  s+=`<rect x="0" y="0" width="${S}" height="${S}" fill="var(--fill)"/><text x="50" y="56" text-anchor="middle" class="hand" font-size="13" fill="${blue}">c × c = c²</text>`;
+  s+=`<text x="0" y="${S+30}" text-anchor="middle" class="hand" font-size="14" fill="${blue}">c² + c² = (c√2)²</text>`;
+  s+=`<rect x="-${S}" y="-${S}" width="${2*S}" height="${2*S}" fill="none" stroke="${ink}" stroke-width="1.4"/>`;
+  s+=`<circle r="${S}" fill="none" stroke="${soft}" stroke-width="2"/>`;
+  // dashed lines from sketch
+  s+=`<line x1="0" y1="0" x2="-${S}" y2="-${S}" stroke="${ink}" stroke-dasharray="5 4"/>`;
+  s+=`<line x1="0" y1="0" x2="0" y2="-${S}" stroke="${ink}" stroke-dasharray="5 4"/>`;
+  s+=`<line x1="0" y1="0" x2="${S}" y2="0" stroke="${ink}" stroke-dasharray="5 4"/>`;
+  s+=`<line x1="0" y1="-${S}" x2="${S}" y2="0" stroke="${blue}" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+  // highlighted arc from top to point
+  const large=0; s+=`<path d="M0 -${S} A${S} ${S} 0 ${large} 1 ${px} ${py}" fill="none" stroke="${blue}" stroke-width="5" stroke-linecap="round" opacity=".55"/>`;
+  // legs
+  s+=`<line x1="0" y1="${py}" x2="${px}" y2="${py}" stroke="${blue}" stroke-width="2.5"/>`;
+  s+=`<line x1="${px}" y1="0" x2="${px}" y2="${py}" stroke="${red}" stroke-width="2.5"/>`;
+  s+=`<line x1="0" y1="0" x2="${px}" y2="${py}" stroke="${ink}" stroke-width="2"/>`;
+  s+=`<circle cx="${px}" cy="${py}" r="5" fill="${ink}"/><circle r="3" fill="${ink}"/>`;
+  s+=`<text x="${px/2}" y="${py-6}" text-anchor="middle" font-size="11" fill="${blue}">v</text>`;
+  s+=`<text x="${px+5}" y="${py/2}" font-size="11" fill="${red}">c/γ</text>`;
+  // labels
+  const L=(x,y,t,c,sz=15)=>`<text x="${x}" y="${y}" class="hand" font-size="${sz}" fill="${c}" text-anchor="middle">${t}</text>`;
+  s+=L(70,-61,'c√2',blue,13)+L(86,-90,'πc/2',blue)+L(50,-6,'c',ink)+L(-8,-50,'c',ink)+L(-74,-58,'c√2',ink,13);
+  s+=`<text x="0" y="-${S+8}" text-anchor="middle" font-size="10" fill="${soft}">at rest</text>`;
+  s+=`<text x="${S+4}" y="16" text-anchor="end" font-size="10" fill="${soft}">light</text>`;
+  s+=`<text x="-${S}" y="${S+14}" font-size="9" fill="${soft}">across: v · up: c/γ</text>`;
+  $('circ').innerHTML=s;
+
+  $('read').innerHTML=[['γ',fmt(g)],['clock rate 1/γ',fmt(1/g)],['angle θ',(th*180/Math.PI).toFixed(2)+'°'],['rapidity φ',fmt(phi)],['βγ = p/mc',fmt(b*g)]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('');
+  $('budget').innerHTML=[['v/c',b,''],['(c/γ)/c',1/g,'r']].map(([k,v,c])=>`<div><span>${k}</span><i class="${c}" style="width:${(v*100).toFixed(1)}%"></i><span>${v.toFixed(3)}</span></div>`).join('');
+
+  // energy triangle
+  const mc2=+$('part').value, E=g*mc2, pc=b*g*mc2, unit=mc2>1e20?'J':'MeV', k=mc2>1e20?1.602176634e-13:1;
+  const W=260,H=190, sc=Math.min(W/Math.max(pc,1e-9*mc2),H/mc2, W/E*1.0);
+  const a=Math.min(H, mc2*Math.min(W/Math.max(pc,1e-12),H/mc2)), bw=pc*a/mc2;
+  const ox=30, oy=220;
+  let t=`<line x1="${ox}" y1="${oy}" x2="${ox+bw}" y2="${oy}" stroke="${blue}" stroke-width="3"/>`;
+  t+=`<line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy-a}" stroke="${red}" stroke-width="3"/>`;
+  t+=`<line x1="${ox}" y1="${oy-a}" x2="${ox+bw}" y2="${oy}" stroke="${ink}" stroke-width="3"/>`;
+  t+=`<text x="${ox+bw/2}" y="${oy+18}" text-anchor="middle" font-size="13" fill="${blue}">pc</text>`;
+  t+=`<text x="${ox-8}" y="${oy-a/2}" text-anchor="end" font-size="13" fill="${red}" transform="rotate(-90 ${ox-8} ${oy-a/2})">mc²</text>`;
+  t+=`<text x="${ox+bw/2+10}" y="${oy-a/2-6}" font-size="14" font-weight="600" fill="${ink}">E</text>`;
+  $('tri').innerHTML=t;
+  $('eread').innerHTML=[['rest energy mc²',mc2*k],['momentum pc',pc*k],['total E',E*k],['kinetic E − mc²',(E-mc2)*k]].map(([n,v])=>`<div><b>${fmt(v,4)}</b><span>${n} (${unit})</span></div>`).join('');
+
+  // Minkowski
+  const U=60, xs=Math.sinh(phi), ts=Math.cosh(phi);
+  let m=`<line x1="-145" y1="160" x2="145" y2="160" stroke="${soft}"/><line x1="0" y1="165" x2="0" y2="-10" stroke="${soft}"/>`;
+  m+=`<line x1="0" y1="160" x2="-160" y2="0" stroke="${ink}" stroke-dasharray="5 4"/><line x1="0" y1="160" x2="160" y2="0" stroke="${ink}" stroke-dasharray="5 4"/>`;
+  let d='';for(let u=-2.3;u<=2.3;u+=0.05){const x=Math.sinh(u)*U,y=160-Math.cosh(u)*U;if(y>-10&&Math.abs(x)<150)d+=(d?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}
+  m+=`<path d="${d}" fill="none" stroke="${blue}" stroke-width="2.5"/>`;
+  m+=`<circle cx="0" cy="${160-U}" r="${U}" fill="none" stroke="${soft}" stroke-dasharray="2 3"/>`;
+  const on = 160-ts*U > -10 && Math.abs(xs*U)<150;
+  if(on){m+=`<line x1="0" y1="160" x2="${xs*U}" y2="${160-ts*U}" stroke="${red}" stroke-width="2"/><circle cx="${xs*U}" cy="${160-ts*U}" r="4.5" fill="${red}"/>`}
+  else{m+=`<text x="60" y="20" font-size="11" fill="${red}">point is off the chart (φ = ${phi.toFixed(2)})</text>`}
+  // matching circle point
+  m+=`<circle cx="${U*Math.sin(th)}" cy="${160-U-U*Math.cos(th)+U}" r="0" />`;
+  m+=`<text x="140" y="12" text-anchor="end" font-size="10" fill="${ink}">light line (your dashed corner line)</text>`;
+  m+=`<text x="-140" y="176" font-size="10" fill="${soft}">x across, ct up · blue: one tick of proper time</text>`;
+  $('mink').innerHTML=m;
+  $('hread').innerHTML=[['γ = cosh φ',fmt(ts)],['βγ = sinh φ',fmt(xs)],['θ = gd(φ)',(Math.atan(xs)*180/Math.PI).toFixed(2)+'°']].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('');
+}
+
+const pres=[[0,'rest'],[0.5,'0.5c'],[0.6,'0.6c'],[0.7071,'chord midpoint'],[0.9,'0.9c'],[0.99,'0.99c'],[0.999,'0.999c']];
+$('presets').innerHTML=pres.map(([v,n])=>`<button data-v="${v}">${n}</button>`).join('');
+$('presets').addEventListener('click',e=>{const v=e.target.dataset?.v;if(v!==undefined){$('beta').value=v;draw()}});
+$('marks').innerHTML=[['top (rest)',0],['30°',0.5],['45° (chord midpoint)',Math.SQRT1_2],['60°',Math.sqrt(3)/2],['muon, 10× slower',0.995],['LHC proton 6.8 TeV',1-9.519e-9],['right point (light)',1]].map(([n,b])=>{const ig=Math.sqrt(1-b*b);return `<tr><td>${n}</td><td>${b===1?'1':b<0.99999?b.toFixed(4):'0.999 999 990'}</td><td>${ig<1e-3&&ig>0?ig.toExponential(2):ig.toFixed(4)}</td><td>${(Math.asin(b)*180/Math.PI).toFixed(b>0.9999&&b<1?4:2)}°</td></tr>`}).join('');
+$('geo').innerHTML=[['Radius','c','1.000c'],['Square side','2c','2.000c'],['Chord, top to right','c√2','1.414c'],['Centre to corner (dashed)','c√2','1.414c'],['Quarter arc','πc/2','1.571c'],['Whole circle','2πc','6.283c'],['Triangle (centre, top, right)','c²/2','0.500c²'],['Small square, centre to corner','c²','1.000c²'],['Quarter disc','πc²/4','0.785c²'],['Sliver between chord and arc','(π − 2)c²/4','0.285c²'],['Circle ÷ square','π/4','0.785'],['Corner area left over','(4 − π)c²','0.858c²']].map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+$('areas').innerHTML=[['circle',78.54,''],['corners',21.46,'r']].map(([k,v,c])=>`<div><span>${k}</span><i class="${c}" style="width:${v}%"></i><span>${v}%</span></div>`).join('');
+$('grav').innerHTML=[['Earth surface','1.39 × 10⁻⁹','1.39 × 10⁻⁹','299,792,458 − 0.42 m/s'],['Sun surface','4.25 × 10⁻⁶','4.25 × 10⁻⁶','299,791,185 m/s'],['Neutron star (1.4 Suns, 12 km)','0.345','0.291','2.12 × 10⁸ m/s']].map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+$('beta').addEventListener('input',draw);
+$('part').addEventListener('change',draw);
+draw();
+}
+</script>
+</body>
+</html>
