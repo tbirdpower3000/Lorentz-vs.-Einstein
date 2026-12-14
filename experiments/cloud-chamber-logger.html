@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloud chamber logger</title>
+<meta name="claude:search" content="A data logger for a home diffusion cloud chamber. Tap a button for each muon, electron, alpha or rare track as it appears, or type in counts from a video, and the page keeps every run and works out rates with error bars, chamber efficiency, a constant-rate test, rate against altitude and pressure, the cos² angle law from track lengths and a randomness check. Dark lab-notebook look with large tap buttons, a running clock and bar charts; exports CSV.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0e13;--bg2:#121922;--panel:#0f151c;--ink:#e8eef4;--mut:#9fb0c0;--ac:#7fe3ff;--mu:#7fe3ff;--el:#c3b4ff;--al:#ff8a4c;--vk:#b6f0c8;--bad:#ff6b6b;--line:#25313d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+h2{font-size:clamp(24px,3.2vw,34px);font-weight:700}
+h3{font-size:19px;font-weight:700;margin-top:1.1em}
+p,li{max-width:70ch}
+a{color:var(--ac)}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.head{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+.lede{font-size:18px;margin:0}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mut);margin:0}
+.chip b{color:var(--ink)}
+.mut{color:var(--mut)}
+.small{font-size:14px;color:var(--mut)}
+.nav{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);border-block:1px solid var(--line)}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600}
+.nav a:hover{color:var(--ac)}
+.live{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.live{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.alt .panel{background:var(--bg)}
+.clockrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.clock{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(48px,8vw,76px);line-height:1;font-variant-numeric:tabular-nums}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:0;background:var(--ac);color:#03222b;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid #3a4a59}
+button.ghost:hover{border-color:var(--ac)}
+button.warn{background:var(--bad);color:#2a0606}
+button:disabled{opacity:.45;cursor:not-allowed}
+.taps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tap{min-height:118px;border-radius:14px;background:#05080b;border:2px solid var(--c);color:var(--ink);display:grid;align-content:center;justify-items:start;padding:12px 16px;text-align:left;transition:transform .06s}
+.tap:active,.tap.hit{transform:scale(.97);background:color-mix(in srgb,var(--c) 18%,#05080b)}
+.tap .n{font-family:Archivo,sans-serif;font-weight:800;font-size:40px;line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
+.tap .l{font-size:16px}
+.tap kbd{font:600 13px "Source Sans 3";border:1px solid #3a4a59;border-radius:4px;padding:0 5px;color:var(--mut);margin-left:6px}
+.tap svg{width:64px;height:22px;margin-top:4px}
+.big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(34px,4.5vw,46px);color:var(--ac);line-height:1.05;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.bar i{display:block;height:14px;border-radius:4px}
+.bar b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.spark{display:flex;align-items:end;gap:3px;height:70px;border-bottom:1px solid var(--line)}
+.spark i{flex:1;background:var(--mu);border-radius:3px 3px 0 0;min-height:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:10px 0}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+input,select,textarea{font:16px "Source Sans 3",sans-serif;width:100%;min-height:44px;padding:8px 10px;background:#05080b;color:var(--ink);border:1px solid #3a4a59;border-radius:8px}
+textarea{min-height:80px;resize:vertical}
+input:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+details.panel summary{cursor:pointer;font-family:Archivo,sans-serif;font-weight:700;font-size:18px;min-height:32px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{font-family:Archivo,sans-serif;font-weight:700;color:var(--mut);font-size:13px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#runBody td:nth-child(-n+2){white-space:nowrap}
+pre,.scroll{overflow-x:auto}
+.acts{white-space:nowrap}
+.acts button{min-height:36px;padding:4px 10px;font-size:14px}
+.sample{border:1px dashed #3a4a59;border-radius:10px;padding:8px 12px;margin:10px 0;font-size:15px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.out{margin-top:8px}
+.verdict{font-weight:600}
+.good{color:var(--vk)}.badc{color:var(--al)}
+.wbar{position:relative;height:16px;margin:2px 0}
+.wbar i{position:absolute;top:2px;height:12px;border-radius:3px;background:var(--mu)}
+.wbar s{position:absolute;top:7px;height:2px;background:var(--ink);text-decoration:none}
+.wbar u{position:absolute;top:0;height:16px;width:2px;background:var(--al)}
+.rrow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 8.5em;gap:10px;align-items:center;font-size:14px;margin:3px 0}
+.rrow b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.hist{display:grid;grid-template-columns:6.5em minmax(0,1fr) 5.5em;gap:4px 10px;align-items:center;font-size:14px}
+.hist .pair i{display:block;height:9px;border-radius:2px;margin:1px 0}
+.mix{display:flex;height:26px;border-radius:6px;overflow:hidden;margin:8px 0}
+.mix i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:6px}
+svg.plot{width:100%;height:240px;display:block}
+.eq{background:#05080b;border-left:3px solid var(--ac);padding:8px 12px;margin:10px 0;overflow-x:auto;white-space:nowrap;font-size:17px}
+dialog{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:0;width:min(760px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog form{padding:20px;overflow-y:auto;max-height:92vh}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1b2631;border:1px solid var(--line);border-radius:10px;padding:8px 10px 8px 16px;display:none;gap:12px;align-items:center;z-index:5;max-width:92vw}
+.toast.on{display:flex}
+.foot{border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}.taps .tap{min-height:96px}.tap .n{font-size:32px}.bar{grid-template-columns:7em minmax(0,1fr) 5.5em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head><body>
+<header class="band"><div class="wrap head">
+<div><h1>Cloud chamber logger</h1>
+<p class="lede">Tap a button for every track you see, or type in counts from a video. Each run is kept, and the page turns your runs into rates with error bars and checks them against the cosmic-ray numbers on the <a href="https://claude.ai/artifact/Sg48myVX1iA1VsqNRXHRBC">build page</a>.</p></div>
+<p class="chip" id="status" role="status">Saved in this browser</p>
+</div></header>
+<nav class="nav" aria-label="Sections"><a href="#count">Count live</a><a href="#runs">Runs</a><a href="#analysis">Analysis</a><a href="#export">Export and import</a><a href="#method">How the maths works</a></nav>
+
+<section class="band" id="count"><div class="wrap">
+<div class="live">
+<div class="panel">
+<div class="clockrow"><span class="clock" id="clock">0:00</span><span class="small" id="clockNote">Not started. Tapping a track starts the clock.</span></div>
+<div class="ctl">
+<button id="go" type="button">Start</button>
+<button id="stop" class="ghost" type="button">Stop and save run</button>
+<button id="undo" class="ghost" type="button">Undo last tap</button>
+<button id="discard" class="ghost" type="button">Discard</button>
+</div>
+<div class="taps" id="taps"></div>
+<p class="small">Keys: <b>M</b> muon, <b>E</b> electron, <b>A</b> alpha, <b>V</b> V / kink / shower, <b>Z</b> undo, <b>Space</b> start or pause. If tracks come faster than you can tap, count only a smaller patch of the plate and enter that patch's area below, or count from a slowed-down video.</p>
+</div>
+<div class="panel">
+<h3 style="margin-top:0">This run so far</h3>
+<div class="big" id="lvRate">–</div>
+<p id="lvTxt" class="small" style="margin-top:6px">Muon-like rate per cm² per minute, with its ±1σ counting error.</p>
+<div id="lvBars"></div>
+<h3>Muon taps, last 2 minutes (10 s bins)</h3>
+<div class="spark" id="spark" aria-label="Muon taps per 10 seconds"></div>
+<p class="small" id="sparkTxt"></p>
+</div>
+</div>
+
+<details class="panel" id="setupBox" style="margin-top:20px" open>
+<summary>Run setup (kept for the next run)</summary>
+<div class="row">
+<div><label for="s_loc">Location</label><input id="s_loc" type="text"></div>
+<div><label for="s_alt">Altitude (m)</label><input id="s_alt" type="number" step="1"></div>
+<div><label for="s_hpa">Pressure (hPa)</label><input id="s_hpa" type="number" step="0.1"></div>
+<div><label for="s_plate">Plate temp (°C)</label><input id="s_plate" type="number" step="0.5"></div>
+<div><label for="s_area">Active area counted (cm²)</label><input id="s_area" type="number" min="1" step="1"></div>
+<div><label for="s_h">Layer thickness h (cm)</label><input id="s_h" type="number" min="0.1" step="0.1"></div>
+<div><label for="s_mag">Magnet field (T), blank if none</label><input id="s_mag" type="number" min="0" step="0.01"></div>
+</div>
+<div><label for="s_notes">Notes for this run</label><input id="s_notes" type="text"></div>
+<p class="small">Date and start time are stamped when the clock first starts. Active area is the lit, in-focus patch you are actually counting, not the whole plate. Get today's pressure from a phone barometer or a nearby weather station (use station pressure, not the sea-level figure, if you compare altitudes).</p>
+</details>
+</div></section>
+
+<section class="band alt" id="runs"><div class="wrap">
+<div class="head"><h2>Runs</h2><button id="addRun" type="button">Add a run by hand</button></div>
+<div id="sampleNote"></div>
+<div id="pendingNote"></div>
+<div class="scroll"><table id="runTable"><thead><tr>
+<th>Date</th><th>Start</th><th class="n">Min</th><th>Location</th><th class="n">Alt (m)</th><th class="n">hPa</th><th class="n">Plate °C</th><th class="n">Area cm²</th><th class="n">Muon</th><th class="n">Elec</th><th class="n">Alpha</th><th class="n">V/kink</th><th class="n">Magnet T</th><th class="n">Lengths</th><th class="n">Muon rate /cm²/min</th><th class="n">Eff. vs 0.66</th><th>Notes</th><th></th>
+</tr></thead><tbody id="runBody"></tbody></table></div>
+<p class="small">The columns match the data sheet on the build page. Efficiency is your seen rate divided by the expected 0.66 muons per cm² per minute through a flat surface at sea level (the round figure is 1, which would make every efficiency about two thirds of what is shown).</p>
+</div></section>
+
+<section class="band" id="analysis"><div class="wrap">
+<h2>Analysis</h2>
+<p class="mut" id="anaScope"></p>
+<div class="grid2">
+<div class="panel">
+<h3 style="margin-top:0">1. Combined muon rate and a constant-rate test</h3>
+<div class="big" id="aRate">–</div>
+<div class="out" id="aRateTxt"></div>
+<div id="aRuns" style="margin-top:12px"></div>
+<p class="small">Bars: each run's rate. White line: ±1σ counting error. Orange tick: the combined rate.</p>
+</div>
+<div class="panel">
+<h3 style="margin-top:0">2. Rate against altitude and pressure</h3>
+<svg class="plot" id="altPlot" role="img" aria-label="Muon rate against altitude"></svg>
+<div class="out" id="altTxt"></div>
+<div class="out" id="hpaTxt"></div>
+</div>
+<div class="panel">
+<h3 style="margin-top:0">3. The cos²θ angle law, from track lengths</h3>
+<div class="out" id="angTxt"></div>
+<div id="angTable"></div>
+<div class="hist" id="angHist" style="margin-top:10px"></div>
+<div class="legend" style="margin-top:8px"><span style="--c:var(--mu)">your tracks</span><span style="--c:#5d6f80">expected for cos²θ</span></div>
+</div>
+<div class="panel">
+<h3 style="margin-top:0">4. Are the arrivals random?</h3>
+<div class="row"><div><label for="rndRun">Run with tap times</label><select id="rndRun"></select></div></div>
+<div class="out" id="rndTxt"></div>
+</div>
+<div class="panel">
+<h3 style="margin-top:0">5. Track mix</h3>
+<div class="mix" id="mix"></div>
+<div class="legend" id="mixLeg"></div>
+<div class="out small" id="mixTxt"></div>
+</div>
+<div class="panel">
+<h3 style="margin-top:0">6. Expected counts for your setup</h3>
+<div class="out" id="expTxt"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="export"><div class="wrap">
+<h2>Export and import</h2>
+<div class="ctl">
+<button id="cpCsv" type="button">Copy runs as CSV</button>
+<button id="dlCsv" type="button" class="ghost" hidden>Download CSV file</button>
+<button id="cpJson" type="button" class="ghost">Copy full backup (JSON)</button>
+</div>
+<p class="small">The CSV uses the data sheet's column headings plus layer thickness, track lengths and the computed rate, so it pastes straight into a spreadsheet. The JSON backup also keeps tap times.</p>
+<label for="imp">Paste a CSV (with the same headings) or a JSON backup to add those runs</label>
+<textarea id="imp" rows="5"></textarea>
+<div class="ctl"><button id="doImp" type="button" class="ghost">Add pasted runs</button><span class="small" id="impMsg" role="status"></span></div>
+</div></section>
+
+<section class="band" id="method"><div class="wrap">
+<h2>How the maths works</h2>
+<div class="grid2">
+<div>
+<h3 style="margin-top:0">Rate and its error bar</h3>
+<p>N = tracks counted, A = active area in cm², t = minutes. Counts of random, independent events follow Poisson statistics, so the 1σ uncertainty on N is √N.</p>
+<div class="eq">rate = N ÷ (A·t) &nbsp; ± &nbsp; √N ÷ (A·t)</div>
+<p>Combining runs, add the counts and the area-times-minutes: R = ΣN ÷ Σ(A·t). The constant-rate test is a χ² ("chi-squared"): χ² = Σ (Nᵢ − R·Aᵢ·tᵢ)² ÷ (R·Aᵢ·tᵢ), with one less degree of freedom than runs. χ² about equal to the degrees of freedom means the runs agree within counting noise. A small p-value (below 0.05) means something changed between runs: the vapor layer, the lighting, the area you counted, or the sky.</p>
+<h3>Altitude and pressure</h3>
+<p>A straight line is fitted through rate against altitude, each run weighted by 1/σ². The result is quoted as percent per km. For comparison, if moving clocks did not slow down, muons (mean life τ = 2.197 µs, so cτ = 659 m) would survive a descent of Δh with probability no better than e<sup>−Δh/659 m</sup>, so the rate would rise by at least a factor e<sup>Δh/659 m</sup> going up: about 4.6× per km and 18× over 1,900 m. Observed: the rise is far smaller. Relativity predicts it with time dilation; any model you use has to reproduce the same small rise.</p>
+<p>Pressure is fitted the same way, using only runs at one altitude, because altitude changes pressure too. Muon detectors at ground level measure about −0.15% per hPa (−0.10 to −0.16 across the Global Muon Detector Network; <a href="https://arxiv.org/abs/1910.06187">Mendonça et al. 2019</a>). A home chamber needs many long runs to see an effect that small.</p>
+</div>
+<div>
+<h3 style="margin-top:0">Angle law from lengths</h3>
+<p>The sensitive layer has thickness h. A muon at angle θ from vertical leaves a horizontal track ℓ = h·tanθ. Write x = ℓ/h. If the intensity goes as cosⁿθ, the fraction of tracks longer than x is S(x) = (1 + x²)<sup>−(n+2)/2</sup>. Set u = ln(1 + x²): then S = e<sup>−k·u</sup> with k = (n + 2)/2, so u follows an exponential law and the best (maximum-likelihood) estimate is simple:</p>
+<div class="eq">k = N ÷ Σ(uᵢ − u₀) &nbsp;&nbsp; n = 2k − 2 &nbsp;&nbsp; σₙ = 2k ÷ √N</div>
+<p>u₀ = ln(1 + x₀²) comes from the shortest length you counted, x₀ = ℓ_min/h, because dots and very short dashes are hard to measure. Enter it on each run. Tracks cut off by the edge of the lit area make n look too big, and h itself is uncertain by maybe 30%, so n = 2 ± 0.5 is a good result.</p>
+<h3>Randomness</h3>
+<p>For a steady random source, counts in equal 10 s bins have variance equal to their mean, so variance ÷ mean ≈ 1, with a spread of about √(2/(bins − 1)). The gaps between arrivals follow e<sup>−r·t</sup>, so a fraction 1 − e<sup>−r·0.5 s</sup> of gaps should be under half a second. Human tapping misses tracks that arrive together, so you will usually see fewer short gaps than expected. That shortfall is your "dead time", and it means your count is a lower limit.</p>
+</div>
+</div>
+</div></section>
+
+<footer class="band foot"><div class="wrap small">
+Part of the space study. Build guide, safety and track identification: <a href="https://claude.ai/artifact/Sg48myVX1iA1VsqNRXHRBC">Home cloud chamber</a> · muon time dilation worked fully: <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m#muon">simulator, muon tab</a>. Flux values from the Particle Data Group cosmic-ray review. Where your runs are kept: <span id="whereTxt">in this browser only.</span>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"><form id="runForm" method="dialog">
+<h2 id="dlgTitle">Add a run</h2>
+<div class="row">
+<div><label for="f_date">Date</label><input id="f_date" type="date" required></div>
+<div><label for="f_start">Start time</label><input id="f_start" type="time"></div>
+<div><label for="f_min">Minutes counted</label><input id="f_min" type="number" min="0.01" step="0.01" required></div>
+<div><label for="f_loc">Location</label><input id="f_loc" type="text"></div>
+<div><label for="f_alt">Altitude (m)</label><input id="f_alt" type="number" step="1"></div>
+<div><label for="f_hpa">Pressure (hPa)</label><input id="f_hpa" type="number" step="0.1"></div>
+<div><label for="f_plate">Plate temp (°C)</label><input id="f_plate" type="number" step="0.5"></div>
+<div><label for="f_area">Active area (cm²)</label><input id="f_area" type="number" min="1" step="1" required></div>
+</div>
+<div class="row">
+<div><label for="f_m">Muon-like</label><input id="f_m" type="number" min="0" step="1" required></div>
+<div><label for="f_e">Electron</label><input id="f_e" type="number" min="0" step="1"></div>
+<div><label for="f_a">Alpha</label><input id="f_a" type="number" min="0" step="1"></div>
+<div><label for="f_v">V / kink / shower</label><input id="f_v" type="number" min="0" step="1"></div>
+<div><label for="f_mag">Magnet (T)</label><input id="f_mag" type="number" min="0" step="0.01"></div>
+</div>
+<div class="row">
+<div><label for="f_h">Layer thickness h (cm)</label><input id="f_h" type="number" min="0.1" step="0.1"></div>
+<div><label for="f_lmin">Shortest length counted (cm)</label><input id="f_lmin" type="number" min="0" step="0.1"></div>
+</div>
+<div><label for="f_len">Muon track lengths (cm), separated by spaces, commas or new lines</label><textarea id="f_len" rows="3"></textarea></div>
+<div style="margin-top:10px"><label for="f_notes">Notes</label><input id="f_notes" type="text"></div>
+<p class="small" id="f_err" role="alert"></p>
+<div class="ctl"><button type="submit" id="f_save">Save run</button><button type="button" class="ghost" id="f_cancel">Cancel</button></div>
+</form></dialog>
+
+<div class="toast" id="toast" role="status"><span id="toastTxt"></span><button type="button" class="ghost" id="toastBtn">Undo</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=[
+ {k:'m',key:'m',name:'Muon-like',c:'var(--mu)',svg:'<path d="M2 18 L62 4" stroke="currentColor" stroke-width="2"/>'},
+ {k:'e',key:'e',name:'Electron',c:'var(--el)',svg:'<path d="M2 14 q8 -12 16 -2 t16 -6 q8 -10 14 0 t12 -2" stroke="currentColor" stroke-width="1.6" fill="none"/>'},
+ {k:'a',key:'a',name:'Alpha',c:'var(--al)',svg:'<path d="M20 13 L44 9" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>'},
+ {k:'v',key:'v',name:'V / kink / shower',c:'var(--vk)',svg:'<path d="M32 20 L14 2 M32 20 L54 4" stroke="currentColor" stroke-width="1.8"/>'}];
+const FLO=0.66,FHI=1.0,CTAU=0.659,EVCAP=8000;
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const hhmm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+const num=v=>{if(v===''||v==null)return null;const x=parseFloat(v);return isFinite(x)?x:null};
+const int0=v=>{const x=parseInt(v,10);return isFinite(x)&&x>0?x:0};
+const fx=(x,d)=>x==null||!isFinite(x)?'–':x.toFixed(d);
+const newId=()=>'r'+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);
+
+/* ---------- maths ---------- */
+function gln(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const q of c)s+=q/++y;return -t+Math.log(2.5066282746310005*s/x)}
+function gammaQ(a,x){if(x<=0)return 1;if(x<a+1){let ap=a,sum=1/a,del=sum;for(let i=0;i<1000;i++){ap++;del*=x/ap;sum+=del;if(Math.abs(del)<Math.abs(sum)*1e-13)break}return Math.max(0,1-sum*Math.exp(-x+a*Math.log(x)-gln(a)))}
+ let b=x+1-a,c=1e300,d=1/b,h=d;for(let i=1;i<1000;i++){const an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-13)break}return Math.exp(-x+a*Math.log(x)-gln(a))*h}
+const chi2p=(c,k)=>gammaQ(k/2,c/2);
+function wfit(pts){let S=0,Sx=0,Sy=0,Sxx=0,Sxy=0;for(const p of pts){const w=1/(p.s*p.s);S+=w;Sx+=w*p.x;Sy+=w*p.y;Sxx+=w*p.x*p.x;Sxy+=w*p.x*p.y}
+ const D=S*Sxx-Sx*Sx;if(!(D>0))return null;return{a:(Sxx*Sy-Sx*Sxy)/D,b:(S*Sxy-Sx*Sy)/D,sa:Math.sqrt(Sxx/D),sb:Math.sqrt(S/D)}}
+const rateOf=r=>{const At=r.area*r.minutes;return At>0?{r:r.m/At,s:Math.sqrt(Math.max(r.m,1))/At,At}:null};
+const Sx=(x,n)=>Math.pow(1+x*x,-(n+2)/2);
+
+/* ---------- sample data (shown only while you have no runs; never saved) ---------- */
+const rng=(s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296})(20261214);
+const expGap=r=>-Math.log(1-rng())/r;
+function stream(perSec,T){const out=[];let t=expGap(perSec);while(t<T){out.push(Math.round(t*10));t+=expGap(perSec)}return out}
+function lens(N,h,lmin){const out=[];while(out.length<N){const u=-Math.log(1-rng())/2,x=Math.sqrt(Math.exp(u)-1),l=Math.round(x*h*10)/10;if(l>=lmin)out.push(l)}return out}
+function makeSamples(){
+ const ev={m:stream(2.35,600),e:stream(0.48,600),a:stream(0.06,600),v:stream(0.005,600)};
+ const base={location:'Basement bench',alt:30,area:600,h:1.0,lmin:0.5,magnet:null,ev:null,src:'manual'};
+ return [
+  {...base,id:'s1',date:'2026-12-06',start:'19:10',minutes:10,hpa:1016,plate:-38,m:ev.m.length,e:ev.e.length,a:ev.a.length,v:ev.v.length,lengths:lens(90,1.0,0.5),notes:'First full run, tapped live',ev,src:'live'},
+  {...base,id:'s2',date:'2026-12-06',start:'19:25',minutes:10,hpa:1016,plate:-37,m:1371,e:301,a:41,v:2,lengths:lens(70,1.0,0.5),notes:''},
+  {...base,id:'s3',date:'2026-12-07',start:'20:02',minutes:10,hpa:1003,plate:-40,m:1426,e:276,a:33,v:4,lengths:[],notes:'Low-pressure evening'},
+  {...base,id:'s4',date:'2026-12-12',start:'14:30',minutes:10,location:'Hilltop, chamber in car',alt:520,hpa:955,plate:-35,m:1532,e:322,a:12,v:3,lengths:[],notes:'Same tank and light'}]}
+const SAMPLES=makeSamples();
+
+/* ---------- state and storage ---------- */
+let runs=LS.get('ccl.runs.v1',[]);
+let pending=new Set(LS.get('ccl.pending.v1',[]));
+let db=null,dbReady=false,dl=null;
+const saveLocal=()=>{LS.set('ccl.runs.v1',runs);LS.set('ccl.pending.v1',[...pending])};
+const sortRuns=()=>runs.sort((p,q)=>(p.date+p.start).localeCompare(q.date+q.start));
+const shown=()=>runs.length?runs:SAMPLES;
+const isSample=()=>!runs.length;
+function setStatus(html,where){$('status').innerHTML=html;if(where)$('whereTxt').textContent=where}
+
+function normalize(o){
+ const s=v=>v==null?'':String(v).slice(0,300);
+ const arr=v=>Array.isArray(v)?v.map(Number).filter(x=>isFinite(x)&&x>=0).slice(0,EVCAP):[];
+ let ev=null;if(o.ev&&typeof o.ev==='object'){ev={};for(const t of T)ev[t.k]=arr(o.ev[t.k])}
+ const d=/^\d{4}-\d{2}-\d{2}$/.test(o.date)?o.date:today();
+ return{id:typeof o.id==='string'&&/^[\w-]{1,40}$/.test(o.id)?o.id:newId(),date:d,start:/^\d{1,2}:\d{2}$/.test(o.start||'')?o.start.padStart(5,'0'):'',
+  minutes:num(o.minutes)||0,location:s(o.location),alt:num(o.alt),hpa:num(o.hpa),plate:num(o.plate),area:num(o.area)||0,
+  m:int0(o.m),e:int0(o.e),a:int0(o.a),v:int0(o.v),magnet:num(o.magnet),h:num(o.h),lmin:num(o.lmin),
+  lengths:arr(o.lengths).filter(x=>x>0).slice(0,5000),notes:s(o.notes),ev,src:o.src==='live'?'live':'manual'}}
+runs=runs.map(normalize);sortRuns();
+
+async function writeRun(r){
+ if(db){try{await db.collection('runs').doc(r.id).set(JSON.parse(JSON.stringify(r)));pending.delete(r.id);saveLocal();return}
+  catch(e){pending.add(r.id);saveLocal();accountFailed(e)}}
+ else{pending.add(r.id);saveLocal()}}
+async function putRun(r,quiet){r=normalize(r);const i=runs.findIndex(x=>x.id===r.id);if(i>=0)runs[i]=r;else runs.push(r);sortRuns();saveLocal();render();await writeRun(r);if(!quiet)renderPending()}
+let lastDeleted=null;
+async function delRun(id){const i=runs.findIndex(x=>x.id===id);if(i<0)return;lastDeleted=runs[i];runs.splice(i,1);pending.delete(id);saveLocal();render();
+ toast('Run deleted.',()=>{if(lastDeleted)putRun(lastDeleted);lastDeleted=null});
+ if(db){try{await db.collection('runs').doc(id).delete()}catch(e){accountFailed(e)}}}
+function accountFailed(e){
+ if(e&&(e.code==='invalid_argument'||e.code==='revoked'||e.code==='not_granted'||e.code==='capability_disabled'||e.code==='capability_removed')){db=null;dbReady=false}
+ setStatus('<b>Not saved to your account</b> · kept in this browser','in this browser only (your account storage refused the last save).')}
+
+function renderPending(){
+ const ids=[...pending].filter(id=>runs.some(r=>r.id===id));
+ $('pendingNote').innerHTML=db&&dbReady&&ids.length?`<div class="sample"><span>${ids.length} run${ids.length>1?'s are':' is'} saved only in this browser.</span><button type="button" id="upl">Save ${ids.length>1?'them':'it'} to your account</button></div>`:'';
+ const b=$('upl');if(b)b.onclick=async()=>{b.disabled=true;for(const id of ids){const r=runs.find(x=>x.id===id);if(r)await writeRun(r)}renderPending()}}
+
+/* account storage, when the page runs inside Claude */
+(async()=>{
+ if(!window.claude||typeof claude.use!=='function')return;
+ try{const d=await claude.use('downloads');if(d){dl=d;$('dlCsv').hidden=false}}catch(e){}
+ let d=null;try{d=await claude.use('db')}catch(e){}
+ if(!d)return;
+ db=d;setStatus('Connecting to your account…');
+ const timer=setTimeout(()=>{if(!dbReady)setStatus('<b>Account storage slow to answer</b> · showing runs saved in this browser')},10000);
+ try{db.collection('runs').onSnapshot(s=>{
+  const m=new Map();for(const doc of s.docs){const x=doc.data();if(x)m.set(doc.id,normalize({...x,id:doc.id}))}
+  if(!s.metadata.fromCache){clearTimeout(timer);dbReady=true}
+  const merged=[...m.values()];for(const r of runs)if(pending.has(r.id)&&!m.has(r.id))merged.push(r);
+  for(const id of [...pending])if(m.has(id))pending.delete(id);
+  if(dbReady||m.size){runs=merged;sortRuns();saveLocal();render()}
+  if(dbReady)setStatus('Saved to <b>your Claude account</b>','in your Claude account (private to you), with a copy in this browser.');
+  renderPending()},
+ e=>{clearTimeout(timer);db=null;dbReady=false;setStatus('<b>Account storage unavailable</b> · saving in this browser','in this browser only.');renderPending()})}
+ catch(e){db=null}
+})();
+
+/* ---------- live counting ---------- */
+const blankLive=()=>({run:false,acc:0,t0:0,date:'',start:'',n:{m:0,e:0,a:0,v:0},ev:{m:[],e:[],a:[],v:[]},order:[]});
+let live=LS.get('ccl.live.v1',null)||blankLive();
+const saveLive=()=>LS.set('ccl.live.v1',live);
+const activeMs=()=>live.acc+(live.run?Date.now()-live.t0:0);
+const started=()=>live.run||live.acc>0||live.order.length>0;
+const setup=()=>({location:$('s_loc').value,alt:num($('s_alt').value),hpa:num($('s_hpa').value),plate:num($('s_plate').value),area:num($('s_area').value),h:num($('s_h').value),magnet:num($('s_mag').value),notes:$('s_notes').value});
+const SETUP_IDS=['s_loc','s_alt','s_hpa','s_plate','s_area','s_h','s_mag','s_notes'];
+const savedSetup=LS.get('ccl.setup.v1',{s_loc:'Basement bench',s_alt:'30',s_area:'600',s_h:'1.0'});
+for(const id of SETUP_IDS){$(id).value=savedSetup[id]??'';$(id).addEventListener('input',()=>{const o={};for(const j of SETUP_IDS)o[j]=$(j).value;LS.set('ccl.setup.v1',o);liveStats();renderExpected()})}
+
+$('taps').innerHTML=T.map(t=>`<button type="button" class="tap" id="tap_${t.k}" style="--c:${t.c}" aria-label="Count one ${t.name} track"><span class="n" id="n_${t.k}">0</span><span class="l">${t.name}<kbd>${t.key.toUpperCase()}</kbd></span><svg viewBox="0 0 64 22" style="color:${t.c}" aria-hidden="true">${t.svg}</svg></button>`).join('');
+function startClock(){if(!live.date){const d=new Date();live.date=today();live.start=hhmm(d)}live.run=true;live.t0=Date.now()}
+function toggle(){if(live.run){live.acc+=Date.now()-live.t0;live.run=false}else startClock();saveLive();liveUI()}
+function tap(k){
+ if(!live.run){if(live.acc>0){flashNote('Paused. Press Resume to keep counting.');return}startClock()}
+ const t=Math.round(activeMs()/100);live.n[k]++;if(live.ev[k].length<EVCAP)live.ev[k].push(t);live.order.push(k);saveLive();
+ const b=$('tap_'+k);b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),90);liveUI()}
+function undo(){const k=live.order.pop();if(!k)return;if(live.ev[k].length===live.n[k])live.ev[k].pop();live.n[k]--;saveLive();liveUI()}
+let discardArm=0;
+function discard(){if(!started())return;if(Date.now()-discardArm>3000){discardArm=Date.now();$('discard').textContent='Click again to discard';$('discard').className='warn';setTimeout(()=>{$('discard').textContent='Discard';$('discard').className='ghost'},3000);return}
+ live=blankLive();saveLive();$('discard').textContent='Discard';$('discard').className='ghost';liveUI()}
+async function stop(){
+ if(!started())return;const ms=activeMs();if(ms<5000){flashNote('Count for at least a few seconds before saving.');return}
+ const s=setup();if(!(s.area>0)){flashNote('Enter the active area in Run setup first.');$('setupBox').open=true;$('s_area').focus();return}
+ if(live.run){live.acc+=Date.now()-live.t0;live.run=false}
+ const r={id:newId(),date:live.date,start:live.start,minutes:Math.round(ms/600)/100,...s,lmin:null,lengths:[],m:live.n.m,e:live.n.e,a:live.n.a,v:live.n.v,ev:live.ev,src:'live'};
+ live=blankLive();saveLive();liveUI();await putRun(r);toast('Run saved. Add track lengths later with Edit.',null);location.hash='runs'}
+let noteTimer=0;function flashNote(t){$('clockNote').textContent=t;clearTimeout(noteTimer);noteTimer=setTimeout(liveUI,2500)}
+const fmtClock=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+pad(s%60)};
+function liveUI(){
+ $('go').textContent=live.run?'Pause':live.acc>0?'Resume':'Start';
+ $('clock').textContent=fmtClock(activeMs());
+ $('clockNote').textContent=live.run?`Counting since ${live.start} on ${live.date}`:live.acc>0?'Paused':'Not started. Tapping a track starts the clock.';
+ for(const t of T)$('n_'+t.k).textContent=live.n[t.k];
+ $('stop').disabled=!started();$('undo').disabled=!live.order.length;$('discard').disabled=!started();
+ liveStats()}
+function liveStats(){
+ const ms=activeMs(),min=ms/60000,A=num($('s_area').value),N=live.n.m;
+ if(min>0.05&&A>0){const r=N/(A*min),s=Math.sqrt(Math.max(N,1))/(A*min);$('lvRate').textContent=`${r.toFixed(3)} ± ${s.toFixed(3)}`;
+  $('lvTxt').innerHTML=`Muon-like per cm² per minute. Expected at sea level for ${A} cm² over ${min.toFixed(1)} min: ${Math.round(FLO*A*min)} to ${Math.round(FHI*A*min)} muons. You are seeing <b>${(100*r/FLO).toFixed(0)}%</b> of 0.66.`}
+ else{$('lvRate').textContent='–';$('lvTxt').textContent='Muon-like rate per cm² per minute, with its ±1σ counting error. Starts after a few seconds.'}
+ const tot=Math.max(1,...T.map(t=>live.n[t.k]));
+ $('lvBars').innerHTML=T.map(t=>`<div class="bar"><span>${t.name}</span><i style="background:${t.c};width:${Math.max(1,live.n[t.k]/tot*100)}%"></i><b>${min>0.05?(live.n[t.k]/min).toFixed(1):'–'} /min</b></div>`).join('');
+ const now=ms/100,bins=Array(12).fill(0);for(let i=live.ev.m.length-1;i>=0;i--){const age=now-live.ev.m[i];if(age>1200)break;const b=11-Math.floor(age/100);if(b>=0&&b<12)bins[b]++}
+ const mx=Math.max(1,...bins);$('spark').innerHTML=bins.map(b=>`<i style="height:${b/mx*100}%"></i>`).join('');
+ const full=bins.slice(0,11),avg=full.reduce((p,q)=>p+q,0)/11;$('sparkTxt').textContent=ms>120000?`Average ${avg.toFixed(1)} per 10 s. Random counting alone moves each bar by about ±${Math.sqrt(avg).toFixed(1)}.`:''}
+setInterval(()=>{if(live.run){$('clock').textContent=fmtClock(activeMs());liveStats()}},250);
+$('go').onclick=toggle;$('undo').onclick=undo;$('discard').onclick=discard;$('stop').onclick=stop;
+for(const t of T)$('tap_'+t.k).addEventListener('click',()=>tap(t.k));
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||$('dlg').open)return;const tg=e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;
+ const k=e.key.toLowerCase();const t=T.find(x=>x.key===k);
+ if(t){e.preventDefault();tap(t.k)}else if(k==='z'){e.preventDefault();undo()}else if(e.key===' '&&tg!=='BUTTON'){e.preventDefault();toggle()}});
+
+/* ---------- runs table ---------- */
+function render(){renderTable();renderAnalysis();renderExpected()}
+function renderTable(){
+ const rs=shown(),sm=isSample();
+ $('sampleNote').innerHTML=sm?'<div class="sample">Sample runs, made up to show what the page does. They disappear when you save your first run.</div>':'';
+ $('runBody').innerHTML=rs.map(r=>{const q=rateOf(r);return`<tr>
+<td>${esc(r.date)}</td><td>${esc(r.start)}</td><td class="n">${fx(r.minutes,2)}</td><td>${esc(r.location)}</td><td class="n">${r.alt??''}</td><td class="n">${r.hpa??''}</td><td class="n">${r.plate??''}</td><td class="n">${r.area||''}</td>
+<td class="n">${r.m}</td><td class="n">${r.e}</td><td class="n">${r.a}</td><td class="n">${r.v}</td><td class="n">${r.magnet??''}</td><td class="n">${r.lengths.length||''}</td>
+<td class="n">${q?`${q.r.toFixed(3)} ± ${q.s.toFixed(3)}`:'–'}</td><td class="n">${q?(100*q.r/FLO).toFixed(0)+'%':'–'}</td><td>${esc(r.notes)}${r.src==='live'?' <span class="small">(tapped live)</span>':''}</td>
+<td class="acts">${sm?'':`<button type="button" class="ghost" data-ed="${esc(r.id)}">Edit</button> <button type="button" class="ghost" data-del="${esc(r.id)}">Delete</button>`}</td></tr>`}).join('');
+ const sel=$('rndRun'),cur=sel.value,live_=rs.filter(r=>r.ev&&r.ev.m.length>=30);
+ sel.innerHTML=live_.length?live_.map(r=>`<option value="${esc(r.id)}">${esc(r.date)} ${esc(r.start)} · ${r.ev.m.length} muon taps</option>`).join(''):'<option value="">No runs with tap times yet</option>';
+ if(live_.some(r=>r.id===cur))sel.value=cur}
+$('runBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ed)openForm(runs.find(r=>r.id===b.dataset.ed));if(b.dataset.del)delRun(b.dataset.del)});
+
+/* ---------- form ---------- */
+let editing=null;
+const F=['date','start','min','loc','alt','hpa','plate','area','m','e','a','v','mag','h','lmin','len','notes'];
+function openForm(r){
+ editing=r||null;const s=setup();
+ const v=r?{date:r.date,start:r.start,min:r.minutes,loc:r.location,alt:r.alt,hpa:r.hpa,plate:r.plate,area:r.area,m:r.m,e:r.e,a:r.a,v:r.v,mag:r.magnet,h:r.h,lmin:r.lmin,len:r.lengths.join(' '),notes:r.notes}
+ :{date:today(),start:hhmm(new Date()),min:10,loc:s.location,alt:s.alt,hpa:s.hpa,plate:s.plate,area:s.area,m:'',e:'',a:'',v:'',mag:s.magnet,h:s.h,lmin:'',len:'',notes:''};
+ for(const f of F)$('f_'+f).value=v[f]??'';
+ $('dlgTitle').textContent=r?'Edit run':'Add a run';$('f_err').textContent='';
+ try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}
+ $('f_'+(r?'len':'m')).focus()}
+$('addRun').onclick=()=>openForm(null);
+$('f_cancel').onclick=()=>$('dlg').close();
+$('runForm').addEventListener('submit',async e=>{
+ e.preventDefault();const g=f=>$('f_'+f).value;
+ if(!(num(g('min'))>0)||!(num(g('area'))>0)){$('f_err').textContent='Minutes and active area must be more than zero.';return}
+ const bad=g('len').split(/[\s,;]+/).filter(x=>x&&!(parseFloat(x)>0));if(bad.length){$('f_err').textContent='These lengths are not positive numbers: '+bad.slice(0,5).join(', ');return}
+ const r={...(editing||{id:newId(),ev:null,src:'manual'}),date:g('date'),start:g('start'),minutes:num(g('min')),location:g('loc'),alt:num(g('alt')),hpa:num(g('hpa')),plate:num(g('plate')),area:num(g('area')),
+  m:g('m'),e:g('e'),a:g('a'),v:g('v'),magnet:num(g('mag')),h:num(g('h')),lmin:num(g('lmin')),lengths:g('len').split(/[\s,;]+/).map(parseFloat).filter(x=>x>0),notes:g('notes')};
+ $('dlg').close();await putRun(r)});
+
+/* ---------- analysis ---------- */
+function renderAnalysis(){
+ const rs=shown().filter(r=>r.area>0&&r.minutes>0);
+ $('anaScope').textContent=isSample()?'Worked on the sample runs until you save your own.':`Using all ${rs.length} of your runs with an area and a time.`;
+ /* 1 combined rate */
+ if(!rs.length){$('aRate').textContent='–';$('aRateTxt').textContent='No runs yet.';$('aRuns').innerHTML='';}
+ else{
+  const N=rs.reduce((p,r)=>p+r.m,0),At=rs.reduce((p,r)=>p+r.area*r.minutes,0),R=N/At,sR=Math.sqrt(Math.max(N,1))/At;
+  $('aRate').textContent=`${R.toFixed(3)} ± ${sR.toFixed(3)}`;
+  let t=`Muon-like per cm² per minute from ${N.toLocaleString()} tracks in ${rs.length} run${rs.length>1?'s':''} (±${(100/Math.sqrt(Math.max(N,1))).toFixed(1)}%). That is <b>${(100*R/FLO).toFixed(0)}%</b> of the expected 0.66, or ${(100*R).toFixed(0)}% of the round figure 1.`;
+  if(rs.length>=2&&R>0){let c=0;for(const r of rs){const ex=R*r.area*r.minutes;c+=(r.m-ex)**2/ex}const k=rs.length-1,p=chi2p(c,k);
+   t+=`<br>Constant-rate test: χ² = ${c.toFixed(1)} for ${k} degree${k>1?'s':''} of freedom, p = ${p<0.001?p.toExponential(1):p.toFixed(3)}. <span class="verdict ${p<0.05?'badc':'good'}">${p<0.05?'The runs differ by more than counting noise: look for a change in setup, area, lighting, altitude or pressure.':'The runs agree within counting noise.'}</span>`}
+  $('aRateTxt').innerHTML=t;
+  const mx=Math.max(...rs.map(r=>{const q=rateOf(r);return q.r+q.s}))*1.08;
+  $('aRuns').innerHTML=rs.map(r=>{const q=rateOf(r);const L=v=>Math.max(0,Math.min(100,v/mx*100));return`<div class="rrow"><span>${esc(r.date)} ${esc(r.start)}</span><div class="wbar"><i style="left:0;width:${L(q.r)}%"></i><s style="left:${L(q.r-q.s)}%;width:${L(q.r+q.s)-L(q.r-q.s)}%"></s><u style="left:${L(R)}%"></u></div><b>${q.r.toFixed(3)} ± ${q.s.toFixed(3)}</b></div>`}).join('')}
+ /* 2 altitude and pressure */
+ drawAlt(rs);
+ /* 3 angle */
+ renderAngle(shown());
+ /* 4 random */
+ renderRandom();
+ /* 5 mix */
+ const tot={m:0,e:0,a:0,v:0};for(const r of shown())for(const t of T)tot[t.k]+=r[t.k];const all=T.reduce((p,t)=>p+tot[t.k],0);
+ $('mix').innerHTML=all?T.map(t=>`<i style="background:${t.c};width:${tot[t.k]/all*100}%" title="${t.name}"></i>`).join(''):'';
+ $('mixLeg').innerHTML=T.map(t=>`<span style="--c:${t.c}">${t.name} ${all?(100*tot[t.k]/all).toFixed(1):0}% (${tot[t.k]})</span>`).join('');
+ const al=shown().filter(r=>r.minutes>0);const aRate=al.length?al.reduce((p,r)=>p+r.a,0)/al.reduce((p,r)=>p+r.minutes,0):0;
+ $('mixTxt').innerHTML=all?`Alphas: ${aRate.toFixed(1)} per minute overall. Alphas come mostly from radon in room air and from the plate surface, not from space, so they rise in a closed basement and after the room has been shut up, and fall with fresh air. Logging them against ventilation is a small experiment of its own. Electron-like tracks include low-energy cosmic electrons and Compton electrons from local gamma rays; the magnet test on the build page separates them.`:''}
+function drawAlt(rs){
+ const svg=$('altPlot'),W=Math.max(280,svg.clientWidth||520),H=240,pts=rs.filter(r=>r.alt!=null).map(r=>{const q=rateOf(r);return{x:r.alt/1000,y:q.r,s:q.s}});
+ const alts=[...new Set(pts.map(p=>p.x))];
+ if(alts.length<2){svg.style.display='none';$('altTxt').innerHTML='Log runs at two or more altitudes (a hill, an upper floor is too small; aim for a few hundred metres) to fit rate against altitude.';}
+ else{svg.style.display='';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const f=wfit(pts),x0=Math.min(...alts),x1=Math.max(...alts),xr=x1-x0||1,ylo=Math.min(...pts.map(p=>p.y-p.s)),yhi=Math.max(...pts.map(p=>p.y+p.s)),yr=(yhi-ylo)||yhi||1;
+  const L=48,Rr=14,Tp=14,B=36,X=x=>L+(x-x0+xr*.05)/(xr*1.1)*(W-L-Rr),Y=y=>Tp+(1-(y-ylo+yr*.15)/(yr*1.3))*(H-Tp-B);
+  let g=`<line x1="${L}" y1="${H-B}" x2="${W-Rr}" y2="${H-B}" stroke="#3a4a59"/><line x1="${L}" y1="${Tp}" x2="${L}" y2="${H-B}" stroke="#3a4a59"/>`;
+  g+=`<text x="${(L+W-Rr)/2}" y="${H-6}" fill="#9fb0c0" font-size="13" text-anchor="middle">altitude (m)</text><text x="12" y="${(Tp+H-B)/2}" fill="#9fb0c0" font-size="13" text-anchor="middle" transform="rotate(-90 12 ${(Tp+H-B)/2})">rate /cm²/min</text>`;
+  g+=`<text x="${X(x0)}" y="${H-B+16}" fill="#9fb0c0" font-size="12" text-anchor="middle">${Math.round(x0*1000)}</text><text x="${X(x1)}" y="${H-B+16}" fill="#9fb0c0" font-size="12" text-anchor="middle">${Math.round(x1*1000)}</text>`;
+  g+=`<text x="${L-6}" y="${Y(yhi)+4}" fill="#9fb0c0" font-size="12" text-anchor="end">${yhi.toFixed(2)}</text><text x="${L-6}" y="${Y(ylo)+4}" fill="#9fb0c0" font-size="12" text-anchor="end">${ylo.toFixed(2)}</text>`;
+  if(f)g+=`<line x1="${X(x0)}" y1="${Y(f.a+f.b*x0)}" x2="${X(x1)}" y2="${Y(f.a+f.b*x1)}" stroke="#ff8a4c" stroke-width="2"/>`;
+  for(const p of pts)g+=`<line x1="${X(p.x)}" y1="${Y(p.y-p.s)}" x2="${X(p.x)}" y2="${Y(p.y+p.s)}" stroke="#e8eef4"/><circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4.5" fill="#7fe3ff"/>`;
+  svg.innerHTML=g;
+  if(f&&f.a>0){const pk=100*f.b/f.a,spk=100*f.sb/f.a,dh=(x1-x0),obs=(f.a+f.b*x1)/(f.a+f.b*x0),nod=Math.exp(dh/CTAU);
+   $('altTxt').innerHTML=`Fit: rate changes by <b>${pk>=0?'+':''}${pk.toFixed(0)} ± ${spk.toFixed(0)}% per km</b>. Across your ${Math.round(dh*1000)} m span the fitted rate goes up ×${obs.toFixed(2)}. With no time dilation it would go up by at least ×${nod.toFixed(nod<10?2:0)} (e<sup>Δh/659 m</sup>). Keep the same tank, light and area at both heights, or the efficiency change will swamp the altitude change.`}
+  else $('altTxt').textContent='Not enough spread to fit a line.'}
+ const alt=rs.map(r=>r.alt).filter(a=>a!=null).sort((p,q)=>p-q),med=alt.length?alt[Math.floor(alt.length/2)]:null;
+ const grp=rs.filter(r=>r.hpa!=null&&(med==null||r.alt==null||Math.abs(r.alt-med)<=100));
+ const hp=grp.map(r=>r.hpa);
+ if(grp.length<2||Math.max(...hp)-Math.min(...hp)<2){$('hpaTxt').innerHTML='Pressure: log the pressure on two or more runs at the same place, a few hPa apart, to measure the barometric effect.';return}
+ const pts2=grp.map(r=>{const q=rateOf(r);return{x:r.hpa,y:q.r,s:q.s}}),f2=wfit(pts2),mean=grp.reduce((p,r)=>p+r.m,0)/grp.reduce((p,r)=>p+r.area*r.minutes,0);
+ if(!f2){$('hpaTxt').textContent='';return}
+ const ph=100*f2.b/mean,sph=100*f2.sb/mean;
+ $('hpaTxt').innerHTML=`Pressure, ${grp.length} runs at one altitude: <b>${ph>=0?'+':''}${ph.toFixed(2)} ± ${sph.toFixed(2)}% per hPa</b>. Ground-level muon detectors measure about −0.15% per hPa. ${Math.abs(ph+0.15)<2*sph?'Your value is consistent with that.':'Your value differs from that by more than 2σ; with chamber data a changing efficiency is the usual cause.'}`}
+function renderAngle(rs){
+ const use=rs.filter(r=>r.h>0&&r.lengths.length);
+ if(!use.length){$('angTxt').innerHTML='Add muon track lengths and the layer thickness h to a run (Edit) to test the cos²θ law. Measure lengths from a photo with a ruler in the frame.';$('angTable').innerHTML='';$('angHist').innerHTML='';return}
+ let N=0,su=0;const xs=[];const per=[];
+ for(const r of use){const x0=(r.lmin||0)/r.h,u0=Math.log(1+x0*x0);let n=0;for(const l of r.lengths){const x=l/r.h;if(x<x0)continue;xs.push(x);su+=Math.log(1+x*x)-u0;n++}N+=n;per.push({n,x0})}
+ if(N<5||!(su>0)){$('angTxt').textContent='Need at least 5 measured tracks longer than the shortest length counted.';$('angTable').innerHTML='';$('angHist').innerHTML='';return}
+ const k=N/su,n=2*k-2,sn=2*k/Math.sqrt(N);
+ const zs=Math.abs(n-2)/sn;
+ $('angTxt').innerHTML=`From ${N} tracks in ${use.length} run${use.length>1?'s':''}: <b>n = ${n.toFixed(2)} ± ${sn.toFixed(2)}</b> (statistical only). The cos² law says n = 2; you are ${zs.toFixed(1)}σ away. ${zs<2?'<span class="good verdict">Consistent with cos²θ.</span>':'<span class="badc verdict">Off by more than 2σ: check h, edge-cut tracks and the shortest length counted.</span>'}`;
+ const expAbove=X=>per.reduce((p,q)=>p+(X<=q.x0?q.n:q.n*Sx(X,2)/Sx(q.x0,2)),0);
+ $('angTable').innerHTML=`<div class="scroll"><table><thead><tr><th>Tracks longer than</th><th class="n">Seen</th><th class="n">Expected for cos²</th></tr></thead><tbody>${[1,2,3].map(X=>{const o=xs.filter(x=>x>X).length,e=expAbove(X);return`<tr><td>${X}h</td><td class="n">${o} ± ${Math.sqrt(Math.max(o,1)).toFixed(0)}</td><td class="n">${e.toFixed(1)}</td></tr>`}).join('')}</tbody></table></div>`;
+ const edges=[0,0.5,1,1.5,2,3,Infinity],rows=[];
+ for(let i=0;i<edges.length-1;i++){const a=edges[i],b=edges[i+1],o=xs.filter(x=>x>=a&&x<b).length;
+  const e=per.reduce((p,q)=>{const lo=Math.max(a,q.x0);if(b<=lo)return p;return p+q.n*(Sx(lo,2)-(b===Infinity?0:Sx(b,2)))/Sx(q.x0,2)},0);rows.push({lab:b===Infinity?`over ${a}h`:`${a}–${b}h`,o,e})}
+ const mx=Math.max(1,...rows.map(r=>Math.max(r.o,r.e)));
+ $('angHist').innerHTML=rows.map(r=>`<span>${r.lab}</span><div class="pair"><i style="background:var(--mu);width:${r.o/mx*100}%"></i><i style="background:#5d6f80;width:${r.e/mx*100}%"></i></div><b class="small">${r.o} vs ${r.e.toFixed(0)}</b>`).join('')}
+function renderRandom(){
+ const r=shown().find(x=>x.id===$('rndRun').value);
+ if(!r||!r.ev){$('rndTxt').innerHTML='Runs counted with the tap buttons keep each tap\'s time. Save one with at least 30 muon taps to check that arrivals look random.';return}
+ const t=r.ev.m.map(v=>v/10).sort((p,q)=>p-q),Tt=r.minutes*60,nb=Math.floor(Tt/10);
+ if(nb<5){$('rndTxt').textContent='Run too short: need at least 50 seconds.';return}
+ const b=Array(nb).fill(0);for(const x of t){const i=Math.floor(x/10);if(i<nb)b[i]++}
+ const mean=b.reduce((p,q)=>p+q,0)/nb,vr=b.reduce((p,q)=>p+(q-mean)**2,0)/(nb-1),F=vr/mean,sF=Math.sqrt(2/(nb-1));
+ const rate=t.length/Tt;let short=0;for(let i=1;i<t.length;i++)if(t[i]-t[i-1]<0.5)short++;const fo=short/Math.max(1,t.length-1),fe=1-Math.exp(-rate*0.5);
+ const zF=(F-1)/sF;
+ $('rndTxt').innerHTML=`${t.length} muon taps in ${nb} bins of 10 s: mean ${mean.toFixed(1)}, variance ${vr.toFixed(1)}. <b>Variance ÷ mean = ${F.toFixed(2)}</b> (random gives 1.00 ± ${sF.toFixed(2)}). ${Math.abs(zF)<2?'<span class="good verdict">Looks like random arrivals.</span>':zF>0?'<span class="badc verdict">More bunched than random: the vapor layer or your attention probably drifted during the run.</span>':'<span class="badc verdict">Smoother than random: usually a sign of tapping at a steady rhythm rather than at each track.</span>'}<br>Gaps under 0.5 s: <b>${(100*fo).toFixed(0)}%</b> seen, ${(100*fe).toFixed(0)}% expected at ${rate.toFixed(2)} per second. ${fo<fe-0.03?`The shortfall is tapping dead time: tracks that arrive together get one tap, so your count is a lower limit by roughly ${(100*(fe-fo)).toFixed(0)}% of gaps.`:'No sign of tapping dead time.'}`}
+$('rndRun').addEventListener('change',renderRandom);
+function renderExpected(){
+ const s=setup();const A=s.area;
+ if(!(A>0)){$('expTxt').textContent='Enter the active area in Run setup.';return}
+ const lo=FLO*A,hi=FHI*A,n100=100/lo,n400=400/lo;
+ $('expTxt').innerHTML=`For <b>${A} cm²</b> at sea level: <b>${lo.toFixed(0)} to ${hi.toFixed(0)}</b> muons per minute cross it (${(lo/60).toFixed(1)} to ${(hi/60).toFixed(1)} per second). A perfect chamber would reach ±10% (100 counts) in ${n100<1?(n100*60).toFixed(0)+' s':n100.toFixed(1)+' min'} and ±5% (400 counts) in ${n400<1?(n400*60).toFixed(0)+' s':n400.toFixed(1)+' min'}; divide by your efficiency for the real time. Track length test: with h = ${s.h||1} cm, about 25% of muon tracks should be longer than ${(s.h||1).toFixed(1)} cm, 4% longer than ${(2*(s.h||1)).toFixed(1)} cm.`}
+let rT=0;new ResizeObserver(()=>{clearTimeout(rT);rT=setTimeout(()=>drawAlt(shown().filter(r=>r.area>0&&r.minutes>0)),120)}).observe($('altPlot').parentElement);
+
+/* ---------- export / import ---------- */
+const COLS=["Date","Start time","Minutes","Location","Altitude (m)","Pressure (hPa)","Plate temp (°C)","Active area (cm²)","Muon-like","Electron","Alpha","V / kink / shower","Magnet (T)","Notes","Layer h (cm)","Shortest length counted (cm)","Track lengths (cm)","Muon rate (/cm²/min)","Rate error"];
+const KEYS=['date','start','minutes','location','alt','hpa','plate','area','m','e','a','v','magnet','notes','h','lmin','lengths'];
+const q=v=>{const s=v==null?'':String(v);return/[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+function csv(){return[COLS.map(q).join(','),...runs.map(r=>{const x=rateOf(r);return[...KEYS.map(k=>k==='lengths'?r.lengths.join(' '):r[k]),x?x.r.toFixed(4):'',x?x.s.toFixed(4):''].map(q).join(',')})].join('\n')}
+function parseCSV(t){const rows=[];let row=[],f='',inq=false;for(let i=0;i<t.length;i++){const c=t[i];if(inq){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else inq=false}else f+=c}else if(c==='"')inq=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}if(f!==''||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()!==''))}
+async function copyBtn(btn,txt){const o=btn.textContent;try{await navigator.clipboard.writeText(txt);btn.textContent='Copied'}catch(e){btn.textContent='Copy blocked: use Download or select the text'}setTimeout(()=>btn.textContent=o,2200)}
+$('cpCsv').onclick=()=>runs.length?copyBtn($('cpCsv'),csv()):flashBtn($('cpCsv'),'No runs of your own yet');
+$('cpJson').onclick=()=>runs.length?copyBtn($('cpJson'),JSON.stringify({app:'cloud-chamber-logger',version:1,runs},null,0)):flashBtn($('cpJson'),'No runs of your own yet');
+function flashBtn(b,t){const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,2000)}
+$('dlCsv').onclick=async()=>{if(!dl||!runs.length)return flashBtn($('dlCsv'),'No runs of your own yet');try{await dl.save({filename:`cloud-chamber-runs-${today()}.csv`,data:csv()})}catch(e){if(e&&e.code!=='declined')flashBtn($('dlCsv'),'Download not available here')}};
+$('doImp').onclick=async()=>{
+ const t=$('imp').value.trim();let add=[];
+ try{if(t.startsWith('{')||t.startsWith('[')){const j=JSON.parse(t);add=(Array.isArray(j)?j:j.runs||[]).map(normalize)}
+  else{const rows=parseCSV(t),hd=rows.shift().map(h=>h.trim().toLowerCase());const idx=COLS.slice(0,17).map(c=>hd.indexOf(c.toLowerCase()));
+   if(idx[0]<0||idx[2]<0||idx[7]<0||idx[8]<0)throw new Error('Need at least the Date, Minutes, Active area (cm²) and Muon-like columns.');
+   add=rows.map(r=>{const o={src:'manual'};KEYS.forEach((k,i)=>{if(idx[i]>=0)o[k]=r[idx[i]]});o.lengths=String(o.lengths||'').split(/[\s,;]+/).map(parseFloat).filter(x=>x>0);return normalize(o)})}}
+ catch(e){$('impMsg').textContent='Could not read that: '+(e.message||'format not recognised');return}
+ add=add.filter(r=>r.minutes>0&&r.area>0);const have=new Set(runs.map(r=>r.id));let n=0;
+ for(const r of add){if(have.has(r.id))r.id=newId();await putRun(r,true);n++}
+ renderPending();$('impMsg').textContent=`Added ${n} run${n===1?'':'s'}.`;if(n)$('imp').value=''};
+
+/* ---------- toast ---------- */
+let tT=0;function toast(t,fn){$('toastTxt').textContent=t;const b=$('toastBtn');b.hidden=!fn;b.onclick=()=>{fn&&fn();$('toast').classList.remove('on')};$('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),6000)}
+
+liveUI();render();
+}
+</script>
+</body></html>

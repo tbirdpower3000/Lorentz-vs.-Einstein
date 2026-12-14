@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Home cloud chamber</title>
-<meta name="claude:search" content="A build guide and lab manual for a home diffusion cloud chamber that shows cosmic-ray muon tracks. Covers parts, costs and safety, the vapor physics, how to tell particle tracks apart, measurements of muon rate, angle and magnetic curvature, and a data sheet. Dark page with a drawn chamber full of glowing tracks, plus small calculators.">
+<meta name="claude:search" content="A build guide and lab manual for a home diffusion cloud chamber that shows cosmic-ray muon tracks. Covers parts, costs and safety, the vapor physics, how to tell particle tracks apart, measurements of muon rate, angle and magnetic curvature, and a data sheet that links to a separate logging tool. Dark page with a drawn chamber full of glowing tracks, plus small calculators.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0a0e13;--bg2:#121922;--ink:#e8eef4;--mut:#9fb0c0;--ac:#7fe3ff;--warn:#ff8a4c;--line:#25313d}
@@ -102,7 +102,7 @@ ol li,ul li{margin:4px 0}
 </svg>
 </div></header>
 
-<nav class="nav" aria-label="Sections"><a href="#build">Build it</a><a href="#safety">Safety</a><a href="#physics">Why tracks form</a><a href="#tracks">Reading tracks</a><a href="#measure">Measurements</a><a href="#dilation">Time dilation</a><a href="#upgrades">Upgrades</a><a href="#sheet">Data sheet</a></nav>
+<nav class="nav" aria-label="Sections"><a href="#build">Build it</a><a href="#safety">Safety</a><a href="#physics">Why tracks form</a><a href="#tracks">Reading tracks</a><a href="#measure">Measurements</a><a href="#dilation">Time dilation</a><a href="#upgrades">Upgrades</a><a href="#sheet">Data sheet</a><a href="https://claude.ai/artifact/DZbeoEPRrkvrKB98RAF1WZ">Data logger</a></nav>
 
 <section class="band" id="build"><div class="wrap">
 <h2>Build it in an afternoon with grocery and hardware store parts</h2>
@@ -277,13 +277,14 @@ print(f"{events} new long tracks in {n / fps / 60:.1f} min")</pre>
 <section class="band alt" id="sheet"><div class="wrap">
 <h2>Data sheet for each run</h2>
 <p>One row per counting period. Keep periods the same length (5 or 10 minutes) so rates compare directly. Print this page, or copy the column headings into a spreadsheet.</p>
+<p><b>Or log runs in the <a href="https://claude.ai/artifact/DZbeoEPRrkvrKB98RAF1WZ">cloud chamber logger</a>:</b> tap a button for each track as it appears (or type in counts from a video), and it keeps every run with these same columns, then works out rates with error bars, efficiency, a constant-rate test, rate against altitude and pressure, the cos² angle law from track lengths, and a randomness check. It exports CSV with these headings.</p>
 <button id="cp2" type="button">Copy headings as CSV</button>
 <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr id="sheetHead"></tr></thead><tbody id="sheetBody"></tbody></table></div>
 <p class="small" style="margin-top:12px">Also record once per session: tank size, plate material and size, measured layer thickness h, magnet position and field estimate, camera model and settings, and anything odd (a leak, a bump, someone walking past with a flashlight).</p>
 </div></section>
 
 <footer class="band foot"><div class="wrap small">
-Related pages: <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m#muon">simulator, muon tab</a> · <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">combined big-picture page</a>. Standard values from the Particle Data Group review of cosmic rays and passage of particles through matter.
+Related pages: <a href="https://claude.ai/artifact/DZbeoEPRrkvrKB98RAF1WZ">cloud chamber logger</a> · <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m#muon">simulator, muon tab</a> · <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">combined big-picture page</a>. Standard values from the Particle Data Group review of cosmic rays and passage of particles through matter.
 </div></footer>
 
 <script>
