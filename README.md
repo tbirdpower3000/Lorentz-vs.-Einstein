@@ -136,7 +136,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 
 | Date | Change |
 |------|--------|
-| 2026-12-14 | Updated Experiments: home and Stony Brook (row 12): six new home experiments (pressure, GPU lattice pairing, public GRB and supernova data, Bell warm-up, frequency ladder), links to the logger, speed circle, Bell, vacuum and frequency pages, and a 3D muon telescope. |
+| 2026-12-14 | Updated Experiments: home and Stony Brook (row 12): five new home experiments (pressure, GPU lattice pairing, public GRB and supernova data, Bell warm-up, frequency ladder), links to the logger, speed circle, Bell, vacuum and frequency pages, and a 3D muon telescope. |
 | 2026-12-14 | Added the Competing theories of space comparison page (row 17). |
 | 2026-12-14 | Added the Free-thinker research path page (page 16). |
 | 2026-12-13 | Revised the Seismograph of the forces page after an independent review: nine corrections (gravity's strength with energy, strong coupling at 1 GeV, mass-radius attribution, clock tests), W, Z and Higgs decay added to the seismogram, and new material on contraction, bag pressure, shear and kill criteria. |
