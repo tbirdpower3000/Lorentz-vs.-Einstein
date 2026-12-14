@@ -162,3 +162,39 @@ gm = math.sqrt(1+1/a_mu); p = mmu_GeV*math.sqrt(gm*gm-1)
 print(f"magic gamma {gm:.3f}, p {p:.4f} GeV/c, radius {p*1e9*e/c/(e*B):.3f} m")
 fa = a_mu*e*B/m_mu/(2*math.pi); fc = e*B/(m_mu*gm)/(2*math.pi)
 print(f"f_a {fa/1e3:.1f} kHz, f_c {fc/1e6:.3f} MHz, slip per lap 360*a*gamma = {360*a_mu*gm:.3f} deg (= 360 f_a/f_c {360*fa/fc:.3f})")
+
+print("\n# 17. Sky from a near-light ship: aberration and Doppler beaming")
+T0 = 2.7255
+def ab(th, b): return math.acos((math.cos(th)+b)/(1+b*math.cos(th)))  # star at angle th in medium frame -> seen angle
+for b in (0.5, 0.9, 0.99, 0.999):
+    g = 1/math.sqrt(1-b*b); half = math.degrees(ab(math.pi/2, b))
+    ok(f"beta {b}: side star (90 deg) seen at arccos(beta)", abs(half-math.degrees(math.acos(b))) < 1e-9)
+    Dahead = math.sqrt((1+b)/(1-b)); Dback = 1/Dahead
+    print(f"beta {b}: half the sky inside {half:.2f} deg; CMB ahead {T0*Dahead:.2f} K, behind {T0*Dback:.3f} K; side star D = {1/g:.3f}")
+# check D(theta') = 1/(gamma(1 - beta cos theta')) equals gamma(1 + beta cos theta)
+b = 0.9; g = 1/math.sqrt(1-b*b); th = 1.1; thp = ab(th, b)
+ok("Doppler forms agree", abs(1/(g*(1-b*math.cos(thp))) - g*(1+b*math.cos(th))) < 1e-12)
+
+print("\n# 18. Pion decay pi -> mu nu in 3D: rest-frame sphere becomes a stretched, shifted ellipsoid")
+mpi, mmu = 139.57039, 105.6583755
+ps = (mpi**2-mmu**2)/(2*mpi); Es = math.hypot(ps, mmu); bs = ps/Es; gs = Es/mmu
+print(f"p* {ps:.3f} MeV/c, E* {Es:.3f} MeV, beta* {bs:.4f}, gamma* {gs:.4f}, muon K.E. {Es-mmu:.3f} MeV")
+for Epi in (1000.0, 10000.0):
+    g = Epi/mpi; b = math.sqrt(1-1/g**2)
+    thmax = math.degrees(math.asin(bs*gs/(b*g)))
+    # brute force: boost rest-frame directions, take max lab angle
+    best = 0
+    for k in range(200001):
+        c_ = -1+2*k/200000; s_ = math.sqrt(max(0, 1-c_*c_))
+        pz = g*(ps*c_+b*Es); pt = ps*s_; best = max(best, math.degrees(math.atan2(pt, pz)))
+    ok(f"E_pi {Epi:.0f} MeV: max muon angle {thmax:.4f} deg (brute {best:.4f})", abs(thmax-best) < 1e-3)
+    print(f"  ellipsoid: transverse semi-axis {ps:.2f}, long semi-axis {g*ps:.2f}, centre {g*b*Es:.1f} MeV/c; muon p from {g*(b*Es-ps):.1f} (backward) to {g*(b*Es+ps):.1f} (forward) MeV/c")
+
+print("\n# 19. A swirl tied to the medium's rest frame (PPN preferred-frame terms)")
+w = 369.8e3; Re = 6.371e6; U = GM/Re
+g0i_pf = 0.5*(w/c)*U/c**2          # coefficient of (alpha1 - 2 alpha2)
+spin = 2*G*Jn/(c*c*Re**2)
+print(f"Earth surface: preferred-frame swirl speed = (alpha1-2alpha2) x {c*g0i_pf*1e6:.1f} um/s vs spin swirl {spin*1e6:.3f} um/s (ratio {c*g0i_pf/spin:.0f})")
+a1 = 3.7e-5
+print(f"alpha1 <~ {a1:.1e} (PSR J1738+0333, 95%): medium-frame swirl <= {a1*c*g0i_pf*1e6:.4f} um/s = {a1*c*g0i_pf/spin*100:.1f}% of spin swirl")
+print(f"alpha2: weak field |alpha2| < 4e-7 (solar spin vs ecliptic); strong field |alpha2| < 1.8e-4 (pulsars)")
