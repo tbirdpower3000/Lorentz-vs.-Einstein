@@ -88,6 +88,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 | 15 | **Seismograph of the forces** | [open](https://claude.ai/artifact/2oSfDZWDY99q6r4HCVCo9Q) | [pages/13-seismograph-of-the-forces.html](pages/13-seismograph-of-the-forces.html) | Each force as its own channel of one medium, like P, S and surface waves. Centrepiece: tomography of the proton (charge radius 0.84 fm, gluon core 0.47 to 0.76 fm, pressure about 10³⁵ Pa with the zero crossing near 0.6 fm, shear stress, the bag-model vacuum pressure 9.2 × 10³³ Pa, spin and mass splits, boosted pancake with the Heaviside and Lorentz contraction argument read both ways). Interactive seismogram with real strengths, ranges, group delays and particle decay; running couplings (near-meeting at 10¹⁶ GeV only with supersymmetry); Weinberg mixing, neutrino oscillation, confinement, the GW150914 chirp; what a single medium must explain. |
 | 16 | Free-thinker research path | [open](https://claude.ai/artifact/W6Q57A57Limkd2ywTayci6) | [pages/14-research-path.html](pages/14-research-path.html) | Where a working physicist would push the medium idea next: one shared speed limit (analogue gravity), quantum nonlocality and a preferred "now", one prediction relativity doesn't make, vacuum energy, and the Lagrangian toolkit. Each has a plain-language box, a staged reading list of verified papers, and a next step; ends with a 12-week plan. |
 | 17 | **Competing theories of space** (comparison) | [open](https://claude.ai/artifact/Tm7kgVaVB1H85eNWRRebc4) | [pages/15-competing-theories.html](pages/15-competing-theories.html) | Nine theories side by side: special and general relativity, Lorentz ether theory, Einstein-aether, Hořava gravity, the SME, analogue/emergent gravity, Bohmian mechanics with a preferred frame, and the medium model. Each with core claim, what differs, current limits and status, plus a log-scale chart of how tightly relativity is tested. |
+| 20 | **Vacuum energy test** | [open](https://claude.ai/artifact/VaW41goK9arD6o4ePRe9m3) | [pages/18-vacuum-energy-test.html](pages/18-vacuum-energy-test.html) | Can the medium cancel its own 10¹²⁰ vacuum energy the way Volovik's superfluid does? Yes: a settled grain medium has ε − μn = −P = 0, shown in an interactive grain chain (zero-point energy absorbed by a 4.8% spacing change). No: the leftover. Matter residue gives 2.6×10⁻⁵ of the measured 5.25×10⁻¹⁰ J/m³, a fixed share of critical density is ruled out, and Klinkhamer–Volovik relaxation gives 0.36 of it but behaves like matter. Also shows the workbook's "tension" must be a stiffness. Includes a relaxation simulator and DES/DESI evolving dark-energy hints. Numbers from `calculations/vacuum_energy_verify.py`. |
 
 ---
 
@@ -118,6 +119,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 4. **Preferred-frame tests.** A static scalar gravity medium also fails the α₁ preferred-frame tests. Which version of the medium survives them?
 5. **What does the medium explain that relativity doesn't?** Nonlocality and absolute time are the usual answers; neither gives a measurable difference yet.
 6. **Strong gravity.** Does the black-hole shadow come out at 52.7 µas (medium) or 50.4 µas (GR) as precision improves?
+7. **Vacuum energy leftover.** A settled medium cancels its zero-point energy exactly, but no worked disturbance yet gives the measured 5.25×10⁻¹⁰ J/m³ staying constant (see row 20). A proposed K7 is on that page, not yet adopted.
 
 **Next steps**
 
@@ -136,6 +138,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 
 | Date | Change |
 |------|--------|
+| 2026-12-14 | Added the Vacuum energy test page (row 20) and its check script. Uses the 9.3×10⁻²⁸ m light-only grain limit from the Grain-size prediction page. |
 | 2026-12-14 | Added the Competing theories of space comparison page (row 17). |
 | 2026-12-14 | Added the Free-thinker research path page (page 16). |
 | 2026-12-13 | Revised the Seismograph of the forces page after an independent review: nine corrections (gravity's strength with energy, strong coupling at 1 GeV, mass-radius attribution, clock tests), W, Z and Higgs decay added to the seismogram, and new material on contraction, bag pressure, shear and kill criteria. |
