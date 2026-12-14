@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Circle and square of c</title>
-<meta name="claude:search" content="An interactive explainer built from a pencil sketch of a circle of radius c inside a square, with E = mc² and 1/c² = μ0ε0. Drag a speed slider to see the circle work as the speed circle of special relativity, the energy-momentum triangle, and the hyperbola of rapidity in a spacetime diagram. Further sections read the circle as the wave rule of a medium, test how a grainy space would nudge light off its point, map circles around a star for a still and a flowing medium, turn a muon decay length into a point on the arc, place the force carriers on it by mass, and turn the circle into a rotatable 3D speed sphere showing the Thomas–Wigner twist of two boosts, a closed-loop trip whose gyroscope turn equals the enclosed area, Gravity Probe B read through the metric tensor, frame dragging as a whirlpool in the medium, a muon storage ring, the sky seen from a near-light ship, pion decay as a stretched momentum egg, and a test for a gravity swirl tied to the medium's own rest frame (PPN α1, α2).">
+<meta name="claude:search" content="An interactive explainer built from a pencil sketch of a circle of radius c inside a square, with E = mc² and 1/c² = μ0ε0. Drag a speed slider to see the circle work as the speed circle of special relativity, the energy-momentum triangle, and the hyperbola of rapidity in a spacetime diagram. Further sections read the circle as the wave rule of a medium, test how a grainy space would nudge light off its point, map circles around a star for a still and a flowing medium, turn a muon decay length into a point on the arc, place the force carriers on it by mass, and turn the circle into a rotatable 3D speed sphere showing the Thomas–Wigner twist of two boosts, a closed-loop trip whose gyroscope turn equals the enclosed area, Gravity Probe B read through the metric tensor, frame dragging as a whirlpool in the medium, a muon storage ring, the sky seen from a near-light ship, pion decay as a stretched momentum egg, and a test for a gravity swirl tied to the medium's own rest frame (PPN α1, α2). Organized in six parts, from the drawing itself to gravity, with a symbol key and a scorecard of what is tested, modelled or open.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Inter:wght@400;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#14171a);--ink:light-dark(#1d1d1f,#eef0f2);--soft:light-dark(#5d636b,#a9b0b8);--line:light-dark(#d9dde2,#2c3238);--panel:light-dark(#f3f5f8,#1b1f23);--blue:light-dark(#1f5fbf,#7fb0ff);--red:light-dark(#d42a3c,#ff6b7a);--fill:light-dark(#e6eefb,#1d2a3d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
@@ -59,15 +58,61 @@ th{font-weight:600}
 pre{overflow-x:auto;background:var(--panel);padding:12px;border-radius:10px;font-size:14px}
 footer{font-size:14px;color:var(--soft)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+
+nav.pnav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);font-size:15px}
+nav.pnav .prow,nav.pnav .srow{display:flex;gap:16px;overflow-x:auto;padding:8px max(5vw,16px);white-space:nowrap}
+nav.pnav .srow{padding-top:0;font-size:14px;display:none}
+nav.pnav .srow.on{display:flex}
+nav.pnav a{flex:none;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav.pnav .prow a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--blue)}
+nav.pnav .srow a.on{color:var(--ink);font-weight:600}
+html{scroll-padding-top:104px}
+.num{color:var(--blue);margin-right:.25em}
+.part{padding:clamp(22px,3vw,40px) max(5vw,16px) 6px;border-top:3px solid var(--blue)}
+.part h2{font-size:clamp(28px,3.6vw,40px)}
+.part p{color:var(--soft);max-width:72ch}
+.pnum{font:600 14px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--blue)!important;margin-bottom:.3em}
+.dots{font-style:normal;letter-spacing:2px;color:var(--blue)}
+.needs{display:inline-block;font-weight:600;color:var(--ink)}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:14px 0}
+.map a{display:grid;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink)}
+.map a:hover{border-color:var(--blue)}
+.map b{font:600 17px "Inter Tight",sans-serif;color:var(--blue)}
+.map span{font-size:15px;color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--soft)}
+.plain-key{border-left:4px solid var(--blue);padding-left:8px}.flag-key{border-left:4px solid var(--red);padding-left:8px}
+details.key{margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+details.key summary{cursor:pointer;font-weight:600;min-height:32px}
+.mod{color:var(--soft)}
+/* 3D canvas figures (#sph, #dsvg, #skyc) */
+.fig canvas{border-radius:10px;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.fig canvas[tabindex]:active{cursor:grabbing}
+.fig canvas:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fig .ctl.tight{margin:8px 0 4px;justify-content:center}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav class="scroll" aria-label="Sections">
-<a href="#sketch">The sketch</a><a href="#labels">Equations</a><a href="#speed">Speed circle</a><a href="#sphere">3D sphere</a><a href="#loop">Closed loop</a><a href="#gpb">Gravity Probe B</a><a href="#whirl">Whirlpool</a><a href="#ring">Storage ring</a><a href="#sky">Ship's sky</a><a href="#decay">Pion decay</a><a href="#prefswirl">Medium-frame test</a><a href="#energy">Energy triangle</a><a href="#hyperbola">The true geometry</a><a href="#square">The square and π/4</a><a href="#medium">μ0ε0 as the medium</a><a href="#waves">Wave rule and grain</a><a href="#gravmap">Gravity map</a><a href="#muon">Your muons</a><a href="#forces">Forces</a><a href="#next">Next</a><a href="#checks">Checks</a>
+<nav class="pnav" aria-label="Sections">
+<div class="prow"><a href="#sketch" data-p="top">Top</a>
+<a href="#part1" data-p="part1">1 Drawing</a>
+<a href="#part2" data-p="part2">2 Motion</a>
+<a href="#part3" data-p="part3">3 Particles</a>
+<a href="#part4" data-p="part4">4 Turning in 3D</a>
+<a href="#part5" data-p="part5">5 Medium</a>
+<a href="#part6" data-p="part6">6 Gravity</a>
+<a href="#scorecard" data-p="wrap">Wrap-up</a>
+</div>
+<div class="srow" data-for="part1"><a href="#labels">1.1 Equations</a><a href="#square">1.2 The square and π/4</a></div>
+<div class="srow" data-for="part2"><a href="#speed">2.1 Speed circle</a><a href="#energy">2.2 Energy triangle</a><a href="#hyperbola">2.3 Hyperbola and rapidity</a></div>
+<div class="srow" data-for="part3"><a href="#muon">3.1 Muon decay length</a><a href="#forces">3.2 Force carriers</a><a href="#sky">3.3 Near-light sky</a><a href="#decay">3.4 Pion decay in 3D</a></div>
+<div class="srow" data-for="part4"><a href="#sphere">4.1 Speed sphere</a><a href="#loop">4.2 Closed loop</a><a href="#ring">4.3 Storage ring</a></div>
+<div class="srow" data-for="part5"><a href="#medium">5.1 μ0ε0 and the index n</a><a href="#waves">5.2 Wave rule</a><a href="#grain">5.3 Grain</a></div>
+<div class="srow" data-for="part6"><a href="#gravmap">6.1 Gravity map</a><a href="#gpb">6.2 Gravity Probe B</a><a href="#whirl">6.3 Whirlpool</a><a href="#prefswirl">6.4 Medium-frame test</a></div>
+<div class="srow" data-for="wrap"><a href="#scorecard">Scorecard</a><a href="#next">Next</a><a href="#checks">Checks</a></div>
 </nav>
 
-<header class="band" id="sketch">
+<header class="band" id="sketch" data-part="top">
 <div class="wrap hero">
 <div>
 <h1>Your circle of radius c is a real picture of motion</h1>
@@ -83,10 +128,47 @@ footer{font-size:14px;color:var(--soft)}
 </div>
 </div>
 </header>
-
-<section class="band alt" id="labels">
+<section class="band alt" id="map" data-part="top">
 <div class="wrap">
-<h2>The equations on the sketch</h2>
+<h2>This page in six parts</h2>
+<p>The parts run from easy to hard. Parts 1 to 3 need only the speed slider above and some algebra. Parts 4 to 6 bring in matrices, the medium and tensors. Each part uses only ideas from the parts before it.</p>
+<div class="map">
+<a href="#part1"><b>1 · The drawing itself</b><span>The equations on your sketch, and what the square and π/4 mean.</span><i class="dots">●○○</i></a>
+<a href="#part2"><b>2 · The circle as motion</b><span>Speed circle, energy triangle, and the true geometry: rapidity on a hyperbola.</span><i class="dots">●○○</i></a>
+<a href="#part3"><b>3 · Real particles on the arc</b><span>Your muons, the force carriers, the sky from a near-light ship, pion decay.</span><i class="dots">●●○</i></a>
+<a href="#part4"><b>4 · Turning in 3D</b><span>The speed sphere, a gyroscope on a closed loop, and the muon storage ring.</span><i class="dots">●●○</i></a>
+<a href="#part5"><b>5 · The circle as the medium</b><span>μ0ε0 sets the circle's size, the medium's wave rule, and a grainy medium.</span><i class="dots">●●○</i></a>
+<a href="#part6"><b>6 · Gravity: a circle for every place</b><span>Still and flowing circles, Gravity Probe B, the whirlpool, and the medium-frame test.</span><i class="dots">●●●</i></a>
+<a href="#scorecard"><b>Wrap-up</b><span>Scorecard of what is tested, modelled or open; next ideas; how the numbers were checked.</span><i class="dots"></i></a>
+</div>
+<p class="legend"><span class="plain-key">Blue bar: in plain words</span><span class="flag-key">Red bar: the limit, where the idea stops or is untested</span><span>Dots: difficulty</span></p>
+<details class="key"><summary>Symbol key</summary>
+<div class="scroll"><table class="stack"><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>c</td><td>speed of light, 299,792,458 m/s; the circle's radius</td></tr>
+<tr><td>v, β</td><td>speed through space; β = v/c</td></tr>
+<tr><td>γ</td><td>Lorentz factor 1/√(1 − β²); a moving clock ticks at 1/γ of the rate of one at rest, so the circle's up leg is c/γ</td></tr>
+<tr><td>θ</td><td>angle on the circle from the top: sin θ = β, cos θ = 1/γ, tan θ = βγ. Other angles always carry a subscript (θ<sub>W</sub>, θ<sub>max</sub>)</td></tr>
+<tr><td>φ</td><td>rapidity: β = tanh φ. Rapidities add when you boost along one line (2.3)</td></tr>
+<tr><td>boost</td><td>a change of speed: a push that leaves you coasting at the new speed</td></tr>
+<tr><td>m, p, E</td><td>rest mass, momentum, total energy: E² = (pc)² + (mc²)²</td></tr>
+<tr><td>ħ</td><td>reduced Planck constant; ħc = 197.3 MeV·fm</td></tr>
+<tr><td>MeV, GeV, fm</td><td>energy units (1 GeV = 1000 MeV, about one proton's rest energy); 1 fm = 10⁻¹⁵ m, about a proton's size</td></tr>
+<tr><td>τ, τ<sub>μ</sub></td><td>proper time (time on the moving clock); τ<sub>μ</sub> = 2.197 µs, the muon's lifetime</td></tr>
+<tr><td>n</td><td>the medium's index; n = e^(2GM/rc²) near a mass, so the circle's radius is c/n</td></tr>
+<tr><td>g<sub>μν</sub></td><td>the metric tensor: a 4×4 table of how clocks tick and rulers stretch at each place (6.2)</td></tr>
+<tr><td>γ<sub>PPN</sub>, α₁, α₂</td><td>numbers of the PPN framework for testing gravity: space curvature (1 in general relativity) and preferred-frame effects (0 in general relativity)</td></tr>
+<tr><td>mas/yr, µas</td><td>milliarcseconds per year (1 mas = 1/3,600,000 of a degree); microarcseconds</td></tr>
+<tr><td>σ</td><td>one measurement uncertainty; a model within 2σ of the data passes</td></tr>
+<tr><td>K2, K4</td><td>the project's kill criteria: K2, the medium must give frame dragging; K4, light must not show a first-order grain</td></tr>
+</tbody></table></div>
+</details>
+</div>
+</section>
+<div class="part" id="part1" data-part="part1"><div class="wrap"><p class="pnum">Part 1 <i class="dots" aria-label="difficulty 1 of 3">●○○</i></p><h2>The drawing itself</h2><p>What is on your sketch: its equations, and what the square around the circle means. <span class="needs">Needs: nothing.</span></p></div></div>
+<section class="band" id="labels" data-part="part1">
+<div class="wrap">
+<h2><span class="num">1.1</span> The equations on the sketch</h2>
+<p class="plain"><b>In plain words:</b> the sketch carries four statements. All four are right. The cards say what each one means and how it was tested.</p>
 <div class="verdict" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))">
 <article><h3><span>E = mc²</span><span class="tag ok">correct</span></h3><p>Rest energy. Tested to about 1 part in 10⁷ by weighing nuclei before and after they give off gamma rays (Rainville et al., Nature 2005).</p></article>
 <article><h3><span>1/c² = μ0ε0</span><span class="tag ok">correct</span></h3><p>μ0ε0 = 1.11265 × 10⁻¹⁷ s²/m². In 1856 Weber and Kohlrausch measured this ratio from electrical experiments alone, and Maxwell in 1861 saw that it matched light (310,740 km/s against Fizeau's 314,858 km/s). Since 2019 SI fixes c exactly, so today it holds by definition.</p></article>
@@ -95,16 +177,32 @@ footer{font-size:14px;color:var(--soft)}
 </div>
 </div>
 </section>
-
-<section class="band" id="speed">
+<section class="band alt" id="square" data-part="part1">
 <div class="wrap two">
 <div>
-<h2>The circle is a light clock, seen from the medium</h2>
+<h2><span class="num">1.2</span> The square marks the states nature never allows</h2>
+<p class="plain"><b>In plain words:</b> the square is what you would get if your speed and your clock rate could each be anything up to c, separately. The circle is nature's stricter rule: the two share one budget, so the corners can never be reached.</p>
+<p>Read on the speed circle, the square's corner (c, c) would mean moving at light speed <i>and</i> ticking at the full rate at once. The corners lie outside the circle, so no object can be there. The square is the box of "each leg at most c"; the circle is the real rule that the legs share one budget.</p>
+<div class="bars" id="areas"></div>
+<p>Circle ÷ square = π/4 = 0.785. Corner gap along the diagonal = (√2 − 1)c = 0.414c.</p>
+<p class="flag"><b>Limit:</b> π/4 is pure geometry. No measured quantity in physics is known to equal it because of this drawing, so treat any meaning given to it as a hypothesis to test, not a result.</p>
+</div>
+<div>
+<h3>All the lengths and areas of your drawing (radius c)</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>Value</th><th>Number</th></tr></thead><tbody id="geo"></tbody></table></div>
+</div>
+</div>
+</section>
+<div class="part" id="part2" data-part="part2"><div class="wrap"><p class="pnum">Part 2 <i class="dots" aria-label="difficulty 1 of 3">●○○</i></p><h2>The circle as motion</h2><p>The circle as the speed budget of every moving thing, scaled up into energy, and its true shape in spacetime. The slider at the top drives all three. <span class="needs">Needs: Part 1.</span></p></div></div>
+<section class="band" id="speed" data-part="part2">
+<div class="wrap two">
+<div>
+<h2><span class="num">2.1</span> The circle is a light clock, seen from the medium</h2>
 <p class="plain"><b>In plain words:</b> everything has a speed "budget" of c. Spend some of it moving through space and less is left for your clock to tick. Spend all of it (light) and nothing is left: a photon's clock never ticks.</p>
 <p>Build a clock from a light pulse bouncing between two mirrors. In the medium's rest frame (Lorentz's picture) the pulse always moves at c. If the clock moves sideways at v, the pulse travels a slanted path. Its speed c is the hypotenuse, v is one leg, and the part left for going up and down between the mirrors is the other leg:</p>
 <div class="eq">v² + (c/γ)² = c² &nbsp;⇔&nbsp; β² + (1/γ)² = 1</div>
 <p>with β = v/c and γ = 1/√(1 − β²). That leg, c/γ, is exactly how fast the moving clock ticks compared with one at rest. So the circle, with its two radii, is that triangle: radius c is the light pulse, the horizontal leg is v, the vertical leg is c/γ. Muons from cosmic rays at β ≈ 0.995 tick about 10 times slower, which is why they reach the ground.</p>
-<p class="flag"><b>Limit:</b> this circle is ordinary (Euclidean) bookkeeping of a fact that lives in spacetime's Minkowski geometry. The angle on the circle does not add when you combine speeds. The quantity that adds is rapidity, on the hyperbola further down. Lorentz's medium reading and Einstein's frame reading give the same numbers here: observed slower clocks; both models predict them.</p>
+<p class="flag"><b>Limit:</b> this circle is ordinary (Euclidean) bookkeeping of a fact that lives in spacetime's Minkowski geometry. The angle on the circle does not add when you combine speeds. The quantity that adds is rapidity, on the hyperbola in 2.3. Lorentz's medium reading and Einstein's frame reading give the same numbers here: observed slower clocks; both models predict them.</p>
 </div>
 <div>
 <h3>Where the chosen speed spends its budget</h3>
@@ -113,7 +211,94 @@ footer{font-size:14px;color:var(--soft)}
 <h3 style="margin-top:22px">Landmarks on the quarter arc</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>Point</th><th>v/c</th><th>Clock rate 1/γ</th><th>Angle θ</th></tr></thead><tbody id="marks"></tbody></table></div>
 <p style="font-size:15px;color:var(--soft)">sin θ = v/c, cos θ = 1/γ. The chord's midpoint is the 45° point, β = 1/√2 = 0.707, γ = √2.</p>
-<h3 style="margin-top:22px">The near-light study's cases on the arc</h3>
+
+</div>
+</div>
+</section>
+<section class="band alt" id="energy" data-part="part2">
+<div class="wrap two">
+<div>
+<h2><span class="num">2.2</span> Scale the circle and you get E² = (pc)² + (mc²)²</h2>
+<p class="plain"><b>In plain words:</b> energy is a right triangle. One leg is the energy of the mass itself, the other is the energy of motion's push (momentum), and the long side is the total.</p>
+<p>Take the point on the speed circle, (v, c/γ), and multiply both legs by γm. You get (γmv, mc) = (p, mc), whose length is γmc = E/c. Multiply by c once more:</p>
+<div class="eq">(pc)² + (mc²)² = E²</div>
+<p>So the energy triangle is the same shape as the speed triangle, blown up by γmc. Same angle θ: sin θ = pc/E = v/c and cos θ = mc²/E = 1/γ. For light, m = 0, the vertical leg vanishes and E = pc: the right-hand point of your circle.</p>
+<p>This is where E = mc² sits in the drawing: <b>mc² is the vertical leg</b>, the one that never changes for a given particle. The hypotenuse grows as you speed up.</p>
+<p class="flag"><b>Limit:</b> m here is the invariant (rest) mass. "Relativistic mass" γm is the hypotenuse divided by c²; modern physics avoids that name because it hides the triangle.</p>
+</div>
+<div class="fig">
+<svg id="tri" viewBox="0 0 320 250" role="img" aria-label="Energy-momentum right triangle for the chosen particle and speed"></svg>
+<div class="read" id="eread"></div>
+</div>
+</div>
+</section>
+<section class="band" id="hyperbola" data-part="part2">
+<div class="wrap two">
+<div>
+<h2><span class="num">2.3</span> The true geometry is a hyperbola, and your dashed corner line is light</h2>
+<p class="plain"><b>In plain words:</b> on a spacetime chart with distance across and time (× c) up, light moves along 45° lines. Your dashed line from the centre to the corner is exactly one of these. A clock that ticks one second traces a curve that bends toward that line but never reaches it.</p>
+<p>In spacetime the "distance" that every observer agrees on is c²t² − x², with a minus sign. Points at a fixed value of it lie on a <b>hyperbola</b>, not a circle. A clock that has ticked τ sits at</p>
+<div class="eq">ct = cτ·cosh φ, &nbsp; x = cτ·sinh φ, &nbsp; cosh²φ − sinh²φ = 1</div>
+<p>where φ is the <b>rapidity</b>: β = tanh φ, γ = cosh φ, βγ = sinh φ. Rapidities simply add: two boosts of 0.6c give φ = 2 × 0.693, which is 0.882c, not 1.2c.</p>
+<p><b>The bridge between your circle and the hyperbola</b> is one exact function, the Gudermannian θ = gd(φ):</p>
+<div class="eq">sin θ = tanh φ, &nbsp; cos θ = 1/cosh φ, &nbsp; tan θ = sinh φ</div>
+<p>So the angle on your circle is the rapidity squeezed into a finite range. All of rapidity, from 0 to infinity, fits on the finite quarter arc of length πc/2. That is the honest reason the arc is special: it is the whole of possible motion, compressed.</p>
+<p><b>Adding speeds is a walk along the arc.</b> Each boost adds its rapidity, and the angle θ = gd(φ) creeps toward 90° without reaching it. Five boosts of 0.5c in a row give φ = 5 × 0.549 = 2.75, which is 0.992c at θ = 82.7°. No number of boosts reaches the light point.</p>
+<p class="flag"><b>Limit:</b> rapidities add only for boosts along one line. Boosts in different directions also leave a twist (Part 4). The hyperbola itself is the tested geometry: Lorentz's medium and Einstein's frames give the same one.</p>
+</div>
+<div class="fig">
+<svg id="mink" viewBox="-150 -14 300 190" role="img" aria-label="Spacetime diagram with light lines at 45 degrees and the hyperbola of one tick of proper time"></svg>
+<div class="read" id="hread"></div>
+</div>
+</div>
+</section>
+<div class="part" id="part3" data-part="part3"><div class="wrap"><p class="pnum">Part 3 <i class="dots" aria-label="difficulty 2 of 3">●●○</i></p><h2>Real particles on the arc</h2><p>Put measured particles on the circle: muons you can count at home, the carriers of the forces, a near-light ship's view, and a decaying pion. <span class="needs">Needs: 2.2 and 2.3.</span></p></div></div>
+<section class="band alt" id="muon" data-part="part3">
+<div class="wrap two">
+<div>
+<h2><span class="num">3.1</span> Put your own muon measurement on the arc</h2>
+<p class="plain"><b>In plain words:</b> muons from cosmic rays fall apart in about 2.2 millionths of a second. How far they get before that tells you how far around the arc they sit.</p>
+<p>A muon's mean decay length is L = βγ·cτ<sub>μ</sub>, with cτ<sub>μ</sub> = 659 m (τ<sub>μ</sub> = 2.197 µs is the muon's own lifetime). On the speed circle tan θ = βγ, so</p>
+<div class="eq">tan θ = L / 659 m</div>
+<p>A muon with L = 659 m sits exactly at your chord's midpoint, θ = 45°. The <a href="https://claude.ai/artifact/DZbeoEPRrkvrKB98RAF1WZ">Cloud chamber logger</a> fits how the count rate changes with altitude; that fit gives an effective L, and this box turns it into a point on the circle. Without time dilation the rate would fall by a factor e for every 659 m of air.</p>
+<p class="flag"><b>Limit:</b> real muon counts versus altitude also depend on energy loss in air (about 2 GeV from 15 km down) and on where muons are made, so a home fit gives a rough, effective βγ, not a precise one. A typical sea-level muon has about 4 GeV, γ ≈ 38, θ ≈ 88.5°.</p>
+</div>
+<div class="fig">
+<label for="mL">Measured decay length L (metres)</label>
+<input id="mL" type="number" inputmode="decimal" min="1" step="any" value="6600" style="width:100%;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">
+<svg id="marc" viewBox="-30 -125 165 145" style="max-width:340px;margin:8px auto" role="img" aria-label="Quarter arc with the measured muon point"></svg>
+<div class="read" id="mread"></div>
+</div>
+</div>
+</section>
+<section class="band" id="forces" data-part="part3">
+<div class="wrap two">
+<div>
+<h2><span class="num">3.2</span> Force carriers on the arc: the mc² leg sets the range</h2>
+<p class="plain"><b>In plain words:</b> a force is carried by a particle. If that particle has mass, it can only travel a short way before it has to be paid back, so the force reaches only a short distance.</p>
+<p>Give every carrier the same momentum and place it on the circle with tan θ = pc/mc². Massless carriers (photon, gluon, graviton) all sit at the light point. Heavy ones (W, Z, Higgs) sit well up the arc, because their mc² leg is tall. The reach of the force is about ħc/mc², the length that matches that leg:</p>
+<div class="eq">range ≈ ħc / mc² &nbsp; (ħc = 197.3 MeV·fm)</div>
+<p>This is the same channel picture as the <a href="https://claude.ai/artifact/2oSfDZWDY99q6r4HCVCo9Q">Seismograph of the forces</a>: each channel is one place on the circle. The gluon is massless, yet the strong force is short-range; that comes from confinement, not from a mass leg, and the pion (1.41 fm) carries the leftover force between protons and neutrons.</p>
+<p class="flag"><b>Limit:</b> ħc/mc² is a rough reach (Yukawa's estimate), not a sharp edge: the force fades over about that distance. It does not apply to the gluon, whose short range comes from confinement. The masses are measured; the ranges follow from them.</p>
+</div>
+<div class="fig">
+<label for="fP">Shared momentum pc: <b id="fPo"></b></label>
+<input id="fP" type="range" min="-1" max="3" step="0.05" value="2">
+<svg id="farc" viewBox="-20 -132 200 160" style="max-width:380px;margin:8px auto" role="img" aria-label="Quarter arc with force carriers placed by mass"></svg>
+<div class="scroll"><table class="stack"><thead><tr><th>Carrier</th><th>mc² (GeV)</th><th>Angle θ</th><th>Range (fm)</th></tr></thead><tbody id="ftab"></tbody></table></div>
+</div>
+</div>
+</section>
+<section class="band alt" id="sky" data-part="part3">
+<div class="wrap two">
+<div>
+<h2><span class="num">3.3</span> The sky from a near-light ship</h2>
+<p class="plain"><b>In plain words:</b> run through vertical rain and the drops seem to come at you from in front. Light does the same. The faster you fly, the more the whole sky crowds into a bright, blue circle ahead of you, while the sky behind you goes dark and red.</p>
+<p>A star at angle θ from your direction of travel (measured in the medium's frame) appears at angle θ′, and its light is shifted by the Doppler factor D:</p>
+<div class="eq">cos θ′ = (cos θ + β)/(1 + β cos θ) &nbsp;&nbsp; D = γ(1 + β cos θ)</div>
+<p>Stars that were straight out to the side (θ = 90°) end up at θ′ = arccos β. That is 90° minus the speed-circle angle, so the speed circle tells you how small your sky gets: the whole front half of the sky fits inside a cone of half-width <b>90° − θ</b>. At 0.99c, half the sky sits within 8.1° of dead ahead.</p>
+<p>The cosmic microwave background, 2.7255 K in its own frame, becomes D times hotter ahead and D times colder behind: <b>38.5 K</b> ahead and 0.19 K behind at 0.99c. Its glow stays a perfect thermal glow in every direction, just at a different temperature, which is why "the frame where the CMB is the same all round" is a natural candidate for the medium's rest frame.</p>
+<h3 style="margin-top:22px">What the near-light study's ships meet</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>Speed</th><th>Angle θ</th><th>Gas hits as protons of</th><th>CMB ahead</th></tr></thead><tbody>
 <tr><td>0.5c</td><td>30.00°</td><td>145 MeV</td><td>4.72 K</td></tr>
 <tr><td>0.9c</td><td>64.16°</td><td>1.21 GeV</td><td>11.9 K</td></tr>
@@ -121,25 +306,54 @@ footer{font-size:14px;color:var(--soft)}
 <tr><td>0.999c</td><td>87.44°</td><td>20.0 GeV</td><td>122 K</td></tr>
 </tbody></table></div>
 <p style="font-size:15px;color:var(--soft)">What a body meets at each speed is worked out on <a href="https://claude.ai/artifact/HxEbqhKbtRmZW5GnVhWNib">Near-light bodies and space</a>: interstellar hydrogen arrives with kinetic energy (γ − 1)·938 MeV per proton, and the 2.7255 K microwave background ahead is Doppler-heated by √((1+β)/(1−β)). The last 6° of arc hold everything from 0.99c up.</p>
+<p class="flag"><b>Limit:</b> this is measured, not speculative. Earth's own 369.8 km/s through the CMB makes it 0.12% hotter in one direction (the CMB dipole), and aberration of starlight has been measured since 1727. Any medium model must give exactly these formulas; Lorentz ether theory does.</p>
+</div>
+<div class="fig">
+<canvas id="skyc" width="600" height="600" style="width:100%;max-width:480px;height:auto;aspect-ratio:1;display:block;margin:auto" role="img" aria-label="Fisheye view of the sky from the ship, dead ahead at the centre and dead behind at the rim"></canvas>
+<div class="ctl tight" role="group" aria-label="Which view of the sky to show"><button id="skF" aria-pressed="true">Fisheye (whole sky)</button><button id="skW" aria-pressed="false">Forward window</button></div>
+<label for="skb">Ship speed: <b id="sko"></b></label>
+<input id="skb" type="range" min="0" max="4" step="0.01" value="1.5" aria-describedby="sknote">
+<div class="read" id="skread"></div>
+<p id="sknote" style="font-size:14px;color:var(--soft)">The slider moves rapidity φ (β = tanh φ), so equal steps are equal boosts. Fisheye view: dead ahead in the centre, the dashed ring is 90° off-axis, dead behind is the rim. The red ring shows where stars from straight out to the side now appear. Star colour is the Doppler shift, drawn as the tint of a hotter (bluer) or cooler (redder) star; the background tint is the CMB temperature in each direction. The forward window is what you would see through a flat window 110° wide facing dead ahead.</p>
 </div>
 </div>
 </section>
-
-<section class="band alt" id="sphere">
+<section class="band" id="decay" data-part="part3">
 <div class="wrap two">
 <div>
-<h2>In 3D the circle becomes a speed sphere, and two pushes leave a twist</h2>
-<p class="plain"><b>In plain words:</b> give the speed two directions to point in (east and north) and keep the clock axis up. The circle spins into a dome. Now push a ship east, then north. Then do it again in the other order. Both ships end up equally fast, but heading in different directions. That gap is a real, measured twist.</p>
+<h2><span class="num">3.4</span> Particle decay in 3D: the sphere becomes an egg</h2>
+<p class="plain"><b>In plain words:</b> a pion at rest that decays throws its muon out with the same speed in any direction, like sparks from a firework hanging still. Launch the firework fast and the sparks still fly out, but they are swept forward. The ball of sparks becomes a stretched egg, and from a fast enough firework no spark ever goes backward.</p>
+<p>A charged pion decays to a muon and a neutrino, π → μν. In the pion's rest frame the muon always comes out with momentum p* = (m<sub>π</sub>² − m<sub>μ</sub>²)/(2m<sub>π</sub>) = <b>29.79 MeV/c</b> (speed 0.271c), equally likely in every direction. All the possible muon momenta lie on a sphere of radius p*.</p>
+<p>Seen from the lab (the medium), with the pion at speed β:</p>
+<div class="eq">sphere of radius p* → ellipsoid: across p*, along γp*, centre γβE*</div>
+<p>The stretch along the line of flight is the same γ as on the speed circle. When the pion is faster than the muon's 0.271c, the centre of the egg leaves the origin and every muon goes forward, within a cone of sin θ<sub>max</sub> = β*γ*/(βγ). For a 1 GeV pion that cone is 2.28°; at 10 GeV it is 0.23°. Spin the egg about its long axis to get the full 3D shape. The massless neutrino's egg always contains the origin, so it can still go anywhere.</p>
+<p class="flag"><b>Limit:</b> these are pure energy-momentum kinematics, checked at every accelerator and used to make neutrino beams. They follow from the energy triangle on this page; a medium model has no freedom here.</p>
+</div>
+<div class="fig">
+<canvas id="dsvg" width="600" height="400" tabindex="0" style="width:100%;height:auto;aspect-ratio:600/400;display:block;touch-action:pan-y;cursor:grab" role="img" aria-label="Muon momentum ellipsoid in the lab, with the rest-frame sphere for comparison" aria-describedby="dnote"></canvas>
+<label for="dE">Pion energy: <b id="dEo"></b></label>
+<input id="dE" type="range" min="0" max="3" step="0.005" value="0.17">
+<div class="read" id="dread"></div>
+<p id="dnote" style="font-size:14px;color:var(--soft)">Drag sideways to turn the picture, or select it and use the arrow keys. Dashed ball: the rest-frame sphere (radius p*). Blue egg: where the muon momenta land in the lab, drawn to the same scale. Grey spokes: 96 muons sent out evenly in every direction in the rest frame. Red: the forward cone. The picture rescales as the egg grows.</p>
+</div>
+</div>
+</section>
+<div class="part" id="part4" data-part="part4"><div class="wrap"><p class="pnum">Part 4 <i class="dots" aria-label="difficulty 2 of 3">●●○</i></p><h2>Turning in 3D</h2><p>Give speed two directions and boosts stop simply adding: they leave a twist, which a gyroscope and a muon storage ring both measure. <span class="needs">Needs: 2.3.</span></p></div></div>
+<section class="band alt" id="sphere" data-part="part4">
+<div class="wrap two">
+<div>
+<h2><span class="num">4.1</span> In 3D the circle becomes a speed sphere, and two pushes leave a twist</h2>
+<p class="plain"><b>In plain words:</b> a <b>boost</b> is a change of speed: a push that leaves you coasting steadily at the new speed. Now give the speed two directions to point in (east and north) and keep the clock axis up. The circle spins into a dome. Now push a ship east, then north. Then do it again in the other order. Both ships end up equally fast, but heading in different directions. That gap is a real, measured twist.</p>
 <div class="eq">v<sub>x</sub>² + v<sub>y</sub>² + (c/γ)² = c²</div>
 <p>Every speed in a plane sits on this upper half-sphere of radius c. Height is the clock rate, and the direction around the pole is the direction of travel. Three space directions would need a 4D sphere; two are enough to show everything that is new.</p>
 <p><b>Two boosts.</b> Boost at u along x, then at v along y as measured by the moving ship. Seen from the start, the ship moves at (u, v/γ<sub>u</sub>). The other order gives (u/γ<sub>v</sub>, v). Both have the same γ = γ<sub>u</sub>γ<sub>v</sub>, so both points sit at the same height on the dome, but at different places around it. The angle between them is the <b>Thomas–Wigner rotation</b>:</p>
 <div class="eq">cos θ<sub>W</sub> = (γ<sub>u</sub> + γ<sub>v</sub>) / (1 + γ<sub>u</sub>γ<sub>v</sub>)</div>
 <p>Two boosts of 0.6c give 12.7°, and two boosts of 0.9c give 42.9°. On a flat circle you can't see this. It is measured: an electron going around an atom is boosted in a changing direction all the time, and the twist adds up to Thomas precession. That halves the naive spin-orbit splitting in atomic spectra, which is what measurements show.</p>
-<p class="flag"><b>Limit:</b> the dome, like the circle, is bookkeeping. The true geometry is the hyperboloid (toggle it): there, points at equal rapidity sit on rings, and the Gudermannian maps each ring onto the dome. In the Lorentz reading, the twist is what clocks and rulers built from the medium's fields must do when they are pushed in two directions. Both readings give the same angle.</p>
+<p class="flag"><b>Limit:</b> the dome, like the circle, is bookkeeping. The true geometry is the hyperboloid (toggle it): there, points at equal rapidity sit on rings, and the Gudermannian (2.3) maps each ring onto the dome. In the Lorentz reading, the twist is what clocks and rulers built from the medium's fields must do when they are pushed in two directions. Both readings give the same angle.</p>
 </div>
 <div class="fig">
-<canvas id="sph" width="600" height="520" style="width:100%;height:auto;display:block;touch-action:none;cursor:grab" role="img" aria-label="Rotatable speed sphere with the two boost orders marked"></canvas>
-<p style="font-size:14px;color:var(--soft);margin:4px 0 8px">Drag to turn the dome. Blue: x then y. Red: y then x. Grey: after the first boost only. In the hyperboloid view the dashed lines are light, and rings are equal γ.</p>
+<canvas id="sph" width="600" height="500" tabindex="0" style="width:100%;height:auto;aspect-ratio:600/500;display:block;touch-action:pan-y;cursor:grab" role="img" aria-label="Rotatable speed sphere with the two boost orders marked" aria-describedby="sphnote"></canvas>
+<p id="sphnote" style="font-size:14px;color:var(--soft);margin:4px 0 8px">Drag sideways to turn the dome, or select it and use the arrow keys. Blue: x then y. Red: y then x. Grey: after the first boost only. Both end points sit on the same dotted ring (same γ); the dark arc between them, and the shaded wedge on the ground, is the twist. In the hyperboloid view the dashed lines are light, and rings are equal γ.</p>
 <div class="ctl" role="group" aria-label="Which shape to show"><button id="shD" aria-pressed="true">Speed sphere</button><button id="shH" aria-pressed="false">Hyperboloid (true geometry)</button></div>
 <label for="bu">First boost u (along x): <b id="buo"></b></label>
 <input id="bu" type="range" min="0" max="0.99" step="0.01" value="0.6">
@@ -149,13 +363,12 @@ footer{font-size:14px;color:var(--soft)}
 </div>
 </div>
 </section>
-
-<section class="band" id="loop">
+<section class="band" id="loop" data-part="part4">
 <div class="wrap two">
 <div>
-<h2>Fly a closed loop and the gyroscope comes home turned</h2>
+<h2><span class="num">4.2</span> Fly a closed loop and the gyroscope comes home turned</h2>
 <p class="plain"><b>In plain words:</b> a ship starts at rest with a gyroscope pointing north. It speeds up, turns, slows down and ends at rest again where it started. Nothing ever twisted the gyroscope, yet it now points a different way. The angle it turned equals the area the trip encloses on the speed map.</p>
-<p>Look down on the speed sphere from above and you get a disc of radius c: every point is a velocity. A single straight push (a pure boost) moves you along a straight line across this disc. Distances on the disc are measured in rapidity, and that geometry is curved like a saddle (constant curvature −1). In such a geometry a triangle's angles add up to <b>less</b> than 180°. The shortfall is its area, and it is exactly the gyroscope's turn:</p>
+<p>Look down on the speed sphere from above and you get a disc of radius c: every point is a velocity. A single straight push (a pure boost) moves you along a straight line across this disc. Distances on the disc are measured in rapidity (2.3), and that geometry is curved like a saddle (constant curvature −1). In such a geometry a triangle's angles add up to <b>less</b> than 180°. The shortfall is its area, and it is exactly the gyroscope's turn:</p>
 <div class="eq">turn = area = 180° − (A + B + C)</div>
 <p>For a ship flying round a circle at constant speed v, the area enclosed per lap is 2π(γ − 1), so the gyroscope turns 360°(γ − 1) each lap. At 0.6c that is exactly 90° per lap. For an electron in an atom this is Thomas precession.</p>
 <h3>The tensor view: boosts are 4×4 matrices</h3>
@@ -177,63 +390,12 @@ footer{font-size:14px;color:var(--soft)}
 </div>
 </div>
 </section>
-
-<section class="band alt" id="gpb">
-<div class="wrap">
-<h2>Gravity Probe B: the metric tensor, piece by piece</h2>
-<p class="plain"><b>In plain words:</b> the metric tensor is a 4×4 table that says, at every place, how fast clocks tick, how long rulers are, and whether space is being carried along. Each part of the table turns a gyroscope in its own way. In 2004–05 Gravity Probe B flew four near-perfect gyroscopes around Earth and measured two of those turns.</p>
-<div class="two">
-<div>
-<div class="eq">ds² = g<sub>00</sub> c²dt² + 2g<sub>0i</sub> c dt dx<sup>i</sup> + g<sub>ij</sub> dx<sup>i</sup>dx<sup>j</sup></div>
-<p><b>g<sub>00</sub>, the clock part</b> = −(1 − 2U/c²), with U = GM/r. In the medium this is the index slowing clocks. It produces <b>one third</b> of the geodetic turn (the ½ in the formula below).</p>
-<p><b>g<sub>ij</sub>, the space part</b> = (1 + 2γU/c²)δ<sub>ij</sub>. This is how rulers stretch near Earth. PPN γ = 1 in general relativity. In the medium, the rule from the workbook (ρ → nρ, T → T/n, forced by light bending) also gives γ = 1. This makes up the other <b>two thirds</b>.</p>
-<div class="eq">Ω<sub>geodetic</sub> = (γ + ½) GM v / (c² r²)</div>
-<p><b>g<sub>0i</sub>, the flow part</b>. This mixes time with space: the medium moving. Radial infall (the river picture) can be removed by changing coordinates, so it turns nothing extra. A <b>swirl</b> dragged round by Earth's spin cannot be removed. At GP-B's height it needs g<sub>0i</sub> ≈ 6 × 10⁻¹⁶, a swirl of 2.5 × 10⁻¹⁴ rad/s, and it turns the gyroscope by the frame-dragging rate.</p>
-<p class="flag"><b>Limit:</b> simple circular-orbit formulas at r = 7027 km give 6604 and 40.8 mas/yr. The 40.8 projected on GP-B's measuring axis (× cos 16.8°) is 39.1. The published full predictions are 6606.1 and 39.2 mas/yr, which are used below. Measured (Everitt et al. 2011): 6601.8 ± 18.3 and 37.2 ± 7.2 mas/yr. A "swirling medium" that passes both is general relativity in medium language (the spin-2 step in the workbook), so it is an interpretation, not a new prediction.</p>
-</div>
-<div class="fig">
-<div class="ctl" id="gmods" role="group" aria-label="Gravity model"></div>
-<p id="gdesc" style="font-size:15px;margin:4px 0 10px"></p>
-<p style="font-size:14px;color:var(--soft);margin:0 0 4px">Metric tensor g<sub>μν</sub> at GP-B's orbit (rows and columns: ct, x, y, z)</p>
-<div class="scroll"><table id="gmat" style="font-variant-numeric:tabular-nums;width:auto"></table></div>
-<h3 style="margin-top:16px">Geodetic turn (mas/yr)</h3><div class="bars" id="gb1" style="--w:9em"></div>
-<h3 style="margin-top:12px">Frame-dragging turn (mas/yr)</h3><div class="bars" id="gb2" style="--w:9em"></div>
-<div class="read" id="gread"></div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="band" id="whirl">
+<section class="band alt" id="ring" data-part="part4">
 <div class="wrap two">
 <div>
-<h2>Frame dragging is a whirlpool, and a gyroscope is a paddle wheel</h2>
-<p class="plain"><b>In plain words:</b> drop a tiny paddle wheel into a swirling stream and it spins. In fluids it spins at exactly half the stream's local "swirliness" (its vorticity). Read the flow part of the metric as the medium's velocity, and a gyroscope does the same thing: it turns at half the medium's vorticity.</p>
-<p>Take the flow part of the metric around a spinning body, g<sub>0i</sub> = −2G(J × r)<sub>i</sub>/(c³r³), and read it as a medium velocity w = −c·g<sub>0i</sub> = 2G(J × r)/(c²r³). Then the gyroscope's turn rate is</p>
-<div class="eq">Ω = ½ ∇ × w = (G/c²r³)[3(J·r̂)r̂ − J]</div>
-<p>This is exactly the general-relativity frame-dragging formula (checked symbolically). Averaged over GP-B's polar orbit it gives GJ/(2c²r³) = 40.8 mas/yr, or 39.1 along the measuring axis. The swirl this needs is tiny: at Earth's surface the medium would circle at <b>0.21 µm/s</b>, and at GP-B's height at 0.18 µm/s, falling off as 1/r².</p>
-<p><b>So GP-B measured the swirl.</b> Its 37.2 ± 7.2 mas/yr says Earth drags the medium at <b>0.95 ± 0.18</b> times the GR amount. Laser-ranged satellites (LAGEOS, LARES) report agreement at the few-percent level. A still medium (0×) is out by 5.2σ.</p>
-<p class="flag"><b>Limit:</b> this is the weak-field, slowly-rotating limit. It is the same mathematics as GR's gravitomagnetism, so it is an interpretation unless the medium's swirl is tied to something besides the body's spin J. It also needs the medium to be dragged by mass-energy currents of every kind equally; a test of that would be new.</p>
-</div>
-<div class="fig">
-<svg id="wsvg" viewBox="-150 -150 300 300" role="img" aria-label="Swirl of the medium around a spinning Earth, seen from above the north pole"></svg>
-<label for="ws">Swirl strength, as a multiple of general relativity: <b id="wso"></b></label>
-<input id="ws" type="range" min="0" max="2" step="0.01" value="1">
-<label for="wr">Orbit radius from Earth's centre: <b id="wro"></b></label>
-<input id="wr" type="range" min="6600" max="42200" step="10" value="7027">
-<div class="read" id="wread"></div>
-<div class="bars" id="wbar" style="--w:9em;margin-top:10px"></div>
-<p style="font-size:14px;color:var(--soft)">View from above the north pole. Arrow length is proportional to swirl speed, hugely magnified. The GP-B readouts scale the published 39.2 mas/yr by your swirl strength and by (r<sub>GP-B</sub>/r)³ for other orbits; GP-B's orbit is about 7027 km from Earth's centre (642 km up).</p>
-</div>
-</div>
-</section>
-
-<section class="band alt" id="ring">
-<div class="wrap two">
-<div>
-<h2>A muon storage ring: the loop twist in real hardware</h2>
+<h2><span class="num">4.3</span> A muon storage ring: the loop twist in real hardware</h2>
 <p class="plain"><b>In plain words:</b> a muon is a tiny spinning magnet. Send it round a ring and both its direction of travel and its spin turn. If nature were perfectly simple they would turn together forever. They don't quite, and measuring the slow slip between them is one of the most precise tests in physics.</p>
-<p>At Fermilab, muons circle a 7.112 m ring in a 1.45 T field. On each lap the momentum turns 360°, which makes the muon's speed trace a circle on the speed disc above. So the spin also picks up the Thomas twist from the closed-loop section. With the twist included, the spin turns 360°·(1 + aγ) per lap, where a = (g − 2)/2 ≈ 0.00116592 is the muon's magnetic anomaly.</p>
+<p>At Fermilab, muons circle a 7.112 m ring in a 1.45 T field. On each lap the momentum turns 360°, which makes the muon's speed trace a circle on the velocity disc of 4.2. So the spin also picks up the Thomas twist from 4.2. With the twist included, the spin turns 360°·(1 + aγ) per lap, where a = (g − 2)/2 ≈ 0.00116592 is the muon's magnetic anomaly.</p>
 <div class="eq">spin ahead of momentum per lap = 360° · aγ</div>
 <p>For a perfectly simple magnet (g = 2, a = 0) the Thomas twist is exactly what keeps spin locked to momentum. The ring runs at the <b>magic</b> momentum 3.094 GeV/c (γ = 29.30). That is where the electric-field term, which carries the factor a − 1/(γ² − 1), vanishes, so the focusing electrodes do not disturb the spin. Then the spin slips 12.3° per lap, a slip frequency of 229 kHz against a lap frequency of 6.70 MHz. Measuring it gives a to better than one part in a million (published final result, 2025).</p>
 <p class="flag"><b>Limit:</b> the ring tests the Lorentz-matrix kinematics (this page's loop twist) together with quantum electrodynamics and the Standard Model. Any medium has to reproduce it exactly, and Lorentz ether theory does, because it uses the same transformations.</p>
@@ -249,55 +411,126 @@ footer{font-size:14px;color:var(--soft)}
 </div>
 </div>
 </section>
-
-<section class="band" id="sky">
+<div class="part" id="part5" data-part="part5"><div class="wrap"><p class="pnum">Part 5 <i class="dots" aria-label="difficulty 2 of 3">●●○</i></p><h2>The circle as the medium</h2><p>Lorentz's reading: the medium sets the circle's size, its waves obey the circle, and a grain in it would show up as light slipping off its point. <span class="needs">Needs: 2.2.</span></p></div></div>
+<section class="band" id="medium" data-part="part5">
 <div class="wrap two">
 <div>
-<h2>The sky from a near-light ship</h2>
-<p class="plain"><b>In plain words:</b> run through vertical rain and the drops seem to come at you from in front. Light does the same. The faster you fly, the more the whole sky crowds into a bright, blue circle ahead of you, while the sky behind you goes dark and red.</p>
-<p>A star at angle θ from your direction of travel (measured in the medium's frame) appears at angle θ′, and its light is shifted by the Doppler factor D:</p>
-<div class="eq">cos θ′ = (cos θ + β)/(1 + β cos θ) &nbsp;&nbsp; D = γ(1 + β cos θ)</div>
-<p>Stars that were straight out to the side (θ = 90°) end up at θ′ = arccos β. That is 90° minus the speed-circle angle, so the speed circle tells you how small your sky gets: the whole front half of the sky fits inside a cone of half-width <b>90° − θ</b>. At 0.99c, half the sky sits within 8.1° of dead ahead.</p>
-<p>The cosmic microwave background, 2.7255 K in its own frame, becomes D times hotter ahead and D times colder behind: <b>38.5 K</b> ahead and 0.19 K behind at 0.99c. Its glow stays a perfect thermal glow in every direction, just at a different temperature, which is why "the frame where the CMB is the same all round" is a natural candidate for the medium's rest frame.</p>
-<p class="flag"><b>Limit:</b> this is measured, not speculative. Earth's own 369.8 km/s through the CMB makes it 0.12% hotter in one direction (the CMB dipole), and aberration of starlight has been measured since 1727. Any medium model must give exactly these formulas; Lorentz ether theory does.</p>
+<h2><span class="num">5.1</span> μ0ε0 is the medium's setting for the circle's size</h2>
+<p class="plain"><b>In plain words:</b> μ0 says how strongly space "answers" a current with a magnetic field, ε0 how strongly it answers a charge with an electric field. Together they fix how fast a wave moves through it, just as stiffness and density fix the speed of sound.</p>
+<div class="eq">c = 1/√(μ0ε0) = 299,792,458 m/s, &nbsp; Z0 = √(μ0/ε0) = 376.73 Ω</div>
+<p>In Lorentz's reading, μ0 and ε0 are properties of the medium, and the speed circle's radius is set by them. In the standard reading, they are unit conversion constants. Today no experiment tells these readings apart.</p>
+<p>In this project's gravity-as-medium model the index is n = e^(2GM/rc²), so near a mass the circle, as seen from far away, shrinks to radius c/n:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Place</th><th>2GM/rc²</th><th>Shrink 1 − 1/n</th><th>Radius c/n</th></tr></thead><tbody id="grav"></tbody></table></div>
+<p class="flag"><b>Limit:</b> a local observer still measures c, because their rulers and clocks shrink with the medium. The far-away number matches general relativity's coordinate speed of light, which is tested (Shapiro delay, Cassini 2003). The strong-field case differs from relativity (this model's 52.7 µas shadow against 50.4 µas), and that is still open. Strong fields also change μ0ε0 slightly through vacuum polarization (Euler–Heisenberg, Δn ≈ 4 × 10⁻²⁴ B² with B in tesla): real but tiny.</p>
 </div>
-<div class="fig">
-<canvas id="skyc" width="600" height="600" style="width:100%;max-width:420px;aspect-ratio:1;display:block;margin:auto" role="img" aria-label="Fisheye view of the sky from the ship, dead ahead at the centre and dead behind at the rim"></canvas>
-<label for="skb">Ship speed: <b id="sko"></b></label>
-<input id="skb" type="range" min="0" max="4" step="0.01" value="1.5" aria-describedby="sknote">
-<div class="read" id="skread"></div>
-<p id="sknote" style="font-size:14px;color:var(--soft)">The slider moves rapidity φ (β = tanh φ), so equal steps are equal boosts. Fisheye view: dead ahead in the centre, the dashed ring is 90° off-axis, dead behind is the rim. The red ring shows where stars from straight out to the side now appear. Colour is the Doppler shift; the background tint is the CMB temperature in each direction.</p>
+<div>
+<h3>What this adds to the locked hypothesis</h3>
+<p>The circle gives part 2 (gravity as the medium's index) a picture: <b>depth in a gravity well is a smaller speed circle</b>. Everything on this page (clock rates, the energy triangle, rapidity) then scales with the local radius c/n. This is the same content as the gravity-medium page, drawn your way.</p>
+<p>A single circle cannot show a medium that flows or swirls. Part 6 does that: one circle per place, shifted by the flow (6.1), the swirl that Gravity Probe B measured (6.2, 6.3), and the test for a swirl tied to the medium's own frame (6.4).</p>
 </div>
 </div>
 </section>
-
-<section class="band alt" id="decay">
-<div class="wrap two">
+<section class="band alt" id="waves" data-part="part5">
+<div class="wrap">
 <div>
-<h2>Particle decay in 3D: the sphere becomes an egg</h2>
-<p class="plain"><b>In plain words:</b> a pion at rest that decays throws its muon out with the same speed in any direction, like sparks from a firework hanging still. Launch the firework fast and the sparks still fly out, but they are swept forward. The ball of sparks becomes a stretched egg, and from a fast enough firework no spark ever goes backward.</p>
-<p>A charged pion decays to a muon and a neutrino, π → μν. In the pion's rest frame the muon always comes out with momentum p* = (m<sub>π</sub>² − m<sub>μ</sub>²)/(2m<sub>π</sub>) = <b>29.79 MeV/c</b> (speed 0.271c), equally likely in every direction. All the possible muon momenta lie on a sphere of radius p*.</p>
-<p>Seen from the lab (the medium), with the pion at speed β:</p>
-<div class="eq">sphere of radius p* → ellipsoid: across p*, along γp*, centre γβE*</div>
-<p>The stretch along the line of flight is the same γ as on the speed circle. When the pion is faster than the muon's 0.271c, the centre of the egg leaves the origin and every muon goes forward, within a cone of sin θ<sub>max</sub> = β*γ*/(βγ). For a 1 GeV pion that cone is 2.28°; at 10 GeV it is 0.23°. Spin the egg about its long axis to get the full 3D shape. The massless neutrino's egg always contains the origin, so it can still go anywhere.</p>
-<p class="flag"><b>Limit:</b> these are pure energy-momentum kinematics, checked at every accelerator and used to make neutrino beams. They follow from the energy triangle on this page; a medium model has no freedom here.</p>
-</div>
-<div class="fig">
-<svg id="dsvg" viewBox="-20 -150 320 300" role="img" aria-label="Muon momentum ellipsoid in the lab, with the rest-frame sphere for comparison"></svg>
-<label for="dE">Pion energy: <b id="dEo"></b></label>
-<input id="dE" type="range" min="0" max="3" step="0.005" value="0.17">
-<div class="read" id="dread"></div>
-<p style="font-size:14px;color:var(--soft)">Dashed circle: the rest-frame sphere (radius p*). Blue egg: where the muon momenta land in the lab, drawn to the same scale. Grey spokes: 24 muons emitted evenly in the rest frame. Red lines: the forward cone. The picture rescales as the egg grows.</p>
+<h2><span class="num">5.2</span> The circle is the medium's own wave rule</h2>
+<p class="plain"><b>In plain words:</b> any wave in a springy medium has a rule linking how fast it wiggles to how short its wavelength is. For the medium in our workbook, that rule is your circle.</p>
+<p>The <a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">Deriving the medium</a> workbook builds matter from one wave field. Its waves obey</p>
+<div class="eq">ω² = c²k² + (mc²/ħ)²</div>
+<p>With E = ħω and p = ħk this is exactly (pc)² + (mc²)² = E², the energy triangle of 2.2. The wave packet's speed (group velocity) is v = c²k/ω = c·sin θ. So <b>a particle's place on the arc is set by its wavelength</b>: long waves sit near the top, short waves crowd toward the light point. The workbook's breather "clock" slows by γ, which is the vertical leg c/γ.</p>
 </div>
 </div>
 </section>
-
-<section class="band" id="prefswirl">
+<section class="band" id="grain" data-part="part5">
 <div class="wrap two">
 <div>
-<h2>The real test: a swirl tied to the medium itself</h2>
+<h2><span class="num">5.3</span> A grainy medium lifts light off the light point</h2>
+<p class="plain"><b>In plain words:</b> if space is made of tiny grains, like sand, the shortest waves would notice them and slow down a little. On the circle that would lift light slightly off its point. Looking for that lift is looking for the grain.</p>
+<p>If space has a grain of size ℓ, very short waves feel it. In the <a href="https://claude.ai/artifact/Hn1YEKSAKnA2c341r2pmYx">Grain-size prediction</a> model, light slows to v = c[1 − (kℓ)²/8] along a lattice axis. On the circle, the photon is no longer exactly at 90°: it gets a tiny vertical leg, cos θ = √(2Δv/c). Everything that tests the grain is a test of whether light sits exactly on that point.</p>
+<p class="flag"><b>Limit:</b> the sizes are real but far too small to draw. A first-order (linear) grain is already excluded (kill criterion K4). Only this second-order kind is still open, and only if matter does not feel the grain.</p>
+</div>
+<div class="fig">
+<label for="gE">Photon energy: <b id="gEo"></b></label>
+<input id="gE" type="range" min="-1" max="2" step="0.05" value="1">
+<label for="gL">Grain size ℓ: <b id="gLo"></b></label>
+<input id="gL" type="range" min="-36" max="-25" step="any" value="-34.7915">
+<div class="ctl"><button data-grain="-34.7915">Planck length</button><button data-grain="-27.0315">largest allowed for light</button><button data-grain="-35.7447">largest if matter feels it</button></div>
+<div class="read" id="grread"></div>
+<div class="bars" id="gbar" style="margin-top:12px;--w:8.5em"></div>
+<p style="font-size:14px;color:var(--soft)">Bars on a log scale from 10⁻³⁶ m to 10⁻²⁵ m; the Planck length is 1.6 × 10⁻³⁵ m. Bounds from the grain page: light-only lattice below 9.3 × 10⁻²⁸ m (LHAASO), a lattice that matter also feels below 1.8 × 10⁻³⁶ m (cosmic-ray protons), so a Planck-size grain felt by matter is ruled out.</p>
+</div>
+</div>
+</section>
+<div class="part" id="part6" data-part="part6"><div class="wrap"><p class="pnum">Part 6 <i class="dots" aria-label="difficulty 3 of 3">●●●</i></p><h2>Gravity: a circle for every place</h2><p>Give every place its own circle and let the medium flow and swirl. Gravity Probe B measured the swirl; pulsars and the Moon test whether it also feels our motion through the medium. <span class="needs">Needs: 4.2 and 5.1.</span></p></div></div>
+<section class="band alt" id="gravmap" data-part="part6">
+<div class="wrap">
+<h2><span class="num">6.1</span> One circle per place: a map of the medium around a star</h2>
+<p class="plain"><b>In plain words:</b> give every spot near a star its own speed circle. How the circles change as you go inward is the gravity model, drawn.</p>
+<div class="two">
+<div>
+<p><b>Still medium (top row).</b> With the index n = e^(2GM/rc²) of 5.1 (the <a href="https://claude.ai/artifact/WQyHzycXzAYnuDoAKF82zB">Gravity as a medium</a> model), each circle shrinks to radius c/n as seen from far away. The circles get small but never vanish: no horizon. This version passes the first-order tests but fails frame dragging (K2).</p>
+<p><b>Flowing medium (bottom row).</b> Let the medium flow inward at u = √(2GM/r) and keep every circle at full radius c, but shift its centre inward by u. Light going out then moves at c − u, light going in at c + u. Where u reaches c, at r = 2GM/c², even outward light is carried inward: that is the horizon. This flowing picture reproduces the Schwarzschild solution of general relativity exactly (the Gullstrand–Painlevé "river" form, checked by computer algebra in the workbook).</p>
+<p class="flag"><b>Limit:</b> a spinning star needs the flow to swirl as well as fall, and passing Gravity Probe B (K2) needs the medium to carry shear (the spin-2 step in the workbook and the <a href="https://claude.ai/artifact/JJ7cdpC3Eo9ehD35kBvsD7">Lagrangian</a> starter). One circle per place shows speed, not that twist. Drawn in units of GM/c².</p>
+</div>
+<div class="fig"><div class="scroll"><svg id="gmap" viewBox="0 0 590 292" role="img" aria-label="Rows of speed circles at seven distances from a star, still medium above and flowing medium below"></svg></div></div>
+</div>
+<div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Distance r (GM/c²)</th><th>Still: radius c/n</th><th>Flow speed u</th><th>Outward light c − u</th><th>Inward light</th></tr></thead><tbody id="gtab"></tbody></table></div>
+</div>
+</section>
+<section class="band" id="gpb" data-part="part6">
+<div class="wrap">
+<h2><span class="num">6.2</span> Gravity Probe B: the metric tensor, piece by piece</h2>
+<p class="plain"><b>In plain words:</b> the metric tensor is a 4×4 table that says, at every place, how fast clocks tick, how long rulers are, and whether space is being carried along. Each part of the table turns a gyroscope in its own way. In 2004–05 Gravity Probe B flew four near-perfect gyroscopes around Earth and measured two of those turns.</p>
+<div class="two">
+<div>
+<div class="eq">ds² = g<sub>00</sub> c²dt² + 2g<sub>0i</sub> c dt dx<sup>i</sup> + g<sub>ij</sub> dx<sup>i</sup>dx<sup>j</sup></div>
+<p><b>g<sub>00</sub>, the clock part</b> = −(1 − 2U/c²), with U = GM/r. In the medium this is the index slowing clocks. It produces <b>one third</b> of the geodetic turn (the ½ in the formula below).</p>
+<p><b>g<sub>ij</sub>, the space part</b> = (1 + 2γ<sub>PPN</sub>U/c²)δ<sub>ij</sub>. This is how rulers stretch near Earth. γ<sub>PPN</sub> (the space-curvature number of the parametrized post-Newtonian, or PPN, framework for testing gravity) is 1 in general relativity. In the medium, the rule from the workbook (ρ → nρ, T → T/n, forced by light bending) also gives γ<sub>PPN</sub> = 1. This makes up the other <b>two thirds</b>.</p>
+<div class="eq">Ω<sub>geodetic</sub> = (γ<sub>PPN</sub> + ½) GM v / (c² r²)</div>
+<p><b>g<sub>0i</sub>, the flow part</b>. This mixes time with space: the medium moving. Radial infall (the river picture) can be removed by changing coordinates, so it turns nothing extra. A <b>swirl</b> dragged round by Earth's spin cannot be removed. At GP-B's height it needs g<sub>0i</sub> ≈ 6 × 10⁻¹⁶, a swirl of 2.5 × 10⁻¹⁴ rad/s, and it turns the gyroscope by the frame-dragging rate.</p>
+<p class="flag"><b>Limit:</b> simple circular-orbit formulas at r = 7027 km give 6604 and 40.8 mas/yr. The 40.8 projected on GP-B's measuring axis (× cos 16.8°) is 39.1. The published full predictions are 6606.1 and 39.2 mas/yr (milliarcseconds per year; 1 mas is 1/3,600,000 of a degree), which are used below. Measured (Everitt et al. 2011): 6601.8 ± 18.3 and 37.2 ± 7.2 mas/yr. "σ off" in the readout counts how many measurement uncertainties a model misses by; under 2σ passes. A "swirling medium" that passes both is general relativity in medium language (the spin-2 step in the workbook), so it is an interpretation, not a new prediction.</p>
+</div>
+<div class="fig">
+<div class="ctl" id="gmods" role="group" aria-label="Gravity model"></div>
+<p id="gdesc" style="font-size:15px;margin:4px 0 10px"></p>
+<p style="font-size:14px;color:var(--soft);margin:0 0 4px">Metric tensor g<sub>μν</sub> at GP-B's orbit (rows and columns: ct, x, y, z)</p>
+<div class="scroll"><table id="gmat" style="font-variant-numeric:tabular-nums;width:auto"></table></div>
+<h3 style="margin-top:16px">Geodetic turn (mas/yr)</h3><div class="bars" id="gb1" style="--w:9em"></div>
+<h3 style="margin-top:12px">Frame-dragging turn (mas/yr)</h3><div class="bars" id="gb2" style="--w:9em"></div>
+<div class="read" id="gread"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="band alt" id="whirl" data-part="part6">
+<div class="wrap two">
+<div>
+<h2><span class="num">6.3</span> Frame dragging is a whirlpool, and a gyroscope is a paddle wheel</h2>
+<p class="plain"><b>In plain words:</b> drop a tiny paddle wheel into a swirling stream and it spins. In fluids it spins at exactly half the stream's local "swirliness" (its vorticity). Read the flow part of the metric as the medium's velocity, and a gyroscope does the same thing: it turns at half the medium's vorticity.</p>
+<p>Take the flow part of the metric around a spinning body, g<sub>0i</sub> = −2G(J × r)<sub>i</sub>/(c³r³), and read it as a medium velocity w = −c·g<sub>0i</sub> = 2G(J × r)/(c²r³). Then the gyroscope's turn rate is</p>
+<div class="eq">Ω = ½ ∇ × w = (G/c²r³)[3(J·r̂)r̂ − J]</div>
+<p>This is exactly the general-relativity frame-dragging formula (checked by computer algebra). Averaged over GP-B's polar orbit it gives GJ/(2c²r³) = 40.8 mas/yr, or 39.1 along the measuring axis. The swirl this needs is tiny: at Earth's surface the medium would circle at <b>0.21 µm/s</b>, and at GP-B's height at 0.18 µm/s, falling off as 1/r².</p>
+<p><b>So GP-B measured the swirl.</b> Its 37.2 ± 7.2 mas/yr says Earth drags the medium at <b>0.95 ± 0.18</b> times the GR amount. Laser-ranged satellites (LAGEOS, LARES) report agreement at the few-percent level. A still medium (0×) is out by 5.2σ.</p>
+<p class="flag"><b>Limit:</b> this is the weak-field, slowly-rotating limit. It is the same mathematics as GR's gravitomagnetism, so it is an interpretation unless the medium's swirl is tied to something besides the body's spin J. It also needs the medium to be dragged by mass-energy currents of every kind equally; a test of that would be new. A swirl tied to the medium's own rest frame would be new physics: that test is 6.4.</p>
+</div>
+<div class="fig">
+<svg id="wsvg" viewBox="-150 -150 300 300" role="img" aria-label="Swirl of the medium around a spinning Earth, seen from above the north pole"></svg>
+<label for="ws">Swirl strength, as a multiple of general relativity: <b id="wso"></b></label>
+<input id="ws" type="range" min="0" max="2" step="0.01" value="1">
+<label for="wr">Orbit radius from Earth's centre: <b id="wro"></b></label>
+<input id="wr" type="range" min="6600" max="42200" step="10" value="7027">
+<div class="read" id="wread"></div>
+<div class="bars" id="wbar" style="--w:9em;margin-top:10px"></div>
+<p style="font-size:14px;color:var(--soft)">View from above the north pole. Arrow length is proportional to swirl speed, hugely magnified. The GP-B readouts scale the published 39.2 mas/yr by your swirl strength and by (r<sub>GP-B</sub>/r)³ for other orbits; GP-B's orbit is about 7027 km from Earth's centre (642 km up).</p>
+</div>
+</div>
+</section>
+<section class="band" id="prefswirl" data-part="part6">
+<div class="wrap two">
+<div>
+<h2><span class="num">6.4</span> The real test: a swirl tied to the medium itself</h2>
 <p class="plain"><b>In plain words:</b> so far every swirl on this page is stirred by spinning matter, and general relativity says the same. If space is a medium with its own rest frame, gravity might also feel our motion through that medium, like a headwind. That headwind would add a second swirl that general relativity does not have. Looking for it is a genuine test of the medium idea.</p>
-<p>In the standard framework for testing gravity (the parametrized post-Newtonian, or PPN, framework), a gravity that feels a preferred frame gets two extra numbers, α₁ and α₂. Both are zero in general relativity. With Earth moving at w through that frame, the metric's flow part gains a term</p>
+<p>In the PPN framework (6.2), a gravity that feels a preferred frame gets two extra numbers, α₁ and α₂. Both are zero in general relativity. With Earth moving at w through that frame, the metric's flow part gains a term</p>
 <div class="eq">extra g<sub>0i</sub> = ½(α₁ − 2α₂)(w/c)(U/c²)</div>
 <p>Take w = 369.8 km/s, our speed through the CMB. At Earth's surface this "headwind swirl" would be <b>128.7 µm/s × (α₁ − 2α₂)</b>. Earth's spin swirl is only 0.214 µm/s, so with α₁ near 1 the medium term would be 600 times bigger than frame dragging. It would also change through the year as Earth's orbital speed adds to and subtracts from w.</p>
 <p><b>What the data say.</b> Lunar laser ranging gives |α₁| ≲ 10⁻⁴. Ten years of timing of the pulsar–white-dwarf pair PSR J1738+0333 give α₁ = −0.4 (+3.7, −3.1) × 10⁻⁵ (95% confidence). The Sun's spin axis lines up with the planets' orbits to within about 6°, which gives |α₂| &lt; 4 × 10⁻⁷. So any swirl tied to the medium's frame is at most about <b>2% of Earth's spin swirl</b>, and the swirl GP-B saw is the spin kind. Lunar ranging also confirms the gravitomagnetic interaction itself to about 0.1%.</p>
@@ -313,172 +546,67 @@ footer{font-size:14px;color:var(--soft)}
 </div>
 </div>
 </section>
-
-<section class="band alt" id="energy">
-<div class="wrap two">
-<div>
-<h2>Scale the circle and you get E² = (pc)² + (mc²)²</h2>
-<p class="plain"><b>In plain words:</b> energy is a right triangle. One leg is the energy of the mass itself, the other is the energy of motion's push (momentum), and the long side is the total.</p>
-<p>Take the point on the speed circle, (v, c/γ), and multiply both legs by γm. You get (γmv, mc) = (p, mc), whose length is γmc = E/c. Multiply by c once more:</p>
-<div class="eq">(pc)² + (mc²)² = E²</div>
-<p>So the energy triangle is the same shape as the speed triangle, blown up by γmc. Same angle θ: sin θ = pc/E = v/c and cos θ = mc²/E = 1/γ. For light, m = 0, the vertical leg vanishes and E = pc: the right-hand point of your circle.</p>
-<p>This is where E = mc² sits in the drawing: <b>mc² is the vertical leg</b>, the one that never changes for a given particle. The hypotenuse grows as you speed up.</p>
-<p class="flag"><b>Limit:</b> m here is the invariant (rest) mass. "Relativistic mass" γm is the hypotenuse divided by c²; modern physics avoids that name because it hides the triangle.</p>
-</div>
-<div class="fig">
-<svg id="tri" viewBox="0 0 320 250" role="img" aria-label="Energy-momentum right triangle for the chosen particle and speed"></svg>
-<div class="read" id="eread"></div>
-</div>
-</div>
-</section>
-
-<section class="band" id="hyperbola">
-<div class="wrap two">
-<div>
-<h2>The true geometry is a hyperbola, and your dashed corner line is light</h2>
-<p class="plain"><b>In plain words:</b> on a spacetime chart with distance across and time (× c) up, light moves along 45° lines. Your dashed line from the centre to the corner is exactly one of these. A clock that ticks one second traces a curve that bends toward that line but never reaches it.</p>
-<p>In spacetime the "distance" that every observer agrees on is c²t² − x², with a minus sign. Points at a fixed value of it lie on a <b>hyperbola</b>, not a circle. A clock that has ticked τ sits at</p>
-<div class="eq">ct = cτ·cosh φ, &nbsp; x = cτ·sinh φ, &nbsp; cosh²φ − sinh²φ = 1</div>
-<p>where φ is the <b>rapidity</b>: β = tanh φ, γ = cosh φ, βγ = sinh φ. Rapidities simply add: two boosts of 0.6c give φ = 2 × 0.693, which is 0.882c, not 1.2c.</p>
-<p><b>The bridge between your circle and the hyperbola</b> is one exact function, the Gudermannian θ = gd(φ):</p>
-<div class="eq">sin θ = tanh φ, &nbsp; cos θ = 1/cosh φ, &nbsp; tan θ = sinh φ</div>
-<p>So the angle on your circle is the rapidity squeezed into a finite range. All of rapidity, from 0 to infinity, fits on the finite quarter arc of length πc/2. That is the honest reason the arc is special: it is the whole of possible motion, compressed.</p>
-</div>
-<div class="fig">
-<svg id="mink" viewBox="-150 -14 300 190" role="img" aria-label="Spacetime diagram with light lines at 45 degrees and the hyperbola of one tick of proper time"></svg>
-<div class="read" id="hread"></div>
-</div>
-</div>
-</section>
-
-<section class="band alt" id="square">
-<div class="wrap two">
-<div>
-<h2>The square marks the states nature never allows</h2>
-<p>Read on the speed circle, the square's corner (c, c) would mean moving at light speed <i>and</i> ticking at the full rate at once. The corners lie outside the circle, so no object can be there. The square is the box of "each leg at most c"; the circle is the real rule that the legs share one budget.</p>
-<div class="bars" id="areas"></div>
-<p>Circle ÷ square = π/4 = 0.785. Corner gap along the diagonal = (√2 − 1)c = 0.414c.</p>
-<p class="flag"><b>Limit:</b> π/4 is pure geometry. No measured quantity in physics is known to equal it because of this drawing, so treat any meaning given to it as a hypothesis to test, not a result.</p>
-</div>
-<div>
-<h3>All the lengths and areas of your drawing (radius c)</h3>
-<div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>Value</th><th>Number</th></tr></thead><tbody id="geo"></tbody></table></div>
-</div>
-</div>
-</section>
-
-<section class="band" id="medium">
-<div class="wrap two">
-<div>
-<h2>μ0ε0 is the medium's setting for the circle's size</h2>
-<p class="plain"><b>In plain words:</b> μ0 says how strongly space "answers" a current with a magnetic field, ε0 how strongly it answers a charge with an electric field. Together they fix how fast a wave moves through it, just as stiffness and density fix the speed of sound.</p>
-<div class="eq">c = 1/√(μ0ε0) = 299,792,458 m/s, &nbsp; Z0 = √(μ0/ε0) = 376.73 Ω</div>
-<p>In Lorentz's reading, μ0 and ε0 are properties of the medium, and the speed circle's radius is set by them. In the standard reading, they are unit conversion constants. Today no experiment tells these readings apart.</p>
-<p>In this project's gravity-as-medium model the index is n = e^(2GM/rc²), so near a mass the circle, as seen from far away, shrinks to radius c/n:</p>
-<div class="scroll"><table class="stack"><thead><tr><th>Place</th><th>2GM/rc²</th><th>Shrink 1 − 1/n</th><th>Radius c/n</th></tr></thead><tbody id="grav"></tbody></table></div>
-<p class="flag"><b>Limit:</b> a local observer still measures c, because their rulers and clocks shrink with the medium. The far-away number matches general relativity's coordinate speed of light, which is tested (Shapiro delay, Cassini 2003). The strong-field case differs from relativity (this model's 52.7 µas shadow against 50.4 µas), and that is still open. Strong fields also change μ0ε0 slightly through vacuum polarization (Euler–Heisenberg, Δn ≈ 4 × 10⁻²⁴ B² with B in tesla): real but tiny.</p>
-</div>
-<div>
-<h3>What this adds to the locked hypothesis</h3>
-<p>The circle gives part 2 (gravity as the medium's index) a picture: <b>depth in a gravity well is a smaller speed circle</b>. Everything on this page (clock rates, the energy triangle, rapidity) then scales with the local radius c/n. This is the same content as the gravity-medium page, drawn your way.</p>
-<p>It does not settle the open parts. The flowing, sheared medium needed for frame dragging (kill criterion K2) has no place on a single circle yet; it would need the circle to tilt and drift from place to place.</p>
-</div>
-</div>
-</section>
-
-<section class="band alt" id="waves">
-<div class="wrap two">
-<div>
-<h2>The circle is the medium's own wave rule</h2>
-<p class="plain"><b>In plain words:</b> any wave in a springy medium has a rule linking how fast it wiggles to how short its wavelength is. For the medium in our workbook, that rule is your circle.</p>
-<p>The <a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">Deriving the medium</a> workbook builds matter from one wave field. Its waves obey</p>
-<div class="eq">ω² = c²k² + (mc²/ħ)²</div>
-<p>With E = ħω and p = ħk this is exactly (pc)² + (mc²)² = E², the energy triangle above. The wave packet's speed (group velocity) is v = c²k/ω = c·sin θ. So <b>a particle's place on the arc is set by its wavelength</b>: long waves sit near the top, short waves crowd toward the light point. The workbook's breather "clock" slows by γ, which is the vertical leg c/γ.</p>
-<h3>A grainy medium lifts light off the light point</h3>
-<p>If space has a grain of size ℓ, very short waves feel it. In the <a href="https://claude.ai/artifact/Hn1YEKSAKnA2c341r2pmYx">Grain-size prediction</a> model, light slows to v = c[1 − (kℓ)²/8] along a lattice axis. On the circle, the photon is no longer exactly at 90°: it gets a tiny vertical leg, cos θ = √(2Δv/c). Everything that tests the grain is a test of whether light sits exactly on that point.</p>
-<p class="flag"><b>Limit:</b> the sizes are real but far too small to draw. A first-order (linear) grain is already excluded (kill criterion K4). Only this second-order kind is still open, and only if matter does not feel the grain.</p>
-</div>
-<div class="fig">
-<label for="gE">Photon energy: <b id="gEo"></b></label>
-<input id="gE" type="range" min="-1" max="2" step="0.05" value="1">
-<label for="gL">Grain size ℓ: <b id="gLo"></b></label>
-<input id="gL" type="range" min="-36" max="-25" step="any" value="-34.7915">
-<div class="ctl"><button data-l="-34.7915">Planck length</button><button data-l="-27.0315">largest allowed for light</button><button data-l="-35.7447">largest if matter feels it</button></div>
-<div class="read" id="gread"></div>
-<div class="bars" id="gbar" style="margin-top:12px;--w:8.5em"></div>
-<p style="font-size:14px;color:var(--soft)">Bars on a log scale from 10⁻³⁶ m to 10⁻²⁵ m; the Planck length is 1.6 × 10⁻³⁵ m. Bounds from the grain page: light-only lattice below 9.3 × 10⁻²⁸ m (LHAASO), a lattice that matter also feels below 1.8 × 10⁻³⁶ m (cosmic-ray protons), so a Planck-size grain felt by matter is ruled out.</p>
-</div>
-</div>
-</section>
-
-<section class="band" id="gravmap">
+<section class="band alt" id="scorecard" data-part="wrap">
 <div class="wrap">
-<h2>One circle per place: a map of the medium around a star</h2>
-<p class="plain"><b>In plain words:</b> give every spot near a star its own speed circle. How the circles change as you go inward is the gravity model, drawn.</p>
-<div class="two">
-<div>
-<p><b>Still medium (top row).</b> In the <a href="https://claude.ai/artifact/WQyHzycXzAYnuDoAKF82zB">Gravity as a medium</a> model the index is n = e^(2GM/rc²), so each circle shrinks to radius c/n as seen from far away. The circles get small but never vanish: no horizon. This version passes the first-order tests but fails frame dragging (K2).</p>
-<p><b>Flowing medium (bottom row).</b> Let the medium flow inward at u = √(2GM/r) and keep every circle at full radius c, but shift its centre inward by u. Light going out then moves at c − u, light going in at c + u. Where u reaches c, at r = 2GM/c², even outward light is carried inward: that is the horizon. This flowing picture reproduces the Schwarzschild solution of general relativity exactly (the Gullstrand–Painlevé "river" form, checked with sympy in the workbook).</p>
-<p class="flag"><b>Limit:</b> a spinning star needs the flow to swirl as well as fall, and passing Gravity Probe B (K2) needs the medium to carry shear (the spin-2 step in the workbook and the <a href="https://claude.ai/artifact/JJ7cdpC3Eo9ehD35kBvsD7">Lagrangian</a> starter). One circle per place shows speed, not that twist. Drawn in units of GM/c².</p>
-</div>
-<div class="fig"><div class="scroll"><svg id="gmap" viewBox="0 0 590 292" role="img" aria-label="Rows of speed circles at seven distances from a star, still medium above and flowing medium below"></svg></div></div>
-</div>
-<div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Distance r (GM/c²)</th><th>Still: radius c/n</th><th>Flow speed u</th><th>Outward light c − u</th><th>Inward light</th></tr></thead><tbody id="gtab"></tbody></table></div>
-</div>
-</section>
-
-<section class="band alt" id="muon">
-<div class="wrap two">
-<div>
-<h2>Put your own muon measurement on the arc</h2>
-<p class="plain"><b>In plain words:</b> muons from cosmic rays fall apart in about 2.2 millionths of a second. How far they get before that tells you how far around the arc they sit.</p>
-<p>A muon's mean decay length is L = βγ·cτ, with cτ = 659 m. On the speed circle tan θ = βγ, so</p>
-<div class="eq">tan θ = L / 659 m</div>
-<p>A muon with L = 659 m sits exactly at your chord's midpoint, θ = 45°. The <a href="https://claude.ai/artifact/DZbeoEPRrkvrKB98RAF1WZ">Cloud chamber logger</a> fits how the count rate changes with altitude; that fit gives an effective L, and this box turns it into a point on the circle. Without time dilation the rate would fall by a factor e for every 659 m of air.</p>
-<p class="flag"><b>Limit:</b> real muon counts versus altitude also depend on energy loss in air (about 2 GeV from 15 km down) and on where muons are made, so a home fit gives a rough, effective βγ, not a precise one. A typical sea-level muon has about 4 GeV, γ ≈ 38, θ ≈ 88.5°.</p>
-</div>
-<div class="fig">
-<label for="mL">Measured decay length L (metres)</label>
-<input id="mL" type="number" inputmode="decimal" min="1" step="any" value="6600" style="width:100%;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">
-<svg id="marc" viewBox="-30 -125 165 145" style="max-width:340px;margin:8px auto" role="img" aria-label="Quarter arc with the measured muon point"></svg>
-<div class="read" id="mread"></div>
-</div>
+<h2>Scorecard: what is tested, what is model, what is open</h2>
+<p class="plain"><b>In plain words:</b> <span class="tag ok">tested</span> means measured and agreeing. <span class="tag mod">model</span> means a way of picturing tested results through the medium, which no experiment yet tells apart from the standard picture. <span class="tag fix">open</span> means a real test whose answer is not in yet.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Section</th><th>Claim</th><th>Status</th><th>Key number</th></tr></thead><tbody>
+<tr><td>1.1</td><td>E = mc² and 1/c² = μ0ε0</td><td><span class="tag ok">tested</span></td><td>E = mc² to about 1 part in 10⁷; μ0ε0 = 1/c² exact by SI definition since 2019</td></tr>
+<tr><td>1.2</td><td>The square's corners are forbidden; π/4 has no known physical meaning</td><td><span class="tag mod">model</span></td><td>circle ÷ square = 0.785 (geometry only)</td></tr>
+<tr><td>2.1</td><td>Moving clocks tick at 1/γ: the speed circle</td><td><span class="tag ok">tested</span></td><td>cosmic-ray muons at 0.995c tick about 10 times slower</td></tr>
+<tr><td>2.2</td><td>Energy triangle E² = (pc)² + (mc²)²</td><td><span class="tag ok">tested</span></td><td>checked at every accelerator</td></tr>
+<tr><td>2.3</td><td>Rapidities add; θ = gd(φ)</td><td><span class="tag ok">tested</span></td><td>0.6c ⊕ 0.6c = 0.882c</td></tr>
+<tr><td>3.1</td><td>Muon decay length gives a point on the arc</td><td><span class="tag ok">tested</span></td><td>physics tested; a home fit gives a rough βγ only</td></tr>
+<tr><td>3.2</td><td>Force range ≈ ħc/mc²</td><td><span class="tag ok">tested</span></td><td>W 0.00246 fm, Z 0.00216 fm, pion 1.41 fm</td></tr>
+<tr><td>3.3</td><td>Aberration and Doppler shift of the sky</td><td><span class="tag ok">tested</span></td><td>CMB dipole from Earth's 369.8 km/s; aberration since 1727</td></tr>
+<tr><td>3.4</td><td>Decay sphere becomes a forward egg</td><td><span class="tag ok">tested</span></td><td>1 GeV pion: muons within 2.28°</td></tr>
+<tr><td>4.1</td><td>Two boosts leave a Thomas–Wigner twist</td><td><span class="tag ok">tested</span></td><td>12.7° for 0.6c then 0.6c; Thomas precession in atomic spectra</td></tr>
+<tr><td>4.2</td><td>Gyroscope turn = enclosed area</td><td><span class="tag ok">tested</span></td><td>90° per lap at 0.6c</td></tr>
+<tr><td>4.3</td><td>Spin slips 360°aγ per lap</td><td><span class="tag ok">tested</span></td><td>12.3° per lap at γ = 29.30 (Fermilab g−2)</td></tr>
+<tr><td>5.1</td><td>μ0 and ε0 are properties of a medium</td><td><span class="tag mod">model</span></td><td>no experiment tells this from the standard reading</td></tr>
+<tr><td>5.2</td><td>The circle is the medium's wave rule</td><td><span class="tag mod">model</span></td><td>same equation as the tested energy triangle</td></tr>
+<tr><td>5.3</td><td>A second-order grain lifts light off its point</td><td><span class="tag fix">open</span></td><td>light-only grain below 9.3 × 10⁻²⁸ m; first-order grain excluded (K4)</td></tr>
+<tr><td>6.1</td><td>Still medium: radius c/n; flowing medium: river</td><td><span class="tag mod">model</span></td><td>still medium fails frame dragging; flowing medium = Schwarzschild exactly</td></tr>
+<tr><td>6.2</td><td>Gravity Probe B geodetic and frame-dragging turns</td><td><span class="tag ok">tested</span></td><td>6601.8 ± 18.3 and 37.2 ± 7.2 mas/yr; still medium out by 5.2σ</td></tr>
+<tr><td>6.3</td><td>Frame dragging = half the medium's vorticity</td><td><span class="tag mod">model</span></td><td>swirl strength 0.95 ± 0.18 of general relativity; same maths as GR</td></tr>
+<tr><td>6.4</td><td>A swirl tied to the medium's own frame</td><td><span class="tag fix">open</span></td><td>|α₁| ≲ 3.7 × 10⁻⁵, |α₂| < 4 × 10⁻⁷: at most about 2% of Earth's spin swirl</td></tr>
+<tr><td>5.1, 6.1</td><td>Strong-field shadow of Sgr A*</td><td><span class="tag fix">open</span></td><td>this model 52.7 µas against general relativity's 50.4 µas</td></tr>
+</tbody></table></div>
 </div>
 </section>
-
-<section class="band" id="forces">
-<div class="wrap two">
-<div>
-<h2>Force carriers on the arc: the mc² leg sets the range</h2>
-<p class="plain"><b>In plain words:</b> a force is carried by a particle. If that particle has mass, it can only travel a short way before it has to be paid back, so the force reaches only a short distance.</p>
-<p>Give every carrier the same momentum and place it on the circle with tan θ = pc/mc². Massless carriers (photon, gluon, graviton) all sit at the light point. Heavy ones (W, Z, Higgs) sit well up the arc, because their mc² leg is tall. The reach of the force is about ħc/mc², the length that matches that leg:</p>
-<div class="eq">range ≈ ħc / mc² &nbsp; (ħc = 197.3 MeV·fm)</div>
-<p>This is the same channel picture as the <a href="https://claude.ai/artifact/2oSfDZWDY99q6r4HCVCo9Q">Seismograph of the forces</a>: each channel is one place on the circle. The gluon is massless, yet the strong force is short-range; that comes from confinement, not from a mass leg, and the pion (1.41 fm) carries the leftover force between protons and neutrons.</p>
-</div>
-<div class="fig">
-<label for="fP">Shared momentum pc: <b id="fPo"></b></label>
-<input id="fP" type="range" min="-1" max="3" step="0.05" value="2">
-<svg id="farc" viewBox="-20 -132 200 160" style="max-width:380px;margin:8px auto" role="img" aria-label="Quarter arc with force carriers placed by mass"></svg>
-<div class="scroll"><table class="stack"><thead><tr><th>Carrier</th><th>mc² (GeV)</th><th>Angle θ</th><th>Range (fm)</th></tr></thead><tbody id="ftab"></tbody></table></div>
-</div>
-</div>
-</section>
-
-<section class="band alt" id="next">
+<section class="band" id="next" data-part="wrap">
 <div class="wrap">
 <h2>What the sketch can become next</h2>
 <div class="verdict">
 <article><h3>Tune a medium to the bounds</h3><p>Einstein-aether theory gives α₁ and α₂ as formulas in its four coupling constants. Plotting which couplings survive the pulsar and lunar bounds would show how much room a gravitating medium with a rest frame still has.</p></article>
 <article><h3>A swirling river</h3><p>Add sideways swirl to the flowing circles to draw a spinning black hole (the Kerr "river" of Hamilton and Lisle, 2008). That is the picture the frame-dragging test K2 needs.</p></article>
-<article><h3>Adding speeds on the arc</h3><p>Two boosts combine by adding rapidities, not angles. Drawing that as a "walk" along the arc would show why no number of boosts reaches the light point: five boosts of 0.5c give 0.992c, θ = 82.7°.</p></article>
 </div>
 </div>
 </section>
-
-<section class="band" id="checks">
+<section class="band alt" id="checks" data-part="wrap">
 <div class="wrap">
 <h2>How these numbers were checked</h2>
-<p>Every number on this page comes from one script, <code>verify_circle_square.py</code>, saved with the page. It uses c exact, μ0 = 1.25663706127 × 10⁻⁶ N/A² and ε0 = 8.8541878188 × 10⁻¹² F/m (CODATA 2022), and confirms: μ0ε0c² = 1 to 10⁻⁹; chord = centre-to-corner = c√2; β² + 1/γ² = 1, θ = gd(φ), γ = cosh φ, βγ = sinh φ at nine speeds; rapidities add (0.6c ⊕ 0.6c = 0.882c); the energy triangle for electron and proton; and the gravity-index radii. Added checks: the grain slowdown (Δv/c = 8.4 × 10⁻³² at 10 TeV for a Planck grain), the still and flowing circles at seven distances (flow reaches c at 2GM/c²), the muon βγ = L/659 m (659 m gives 45°, 25 km gives 88.5° and about 4 GeV), and the carriers' angles and ranges (W 0.00246 fm, Z 0.00216 fm, Higgs 0.00158 fm, pion 1.41 fm).</p>
+<p>Every number on this page comes from one script, <code>verify_circle_square.py</code>, saved with the page. It uses c exact, μ0 = 1.25663706127 × 10⁻⁶ N/A² and ε0 = 8.8541878188 × 10⁻¹² F/m (CODATA 2022). Its sections, matched to this page:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Page section</th><th>Script section</th><th>What it confirms</th></tr></thead><tbody>
+<tr><td>1.1 Equations</td><td>§1</td><td>μ0ε0c² = 1 to 10⁻⁹; 1 J has a mass of 1.113 × 10⁻¹⁷ kg</td></tr>
+<tr><td>1.2 The square</td><td>§2</td><td>chord = centre-to-corner = c√2; arc πc/2; areas and π/4</td></tr>
+<tr><td>2.1 Speed circle</td><td>§3</td><td>β² + 1/γ² = 1 at nine speeds; chord midpoint β = 0.707</td></tr>
+<tr><td>2.2 Energy triangle</td><td>§5</td><td>E² = (pc)² + (mc²)² for electron, proton and the LHC proton</td></tr>
+<tr><td>2.3 Hyperbola</td><td>§3, §4</td><td>θ = gd(φ), γ = cosh φ, βγ = sinh φ; 0.6c ⊕ 0.6c = 0.882c; five boosts of 0.5c = 0.992c</td></tr>
+<tr><td>3.1 Muon decay length</td><td>§9</td><td>βγ = L/659 m: 659 m gives 45°, 25 km gives 88.5° and about 4 GeV</td></tr>
+<tr><td>3.2 Force carriers</td><td>§10</td><td>angles and ranges: W 0.00246 fm, Z 0.00216 fm, Higgs 0.00158 fm, pion 1.41 fm</td></tr>
+<tr><td>3.3 Near-light sky</td><td>§11, §17</td><td>side stars seen at arccos β; half the sky inside 8.11° at 0.99c; CMB 38.45 K ahead, 0.193 K behind</td></tr>
+<tr><td>3.4 Pion decay</td><td>§18</td><td>p* = 29.79 MeV/c; forward cone 2.28° at 1 GeV, 0.23° at 10 GeV (checked by brute force)</td></tr>
+<tr><td>4.1 Speed sphere</td><td>§12</td><td>Thomas–Wigner angle from 4×4 matrices: 12.68° (0.6, 0.6), 42.90° (0.9, 0.9)</td></tr>
+<tr><td>4.2 Closed loop</td><td>§13</td><td>gyroscope turn = hyperbolic triangle area; circle lap 360°(γ − 1), 90° at 0.6c</td></tr>
+<tr><td>4.3 Storage ring</td><td>§16</td><td>magic γ 29.30, 3.094 GeV/c; slip 12.30° per lap = 360° f<sub>a</sub>/f<sub>c</sub></td></tr>
+<tr><td>5.1 μ0ε0 and c/n</td><td>§1, §6</td><td>c = 1/√(μ0ε0); radius c/n for Earth, Sun, neutron star</td></tr>
+<tr><td>5.3 Grain</td><td>§7</td><td>Δv/c = 8.4 × 10⁻³² at 10 TeV for a Planck grain</td></tr>
+<tr><td>6.1 Gravity map</td><td>§8</td><td>still and flowing circles at seven distances; flow reaches c at 2GM/c²</td></tr>
+<tr><td>6.2 Gravity Probe B</td><td>§14</td><td>circular-orbit geodetic and frame-dragging rates at r = 7027.4 km</td></tr>
+<tr><td>6.3 Whirlpool</td><td>§15</td><td>gyroscope = ½ curl of the swirl; 0.214 µm/s at the surface; k = 0.95 ± 0.18</td></tr>
+<tr><td>6.4 Medium-frame swirl</td><td>§19</td><td>headwind swirl 128.7 µm/s × (α₁ − 2α₂); bound ≤ 2.2% of the spin swirl</td></tr>
+</tbody></table></div>
 <footer><p>Built from a pencil sketch: E = mc², m = E(μ0ε0), 1/c² = μ0ε0, r = c, a circle of radius c in a square of side 2c. Part of the "How objects interact with space" project.</p></footer>
 </div>
 </section>
@@ -488,6 +616,49 @@ footer{font-size:14px;color:var(--soft)}
 const $=id=>document.getElementById(id);
 const fmt=(x,d=3)=>Math.abs(x)>=1e5||(Math.abs(x)<1e-3&&x!==0)?x.toExponential(d-1).replace('e+','e').replace(/e(-?\d+)/,' × 10^$1').replace(/\^(-?\d+)/,(m,e)=>e.split('').map(ch=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(ch)]??'⁻').join('')):x.toFixed(d);
 const S=100;
+
+// ── G3: shared helpers for the canvas figures (speed sphere, decay egg, sky) ──
+const G3=(()=>{
+ const probe=document.createElement('span');probe.setAttribute('aria-hidden','true');probe.style.cssText='position:absolute;width:0;height:0;overflow:hidden;visibility:hidden';document.body.appendChild(probe);
+ const rgb=v=>{probe.style.color=`var(${v})`;const s=getComputedStyle(probe).color,m=s.match(/-?\d*\.?\d+(e-?\d+)?/g)||[136,136,136],k=s.startsWith('color(')?255:1;return [m[0]*k,m[1]*k,m[2]*k]};
+ let pal=null;const figs=[];
+ // page colours as [r,g,b], read from the CSS variables so light and dark both work
+ const theme=()=>{if(!pal){pal={};for(const k of ['ink','soft','line','panel','bg','blue','red','fill'])pal[k]=rgb('--'+k);pal.dark=pal.panel[0]+pal.panel[1]+pal.panel[2]<384}return pal};
+ const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+ const css=(c,a=1)=>`rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${a})`;
+ const restyle=()=>{pal=null;for(const f of figs)f()};
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',restyle);
+ new MutationObserver(restyle).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','style']});
+ const still=matchMedia('(prefers-reduced-motion: reduce)');
+ // size the backing store to CSS pixels × devicePixelRatio; drawing code then works in CSS pixels
+ const fit=(cv,ar)=>{const w=cv.clientWidth,h=Math.round(w/ar),d=Math.min(window.devicePixelRatio||1,3),W=Math.round(w*d),H=Math.round(h*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);c.lineCap='round';c.lineJoin='round';return {c,w,h,d}};
+ // text with a halo; "_x" draws x as a subscript
+ const text=(c,s,x,y,col,halo,al='left',px=13,wt=500)=>{const f=z=>`${wt} ${z}px Inter,system-ui,sans-serif`,parts=s.split(/_(.)/);c.textBaseline='middle';c.textAlign='left';
+  let tw=0;for(let i=0;i<parts.length;i++){c.font=f(i&1?px*.72:px);tw+=c.measureText(parts[i]).width}
+  let cx=al==='center'?x-tw/2:al==='right'?x-tw:x;const cw=c.canvas.clientWidth;if(cw)cx=Math.max(2,Math.min(cw-tw-2,cx)); // keep labels inside the canvas
+  for(let i=0;i<parts.length;i++){const z=i&1?px*.72:px,yy=i&1?y+px*.3:y;c.font=f(z);if(halo){c.strokeStyle=halo;c.lineWidth=Math.max(2.5,px*.24);c.strokeText(parts[i],cx,yy)}c.fillStyle=col;c.fillText(parts[i],cx,yy);cx+=c.measureText(parts[i]).width}};
+ // drag (mouse, pen, touch) with inertia, arrow keys, and a gentle idle sway that stops for good on first use
+ const orbit=(cv,st,draw,o={})=>{const pmin=o.pmin??-1.5,pmax=o.pmax??1.5,amp=o.sway??0.28,cl=p=>Math.max(pmin,Math.min(pmax,p));
+  let raf=0,last=0,vy=0,vp=0,drag=null,auto=!still.matches,vis=false,ph=0;const base=st.yaw;
+  const tick=t=>{raf=0;const dt=Math.max(0,Math.min(.05,(t-last)/1000));last=t;let go=false;
+   if(!drag&&(vy||vp)){st.yaw+=vy*dt;st.pitch=cl(st.pitch+vp*dt);const k=Math.exp(-dt*4.5);vy*=k;vp*=k;if(Math.hypot(vy,vp)<.03)vy=vp=0;else go=true}
+   if(auto&&vis&&!document.hidden){ph+=dt;st.yaw=base+amp*Math.sin(ph*.42);go=true}
+   draw();if(go)raf=requestAnimationFrame(tick)};
+  const kick=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+  const stop=()=>{auto=false};
+  cv.addEventListener('pointerdown',e=>{if(e.button)return;stop();vy=vp=0;drag={x:e.clientX,y:e.clientY,t:e.timeStamp};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=(e.clientX-drag.x)*.01,dy=(e.clientY-drag.y)*.01,dt=Math.max(.004,(e.timeStamp-drag.t)/1000);
+   st.yaw+=dx;st.pitch=cl(st.pitch+dy);vy=.6*vy+.4*dx/dt;vp=.6*vp+.4*dy/dt;drag.x=e.clientX;drag.y=e.clientY;drag.t=e.timeStamp;kick()});
+  const end=e=>{if(!drag)return;if(still.matches||e.type==='pointercancel'||e.timeStamp-drag.t>90)vy=vp=0;vy=Math.max(-6,Math.min(6,vy));vp=Math.max(-6,Math.min(6,vp));drag=null;kick()};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(!k)return;e.preventDefault();stop();vy=vp=0;st.yaw+=k[0];st.pitch=cl(st.pitch+k[1]);kick()});
+  const fig=cv.closest('.fig');if(fig){fig.addEventListener('input',stop);fig.addEventListener('click',stop)}
+  still.addEventListener('change',()=>{if(still.matches){stop();vy=vp=0}});
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis&&auto)kick()},{threshold:.25}).observe(cv);
+  if('ResizeObserver' in window)new ResizeObserver(kick).observe(cv);
+  figs.push(kick);return {kick,stop}};
+ return {theme,mix,css,fit,text,orbit,figs};
+})();
 
 function draw(){
   const b=+$('beta').value, g=1/Math.sqrt(1-b*b), th=Math.asin(b), phi=Math.atanh(b);
@@ -576,47 +747,135 @@ function grain(){
   $('gLo').textContent=sci(l)+' m ('+sci(l/1.616255e-35)+' Planck lengths)';
   const k=E*1e12*1.602176634e-19/(1.054571817e-34*299792458), dv=(k*l)**2/8, lift=Math.sqrt(2*dv);
   const st=l<=1.8e-36?'allowed even if matter feels it':l<=9.3e-28?'allowed only if matter does not feel the grain':'ruled out (LHAASO)';
-  $('gread').innerHTML=[['kℓ',sci(k*l)],['slowdown Δv/c',sci(dv)],['vertical leg cos θ',sci(lift)],['status',st]].map(([a,b])=>`<div><b style="font-size:17px">${b}</b><span>${a}</span></div>`).join('');
+  $('grread').innerHTML=[['kℓ',sci(k*l)],['slowdown Δv/c',sci(dv)],['vertical leg cos θ',sci(lift)],['status',st]].map(([a,b])=>`<div><b style="font-size:17px">${b}</b><span>${a}</span></div>`).join('');
   const pos=v=>Math.max(0,Math.min(100,(Math.log10(v)+36)/11*100));
   $('gbar').innerHTML=[['this grain',l,''],['matter limit',1.8e-36,'r'],['light-only limit',9.3e-28,'r']].map(([a,v,c])=>`<div><span>${a}</span><i class="${c}" style="width:${pos(v).toFixed(1)}%"></i><span>${sci(v,1)} m</span></div>`).join('');
 }
 $('gE').addEventListener('input',grain);$('gL').addEventListener('input',grain);
-document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{$('gL').value=b.dataset.l;grain()}));
+document.querySelectorAll('[data-grain]').forEach(b=>b.addEventListener('click',()=>{$('gL').value=b.dataset.grain;grain()}));
 grain();
-{const T0=2.7255;let stars=[];{let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<900;i++)stars.push([Math.acos(2*r()-1),2*Math.PI*r(),r()])}
- const cv=$('skyc'),cx=cv.getContext('2d');
- function sky(){const f=+$('skb').value,b=Math.tanh(f),g=Math.cosh(f),W=600,R=290,css=getComputedStyle(document.body),ink=css.getPropertyValue('--soft');
+{const T0=2.7255,N=900,TAU=2*Math.PI,cv=$('skyc'),cth=new Float32Array(N),cph=new Float32Array(N),sph=new Float32Array(N),mag=new Float32Array(N),tem=new Float32Array(N);
+ {let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<N;i++){const th=Math.acos(2*r()-1),ph=2*Math.PI*r(),m=r();cth[i]=Math.cos(th);cph[i]=Math.cos(ph);sph[i]=Math.sin(ph);mag[i]=m;const q=(m*7919)%1;tem[i]=3200+6800*q*q}}
+ let win=false;
+ // blackbody-like tint for a star of temperature T kelvin (fit to the Planckian locus), slightly saturated so the shift reads
+ const bb=T=>{const t=Math.max(6,Math.min(400,T/100));let r=t<=66?255:329.698727446*Math.pow(t-60,-0.1332047592),g=t<=66?99.4708025861*Math.log(t)-161.1195681661:288.1221695283*Math.pow(t-60,-0.0755148492),b=t>=66?255:t<=19?0:138.5177312231*Math.log(t-10)-305.0447927307;
+  const m=(r+g+b)/3,k=1.35,cl=x=>Math.max(0,Math.min(255,Math.round(m+(x-m)*k)));return [cl(r),cl(g),cl(b)]};
+ // glow sprites, one per temperature bucket, built once
+ const NB=40,LT0=Math.log(600),LT1=Math.log(40000),spr=[];
+ const sprite=k=>{if(spr[k])return spr[k];const T=Math.exp(LT0+(LT1-LT0)*k/(NB-1)),[r,g,b]=bb(T),s=document.createElement('canvas');s.width=s.height=64;const x=s.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,`rgba(${(r+255)>>1},${(g+255)>>1},${(b+255)>>1},1)`);gr.addColorStop(.17,`rgba(${r},${g},${b},.92)`);gr.addColorStop(.33,`rgba(${r},${g},${b},.3)`);gr.addColorStop(.62,`rgba(${r},${g},${b},.07)`);gr.addColorStop(1,`rgba(${r},${g},${b},0)`);x.fillStyle=gr;x.fillRect(0,0,64,64);return spr[k]=s};
+ // CMB colour for h = 0 (cold, behind) … 0.5 (2.7 K) … 1 (hot, ahead); h is the page's original log-temperature scale
+ const RAMP=[[26,4,10],[58,12,22],[40,20,48],[18,24,62],[10,44,104],[22,84,160]];
+ const ramp=h=>{const x=Math.max(0,Math.min(1,h))*(RAMP.length-1),i=Math.min(RAMP.length-2,Math.floor(x)),t=x-i,a=RAMP[i],b=RAMP[i+1];return `rgb(${Math.round(a[0]+(b[0]-a[0])*t)},${Math.round(a[1]+(b[1]-a[1])*t)},${Math.round(a[2]+(b[2]-a[2])*t)})`};
+ const HALO='rgba(4,6,14,.85)',WHITE='rgba(255,255,255,.92)',DIM='rgba(255,255,255,.6)',RED='#ff6b7a',DASH=[6,6],DOT=[2,5],NOD=[];
+ function sky(){const f=+$('skb').value,b=Math.tanh(f),g=Math.cosh(f);
   $('sko').textContent=(b>=0.9995?'0.'+'9'.repeat(Math.min(6,Math.floor(-Math.log10(1-b))))+'…':b.toFixed(3))+'c (γ = '+g.toFixed(2)+')';
-  cx.clearRect(0,0,W,W);
-  // CMB tint by ship-frame angle
-  for(let k=60;k>=1;k--){const tp=Math.PI*k/60,D=1/(g*(1-b*Math.cos(tp))),T=T0*D,h=Math.max(0,Math.min(1,Math.log(T/T0)/Math.log(40)+0.5));
-   cx.beginPath();cx.arc(W/2,W/2,R*k/60,0,2*Math.PI);cx.fillStyle=`rgb(${Math.round(70*(1-h))},${Math.round(20+25*h)},${Math.round(70*h+20)})`;cx.fill()}
-  for(const [th,ph,m] of stars){const ct=(Math.cos(th)+b)/(1+b*Math.cos(th)),tp=Math.acos(ct),D=g*(1+b*Math.cos(th)),rr=R*tp/Math.PI;
-   const x=W/2+rr*Math.cos(ph),y=W/2+rr*Math.sin(ph),sz=Math.max(0.6,Math.min(4.5,(0.7+1.6*m)*Math.sqrt(D)));
-   const blue=Math.max(0,Math.min(1,Math.log(D)/2.5)),red=Math.max(0,Math.min(1,-Math.log(D)/2.5));
-   cx.fillStyle=`rgba(${Math.round(255-120*blue)},${Math.round(245-120*red-40*blue)},${Math.round(235-200*red+20*blue)},${Math.min(1,0.35+0.4*Math.sqrt(D))})`;
-   cx.beginPath();cx.arc(x,y,sz,0,2*Math.PI);cx.fill()}
-  cx.setLineDash([6,6]);cx.strokeStyle='rgba(255,255,255,.5)';cx.lineWidth=1.5;cx.beginPath();cx.arc(W/2,W/2,R/2,0,2*Math.PI);cx.stroke();cx.setLineDash([]);
-  cx.strokeStyle='#ff6b7a';cx.lineWidth=3;cx.beginPath();cx.arc(W/2,W/2,R*Math.acos(b)/Math.PI,0,2*Math.PI);cx.stroke();
-  cx.fillStyle='#fff';cx.font='22px Inter,sans-serif';cx.textAlign='center';cx.fillText('behind (rim)',W/2,W/2+R-14);cx.fillText('90°',W/2,W/2-R/2-8);
   const half=Math.acos(b)*180/Math.PI,Da=Math.exp(f);
-  $('skread').innerHTML=[['front half of the sky fits inside',half.toFixed(2)+'°'],['speed-circle angle θ',(90-half).toFixed(2)+'°'],['CMB ahead',(T0*Da).toFixed(2)+' K'],['CMB behind',(T0/Da).toFixed(3)+' K']].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('')}
+  $('skread').innerHTML=[['front half of the sky fits inside',half.toFixed(2)+'°'],['speed-circle angle θ',(90-half).toFixed(2)+'°'],['CMB ahead',(T0*Da).toFixed(2)+' K'],['CMB behind',(T0/Da).toFixed(3)+' K']].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('');
+  paint()}
+ function paint(){const fz=G3.fit(cv,1),cx=fz.c,W=fz.w;if(W<10)return;const f=+$('skb').value,b=Math.tanh(f),g=Math.cosh(f),c0=W/2,R=W/2-3,px=W<360?11:12.5,{text}=G3;
+  // view mapping: fisheye r = R·θ′/π (whole sky), forward window r = F·tan θ′ (110° wide)
+  const F=(W/2)/Math.tan(55*Math.PI/180),rmax=win?W*.72:R,rad=tp=>win?F*Math.tan(tp):R*tp/Math.PI;
+  cx.save();cx.beginPath();if(win){if(cx.roundRect)cx.roundRect(0,0,W,W,14);else cx.rect(0,0,W,W)}else cx.arc(c0,c0,R,0,TAU);cx.clip();
+  // CMB tint by ship-frame angle: T′ = T0·D, D = 1/(γ(1 − β cos θ′)), as a smooth radial gradient
+  const gr=cx.createRadialGradient(c0,c0,0,c0,c0,rmax);for(let k=0;k<=72;k++){const tp=win?Math.atan(rmax*k/72/F):Math.PI*k/72,D=1/(g*(1-b*Math.cos(tp))),T=T0*D,h=Math.max(0,Math.min(1,Math.log(T/T0)/Math.log(40)+0.5));gr.addColorStop(k/72,ramp(h))}
+  cx.fillStyle=gr;cx.fillRect(0,0,W,W);
+  // stars: aberration cos θ′ = (cos θ + β)/(1 + β cos θ), Doppler D = γ(1 + β cos θ)
+  const u=W/600,lim=win?Math.cos(72*Math.PI/180):-2;
+  for(let i=0;i<N;i++){const ct=(cth[i]+b)/(1+b*cth[i]);if(ct<lim)continue;const tp=Math.acos(Math.max(-1,Math.min(1,ct))),D=g*(1+b*cth[i]),rr=rad(tp),x=c0+rr*cph[i],y=c0+rr*sph[i];
+   const sz=Math.max(0.6,Math.min(4.5,(0.7+1.6*mag[i])*Math.sqrt(D)))*u*(win?1.25:1),k=Math.max(0,Math.min(NB-1,Math.round((Math.log(tem[i]*D)-LT0)/(LT1-LT0)*(NB-1)))),s=sz*2.9;
+   cx.globalAlpha=Math.min(1,0.35+0.4*Math.sqrt(D));cx.drawImage(sprite(k),x-s,y-s,2*s,2*s)}
+  cx.globalAlpha=1;
+  // graticule
+  cx.lineWidth=1;cx.strokeStyle='rgba(255,255,255,.16)';cx.setLineDash(DOT);cx.beginPath();for(const a of win?[15,30,45,60]:[30,60,120,150]){const r=rad(a*Math.PI/180);cx.moveTo(c0+r,c0);cx.arc(c0,c0,r,0,TAU)}cx.stroke();
+  if(!win){cx.setLineDash(DASH);cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=1.3;cx.beginPath();cx.arc(c0,c0,R/2,0,TAU);cx.stroke()}
+  cx.setLineDash(NOD);cx.strokeStyle='rgba(255,255,255,.7)';cx.lineWidth=1;cx.beginPath();for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){cx.moveTo(c0+dx*5,c0+dy*5);cx.lineTo(c0+dx*11,c0+dy*11)}cx.stroke();
+  // red ring: where stars from straight out to the side (θ = 90°) now appear, θ′ = arccos β
+  const rr=rad(Math.acos(b)),shown=rr<W;if(shown){cx.strokeStyle='rgba(255,107,122,.28)';cx.lineWidth=6;cx.beginPath();cx.arc(c0,c0,rr,0,TAU);cx.stroke();cx.strokeStyle=RED;cx.lineWidth=2;cx.beginPath();cx.arc(c0,c0,rr,0,TAU);cx.stroke()}
+  cx.restore();
+  if(!win){cx.strokeStyle='rgba(255,255,255,.28)';cx.lineWidth=1;cx.beginPath();cx.arc(c0,c0,R,0,TAU);cx.stroke()}
+  // labels
+  const up=(a,s,col)=>{const r=rad(a*Math.PI/180);if(c0-r-9>8)text(cx,s,c0,c0-r-9,col,HALO,'center',px)};
+  if(win){up(15,'15°',DIM);up(30,'30°',DIM);up(45,'45°',DIM);text(cx,'centre: dead ahead',10,14,DIM,HALO,'left',px*.92);text(cx,'forward window, 110° wide',c0,W-14,WHITE,HALO,'center',px)}
+  else{up(30,'30°',DIM);up(60,'60°',DIM);up(90,'90°',WHITE);up(120,'120°',DIM);up(150,'150°',DIM);text(cx,'behind (rim)',c0,c0+R-13,WHITE,HALO,'center',px)}
+  const half=(Math.acos(b)*180/Math.PI).toFixed(2)+'°';
+  if(shown&&c0+rr+13<W-(win?26:30))text(cx,'side stars now at '+half,c0,c0+rr+13,RED,HALO,'center',px,600);
+  else if(win)text(cx,'side stars at '+half+': outside this window',c0,W-32,RED,HALO,'center',px,600);
+  if(!win){const soft=G3.css(G3.theme().soft);text(cx,'centre:',2,9,soft,null,'left',px*.92);text(cx,'dead ahead',2,9+px*1.25,soft,null,'left',px*.92)}}
+ const mode=m=>{win=m;$('skF').setAttribute('aria-pressed',!m);$('skW').setAttribute('aria-pressed',m);paint()};
+ $('skF').addEventListener('click',()=>mode(false));$('skW').addEventListener('click',()=>mode(true));
  $('skb').addEventListener('input',sky);sky();
- matchMedia('(prefers-color-scheme: dark)').addEventListener('change',sky);
+ if('ResizeObserver' in window)new ResizeObserver(()=>requestAnimationFrame(paint)).observe(cv);
+ G3.figs.push(paint);}
+{
 
  const mpi=139.57039,mmu=105.6583755,ps=(mpi*mpi-mmu*mmu)/(2*mpi),Es=Math.hypot(ps,mmu),bs=ps/Es,gs=Es/mmu;
+ // 3D view of the decay: x = pion's line of flight, the egg is an ellipsoid of revolution about it
+ const dcv=$('dsvg'),dst={yaw:0.5,pitch:0.3},DAR=600/400,DTAU=2*Math.PI,ND=96,dir=new Float32Array(ND*3),dp=new Float32Array(ND*4),DNO=[],DD4=[4,4],DD3=[3,4];
+ for(let k=0;k<ND;k++){const ct=1-2*(k+.5)/ND,st=Math.sqrt(1-ct*ct),ph=k*Math.PI*(3-Math.sqrt(5));dir[k*3]=ct;dir[k*3+1]=st*Math.cos(ph);dir[k*3+2]=st*Math.sin(ph)}
+ let dG=1,dB=0,dT=null,dC=null;
  function decay(){const Epi=mpi*Math.pow(10,+$('dE').value*1.55),g=Epi/mpi,b=Math.sqrt(1-1/(g*g));
   $('dEo').textContent=Epi<1000?Epi.toFixed(0)+' MeV':(Epi/1000).toFixed(2)+' GeV';
-  const cz=g*b*Es,az=g*ps,ext=Math.max(cz+az,ps*1.2),sc=270/ext,ax=ps*sc;
-  let h=`<line x1="-15" y1="0" x2="300" y2="0" stroke="var(--line)"/><text x="296" y="-130" font-size="11" text-anchor="end" fill="var(--soft)">pion's direction →</text>`;
-  h+=`<circle r="${ps*sc}" fill="none" stroke="var(--soft)" stroke-dasharray="4 4"/>`;
-  h+=`<ellipse cx="${cz*sc}" rx="${az*sc}" ry="${Math.max(ax,0.6)}" fill="var(--fill)" stroke="var(--blue)" stroke-width="2"/>`;
-  for(let k=0;k<24;k++){const t=Math.PI*2*(k+0.5)/24,pz=g*(ps*Math.cos(t)+b*Es),pt=ps*Math.sin(t);h+=`<line x1="0" y1="0" x2="${pz*sc}" y2="${-pt*sc}" stroke="var(--soft)" stroke-width="1" opacity=".7"/><circle cx="${pz*sc}" cy="${-pt*sc}" r="2.3" fill="var(--blue)"/>`}
   const fwd=b>bs;let tmax=180;
-  if(fwd){tmax=Math.asin(bs*gs/(b*g))*180/Math.PI;const L=290,t=tmax*Math.PI/180;for(const s of[1,-1])h+=`<line x1="0" y1="0" x2="${L*Math.cos(t)}" y2="${-s*L*Math.sin(t)}" stroke="var(--red)" stroke-width="1.6"/>`}
-  h+=`<circle r="3.5" fill="var(--ink)"/><text x="4" y="16" font-size="11" fill="var(--ink)">pion</text>`;
-  $('dsvg').innerHTML=h;
-  $('dread').innerHTML=[['pion γ',g.toFixed(2)],['muons go',fwd?'forward only, within '+(tmax<10?tmax.toFixed(2):tmax.toFixed(1))+'°':'every direction'],['muon momentum along the flight line (MeV/c)',(g*(b*Es-ps)).toFixed(1)+' to '+(g*(b*Es+ps)).toFixed(1)],['egg length ÷ width',g.toFixed(2)],['pion decay length βγcτ',fmt(b*g*7.8045,3)+' m']].map(([k,v])=>`<div><b style="font-size:18px">${v}</b><span>${k}</span></div>`).join('')}
+  if(fwd){tmax=Math.asin(bs*gs/(b*g))*180/Math.PI}
+  $('dread').innerHTML=[['pion γ',g.toFixed(2)],['muons go',fwd?'forward only, within '+(tmax<10?tmax.toFixed(2):tmax.toFixed(1))+'°':'every direction'],['muon momentum along the flight line (MeV/c)',(g*(b*Es-ps)).toFixed(1)+' to '+(g*(b*Es+ps)).toFixed(1)],['egg length ÷ width',g.toFixed(2)],['pion decay length βγcτ',fmt(b*g*7.8045,3)+' m']].map(([k,v])=>`<div><b style="font-size:18px">${v}</b><span>${k}</span></div>`).join('');
+  dG=g;dB=b;drawDecay()}
+ function drawDecay(){const f=G3.fit(dcv,DAR),c=f.c,w=f.w,h=f.h;if(w<10)return;const T=G3.theme(),{mix,css,text}=G3,px=w<430?11.5:13;
+  if(T!==dT){dT=T;const wh=[255,255,255],bk=[0,0,0];dC={ink:css(T.ink),soft:css(T.soft),softA:css(T.soft,.6),spoke:css(T.soft,T.dark?.42:.5),halo:css(T.panel),blue:css(T.blue),blueA:css(T.blue,.45),red:css(T.red),redA:css(T.red,.45),cone:css(T.red,T.dark?.13:.1),axis:css(T.soft,.8),
+   wire:css(mix(T.blue,T.soft,.3),T.dark?.5:.45),wireB:css(mix(T.blue,T.soft,.3),.22),sph:css(T.soft,.07),
+   g0:T.dark?css(mix(T.fill,T.blue,.6),.62):css(wh,.9),g1:T.dark?css(mix(T.fill,T.blue,.2),.58):css(mix(T.fill,wh,.2),.7),g2:T.dark?css(mix(T.fill,bk,.25),.7):css(mix(T.fill,T.blue,.34),.7)}}
+  const C=dC,g=dG,b=dB,cz=g*b*Es,az=g*ps,zmax=cz+az,mid=(zmax-ps)/2,Lh=(zmax+ps)/2,pad=w<430?26:40;
+  // one scale for everything (MeV/c → px), chosen so the whole egg and the rest-frame sphere fit at any turn
+  const sc=Math.min((w/2-pad)/Lh,(h/2-pad*.8)/(1.3*ps)),ox=w/2,oy=h/2,cy=Math.cos(dst.yaw),sy=Math.sin(dst.yaw),cp=Math.cos(dst.pitch),sp=Math.sin(dst.pitch);
+  let X=0,Y=0,Z=0;const P=(x,y,z)=>{x-=mid;const x1=x*cy+z*sy,z1=-x*sy+z*cy;X=ox+x1*sc;Y=oy-(y*cp-z1*sp)*sc;Z=y*sp+z1*cp}; // Z > 0 is toward the viewer
+  const toward=(nx,ny,nz)=>ny*sp+(-nx*sy+nz*cy)*cp;
+  const seg=(x0,y0,z0,x1,y1,z1)=>{P(x0,y0,z0);c.moveTo(X,Y);P(x1,y1,z1);c.lineTo(X,Y)};
+  const stroke=(col,lw,dash)=>{c.strokeStyle=col;c.lineWidth=lw;c.setLineDash(dash||DNO);c.stroke();c.setLineDash(DNO)};
+  // ring of radius r around the flight axis at x; part: 0 = far half, 1 = near half, 2 = all
+  const ringAt=(x,r,part,n=48)=>{let on=false,pX=0,pY=0;for(let i=0;i<=n;i++){const a=DTAU*i/n,yy=r*Math.cos(a),zz=r*Math.sin(a);P(x,yy,zz);const ok=part===2||(toward(0,yy,zz)>=0)===(part===1);if(i&&ok){if(!on)c.moveTo(pX,pY);c.lineTo(X,Y);on=true}else on=false;pX=X;pY=Y}};
+  // flight axis
+  const xa=-ps*1.25,xb=zmax+(Lh*2)*.06;c.beginPath();seg(xa,0,0,xb,0,0);stroke(C.axis,1.1);
+  // rest-frame sphere, radius p*: a sphere looks like a circle from every side
+  P(0,0,0);const sX=X,sY=Y,sr=ps*sc;c.beginPath();c.arc(sX,sY,sr,0,DTAU);c.fillStyle=C.sph;c.fill();stroke(C.soft,1.3,DD4);
+  c.beginPath();ringAt(0,ps,2);stroke(C.softA,.9,DD3);c.beginPath();for(let i=0;i<=48;i++){const a=DTAU*i/48;P(ps*Math.cos(a),0,ps*Math.sin(a));i?c.lineTo(X,Y):c.moveTo(X,Y)}stroke(C.softA,.9,DD3);
+  // forward cone (only when the pion outruns the muon): sin θmax = β*γ*/(βγ)
+  const fwd=b>bs;let hull=0,cb=0,cr=0,t1x=0,t1y=0,t2x=0,t2y=0,cTop=1e9,cBot=-1e9,cBx=0;
+  if(fwd){const tm=Math.asin(bs*gs/(b*g)),tt=Math.tan(tm);cb=Math.min(zmax*1.03,1.28*ps/tt);cr=cb*tt;
+   // silhouette: apex plus the two base-rim points that are extreme as seen from the apex
+   P(0,0,0);const aX=X,aY=Y;P(cb,0,0);const mx=X-aX,my=Y-aY;let lo=1e9,hi=-1e9;
+   for(let i=0;i<64;i++){const a=DTAU*i/64;P(cb,cr*Math.cos(a),cr*Math.sin(a));const ang=Math.atan2(mx*(Y-aY)-my*(X-aX),mx*(X-aX)+my*(Y-aY));if(ang<lo){lo=ang;t1x=X;t1y=Y}if(ang>hi){hi=ang;t2x=X;t2y=Y}if(Y<cTop)cTop=Y;if(Y>cBot){cBot=Y;cBx=X}}
+   hull=hi-lo<Math.PI*.98&&Math.hypot(mx,my)>1?1:2; // 2: looking down the cone, the apex is inside the base outline
+   P(cb,cr,0);const r1x=X-aX-mx,r1y=Y-aY-my;P(cb,0,cr);const rs=r1x*(Y-aY-my)-r1y*(X-aX-mx),ts=(t1x-aX)*(t2y-aY)-(t1y-aY)*(t2x-aX); // keep both outlines winding the same way so the fill is their union
+   c.beginPath();if(hull===1){c.moveTo(aX,aY);if(rs*ts>=0){c.lineTo(t1x,t1y);c.lineTo(t2x,t2y)}else{c.lineTo(t2x,t2y);c.lineTo(t1x,t1y)}c.closePath()}ringAt(cb,cr,2,64);c.fillStyle=C.cone;c.fill('nonzero');
+   c.beginPath();ringAt(cb,cr,0,64);stroke(C.redA,1.1)}
+  // muons: Fibonacci set of rest-frame directions, boosted: pz = γ(p* cos θ + βE*), pt = p* sin θ
+  let nb=0;for(let k=0;k<ND;k++){const ct=dir[k*3],pz=g*(ps*ct+b*Es),y=ps*dir[k*3+1],z=ps*dir[k*3+2];P(pz,y,z);const nx=(pz-cz)/(az*az),ny=y/(ps*ps),nz=z/(ps*ps);
+   dp[k*4]=X;dp[k*4+1]=Y;dp[k*4+2]=toward(nx,ny,nz)>=0?1:0;dp[k*4+3]=(pz*nx+y*ny+z*nz)<0&&dp[k*4+2]?1:0} // [3]: spoke stays outside the egg and ends on its near side
+  P(0,0,0);const oX=X,oY=Y;
+  c.beginPath();for(let k=0;k<ND;k++)if(!dp[k*4+3]){c.moveTo(oX,oY);c.lineTo(dp[k*4],dp[k*4+1])}stroke(C.spoke,.9);
+  // egg: far-side wires and dots, then the lit shell, then the near side
+  const wires=part=>{c.beginPath();for(let t=20;t<180;t+=20){const ct=Math.cos(t*Math.PI/180),r=ps*Math.sin(t*Math.PI/180),x=g*(ps*ct+b*Es);
+     let on=false,pX=0,pY=0;for(let i=0;i<=48;i++){const a=DTAU*i/48,yy=r*Math.cos(a),zz=r*Math.sin(a);P(x,yy,zz);const ok=(toward((x-cz)/(az*az),yy/(ps*ps),zz/(ps*ps))>=0)===(part===1);if(i&&ok){if(!on)c.moveTo(pX,pY);c.lineTo(X,Y);on=true}else on=false;pX=X;pY=Y}}
+    for(let m=0;m<12;m++){const a=DTAU*m/12,ca=Math.cos(a),sa=Math.sin(a);let on=false,pX=0,pY=0;for(let i=0;i<=36;i++){const t=Math.PI*i/36,x=cz+az*Math.cos(t),r=ps*Math.sin(t),yy=r*ca,zz=r*sa;P(x,yy,zz);const ok=(toward((x-cz)/(az*az),yy/(ps*ps),zz/(ps*ps))>=0)===(part===1);if(i&&ok){if(!on)c.moveTo(pX,pY);c.lineTo(X,Y);on=true}else on=false;pX=X;pY=Y}}
+    stroke(part?C.wire:C.wireB,part?1:.9)};
+  const dots=part=>{c.beginPath();const r=part?2.6:2;for(let k=0;k<ND;k++)if(dp[k*4+2]===part){c.moveTo(dp[k*4]+r,dp[k*4+1]);c.arc(dp[k*4],dp[k*4+1],r,0,DTAU)}c.fillStyle=part?C.blue:C.blueA;c.fill()};
+  wires(0);dots(0);
+  // the egg's outline is exactly an ellipse: half-width p* across the projected axis, √(a²(1−d²)+p*²d²) along it (d = how much the axis points at the viewer)
+  P(cz,0,0);const eX=X,eY=Y,dxs=cy,dys=sy*sp,dd=-sy*cp,la=Math.hypot(dxs,dys),rot=la>1e-6?Math.atan2(-dys,dxs):0,ea=Math.max(.8,sc*Math.sqrt(az*az*(1-dd*dd)+ps*ps*dd*dd)),eb=Math.max(.8,sc*ps);
+  c.beginPath();c.ellipse(eX,eY,ea,eb,rot,0,DTAU);const m=Math.max(ea,eb),gr=c.createRadialGradient(eX-.3*eb,eY-.42*eb,m*.02,eX,eY,m*1.05);gr.addColorStop(0,C.g0);gr.addColorStop(Math.min(.6,.5*eb/m+.05),C.g1);gr.addColorStop(1,C.g2);c.fillStyle=gr;c.fill();stroke(C.blue,1.8);
+  wires(1);c.beginPath();for(let k=0;k<ND;k++)if(dp[k*4+3]){c.moveTo(oX,oY);c.lineTo(dp[k*4],dp[k*4+1])}stroke(C.spoke,.9);dots(1);
+  if(fwd){c.beginPath();ringAt(cb,cr,1,64);stroke(C.red,1.4);if(hull===1){c.beginPath();c.moveTo(t1x,t1y);c.lineTo(oX,oY);c.lineTo(t2x,t2y);stroke(C.red,1.6)}}
+  // pion, axis arrow, labels
+  c.beginPath();c.arc(oX,oY,4,0,DTAU);c.fillStyle=C.ink;c.fill();c.strokeStyle=C.halo;c.lineWidth=1.5;c.stroke();
+  P(xa,0,0);const bX=X,bY=Y;P(xb,0,0);const ux=X-bX,uy=Y-bY,ul=Math.hypot(ux,uy);if(ul>8){const vx=ux/ul,vy=uy/ul;c.beginPath();c.moveTo(X+vx*8,Y+vy*8);c.lineTo(X-vy*3.5,Y+vx*3.5);c.lineTo(X+vy*3.5,Y-vx*3.5);c.closePath();c.fillStyle=C.axis;c.fill()}
+  const cl=(x,a,bb)=>Math.max(a,Math.min(bb,x));
+  text(c,"pion's direction →",w-10,14,C.soft,C.halo,'right',px);
+  text(c,'pion',oX-8,oY-12,C.ink,C.halo,'right',px,600);
+  text(c,'rest-frame sphere, radius p*',cl(sX,92,w-92),cl(sY+sr+13,12,h-10),C.soft,C.halo,'center',px);
+  text(c,'lab-frame egg',cl(eX,50,w-50),cl(Math.min(cTop,eY-Math.hypot(ea*Math.sin(rot),eb*Math.cos(rot)))-13,30,h-12),C.blue,C.halo,'center',px,600);
+  if(fwd){const lx=cl(cBx,60,w-60),ly=cl(cBot+14,12,h-10);text(c,'forward cone',lx,ly,C.red,C.halo,'center',px,600)}
+ }
+ dcv.tabIndex=0;G3.orbit(dcv,dst,drawDecay,{pmin:-0.7,pmax:0.7});
  $('dE').addEventListener('input',decay);decay();
 
  const SPIN=0.2141,PF=128.7;
@@ -702,7 +961,7 @@ grain();
   {n:'Still medium (exponential index)',d:'Clock and ruler parts from n = e^(2GM/rc²); the medium does not move.',g00:'−e^(−1.26 × 10⁻⁹)',gij:'e^(1.26 × 10⁻⁹)',g0i:'0',geo:6606.1,fd:0},
   {n:'Flowing medium, no swirl',d:'River flowing straight in at √(2GM/r): exactly Schwarzschild. The radial g₀ᵢ is removable by a change of coordinates.',g00:'−(1 − 1.26 × 10⁻⁹)',gij:'1 (flat slices)',g0i:'radial, removable',geo:6606.1,fd:0},
   {n:'Swirling medium (spin-2)',d:'River plus a swirl dragged round by Earth\'s spin, as in the workbook\'s tensor step. Same numbers as GR.',g00:'−(1 − 1.26 × 10⁻⁹)',gij:'1 + 1.26 × 10⁻⁹',g0i:'≈ 6 × 10⁻¹⁶',geo:6606.1,fd:39.2},
-  {n:'Nordström scalar gravity (1913)',d:'A single scalar field that shrinks rulers instead of stretching them: PPN γ = −1.',g00:'−(1 − 1.26 × 10⁻⁹)',gij:'1 − 1.26 × 10⁻⁹',g0i:'0',geo:-2202,fd:0}];
+  {n:'Nordström scalar gravity (1913)',d:'A single scalar field that shrinks rulers instead of stretching them: γ_PPN = −1.',g00:'−(1 − 1.26 × 10⁻⁹)',gij:'1 − 1.26 × 10⁻⁹',g0i:'0',geo:-2202,fd:0}];
  let gm=1;
  $('gmods').innerHTML=MODELS.map((m,i)=>`<button data-m="${i}">${m.n}</button>`).join('');
  function gpb(){const m=MODELS[gm];document.querySelectorAll('#gmods button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===gm));
@@ -717,47 +976,118 @@ grain();
   $('gread').innerHTML=[['geodetic',s1.toFixed(1)+'σ off: '+v(s1)],['frame dragging',s2.toFixed(1)+'σ off: '+v(s2)]].map(([k,x])=>`<div><b style="font-size:18px">${x}</b><span>${k}</span></div>`).join('');}
  $('gmods').addEventListener('click',e=>{const i=e.target.dataset?.m;if(i!==undefined){gm=+i;gpb()}});gpb();}
 
-{const cv=$('sph'),ctx=cv.getContext('2d');let yaw=-0.75,pitch=0.42,hyp=false,drag=null;
- const col=v=>getComputedStyle(document.body).getPropertyValue(v).trim()||'#888';
- const tmp=document.createElement('span');document.body.appendChild(tmp);
- const res=v=>{tmp.style.color=`var(${v})`;return getComputedStyle(tmp).color};
- const P=(x,y,z)=>{const cy=Math.cos(yaw),sy=Math.sin(yaw),x1=x*cy-y*sy,y1=x*sy+y*cy;const cp=Math.cos(pitch),sp=Math.sin(pitch);const y2=y1*cp-z*sp,z2=y1*sp+z*cp;return [300+x1*190,330-z2*190,y2]};
- const line=(pts,c,w,dash)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.setLineDash(dash||[]);ctx.beginPath();pts.forEach((p,i)=>{const q=P(...p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.stroke();ctx.setLineDash([])};
- const H=(phi,a)=>{const s=Math.min(Math.sinh(phi),2.2)/2.2*1.0;return [s*Math.cos(a),s*Math.sin(a),Math.cosh(Math.asinh(Math.min(Math.sinh(phi),2.2)))/Math.cosh(Math.asinh(2.2))*1.0]};
- const toPt=(vx,vy)=>{if(!hyp)return [vx,vy,Math.sqrt(Math.max(0,1-vx*vx-vy*vy))];const v=Math.hypot(vx,vy),g=1/Math.sqrt(1-v*v),bg=v*g,a=Math.atan2(vy,vx),k=5;return [bg/k*Math.cos(a),bg/k*Math.sin(a),g/k]};
- function draw(){
+{const cv=$('sph'),st={yaw:-0.75,pitch:0.42},AR=600/500,K=5,TAU=2*Math.PI,NOD=[],D33=[3,3],D44=[4,4],D54=[5,4],D26=[2,5];let hyp=false;
+ const {mix,css,text}=G3;
+ // projection state (no per-frame allocation): P() writes X,Y (CSS px) and Zd (depth, larger = farther)
+ let c=null,ox=0,oy=0,sc=1,cyw=1,syw=0,cp=1,sp=0,X=0,Y=0,Zd=0,sx=0,sy=0,sz=0;
+ const P=(x,y,z)=>{const x1=x*cyw-y*syw,y1=x*syw+y*cyw;X=ox+x1*sc;Y=oy-(y1*sp+z*cp)*sc;Zd=y1*cp-z*sp};
+ // velocity (vx,vy) in units of c → point on the dome, or on the hyperboloid (scale ÷5); writes sx,sy,sz
+ const toPt=(vx,vy)=>{if(!hyp){sx=vx;sy=vy;sz=Math.sqrt(Math.max(0,1-vx*vx-vy*vy));return}const v=Math.hypot(vx,vy),g=1/Math.sqrt(1-v*v),bg=v*g,a=Math.atan2(vy,vx),k=K;sx=bg/k*Math.cos(a);sy=bg/k*Math.sin(a);sz=g/k};
+ // does the outer (convex) side of the surface at this point face the viewer?
+ const front=(x,y,z)=>(x*syw+y*cyw)*cp-(hyp?-z:z)*sp<0;
+ // static wireframes: [dome, hyperboloid] → {weak:[Float32Array…], strong:[…]}
+ const wires=[{weak:[],strong:[]},{weak:[],strong:[]}];
+ {const R=Math.PI/180,arr=(n,f)=>{const p=new Float32Array(n*3);for(let i=0;i<n;i++)f(i,p,i*3);return p};
+  for(let t=15;t<=90;t+=15){const r=Math.sin(t*R),z=Math.cos(t*R);(t===90?wires[0].strong:wires[0].weak).push(arr(91,(i,p,o)=>{p[o]=r*Math.cos(i*4*R);p[o+1]=r*Math.sin(i*4*R);p[o+2]=z}))}
+  for(let a=0;a<360;a+=30)wires[0].weak.push(arr(31,(i,p,o)=>{const t=i*3*R;p[o]=Math.sin(t)*Math.cos(a*R);p[o+1]=Math.sin(t)*Math.sin(a*R);p[o+2]=Math.cos(t)}));
+  for(const g of [1.25,1.5,2,3,4,5]){const r=Math.sqrt(g*g-1)/K;wires[1].weak.push(arr(91,(i,p,o)=>{p[o]=r*Math.cos(i*4*R);p[o+1]=r*Math.sin(i*4*R);p[o+2]=g/K}))}
+  wires[1].strong.push(arr(91,(i,p,o)=>{p[o]=Math.sinh(2.3)/K*Math.cos(i*4*R);p[o+1]=Math.sinh(2.3)/K*Math.sin(i*4*R);p[o+2]=Math.cosh(2.3)/K}));
+  for(let a=0;a<360;a+=30)wires[1].weak.push(arr(47,(i,p,o)=>{const f=i*.05;p[o]=Math.sinh(f)/K*Math.cos(a*R);p[o+1]=Math.sinh(f)/K*Math.sin(a*R);p[o+2]=Math.cosh(f)/K}))}
+ // hyperboloid mesh for soft shading (static geometry, projected each frame into typed arrays)
+ const NR=14,NA=48,mv=new Float32Array((NR+1)*NA*3),mp=new Float32Array((NR+1)*NA*2),qn=new Float32Array(NR*NA*3),ql=new Uint8Array(NR*NA);
+ for(let i=0;i<=NR;i++)for(let j=0;j<NA;j++){const f=2.3*i/NR,a=TAU*j/NA,o=(i*NA+j)*3;mv[o]=Math.sinh(f)/K*Math.cos(a);mv[o+1]=Math.sinh(f)/K*Math.sin(a);mv[o+2]=Math.cosh(f)/K}
+ for(let i=0;i<NR;i++)for(let j=0;j<NA;j++){const f=2.3*(i+.5)/NR,a=TAU*(j+.5)/NA,s=Math.sinh(f),ch=Math.cosh(f),n=Math.hypot(s,ch),o=(i*NA+j)*3;qn[o]=s*Math.cos(a)/n;qn[o+1]=s*Math.sin(a)/n;qn[o+2]=-ch/n}
+ // one path of all quads whose outer side faces (or faces away from) the viewer, filled once with a screen-space light gradient:
+ // a convex surface never overlaps itself within either set, so one fill gives seam-free translucent shading
+ const layer=(isFront,alpha,ca,cb)=>{c.beginPath();for(let i=0;i<NR;i++)for(let j=0;j<NA;j++){if((ql[i*NA+j]===1)!==isFront)continue;
+    const j2=(j+1)%NA,a=(i*NA+j)*2,b=(i*NA+j2)*2,d=((i+1)*NA+j2)*2,e=((i+1)*NA+j)*2;c.moveTo(mp[a],mp[a+1]);c.lineTo(mp[b],mp[b+1]);c.lineTo(mp[d],mp[d+1]);c.lineTo(mp[e],mp[e+1]);c.closePath()}
+  const g=c.createLinearGradient(ox-sc,oy-sc*1.2,ox+sc,oy-sc*.1);g.addColorStop(0,ca);g.addColorStop(1,cb);c.globalAlpha=alpha;c.fillStyle=g;c.fill();c.globalAlpha=1};
+ // add the part of a 3D polyline that is on the back (pass 0) or front (pass 1) of the surface; pass 2 = all
+ const poly=(p,pass,n=p.length/3)=>{let on=false,pX=0,pY=0;for(let i=0;i<n;i++){const o=i*3,x=p[o],y=p[o+1],z=p[o+2];P(x,y,z);
+   if(i&&(pass===2||front(x,y,z)===(pass===1))){if(!on)c.moveTo(pX,pY);c.lineTo(X,Y);on=true}else on=false;pX=X;pY=Y}};
+ const seg=(x0,y0,z0,x1,y1,z1)=>{P(x0,y0,z0);c.moveTo(X,Y);P(x1,y1,z1);c.lineTo(X,Y)};
+ const stroke=(col,w,dash)=>{c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash||NOD);c.stroke();c.setLineDash(NOD)};
+ const dot=(x,y,z,col,r,halo)=>{P(x,y,z);c.beginPath();c.arc(X,Y,r,0,TAU);c.fillStyle=col;c.fill();c.strokeStyle=halo;c.lineWidth=1.5;c.stroke()};
+ const head=(x0,y0,z0,x1,y1,z1,col)=>{P(x0,y0,z0);const ax=X,ay=Y;P(x1,y1,z1);const dx=X-ax,dy=Y-ay,l=Math.hypot(dx,dy);if(l<4)return;const ux=dx/l,uy=dy/l;c.beginPath();c.moveTo(X+ux*7,Y+uy*7);c.lineTo(X-uy*3.2,Y+ux*3.2);c.lineTo(X+uy*3.2,Y-ux*3.2);c.closePath();c.fillStyle=col;c.fill()};
+ // boost state, filled by calc() when a slider or the shape changes
+ const NS=33,b1=new Float32Array(NS*3),b2=new Float32Array(NS*3),b3=new Float32Array(NS*3),b4=new Float32Array(NS*3),arc=new Float32Array(NS*3),ring=new Float32Array(91*3);
+ const pts=new Float32Array(15);let aA=0,aB=0,Wdeg='',Gnow=1;
+ const fillSeg=(buf,ax,ay,bx,by)=>{for(let i=0;i<NS;i++){const t=i/(NS-1);toPt(ax+(bx-ax)*t,ay+(by-ay)*t);buf[i*3]=sx;buf[i*3+1]=sy;buf[i*3+2]=sz}};
+ function calc(){
   const u=+$('bu').value,v=+$('bv').value,gu=1/Math.sqrt(1-u*u),gv=1/Math.sqrt(1-v*v),G=gu*gv;
   $('buo').textContent=u.toFixed(2)+'c';$('bvo').textContent=v.toFixed(2)+'c';
   const A=[u,v/gu],B=[u/gv,v],W=Math.acos(Math.min(1,(gu+gv)/(1+G)));
-  const ink=res('--ink'),soft=res('--soft'),line_=res('--line'),blue=res('--blue'),red=res('--red');
-  ctx.clearRect(0,0,600,520);
-  if(!hyp){for(let t=15;t<=90;t+=15){const r=Math.sin(t*Math.PI/180),z=Math.cos(t*Math.PI/180),pts=[];for(let a=0;a<=360;a+=6)pts.push([r*Math.cos(a*Math.PI/180),r*Math.sin(a*Math.PI/180),z]);line(pts,t===90?soft:line_,t===90?1.5:1)}
-   for(let a=0;a<360;a+=30){const pts=[];for(let t=0;t<=90;t+=5)pts.push([Math.sin(t*Math.PI/180)*Math.cos(a*Math.PI/180),Math.sin(t*Math.PI/180)*Math.sin(a*Math.PI/180),Math.cos(t*Math.PI/180)]);line(pts,line_,1)}}
-  else{const k=5;for(const g of [1.25,1.5,2,3,4,5]){const r=Math.sqrt(g*g-1)/k,pts=[];for(let a=0;a<=360;a+=6)pts.push([r*Math.cos(a*Math.PI/180),r*Math.sin(a*Math.PI/180),g/k]);line(pts,line_,1)}
-   for(let a=0;a<360;a+=30){const pts=[];for(let f=0;f<=2.3;f+=0.05)pts.push([Math.sinh(f)/k*Math.cos(a*Math.PI/180),Math.sinh(f)/k*Math.sin(a*Math.PI/180),Math.cosh(f)/k]);line(pts,line_,1)}
-   for(const [x,y] of [[1,0],[-1,0],[0,1],[0,-1]])line([[0,0,0],[1.1*x,1.1*y,1.1]],soft,1,[4,4])}
-  // axes
-  line([[0,0,0],[1.15,0,0]],soft,1.2);line([[0,0,0],[0,1.15,0]],soft,1.2);line([[0,0,0],[0,0,1.15]],soft,1.2);
-  const lab=(p,t,c)=>{const q=P(...p);ctx.fillStyle=c;ctx.font='15px Inter,sans-serif';ctx.fillText(t,q[0]+6,q[1]-6)};
-  lab([1.18,0,0],'vx',soft);lab([0,1.18,0],'vy',soft);lab([0,0,1.18],hyp?'γ (energy), scale ÷5':'c/γ (clock)',soft);
-  const pt=(p,c,r)=>{const q=P(...p);ctx.fillStyle=c;ctx.beginPath();ctx.arc(q[0],q[1],r,0,7);ctx.fill()};
-  const top=toPt(0,0),p1=toPt(u,0),pa=toPt(...A),pb=toPt(...B);
-  const seg=(a,b,n=30)=>{const o=[];for(let i=0;i<=n;i++){const t=i/n;o.push(toPt(...[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]))}return o};
-  line(seg([0,0],[u,0]),soft,2.5);line(seg([u,0],A),blue,3);line(seg([0,0],[0,v]),soft,2.5,[5,4]);line(seg([0,v],B),red,3);
-  // drop lines to the floor to show direction
-  line([pa,[pa[0],pa[1],0]],blue,1,[3,3]);line([pb,[pb[0],pb[1],0]],red,1,[3,3]);line([[0,0,0],[pa[0],pa[1],0]],blue,1.5);line([[0,0,0],[pb[0],pb[1],0]],red,1.5);
-  pt(top,ink,5);pt(p1,soft,5);pt(toPt(0,v),soft,4);pt(pa,blue,7);pt(pb,red,7);
   $('sread').innerHTML=[['γ after both (either order)',fmt(G)],['speed |V|/c',fmt(Math.sqrt(1-1/(G*G)))],['twist θ_W',(W*180/Math.PI).toFixed(2)+'°'],['x then y heads',(Math.atan2(A[1],A[0])*180/Math.PI).toFixed(2)+'°'],['y then x heads',(Math.atan2(B[1],B[0])*180/Math.PI).toFixed(2)+'°']].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('');
+  // geometry for the picture (same points as the readouts)
+  fillSeg(b1,0,0,u,0);fillSeg(b2,u,0,A[0],A[1]);fillSeg(b3,0,0,0,v);fillSeg(b4,0,v,B[0],B[1]);
+  aA=Math.atan2(A[1],A[0]);aB=Math.atan2(B[1],B[0]);const V=Math.hypot(A[0],A[1]);
+  for(let i=0;i<NS;i++){const a=aA+(aB-aA)*i/(NS-1);toPt(V*Math.cos(a),V*Math.sin(a));arc[i*3]=sx;arc[i*3+1]=sy;arc[i*3+2]=sz}
+  for(let i=0;i<91;i++){const a=TAU*i/90;toPt(V*Math.cos(a),V*Math.sin(a));ring[i*3]=sx;ring[i*3+1]=sy;ring[i*3+2]=sz}
+  const put=(k,vx,vy)=>{toPt(vx,vy);pts[k*3]=sx;pts[k*3+1]=sy;pts[k*3+2]=sz};put(0,0,0);put(1,u,0);put(2,0,v);put(3,A[0],A[1]);put(4,B[0],B[1]);
+  Wdeg=(W*180/Math.PI).toFixed(2)+'°';Gnow=G;
  }
- cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,yaw,pitch];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});
- cv.addEventListener('pointermove',e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*0.01;pitch=Math.max(0.05,Math.min(1.55,drag[3]+(e.clientY-drag[1])*0.01));draw()});
- cv.addEventListener('pointerup',()=>{drag=null;cv.style.cursor='grab'});
- cv.tabIndex=0;cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(k){e.preventDefault();yaw+=k[0];pitch=Math.max(0.05,Math.min(1.55,pitch+k[1]));draw()}});
- const sh=h=>{hyp=h;$('shD').setAttribute('aria-pressed',!h);$('shH').setAttribute('aria-pressed',h);draw()};
+ let Tc=null,C=null;
+ const colours=T=>{if(T===Tc)return C;Tc=T;const wh=[255,255,255],bk=[0,0,0],wire=mix(T.blue,T.soft,.45);
+  C={ink:css(T.ink),soft:css(T.soft),softA:css(T.soft,.55),blue:css(T.blue),red:css(T.red),halo:css(T.panel),floor:css(T.ink,T.dark?.07:.045),wedge:css(T.ink,T.dark?.3:.24),
+   wire:css(wire,T.dark?.5:.42),rim:css(mix(T.blue,T.soft,.6),.9),axis:css(T.soft,.9),
+   g0:T.dark?css(mix(T.fill,T.blue,.6),.5):css(wh,.8),g1:T.dark?css(mix(T.fill,T.blue,.18),.46):css(mix(T.fill,wh,.25),.5),g2:T.dark?css(mix(T.fill,bk,.3),.62):css(mix(T.fill,T.blue,.34),.6),lo:'',hi:''};
+  const lo=T.dark?mix(T.fill,bk,.35):mix(T.fill,T.blue,.4),hi=T.dark?mix(T.fill,T.blue,.6):mix(T.fill,wh,.85);C.lo=css(lo);C.hi=css(hi);return C};
+ function draw(){const f=G3.fit(cv,AR),w=f.w,h=f.h;if(w<10)return;c=f.c;const C=colours(G3.theme()),px=w<430?11.5:13;
+  cyw=Math.cos(st.yaw);syw=Math.sin(st.yaw);cp=Math.cos(st.pitch);sp=Math.sin(st.pitch);
+  // one fixed scale per shape (no zooming while turning); the origin slides so the picture stays centred at any tilt
+  sc=Math.min((w/2-24)/1.2,(h-40)/(hyp?2.55:1.7));ox=w/2;{const up=(hyp?Math.max(1.2*cp,1.1*(cp+sp)):1.2*cp)*sc+26,dn=1.2*sp*sc+14;oy=(h+up-dn)/2}
+  const fa=front(pts[9],pts[10],pts[11]),fb=front(pts[12],pts[13],pts[14]),rf=Math.hypot(pts[9],pts[10]);
+  // A · the ground disc (|v| ≤ c), ground axes, the twist wedge between the two headings
+  c.beginPath();c.ellipse(ox,oy,sc,sc*sp,0,0,TAU);c.fillStyle=C.floor;c.fill();if(hyp)stroke(C.softA,1);
+  c.beginPath();c.ellipse(ox,oy,sc*.5,sc*.5*sp,0,0,TAU);stroke(C.wire,.8,D26);
+  c.beginPath();seg(0,0,0,1.2,0,0);seg(0,0,0,0,1.2,0);stroke(C.axis,1.2);
+  if(rf>1e-4){c.beginPath();P(0,0,0);c.moveTo(X,Y);for(let i=0;i<=24;i++){const a=aA+(aB-aA)*i/24;P(rf*Math.cos(a),rf*Math.sin(a),0);c.lineTo(X,Y)}c.closePath();c.fillStyle=C.wedge;c.fill();
+   c.beginPath();for(let i=0;i<=24;i++){const a=aA+(aB-aA)*i/24;P(rf*Math.cos(a),rf*Math.sin(a),0);i?c.lineTo(X,Y):c.moveTo(X,Y)}stroke(C.ink,1.6);
+   c.beginPath();seg(0,0,0,pts[9],pts[10],0);stroke(C.blue,1.6);c.beginPath();seg(0,0,0,pts[12],pts[13],0);stroke(C.red,1.6)}
+  const drops=late=>{if((hyp&&fa)===late){c.beginPath();seg(pts[9],pts[10],pts[11],pts[9],pts[10],0);stroke(C.blue,1.1,D33)}if((hyp&&fb)===late){c.beginPath();seg(pts[12],pts[13],pts[14],pts[12],pts[13],0);stroke(C.red,1.1,D33)}};
+  const light=late=>{if(!hyp)return;c.beginPath();for(let k=0;k<4;k++){const x=k===0?1:k===1?-1:0,y=k===2?1:k===3?-1:0;if(((x*syw+y*cyw)<0)===late)seg(0,0,0,1.1*x,1.1*y,1.1)}stroke(C.soft,1.1,D44)};
+  drops(false);light(false);
+  // B · hyperboloid: the inside of the far wall
+  if(hyp){for(let i=0;i<(NR+1)*NA;i++){P(mv[i*3],mv[i*3+1],mv[i*3+2]);mp[i*2]=X;mp[i*2+1]=Y}
+   for(let q=0;q<NR*NA;q++)ql[q]=(qn[q*3]*syw+qn[q*3+1]*cyw)*cp-qn[q*3+2]*sp<0?1:0;
+   layer(false,.8,C.lo,C.hi)}
+  // C/E · everything that lies on the surface, far side first, near side after the shell
+  const surface=pass=>{const W=wires[hyp?1:0];c.globalAlpha=pass||hyp?1:.75;
+   c.beginPath();for(const p of W.weak)poly(p,pass);stroke(C.wire,1);c.beginPath();for(const p of W.strong)poly(p,pass);stroke(C.rim,1.5);
+   c.beginPath();poly(ring,pass);stroke(C.softA,1.1,D33);
+   c.beginPath();poly(b1,pass);stroke(C.soft,2.5);c.beginPath();poly(b3,pass);stroke(C.soft,2.5,D54);
+   c.beginPath();poly(b2,pass);stroke(C.blue,3);c.beginPath();poly(b4,pass);stroke(C.red,3);
+   c.beginPath();poly(arc,pass);stroke(C.ink,2.6);
+   const mk=(k,col,r)=>{if(front(pts[k*3],pts[k*3+1],pts[k*3+2])===(pass===1))dot(pts[k*3],pts[k*3+1],pts[k*3+2],col,r,C.halo)};
+   mk(0,C.ink,4.5);mk(1,C.soft,4.5);mk(2,C.soft,4.5);mk(3,C.blue,6.5);mk(4,C.red,6.5);c.globalAlpha=1};
+  surface(0);
+  c.beginPath();seg(0,0,0,0,0,hyp?1.2:1);stroke(C.axis,1.2);
+  // D · the shell: softly lit dome, or the outside of the hyperboloid's near wall
+  if(hyp)layer(true,.36,C.hi,C.lo);
+  else{c.beginPath();c.arc(ox,oy,sc,Math.PI,TAU);c.ellipse(ox,oy,sc,sc*sp,0,0,Math.PI);c.closePath();
+   const g=c.createRadialGradient(ox-.3*sc,oy-sc*(.28+.42*cp),sc*.04,ox,oy-.1*sc,sc*1.12);g.addColorStop(0,C.g0);g.addColorStop(.45,C.g1);g.addColorStop(1,C.g2);c.fillStyle=g;c.fill();stroke(C.rim,1.2)}
+  surface(1);drops(true);light(true);
+  // F · axis tips and labels
+  if(!hyp){c.beginPath();seg(0,0,1,0,0,1.2);stroke(C.axis,1.2)}
+  head(0,0,0,1.2,0,0,C.axis);head(0,0,0,0,1.2,0,C.axis);head(0,0,0,0,0,1.2,C.axis);
+  const lab=(x,y,z,s,dx,dy,al,col=C.soft)=>{P(x,y,z);text(c,s,Math.max(4,Math.min(w-4,X+dx)),Y+dy,col,C.halo,al,px)};
+  P(1.2,0,0);const xr=X>=ox;lab(1.2,0,0,'v_x',xr?12:-12,4,xr?'left':'right');P(0,1.2,0);const yr=X>=ox;lab(0,1.2,0,'v_y',yr?12:-12,4,yr?'left':'right');
+  lab(0,0,1.2,hyp?'γ (energy), scale ÷5':'c/γ (clock)',0,-16,'center');
+  if(hyp){P(1.1*(cyw>0?1:-1),0,1.1);text(c,'light',X+(X>ox?8:-8),Y-2,C.soft,C.halo,X>ox?'left':'right',px)}
+  lab(pts[0],pts[1],pts[2],'at rest',-12,hyp?13:-12,'right');
+  if(hyp&&pts[11]>1.3){text(c,'γ = '+fmt(Gnow)+': the two points are above this view',w/2,h-12,C.soft,C.halo,'center',px)}
+  else{P(pts[9],pts[10],pts[11]);const ax=X,ay=Y;P(pts[12],pts[13],pts[14]);const bx=X,by=Y;let dx=ax-bx,dy=ay-by;const l=Math.hypot(dx,dy);if(l<8){dx=1;dy=0}else{dx/=l;dy/=l}
+   const al=d=>d>.35?'left':d<-.35?'right':'center';
+   text(c,'x then y',ax+dx*13,ay+dy*19,C.blue,C.halo,al(dx),px,600);text(c,'y then x',bx-dx*13,by-dy*19,C.red,C.halo,al(-dx),px,600);
+   const m=(NS>>1)*3;P(arc[m],arc[m+1],arc[m+2]);let nx=-dy,ny=dx;if(ny>0||(ny===0&&nx<0)){nx=-nx;ny=-ny}{const est=px*9.6;if((nx>.35&&X+nx*22+est>w-2)||(nx<-.35&&X+nx*22-est<2)){nx=-nx;ny=-ny}}
+   text(c,'twist θ_W = '+Wdeg,X+nx*22,Y+ny*22,C.ink,C.halo,al(nx),px,600)}
+ }
+ cv.tabIndex=0;
+ const view=G3.orbit(cv,st,draw,{pmin:0.05,pmax:1.55});
+ const sh=h=>{hyp=h;$('shD').setAttribute('aria-pressed',!h);$('shH').setAttribute('aria-pressed',h);calc();draw()};
  $('shD').addEventListener('click',()=>sh(false));$('shH').addEventListener('click',()=>sh(true));
- $('bu').addEventListener('input',draw);$('bv').addEventListener('input',draw);
- new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
- draw();}
+ const upd=()=>{calc();draw()};$('bu').addEventListener('input',upd);$('bv').addEventListener('input',upd);
+ upd();}
 
 {const xs=[20,10,6,4,3,2,1.5], X=[80,150,220,290,370,450,540];
  let g=`<circle cx="22" cy="135" r="16" fill="var(--ink)"/><text x="22" y="168" text-anchor="middle" font-size="11" fill="var(--soft)">star</text>`;
@@ -787,6 +1117,13 @@ function forces(){const P=10**+$('fP').value;$('fPo').textContent=P<1?(P*1000).t
 $('fP').addEventListener('input',forces);forces();
 
 
+
+{const nav=document.querySelector('nav.pnav'),secs=[...document.querySelectorAll('[data-part]')];
+ const set=(p,id)=>{nav.querySelectorAll('.prow a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
+  nav.querySelectorAll('.srow').forEach(r=>r.classList.toggle('on',r.dataset.for===p));
+  nav.querySelectorAll('.srow a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));};
+ const upd=()=>{const y=nav.offsetHeight+40;let cur=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<=y)cur=s;else break}set(cur.dataset.part,cur.id)};
+ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();}
 }
 </script>
 </body>
