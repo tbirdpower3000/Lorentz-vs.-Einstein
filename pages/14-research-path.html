@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free-thinker research path</title>
+<meta name="claude:search" content="A reading path and research plan for studying space as a physical medium. Five directions (emergent speed limit and analogue gravity, Bell nonlocality and a preferred now, one testable prediction, vacuum energy, the Lagrangian toolkit), each with a plain-language layer, a staged reading list of real papers, worked numbers and a concrete next step. Laid out like a transit map of routes and stops.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#071a22);--ink:light-dark(#10202a,#e6f1f5);--soft:light-dark(#4a5d68,#a9c0ca);
+--deep:light-dark(#0b4f6c,#5fb6d9);--ice:light-dark(#dcf0f7,#0d2c38);--acc:light-dark(#d9480f,#ff8a5c);
+--rule:light-dark(#cfdde3,#1e3e4b);--card:light-dark(#f3f9fb,#0b2430);
+--r1:#0b7fab;--r2:#c2410c;--r3:#7c3aed;--r4:#15803d;--r5:#b45309}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:"IBM Plex Mono",monospace;font-size:.92em}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:var(--deep);text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:"IBM Plex Serif",Georgia,serif;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px;margin-top:1.4em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+header{background:var(--deep);color:#fff;padding:36px 0 28px}
+:root[data-theme=dark] header,header{--hd:#fff}
+@media(prefers-color-scheme:dark){header{background:#0a3a50}}
+:root[data-theme=dark] header{background:#0a3a50}:root[data-theme=light] header{background:#0b4f6c}
+header p{max-width:62ch;font-size:18px;margin:.4em 0 0;color:#e3f3f9}
+header .lead b{color:#ffd2bf}
+.mapband{background:var(--ice);padding:20px 0 12px}
+#map{width:100%;height:auto;display:block}
+#map text{font-family:"IBM Plex Sans",sans-serif}
+.legend{font-size:13.5px;color:var(--soft);margin:6px 0 0}
+nav.scroll{display:flex;gap:6px;padding:10px 0;white-space:nowrap;border-bottom:1px solid var(--rule)}
+nav.scroll a{flex:none;padding:10px 12px;border-radius:8px;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav.scroll a:hover{background:var(--ice)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:5}}
+section{padding:34px 0;border-bottom:1px solid var(--rule)}
+.plain{background:var(--ice);border-radius:12px;padding:16px 18px;margin:14px 0}
+.plain h3{margin-top:0;font-size:17px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;align-items:start}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:99px;margin-right:6px;vertical-align:1px}
+.m{background:#d1fadf;color:#05603a}.o{background:#fde2d4;color:#9a3412}.d{background:#e0e7ff;color:#3730a3}
+:root[data-theme=dark] .m{background:#0b3d26;color:#8ef0b9}:root[data-theme=dark] .o{background:#4a1d0c;color:#ffb894}:root[data-theme=dark] .d{background:#1e2357;color:#c3cbff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .m{background:#0b3d26;color:#8ef0b9}:root:not([data-theme=light]) .o{background:#4a1d0c;color:#ffb894}:root:not([data-theme=light]) .d{background:#1e2357;color:#c3cbff}}
+.eq{font-family:"IBM Plex Mono",monospace;background:var(--card);border-left:3px solid var(--deep);padding:10px 14px;margin:10px 0;overflow-x:auto;font-size:15px;white-space:pre-wrap}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:14px 0}
+.fig{background:var(--card);border-radius:10px;padding:12px 14px}
+.fig b{display:block;font-family:"IBM Plex Serif",serif;font-size:26px;color:var(--deep);line-height:1.15}
+.fig span{font-size:14px;color:var(--soft)}
+.hole{border:2px solid var(--acc);border-radius:12px;padding:12px 16px;margin:14px 0}
+.hole h3{margin-top:0;color:var(--acc);font-size:17px}
+.next{background:var(--deep);color:#fff;border-radius:12px;padding:16px 18px;margin:16px 0}
+.next a{color:#ffd2bf}.next h3{margin-top:0;color:#fff;font-size:18px}
+:root[data-theme=dark] .next{background:#0f4a63}
+ol.ladder{list-style:none;padding:0;margin:10px 0;counter-reset:s}
+ol.ladder>li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--rule)}
+ol.ladder .st{font-weight:600;font-size:14px;color:var(--soft)}
+ol.ladder .st i{display:block;height:6px;border-radius:3px;background:var(--deep);margin-top:6px}
+ol.ladder p{margin:.15em 0 0;font-size:15px;color:var(--soft)}
+ol.ladder ul{margin:0;padding-left:1.1em}ol.ladder ul li{margin:.25em 0}
+@media(max-width:560px){ol.ladder>li{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;background:var(--card)}
+.steps{display:grid;gap:10px;margin:14px 0}
+.steps div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;background:var(--card);padding:12px 14px;border-radius:10px}
+.steps b{color:var(--acc)}
+@media(max-width:560px){.steps div{grid-template-columns:minmax(0,1fr)}}
+footer{padding:30px 0 50px;font-size:14.5px;color:var(--soft)}
+.small{font-size:14px;color:var(--soft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<h1>Where a free thinker would push you</h1>
+<p class="lead">Stop arguing Lorentz against Einstein: on every tested number they agree. <b>Go where a medium explains something standard physics only assumes, then compute one number that standard physics gets differently.</b></p>
+<p class="small" style="color:#cfe8f1">Built on your locked hypothesis: space is a physical medium, described by Lorentz ether theory extended with modern quantum-field and gravitational additions.</p>
+</div>
+</header>
+
+<div class="mapband">
+<div class="wrap">
+<svg id="map" role="img" aria-label="Transit-style map: five routes from your hypothesis through four reading stages to a research step"></svg>
+<p class="legend">Each line is one direction. Stops are reading stages, from first read to research papers. The last stop on each line is your next piece of work. Tap a line's name to jump to it.</p>
+</div>
+</div>
+
+<div class="wrap">
+<nav class="scroll" aria-label="Sections">
+<a href="#how">How to read this</a>
+<a href="#speed">1 · One speed limit</a>
+<a href="#bell">2 · A preferred now</a>
+<a href="#predict">3 · One new number</a>
+<a href="#vacuum">4 · Vacuum energy</a>
+<a href="#lagrange">5 · Lagrangian toolkit</a>
+<a href="#plan">12-week plan</a>
+<a href="#links">Your other pages</a>
+</nav>
+
+<section id="how">
+<h2>How to read this page</h2>
+<div class="grid2">
+<div>
+<p>Every direction has the same five parts: a plain-language box first, then the physics with real numbers, then the hole a critic would poke, then a reading ladder from first read to research papers, then one concrete next step that builds on a page you already have.</p>
+<p>Claims carry one of three labels, so measured facts never blur into ideas:</p>
+<p><span class="tag m">Measured</span> an experiment or observation found this.<br>
+<span class="tag d">Model</span> a theory predicts or explains it (yours, relativity, or another).<br>
+<span class="tag o">Open</span> nobody knows yet. This is where you can contribute.</p>
+</div>
+<div class="plain">
+<h3>Why these five, in plain words</h3>
+<p>A picture of space that only repeats known answers is a translation, not a discovery. Physicists take a new picture seriously when it does one of two things: it <b>explains a coincidence</b> the old picture just accepts (why every force shares one speed limit; why the vacuum weighs almost nothing), or it <b>predicts a measurement</b> the old picture gets differently. Directions 1, 2 and 4 are coincidences a medium might explain. Direction 3 is the prediction. Direction 5 is the language you need to write any of it down so others can check it.</p>
+</div>
+</div>
+</section>
+
+<!-- 1 -->
+<section id="speed">
+<h2>1 · Why every force shares one speed limit</h2>
+<div class="plain">
+<h3>Plain version</h3>
+<p>Light, gravity waves, and the forces that hold atoms together all obey the same top speed, c. Relativity takes that as a starting rule. A medium could explain it: in a pond, every ripple travels at the speed the water allows, whatever made it. If all particles are ripples in one medium, they all share its speed, and the "relativity" effects (shrinking rulers, slow clocks) come out of the medium automatically. People have tested this idea in real fluids: sound in a flowing fluid behaves as if it lived in a curved spacetime, with its own "black holes" where the flow outruns sound.</p>
+<p class="small">Symbols: c = speed of light; c<sub>s</sub> = speed of sound in the fluid; v = flow speed; κ (kappa) = how steeply the flow speeds up at the "horizon", in 1/s; ħ = reduced Planck constant; k<sub>B</sub> = Boltzmann constant.</p>
+</div>
+<div class="grid2">
+<div>
+<p><span class="tag m">Measured</span> Sound in a fluid moving with velocity <b>v</b> obeys a wave equation in an <i>effective metric</i> (Unruh 1981; Visser 1998). Where the flow passes c<sub>s</sub> you get a sonic horizon. Stimulated horizon emission was seen in a water channel (Weinfurtner et al. 2011), and spontaneous, entangled emission in a Bose–Einstein condensate (Steinhauer 2016).</p>
+<div class="eq">ds² = (ρ/c_s)·[ −(c_s² − v²) dt² − 2 v·dx dt + dx·dx ]
+T_horizon = ħκ / (2π k_B) ≈ 1.22×10⁻¹² K × (κ in 1/s)</div>
+<p><span class="tag d">Model</span> Your workbook already contains this: the flowing medium with v = √(2GM/r) is exactly Schwarzschild in Painlevé–Gullstrand form (checked there with sympy, Ricci = 0). That is the acoustic metric above with c<sub>s</sub> → c.</p>
+<p><span class="tag d">Model</span> Volovik's superfluid helium-3 is the strongest example: near special points, its excitations obey Lorentz symmetry, carry gauge-like fields, and feel an effective gravity, none of it put in by hand.</p>
+</div>
+<div>
+<div class="figs">
+<div class="fig"><b>1.2×10⁻¹² K</b><span>horizon temperature for a flow gradient of 1 per second</span></div>
+<div class="fig"><b>&lt; ~9×10⁻³¹</b><span>how much particle species can differ in their "c" (neutron Hughes–Drever, from your simulator)</span></div>
+<div class="fig"><b>2005 / 2011</b><span>Barceló–Liberati–Visser review, first and updated editions</span></div>
+</div>
+<div class="hole">
+<h3>The hole a critic would poke</h3>
+<p>In helium the "speed limit" is only shared approximately: different excitations see slightly different speeds. Real particles agree to better than 1 part in 10³⁰. Worse, Collins, Pérez, Sudarsky and co-authors (2004) showed that a tiny grain-level violation normally leaks into low-energy physics through quantum corrections and becomes large. <span class="tag o">Open</span> A medium model must explain why its speed limit is <i>this</i> universal. That is the real puzzle, and solving it would be news.</p>
+</div>
+</div>
+</div>
+<h3>Reading ladder</h3>
+<ol class="ladder">
+<li><div class="st">First read<i style="width:25%"></i></div><div><ul>
+<li>Barceló, Liberati &amp; Visser, "Analogue Gravity", <i>Living Rev. Relativ.</i> 14, 3 (2011). Read sections 1–2 only: history and sound in a moving fluid. <a href="https://arxiv.org/abs/gr-qc/0505065">arXiv:gr-qc/0505065</a> · <a href="https://link.springer.com/article/10.12942/lrr-2011-3">journal</a></li></ul>
+<p>Free, written for a broad physics audience, and the standard map of the field.</p></div></li>
+<li><div class="st">Core<i style="width:50%"></i></div><div><ul>
+<li>M. Visser, "Acoustic black holes: horizons, ergospheres and Hawking radiation", <i>Class. Quantum Grav.</i> 15, 1767 (1998). <a href="https://arxiv.org/abs/gr-qc/9712010">arXiv:gr-qc/9712010</a></li></ul>
+<p>Derives the acoustic metric step by step from fluid equations. Work it with pen and paper.</p></div></li>
+<li><div class="st">Research<i style="width:75%"></i></div><div><ul>
+<li>G. E. Volovik, <i>The Universe in a Helium Droplet</i> (Oxford University Press, 2003). The free precursor: "Superfluid analogies of cosmological phenomena", <i>Phys. Rep.</i> 351, 195 (2001). <a href="https://arxiv.org/abs/gr-qc/0005091">arXiv:gr-qc/0005091</a></li>
+<li>S. Liberati, "Tests of Lorentz invariance: a 2013 update", <i>Class. Quantum Grav.</i> 30, 133001 (2013). <a href="https://arxiv.org/abs/1304.5795">arXiv:1304.5795</a></li></ul></div></li>
+<li><div class="st">Frontier<i style="width:100%"></i></div><div><ul>
+<li>Weinfurtner et al., "Measurement of stimulated Hawking emission in an analogue system", <i>PRL</i> 106, 021302 (2011). <a href="https://arxiv.org/abs/1008.1911">arXiv:1008.1911</a></li>
+<li>J. Steinhauer, "Observation of quantum Hawking radiation and its entanglement in an analogue black hole", <i>Nature Physics</i> 12, 959 (2016). <a href="https://arxiv.org/abs/1510.00621">arXiv:1510.00621</a></li>
+<li>Collins, Pérez, Sudarsky, Urrutia &amp; Vucetich, "Lorentz invariance and quantum gravity: an additional fine-tuning problem?", <i>PRL</i> 93, 191301 (2004). <a href="https://arxiv.org/abs/gr-qc/0403053">arXiv:gr-qc/0403053</a></li></ul></div></li>
+</ol>
+<div class="next">
+<h3>Your next step</h3>
+<p>Open <a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">Deriving the medium</a>, Step 4 (effective metric from the string). Extend it from one dimension to a 3D flowing fluid and show it lands on the acoustic metric above, then on the workbook's v = √(2GM/r) flow. Then answer the critic in one paragraph: what in your medium forces electrons, quarks and photons to share one c to 1 part in 10³⁰?</p>
+</div>
+</section>
+
+<!-- 2 -->
+<section id="bell">
+<h2>2 · Quantum nonlocality needs a "now"</h2>
+<div class="plain">
+<h3>Plain version</h3>
+<p>Split a pair of entangled particles and send them miles apart. Measure both, and their results agree more often than any "each carried instructions from the start" story allows. Bell turned that into a number: local stories can't beat 2; quantum mechanics reaches 2.83; experiments get 2.83. So something links the two far-apart measurements. It can't be used to send a message, but it is there.</p>
+<p>Relativity says there is no single universal "now" across space. Bohmian mechanics, a fully working version of quantum theory with real particle paths, explains the link but <b>needs</b> a universal "now" to say what "at the same moment" means. An ether supplies exactly that. Here your preferred frame stops being decoration and starts doing work.</p>
+<p class="small">Symbols: S = the Bell–CHSH score; ψ (psi) = the wave function; Im = imaginary part; ∇ = gradient (direction of steepest change).</p>
+</div>
+<div class="grid2">
+<div>
+<div class="eq">Local hidden variables:   |S| ≤ 2
+Quantum mechanics:         |S| ≤ 2√2 = 2.828
+Bohm guidance law:   dQₖ/dt = (ħ/mₖ) Im[ ∇ₖψ / ψ ](Q₁, Q₂, … , t)</div>
+<p>The guidance law is the key. Particle k's velocity depends on where <i>all</i> the other particles are <b>at the same time t</b>. For far-apart particles, "the same t" needs a preferred slicing of spacetime (a foliation).</p>
+<p><span class="tag m">Measured</span> Loophole-free Bell violations in 2015 (Delft, Vienna, NIST). In a chosen frame, the hidden influence, if it travels at all, moves faster than 1.38×10⁴ c (Yin et al. 2013).</p>
+<p><span class="tag m">Measured</span> Earth moves at 369.8 km/s relative to the CMB rest frame. <span class="tag d">Model</span> That frame is the natural candidate for the ether's "now".</p>
+</div>
+<div>
+<div class="figs">
+<div class="fig"><b>2 → 2.828</b><span>local limit vs quantum score, which experiments reach</span></div>
+<div class="fig"><b>&gt; 1.38×10⁴ c</b><span>lower bound on the speed of any hidden influence (Yin 2013)</span></div>
+<div class="fig"><b>369.8 km/s</b><span>our speed relative to the CMB, the candidate "now" frame</span></div>
+</div>
+<div class="hole">
+<h3>The hole a critic would poke</h3>
+<p>Bancal and co-authors (2012) proved that any hidden influence with a <i>finite</i> speed, however large, in any frame, would eventually allow faster-than-light signalling. So the link can't be a wave travelling through your medium. It has to be truly instantaneous along the "now" slice. <span class="tag o">Open</span> Standard Bohmian mechanics also hides the preferred frame completely, so it is interpretation, not a test, unless Valentini's "quantum non-equilibrium" is real. That is the one route where this direction predicts something.</p>
+</div>
+</div>
+</div>
+<h3>Reading ladder</h3>
+<ol class="ladder">
+<li><div class="st">First read<i style="width:25%"></i></div><div><ul>
+<li>N. D. Mermin, "Is the moon there when nobody looks? Reality and the quantum theory", <i>Physics Today</i> 38(4), 38 (1985). <a href="https://doi.org/10.1063/1.880968">doi</a></li>
+<li>S. Goldstein, "Bohmian Mechanics", <i>Stanford Encyclopedia of Philosophy</i>. <a href="https://plato.stanford.edu/entries/qm-bohm/">free online</a></li></ul>
+<p>Mermin explains Bell with no maths beyond counting. The encyclopedia entry is the clearest free overview of Bohm.</p></div></li>
+<li><div class="st">Core<i style="width:50%"></i></div><div><ul>
+<li>J. S. Bell, <i>Speakable and Unspeakable in Quantum Mechanics</i> (Cambridge, 2nd ed. 2004). Read "On the Einstein Podolsky Rosen paradox" and "How to teach special relativity", where Bell defends a Lorentzian, ether-style teaching of relativity.</li>
+<li>D. Bohm, "A suggested interpretation of the quantum theory in terms of 'hidden' variables I", <i>Phys. Rev.</i> 85, 166 (1952). <a href="https://doi.org/10.1103/PhysRev.85.166">doi</a></li></ul></div></li>
+<li><div class="st">Research<i style="width:75%"></i></div><div><ul>
+<li>Hensen et al., "Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres", <i>Nature</i> 526, 682 (2015). <a href="https://arxiv.org/abs/1508.05949">arXiv:1508.05949</a></li>
+<li>Yin et al., "Lower bound on the speed of nonlocal correlations without locality and measurement choice loopholes", <i>PRL</i> 110, 260407 (2013). <a href="https://arxiv.org/abs/1303.0614">arXiv:1303.0614</a></li>
+<li>Bancal et al., "Quantum non-locality based on finite-speed causal influences leads to superluminal signalling", <i>Nature Physics</i> 8, 867 (2012). <a href="https://arxiv.org/abs/1110.3795">arXiv:1110.3795</a></li></ul></div></li>
+<li><div class="st">Frontier<i style="width:100%"></i></div><div><ul>
+<li>Dürr, Goldstein, Norsen, Struyve &amp; Zanghì, "Can Bohmian mechanics be made relativistic?", <i>Proc. R. Soc. A</i> 470, 20130699 (2014). <a href="https://arxiv.org/abs/1307.1714">arXiv:1307.1714</a></li>
+<li>A. Valentini, "Inflationary cosmology as a probe of primordial quantum mechanics", <i>Phys. Rev. D</i> 82, 063513 (2010). <a href="https://arxiv.org/abs/0805.0163">arXiv:0805.0163</a></li></ul></div></li>
+</ol>
+<div class="next">
+<h3>Your next step</h3>
+<p>Add a "preferred now" box to the <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">combined page</a> (model part 4) that states the guidance law, names the CMB frame as the slicing, and quotes Bancal's result as the constraint it must meet. Then ask for a CHSH tab in the <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m">simulator</a>: turn the detector angles and watch the score move between 2 and 2.828, with the 1.38×10⁴ c bound computed for your chosen frame.</p>
+</div>
+</section>
+
+<!-- 3 -->
+<section id="predict">
+<h2>3 · Make one prediction relativity doesn't</h2>
+<div class="plain">
+<h3>Plain version</h3>
+<p>Your model has three dials that relativity doesn't. <b>Grain:</b> if space has a smallest size, very high-energy light should travel very slightly slower or faster than low-energy light. <b>Frame:</b> if the ether's rest frame can be detected at all, lab experiments should change as Earth turns. <b>Flow law:</b> exactly how the medium flows or thickens around mass decides what a black hole's shadow looks like. Turn any dial away from zero and you get a number relativity doesn't. Leave them all at zero and your model is relativity in different words. That's allowed, but it isn't a discovery.</p>
+<p class="small">Symbols: E<sub>QG</sub> = the energy where grain effects would become large; E<sub>Pl</sub> ≈ 1.22×10¹⁹ GeV = Planck energy; ξ (xi) = grain length = ħc/E<sub>QG</sub>; c₁…c₄ = the four "stiffness" settings of the Einstein-aether theory; c<sub>T</sub> = speed of gravity waves.</p>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Dial</th><th>What it changes</th><th>Best limit today</th><th>Professional version to compete with</th></tr></thead>
+<tbody>
+<tr><td>Grain, linear</td><td>Light speed shifts in proportion to E/E<sub>QG</sub></td><td><span class="tag m">Measured</span> E<sub>QG,1</sub> &gt; ~10 E<sub>Pl</sub> (LHAASO, GRB 221009A), so ξ &lt; 2×10⁻³⁶ m: already smaller than the Planck length, 1.6×10⁻³⁵ m</td><td>Effectively closed</td></tr>
+<tr><td>Grain, quadratic</td><td>Shift goes as (E/E<sub>QG</sub>)²</td><td><span class="tag m">Measured</span> E<sub>QG,2</sub> &gt; 6.9×10¹¹ GeV, so ξ &lt; 2.9×10⁻²⁸ m</td><td>Hořava gravity (built around a quadratic or higher grain)</td></tr>
+<tr><td>Frame detectable</td><td>Lab clocks and spins wobble with sidereal time</td><td><span class="tag m">Measured</span> ε &lt; ~9×10⁻³¹ (neutron Hughes–Drever); gravity-wave speed −3×10⁻¹⁵ &lt; Δc/c &lt; 7×10⁻¹⁶ (GW170817)</td><td>Einstein-aether; Standard-Model Extension tables</td></tr>
+<tr><td>Flow law</td><td>Strong-field shape of space near black holes</td><td><span class="tag d">Model</span> Static scalar medium: Sgr A* shadow 52.68 µas vs relativity's 50.35 (+4.63%). <span class="tag m">Measured</span> The scalar version already fails frame-dragging and gravity-wave polarization; the flowing spin-2 version equals relativity.</td><td>Einstein-aether with c₁…c₄ ≠ 0</td></tr>
+</tbody></table>
+</div>
+<p class="small">Grain lengths use ξ = ħc/E<sub>QG</sub> with ħc = 1.973×10⁻¹⁶ GeV·m. The quadratic figure updates the workbook's rough ~10⁻²⁶ m (from the older GRB 090510 data, 1.5×10⁻²⁷ m on this definition) to the 2024 LHAASO limit.</p>
+<div class="grid2">
+<div>
+<h3>The professional template: Einstein-aether</h3>
+<p>Jacobson and Mattingly added a unit "flow of time" field u (your ether's rest frame, everywhere) to Einstein's equations. Its action adds four stiffness terms:</p>
+<div class="eq">L_ae = −M^{ab}_{mn} ∇_a u^m ∇_b u^n
+M^{ab}_{mn} = c₁ g^{ab}g_{mn} + c₂ δ^a_m δ^b_n + c₃ δ^a_n δ^b_m − c₄ u^a u^b g_{mn}
+with u·u = 1    (signature +,−,−,−, as in Jacobson 2008)
+gravity-wave speed: c_T² = 1/(1 − c₁₃),   c₁₃ = c₁ + c₃</div>
+<p><span class="tag m">Measured</span> GW170817 forces |c₁₃| ≲ 10⁻¹⁵. Binary pulsars now squeeze the remaining combinations (Gupta et al. 2021). Hořava gravity is the cousin where the ether also sets a grain and space and time scale differently at short distances.</p>
+</div>
+<div class="hole">
+<h3>The hole a critic would poke</h3>
+<p>Every dial is already pushed near zero. If your medium's dials are all zero, the kill-criteria rule on your combined page classes it as an interpretation. <span class="tag o">Open</span> The live window is the flow law in strong gravity (black-hole shadows, neutron-star redshift 0.842 vs 0.810) and the quadratic grain, where today's limit is still 10⁷ times larger than the Planck length.</p>
+</div>
+</div>
+<h3>Reading ladder</h3>
+<ol class="ladder">
+<li><div class="st">First read<i style="width:25%"></i></div><div><ul>
+<li>D. Mattingly, "Modern tests of Lorentz invariance", <i>Living Rev. Relativ.</i> 8, 5 (2005). Read the introduction and the section on the kinds of test. <a href="https://arxiv.org/abs/gr-qc/0502097">arXiv:gr-qc/0502097</a></li></ul></div></li>
+<li><div class="st">Core<i style="width:50%"></i></div><div><ul>
+<li>T. Jacobson &amp; D. Mattingly, "Gravity with a dynamical preferred frame", <i>Phys. Rev. D</i> 64, 024028 (2001). <a href="https://arxiv.org/abs/gr-qc/0007031">arXiv:gr-qc/0007031</a></li>
+<li>T. Jacobson, "Einstein-aether gravity: a status report" (2008). <a href="https://arxiv.org/abs/0801.1547">arXiv:0801.1547</a></li></ul></div></li>
+<li><div class="st">Research<i style="width:75%"></i></div><div><ul>
+<li>P. Hořava, "Quantum gravity at a Lifshitz point", <i>Phys. Rev. D</i> 79, 084008 (2009). <a href="https://arxiv.org/abs/0901.3775">arXiv:0901.3775</a></li>
+<li>Blas, Pujolàs &amp; Sibiryakov, "Consistent extension of Hořava gravity", <i>PRL</i> 104, 181302 (2010). <a href="https://arxiv.org/abs/0909.3525">arXiv:0909.3525</a></li>
+<li>Kostelecký &amp; Russell, "Data tables for Lorentz and CPT violation", <i>Rev. Mod. Phys.</i> 83, 11 (2011, updated yearly). <a href="https://arxiv.org/abs/0801.0287">arXiv:0801.0287</a></li></ul></div></li>
+<li><div class="st">Frontier<i style="width:100%"></i></div><div><ul>
+<li>LIGO, Virgo, Fermi &amp; INTEGRAL, "Gravitational waves and gamma-rays from a binary neutron star merger: GW170817 and GRB 170817A", <i>ApJL</i> 848, L13 (2017). <a href="https://arxiv.org/abs/1710.05834">arXiv:1710.05834</a></li>
+<li>Oost, Mukohyama &amp; Wang, "Constraints on Einstein-aether theory after GW170817", <i>Phys. Rev. D</i> 97, 124023 (2018). <a href="https://arxiv.org/abs/1802.04303">arXiv:1802.04303</a></li>
+<li>Gupta et al., "New binary pulsar constraints on Einstein-æther theory after GW170817", <i>Class. Quantum Grav.</i> 38, 195003 (2021). <a href="https://arxiv.org/abs/2104.04596">arXiv:2104.04596</a></li>
+<li>LHAASO Collaboration, "Stringent tests of Lorentz invariance violation from LHAASO observations of GRB 221009A", <i>PRL</i> 133, 071501 (2024). <a href="https://arxiv.org/abs/2402.06009">arXiv:2402.06009</a></li></ul></div></li>
+</ol>
+<div class="next">
+<h3>Your next step</h3>
+<p>Pick the flow law. Write your workbook medium (density ρ, tension T, flow v) as an Einstein-aether theory: read off which c₁…c₄ it implies, check them against |c₁₃| ≲ 10⁻¹⁵ and the pulsar limits, then compute its Sgr A* shadow. If any c is nonzero and allowed, you have a number to put next to 50.35 µas. The <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m">simulator</a>'s strong-gravity tab already has the 1.5% precision needed for 3σ.</p>
+</div>
+</section>
+
+<!-- 4 -->
+<section id="vacuum">
+<h2>4 · The vacuum energy problem</h2>
+<div class="plain">
+<h3>Plain version</h3>
+<p>Quantum theory says empty space jitters, and each jitter carries energy. Add them up to the smallest scale we trust and you get an energy so large it would have blown the universe apart. The measured value, from the accelerating expansion, is tiny. The mismatch is often quoted as a factor of 10¹²⁰, the worst prediction in physics.</p>
+<p>Volovik's medium answer: think of a drop of water floating in space. Its molecules have huge internal energies, yet the drop at rest pushes on nothing. Its net pressure is zero because it has settled into balance. If space is a medium that has settled into balance, its huge internal energy cancels in the one number gravity feels, leaving only a small leftover from whatever disturbs it (matter, expansion).</p>
+<p class="small">Symbols: ρ<sub>Λ</sub> = density of dark energy; ε = energy per volume; P = pressure; μ = chemical potential (energy cost of adding one more "grain"); n = grains per volume.</p>
+</div>
+<div class="figs">
+<div class="fig"><b>5.25×10⁻¹⁰ J/m³</b><span>measured dark-energy density (Planck 2018: Ω<sub>Λ</sub> = 0.685, H₀ = 67.4)</span></div>
+<div class="fig"><b>~10¹²⁰–10¹²³</b><span>mismatch with a Planck-scale cutoff (5.6×10¹²⁰ for zero-point modes; 8.8×10¹²² for the full Planck density)</span></div>
+<div class="fig"><b>~10⁵⁶</b><span>mismatch even if the cutoff is just 1 TeV, the scale already probed at the LHC</span></div>
+</div>
+<div class="grid2">
+<div>
+<p><span class="tag m">Measured</span> ρ<sub>Λ</sub> = 5.84×10⁻²⁷ kg/m³, equal to 5.25×10⁻¹⁰ J/m³, the same value as the vacuum tension on your combined page.</p>
+<p><span class="tag d">Model</span> Volovik's equilibrium rule for a self-sustained medium with nothing outside pushing on it:</p>
+<div class="eq">ε_vac − μ n = −P = 0    (in full equilibrium, no outside pressure)
+So the energy gravity feels, ρ_Λ = ε − μn, vanishes,
+whatever the size of the microscopic ε.</div>
+<p>Small residues come back when the medium is disturbed, which is why Klinkhamer and Volovik's "q-theory" predicts a Λ that relaxes toward zero over cosmic time.</p>
+<p><span class="tag d">Model</span> A free-thinker's note: the 10¹²⁰ estimate cuts off the jitters at a fixed small length, which picks a preferred frame. Done in a fully relativistic way, Martin (2012) gets a mismatch nearer 10⁵⁵. A real grain in a real medium is the one setting where the cutoff estimate is physically meaningful, so your model has to face the full problem head on.</p>
+</div>
+<div class="hole">
+<h3>The hole a critic would poke</h3>
+<p>The Casimir force is often cited as proof that vacuum energy is real. Jaffe (2005) shows it can be computed as ordinary forces between charges in the plates, with no vacuum energy at all. So you can't lean on it. <span class="tag o">Open</span> Volovik's cancellation explains why Λ is near zero. It does not yet explain why the leftover is exactly 5.25×10⁻¹⁰ J/m³. A medium that predicted that number would get attention.</p>
+</div>
+</div>
+<h3>Reading ladder</h3>
+<ol class="ladder">
+<li><div class="st">First read<i style="width:25%"></i></div><div><ul>
+<li>R. L. Jaffe, "The Casimir effect and the quantum vacuum", <i>Phys. Rev. D</i> 72, 021301 (2005). Four pages. <a href="https://arxiv.org/abs/hep-th/0503158">arXiv:hep-th/0503158</a></li>
+<li>S. Weinberg, "The cosmological constant problem", <i>Rev. Mod. Phys.</i> 61, 1 (1989). Read sections I–II. <a href="https://doi.org/10.1103/RevModPhys.61.1">doi</a></li></ul></div></li>
+<li><div class="st">Core<i style="width:50%"></i></div><div><ul>
+<li>J. Martin, "Everything you always wanted to know about the cosmological constant problem (but were afraid to ask)", <i>C. R. Physique</i> 13, 566 (2012). <a href="https://arxiv.org/abs/1205.3365">arXiv:1205.3365</a></li></ul></div></li>
+<li><div class="st">Research<i style="width:75%"></i></div><div><ul>
+<li>G. E. Volovik, "Vacuum energy: myths and reality", <i>Int. J. Mod. Phys. D</i> 15, 1987 (2006). <a href="https://arxiv.org/abs/gr-qc/0604062">arXiv:gr-qc/0604062</a></li></ul></div></li>
+<li><div class="st">Frontier<i style="width:100%"></i></div><div><ul>
+<li>F. R. Klinkhamer &amp; G. E. Volovik, "Self-tuning vacuum variable and cosmological constant", <i>Phys. Rev. D</i> 77, 085015 (2008). <a href="https://arxiv.org/abs/0711.3170">arXiv:0711.3170</a></li></ul></div></li>
+</ol>
+<div class="next">
+<h3>Your next step</h3>
+<p>Give the workbook's string medium a grain count n and a chemical potential μ. Check whether its equilibrium vacuum energy cancels in Volovik's sense. Then add a small disturbance (a uniform matter density, or slow stretching) and see what leftover energy density comes out, and whether it can land anywhere near 5.25×10⁻¹⁰ J/m³.</p>
+</div>
+</section>
+
+<!-- 5 -->
+<section id="lagrange">
+<h2>5 · Learn the Lagrangian toolkit</h2>
+<div class="plain">
+<h3>Plain version</h3>
+<p>Every paper above writes its physics as one line called a <b>Lagrangian</b>: motion energy minus stored energy, written for every point in space. A single rule, "nature picks the history that makes the total least" (least action), turns that line into the equations of motion. A second rule (Noether's theorem) turns every symmetry into a conserved quantity: same laws tomorrow gives conservation of energy, same laws everywhere gives conservation of momentum. If you can write your medium's Lagrangian, others can check it, compare it to Einstein-aether, and compute its predictions.</p>
+<p class="small">Symbols: ℒ = Lagrangian density; φ = displacement of the medium; φ<sub>t</sub>, φ<sub>x</sub> = its rate of change in time and space; ρ = mass per length; T = tension; S = action = ℒ added up over all space and time.</p>
+</div>
+<div class="grid2">
+<div>
+<p>You already have the first worked example, in the workbook's Step 1:</p>
+<div class="eq">ℒ = ½ ρ φ_t² − ½ T φ_x²
+Least action  ⇒  ρ φ_tt = T φ_xx  ⇒  waves at  c = √(T/ρ)
+Noether (time symmetry)  ⇒  energy density  ½ρφ_t² + ½Tφ_x²  is conserved</div>
+<p>Everything else is this pattern with more fields and more dimensions: Maxwell's equations (ε₀ ↔ ρ, 1/μ₀ ↔ T, as in workbook Step 2b), the Standard Model, general relativity, and Einstein-aether.</p>
+</div>
+<div class="steps">
+<div><b>Step 1</b><span>Least action for one particle; Euler–Lagrange equation.</span></div>
+<div><b>Step 2</b><span>Fields: the string above; Noether's theorem; energy and momentum densities.</span></div>
+<div><b>Step 3</b><span>Relativistic fields: write ℒ with upper and lower indices; Maxwell's ℒ = −¼F<sub>μν</sub>F<sup>μν</sup>.</span></div>
+<div><b>Step 4</b><span>Gravity: the Einstein–Hilbert action, then add the aether terms from direction 3.</span></div>
+</div>
+</div>
+<h3>Reading ladder</h3>
+<ol class="ladder">
+<li><div class="st">First read<i style="width:25%"></i></div><div><ul>
+<li>R. Feynman, <i>The Feynman Lectures on Physics</i>, Vol. II, ch. 19 "The Principle of Least Action". <a href="https://www.feynmanlectures.caltech.edu/II_19.html">free online</a></li>
+<li>L. Susskind &amp; G. Hrabovsky, <i>The Theoretical Minimum: Classical Mechanics</i> (Basic Books, 2013), with Susskind's free recorded lectures at <a href="https://theoreticalminimum.com">theoreticalminimum.com</a></li></ul>
+<p>Pitched at exactly your background: algebra and calculus, nothing assumed beyond that.</p></div></li>
+<li><div class="st">Core<i style="width:50%"></i></div><div><ul>
+<li>D. Tong, <i>Lectures on Classical Dynamics</i> (Cambridge). Chapters 2–4. <a href="https://www.damtp.cam.ac.uk/user/tong/dynamics.html">free notes</a></li>
+<li>L. Susskind &amp; A. Friedman, <i>Special Relativity and Classical Field Theory</i> (Basic Books, 2017).</li></ul></div></li>
+<li><div class="st">Research<i style="width:75%"></i></div><div><ul>
+<li>D. Tong, <i>Quantum Field Theory</i> lecture notes, chapter 1 (classical fields, Noether). <a href="https://www.damtp.cam.ac.uk/user/tong/qft.html">free notes</a></li>
+<li>S. Carroll, "Lecture notes on general relativity" (1997), chapter 4 (the Einstein–Hilbert action). <a href="https://arxiv.org/abs/gr-qc/9712019">arXiv:gr-qc/9712019</a></li></ul></div></li>
+<li><div class="st">Frontier<i style="width:100%"></i></div><div><ul>
+<li>Jacobson 2008 (direction 3): write down the Einstein-aether action yourself and derive c<sub>T</sub>² = 1/(1 − c₁₃).</li></ul></div></li>
+</ol>
+<div class="next">
+<h3>Your next step</h3>
+<p>Redo <a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">workbook</a> Step 1 by hand, then write the 3D version of your medium's Lagrangian with the impedance-matched rule (ρ → nρ, T → T/n) built in, and show it reproduces light bending. That one line becomes the thing you compare to Einstein-aether in direction 3.</p>
+</div>
+</section>
+
+<section id="plan">
+<h2>A 12-week research plan</h2>
+<p>Order chosen so each block gives you the tools for the next. About five hours a week is enough.</p>
+<div class="steps">
+<div><b>Weeks 1–2</b><span>Lagrangian basics: Feynman ch. 19, Tong ch. 2. Output: workbook Step 1 by hand, plus its Noether energy.</span></div>
+<div><b>Weeks 3–4</b><span>Analogue gravity: Barceló–Liberati–Visser §1–2, Visser 1998. Output: acoustic metric derived; matched to the workbook's v = √(2GM/r) flow.</span></div>
+<div><b>Weeks 5–6</b><span>Bell and Bohm: Mermin, the encyclopedia entry, Bell's two essays. Output: "preferred now" box on the combined page; CHSH tab request.</span></div>
+<div><b>Weeks 7–9</b><span>Einstein-aether: Jacobson 2008, Oost et al. 2018. Output: your medium written as c₁…c₄, checked against GW170817 and pulsars; shadow number.</span></div>
+<div><b>Weeks 10–12</b><span>Vacuum energy: Jaffe, Martin, Volovik 2006. Output: equilibrium test of the string medium; leftover energy density vs 5.25×10⁻¹⁰ J/m³.</span></div>
+</div>
+<p><b>Deliverable at week 12:</b> a one-page "prediction card": your medium's Lagrangian, its dial settings, the one number it predicts that relativity doesn't, and which experiment could see it. That card is what a working physicist would want to read.</p>
+</section>
+
+<section id="links">
+<h2>Your other pages this builds on</h2>
+<div class="grid2">
+<ul>
+<li><a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">How objects interact with space</a>: the combined page, locked hypothesis and kill criteria</li>
+<li><a href="https://claude.ai/artifact/PbUyPzmX28LwtbJ9CNJcoF">Modern Lorentzian aether</a>: Bell, Einstein-aether, Hořava, Bohmian foliation, superfluid vacuum</li>
+<li><a href="https://claude.ai/artifact/K3FcJqkR3CiWQg8a4ceXPW">Aether hypothesis notes</a>: the history and the classic experiments</li>
+</ul>
+<ul>
+<li><a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">Deriving the medium</a>: the equations workbook every next step plugs into</li>
+<li><a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m">Space physics simulator</a>: aether-test and strong-gravity tabs</li>
+<li><a href="https://claude.ai/artifact/WQyHzycXzAYnuDoAKF82zB">Gravity as a medium</a>: why the scalar flow law fails and the spin-2 one equals relativity</li>
+</ul>
+</div>
+</section>
+</div>
+
+<footer>
+<div class="wrap">
+<p><b>Number checks.</b> ρ<sub>Λ</sub> = 0.6847 × 3H₀²/(8πG) with H₀ = 67.4 km/s/Mpc gives 5.84×10⁻²⁷ kg/m³ = 5.25×10⁻¹⁰ J/m³. Zero-point energy to the Planck length, ħc/(16π²ℓ<sub>P</sub>⁴) = 2.9×10¹¹¹ J/m³ (ratio 5.6×10¹²⁰); full Planck density c⁷/(ħG²) = 4.6×10¹¹³ J/m³ (ratio 8.8×10¹²²); a 1 TeV cutoff gives a ratio of 2.5×10⁵⁶. ħ/(2πk<sub>B</sub>) = 1.216×10⁻¹² K·s. Tsirelson bound 2√2 = 2.828. Grain lengths ħc/E<sub>QG</sub>: 1.973×10⁻¹⁶ GeV·m / 1.0×10²⁰ GeV = 2.0×10⁻³⁶ m; / 6.9×10¹¹ GeV = 2.9×10⁻²⁸ m. LHAASO limits are the 95% subluminal values from the paper's table. Every citation was checked against its arXiv or journal listing on 13 Dec 2026.</p>
+</div>
+</footer>
+
+<script>
+{
+const svg=document.getElementById('map');
+const routes=[
+ {id:'speed',name:'1 · One speed limit',c:'var(--r1)',stops:['BLV review §1–2','Visser 1998','Volovik','Steinhauer 2016'],end:'3D acoustic metric'},
+ {id:'bell',name:'2 · A preferred now',c:'var(--r2)',stops:['Mermin 1985','Bell essays','Bancal 2012','Valentini 2010'],end:'"Now" box + CHSH tab'},
+ {id:'predict',name:'3 · One new number',c:'var(--r3)',stops:['Mattingly 2005','Jacobson 2008','Hořava 2009','GW170817 limits'],end:'Medium as c₁…c₄'},
+ {id:'vacuum',name:'4 · Vacuum energy',c:'var(--r4)',stops:['Jaffe 2005','Martin 2012','Volovik 2006','q-theory 2008'],end:'Equilibrium test'},
+ {id:'lagrange',name:'5 · Lagrangian toolkit',c:'var(--r5)',stops:['Feynman ch. 19','Tong dynamics','Tong QFT ch. 1','Carroll GR'],end:'Your medium’s ℒ'}
+];
+const stages=['First read','Core','Research','Frontier','Next step'];
+function draw(){
+ const W=svg.clientWidth||900, narrow=W<640;
+ const left=narrow?18:190, right=narrow?18:24, top=narrow?40:44, rowH=narrow?96:62;
+ const H=top+routes.length*rowH+(narrow?4:10);
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);
+ const cols=5, span=(W-left-right), dx=span/(cols-1);
+ let s='';
+ s+=`<g font-size="${narrow?11:13}" fill="currentColor" opacity=".75">`+stages.map((t,i)=>`<text x="${left+i*dx}" y="${top-22}" text-anchor="${i==0?'start':i==cols-1?'end':'middle'}">${t}</text>`).join('')+'</g>';
+ s+=`<circle cx="${narrow?8:12}" cy="${top-26}" r="0" />`;
+ routes.forEach((r,k)=>{
+  const y=top+k*rowH+(narrow?36:14);
+  const x0=left, x1=left+span;
+  s+=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${r.c}" stroke-width="7" stroke-linecap="round"/>`;
+  if(narrow){s+=`<a href="#${r.id}"><text x="${x0}" y="${y-18}" font-size="14" font-weight="600" fill="${r.c}">${r.name}</text></a>`}
+  else{s+=`<a href="#${r.id}"><text x="${left-16}" y="${y+5}" text-anchor="end" font-size="15" font-weight="600" fill="${r.c}">${r.name}</text></a>`}
+  r.stops.concat([r.end]).forEach((t,i)=>{
+   const x=left+i*dx, last=i==cols-1;
+   s+=`<circle cx="${x}" cy="${y}" r="${last?9:7}" fill="${last?r.c:'var(--bg)'}" stroke="${r.c}" stroke-width="3.5"/>`;
+   const anchor=i==0?'start':last?'end':'middle';
+   s+=`<text x="${x}" y="${y+(narrow?24:24)}" text-anchor="${anchor}" font-size="${narrow?10.5:12.5}" fill="currentColor" ${last?'font-weight="600"':''}>${narrow&&!last&&i%2? '' : t}</text>`;
+  });
+ });
+ svg.innerHTML=s;svg.style.color='var(--ink)';
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+}
+</script>
+</body>
+</html>
