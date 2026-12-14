@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Circle and square of c</title>
-<meta name="claude:search" content="An interactive explainer built from a pencil sketch of a circle of radius c inside a square, with E = mc² and 1/c² = μ0ε0. Drag a speed slider to see the circle work as the speed circle of special relativity, the energy-momentum triangle, and the hyperbola of rapidity in a spacetime diagram. Further sections read the circle as the wave rule of a medium, test how a grainy space would nudge light off its point, map circles around a star for a still and a flowing medium, turn a muon decay length into a point on the arc, place the force carriers on it by mass, and turn the circle into a rotatable 3D speed sphere showing the Thomas–Wigner twist of two boosts.">
+<meta name="claude:search" content="An interactive explainer built from a pencil sketch of a circle of radius c inside a square, with E = mc² and 1/c² = μ0ε0. Drag a speed slider to see the circle work as the speed circle of special relativity, the energy-momentum triangle, and the hyperbola of rapidity in a spacetime diagram. Further sections read the circle as the wave rule of a medium, test how a grainy space would nudge light off its point, map circles around a star for a still and a flowing medium, turn a muon decay length into a point on the arc, place the force carriers on it by mass, and turn the circle into a rotatable 3D speed sphere showing the Thomas–Wigner twist of two boosts, a closed-loop trip whose gyroscope turn equals the enclosed area, and Gravity Probe B read through the metric tensor.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Inter:wght@400;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -64,7 +64,7 @@ footer{font-size:14px;color:var(--soft)}
 </head>
 <body>
 <nav class="scroll" aria-label="Sections">
-<a href="#sketch">The sketch</a><a href="#labels">Equations</a><a href="#speed">Speed circle</a><a href="#sphere">3D sphere</a><a href="#energy">Energy triangle</a><a href="#hyperbola">The true geometry</a><a href="#square">The square and π/4</a><a href="#medium">μ0ε0 as the medium</a><a href="#waves">Wave rule and grain</a><a href="#gravmap">Gravity map</a><a href="#muon">Your muons</a><a href="#forces">Forces</a><a href="#next">Next</a><a href="#checks">Checks</a>
+<a href="#sketch">The sketch</a><a href="#labels">Equations</a><a href="#speed">Speed circle</a><a href="#sphere">3D sphere</a><a href="#loop">Closed loop</a><a href="#gpb">Gravity Probe B</a><a href="#energy">Energy triangle</a><a href="#hyperbola">The true geometry</a><a href="#square">The square and π/4</a><a href="#medium">μ0ε0 as the medium</a><a href="#waves">Wave rule and grain</a><a href="#gravmap">Gravity map</a><a href="#muon">Your muons</a><a href="#forces">Forces</a><a href="#next">Next</a><a href="#checks">Checks</a>
 </nav>
 
 <header class="band" id="sketch">
@@ -146,6 +146,60 @@ footer{font-size:14px;color:var(--soft)}
 <label for="bv">Second boost v (along y): <b id="bvo"></b></label>
 <input id="bv" type="range" min="0" max="0.99" step="0.01" value="0.6">
 <div class="read" id="sread"></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="loop">
+<div class="wrap two">
+<div>
+<h2>Fly a closed loop and the gyroscope comes home turned</h2>
+<p class="plain"><b>In plain words:</b> a ship starts at rest with a gyroscope pointing north. It speeds up, turns, slows down and ends at rest again where it started. Nothing ever twisted the gyroscope, yet it now points a different way. The angle it turned equals the area the trip encloses on the speed map.</p>
+<p>Look down on the speed sphere from above and you get a disc of radius c: every point is a velocity. A single straight push (a pure boost) moves you along a straight line across this disc. Distances on the disc are measured in rapidity, and that geometry is curved like a saddle (constant curvature −1). In such a geometry a triangle's angles add up to <b>less</b> than 180°. The shortfall is its area, and it is exactly the gyroscope's turn:</p>
+<div class="eq">turn = area = 180° − (A + B + C)</div>
+<p>For a ship flying round a circle at constant speed v, the area enclosed per lap is 2π(γ − 1), so the gyroscope turns 360°(γ − 1) each lap. At 0.6c that is exactly 90° per lap. For an electron in an atom this is Thomas precession.</p>
+<h3>The tensor view: boosts are 4×4 matrices</h3>
+<p>Each push is a 4×4 Lorentz matrix Λ acting on (ct, x, y, z). A tensor is anything that changes by these matrices when you change viewpoint. Multiplying the pushes of the loop together gives the matrix on the right. Its time row and column are plain 1 and 0, so no speed is left over. What remains is a pure rotation: cos and sin of the turn angle.</p>
+<p class="flag"><b>Limit:</b> the turn is measured against the starting frame's axes. In the Lorentz reading it is what clocks and rulers built from the medium's fields do when pushed in turn along two directions; Einstein's reading gives the same angle. It is checked (atomic fine structure, storage rings), so the medium must reproduce it, and it does, because it obeys the same Lorentz matrices.</p>
+</div>
+<div class="fig">
+<div class="ctl" role="group" aria-label="Loop shape"><button id="lpT" aria-pressed="true">Triangle trip</button><button id="lpC" aria-pressed="false">Circle laps</button></div>
+<svg id="ldisk" viewBox="-140 -140 280 280" role="img" aria-label="Velocity disc with the loop and the gyroscope before and after"></svg>
+<label for="l1"><span id="l1n">First push to</span>: <b id="l1o"></b></label>
+<input id="l1" type="range" min="0.05" max="0.99" step="0.01" value="0.9">
+<div id="l2w"><label for="l2">Then push to: <b id="l2o"></b></label>
+<input id="l2" type="range" min="0.05" max="0.99" step="0.01" value="0.9">
+<label for="la">Turn between the two legs: <b id="lao"></b></label>
+<input id="la" type="range" min="10" max="170" step="1" value="90"></div>
+<div class="read" id="lread"></div>
+<p style="font-size:14px;color:var(--soft);margin:12px 0 4px">Product of the loop's boost matrices (rows and columns: ct, x, y, z)</p>
+<div class="scroll"><table id="lmat" style="font-variant-numeric:tabular-nums;width:auto"></table></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="gpb">
+<div class="wrap">
+<h2>Gravity Probe B: the metric tensor, piece by piece</h2>
+<p class="plain"><b>In plain words:</b> the metric tensor is a 4×4 table that says, at every place, how fast clocks tick, how long rulers are, and whether space is being carried along. Each part of the table turns a gyroscope in its own way. In 2004–05 Gravity Probe B flew four near-perfect gyroscopes around Earth and measured two of those turns.</p>
+<div class="two">
+<div>
+<div class="eq">ds² = g<sub>00</sub> c²dt² + 2g<sub>0i</sub> c dt dx<sup>i</sup> + g<sub>ij</sub> dx<sup>i</sup>dx<sup>j</sup></div>
+<p><b>g<sub>00</sub>, the clock part</b> = −(1 − 2U/c²), with U = GM/r. In the medium this is the index slowing clocks. It produces <b>one third</b> of the geodetic turn (the ½ in the formula below).</p>
+<p><b>g<sub>ij</sub>, the space part</b> = (1 + 2γU/c²)δ<sub>ij</sub>. This is how rulers stretch near Earth. PPN γ = 1 in general relativity. In the medium, the rule from the workbook (ρ → nρ, T → T/n, forced by light bending) also gives γ = 1. This makes up the other <b>two thirds</b>.</p>
+<div class="eq">Ω<sub>geodetic</sub> = (γ + ½) GM v / (c² r²)</div>
+<p><b>g<sub>0i</sub>, the flow part</b>. This mixes time with space: the medium moving. Radial infall (the river picture) can be removed by changing coordinates, so it turns nothing extra. A <b>swirl</b> dragged round by Earth's spin cannot be removed. At GP-B's height it needs g<sub>0i</sub> ≈ 6 × 10⁻¹⁶, a swirl of 2.5 × 10⁻¹⁴ rad/s, and it turns the gyroscope by the frame-dragging rate.</p>
+<p class="flag"><b>Limit:</b> simple circular-orbit formulas at r = 7027 km give 6604 and 40.8 mas/yr. The 40.8 projected on GP-B's measuring axis (× cos 16.8°) is 39.1. The published full predictions are 6606.1 and 39.2 mas/yr, which are used below. Measured (Everitt et al. 2011): 6601.8 ± 18.3 and 37.2 ± 7.2 mas/yr. A "swirling medium" that passes both is general relativity in medium language (the spin-2 step in the workbook), so it is an interpretation, not a new prediction.</p>
+</div>
+<div class="fig">
+<div class="ctl" id="gmods" role="group" aria-label="Gravity model"></div>
+<p id="gdesc" style="font-size:15px;margin:4px 0 10px"></p>
+<p style="font-size:14px;color:var(--soft);margin:0 0 4px">Metric tensor g<sub>μν</sub> at GP-B's orbit (rows and columns: ct, x, y, z)</p>
+<div class="scroll"><table id="gmat" style="font-variant-numeric:tabular-nums;width:auto"></table></div>
+<h3 style="margin-top:16px">Geodetic turn (mas/yr)</h3><div class="bars" id="gb1" style="--w:9em"></div>
+<h3 style="margin-top:12px">Frame-dragging turn (mas/yr)</h3><div class="bars" id="gb2" style="--w:9em"></div>
+<div class="read" id="gread"></div>
+</div>
 </div>
 </div>
 </section>
@@ -419,6 +473,58 @@ function grain(){
 $('gE').addEventListener('input',grain);$('gL').addEventListener('input',grain);
 document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{$('gL').value=b.dataset.l;grain()}));
 grain();
+
+{const bst=b=>{const bb=b[0]*b[0]+b[1]*b[1]+b[2]*b[2],g=1/Math.sqrt(1-bb),L=[[g,-g*b[0],-g*b[1],-g*b[2]],[0,0,0,0],[0,0,0,0],[0,0,0,0]];for(let i=0;i<3;i++){L[i+1][0]=-g*b[i];for(let j=0;j<3;j++)L[i+1][j+1]=(i===j?1:0)+(bb>0?(g-1)*b[i]*b[j]/bb:0)}return L};
+ const mm=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s+A[i][k]*B[k][j],0)));
+ const eta=[[1,0,0,0],[0,-1,0,0],[0,0,-1,0],[0,0,0,-1]];
+ const inv=L=>{const T=L[0].map((_,j)=>L.map(r=>r[j]));return mm(mm(eta,T),eta)};
+ const step=(L,V)=>{const x=mm(L,inv(bst(V))).map(r=>r[0]);return mm(bst([x[1]/x[0],x[2]/x[0],x[3]/x[0]]),L)};
+ let circ=false;
+ function loop(){const s1=+$('l1').value,s2=+$('l2').value,a=+$('la').value*Math.PI/180;
+  $('l1o').textContent=s1.toFixed(2)+'c';$('l2o').textContent=s2.toFixed(2)+'c';$('lao').textContent=$('la').value+'°';
+  $('l2w').style.display=circ?'none':'';$('l1n').textContent=circ?'Speed round the circle':'First push to';
+  let M,turn,pts;const S=120;
+  if(!circ){const V1=[s1,0,0],V2=[s2*Math.cos(a),s2*Math.sin(a),0];M=[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];for(const V of [V1,V2,[0,0,0]])M=step(M,V);
+   turn=Math.atan2(M[2][1],M[1][1]);pts=[[0,0],[V1[0],V1[1]],[V2[0],V2[1]]];
+   const rap=(p,q)=>{const gp=1/Math.sqrt(1-p[0]**2-p[1]**2),gq=1/Math.sqrt(1-q[0]**2-q[1]**2);return Math.acosh(Math.max(1,gp*gq*(1-p[0]*q[0]-p[1]*q[1])))};
+   const A=rap(pts[0],pts[1]),B=rap(pts[0],pts[2]),C=rap(pts[1],pts[2]),an=(a,b,c)=>Math.acos(Math.max(-1,Math.min(1,(Math.cosh(a)*Math.cosh(b)-Math.cosh(c))/(Math.sinh(a)*Math.sinh(b)))));
+   const ang=[an(A,B,C),an(A,C,B),an(B,C,A)],area=Math.PI-ang[0]-ang[1]-ang[2];
+   $('lread').innerHTML=[['gyroscope turn (matrices)',(Math.abs(turn)*180/Math.PI).toFixed(3)+'°'],['triangle area (rapidity)',(area*180/Math.PI).toFixed(3)+'°'],['angles A + B + C',((ang[0]+ang[1]+ang[2])*180/Math.PI).toFixed(2)+'°']].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('')}
+  else{const N=720;M=bst([s1,0,0]);for(let k=1;k<=N;k++){const t=2*Math.PI*k/N;M=step(M,[s1*Math.cos(t),s1*Math.sin(t),0])}M=mm(M,inv(bst([s1,0,0])));
+   turn=Math.atan2(M[2][1],M[1][1]);const g=1/Math.sqrt(1-s1*s1);pts=null;
+   const lap=360*(g-1);
+   $('lread').innerHTML=[['turn per lap (matrices)',(((turn*180/Math.PI)%360+360)%360).toFixed(2)+'° (mod 360°)'],['360°(γ − 1)',lap.toFixed(2)+'°'+(lap>=360?' = '+(lap%360).toFixed(2)+'° mod 360°':'')],['γ',fmt(g)]].map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('')}
+  let h=`<circle r="${S}" fill="var(--fill)" stroke="var(--soft)" stroke-width="1.5"/><text x="0" y="-${S+8}" text-anchor="middle" font-size="10" fill="var(--soft)">edge = light speed</text><line x1="-${S}" y1="0" x2="${S}" y2="0" stroke="var(--line)"/><line x1="0" y1="-${S}" x2="0" y2="${S}" stroke="var(--line)"/>`;
+  if(pts){h+=`<polygon points="${pts.map(p=>(p[0]*S).toFixed(1)+','+(-p[1]*S).toFixed(1)).join(' ')}" fill="var(--blue)" fill-opacity=".22" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>`;pts.forEach(p=>h+=`<circle cx="${p[0]*S}" cy="${-p[1]*S}" r="4" fill="var(--ink)"/>`)}
+  else h+=`<circle r="${s1*S}" fill="var(--blue)" fill-opacity=".22" stroke="var(--blue)" stroke-width="2.5"/>`;
+  const arrow=(x,y,ang,c,lab)=>{const dx=Math.sin(ang)*22,dy=-Math.cos(ang)*22;return `<line x1="${x}" y1="${y}" x2="${x+dx}" y2="${y+dy}" stroke="${c}" stroke-width="3" stroke-linecap="round"/><circle cx="${x+dx}" cy="${y+dy}" r="3.5" fill="${c}"/><text x="${x}" y="${y+16}" text-anchor="middle" font-size="9" fill="var(--soft)">${lab}</text>`};
+  h+=arrow(-110,108,0,'var(--ink)','before')+arrow(110,108,turn,'var(--red)','after');
+  $('ldisk').innerHTML=h;
+  $('lmat').innerHTML=M.map(r=>`<tr>${r.map(v=>`<td style="padding:4px 8px;text-align:right">${(Math.abs(v)<5e-10?0:v).toFixed(4)}</td>`).join('')}</tr>`).join('');
+ }
+ const lm=c=>{circ=c;$('lpT').setAttribute('aria-pressed',!c);$('lpC').setAttribute('aria-pressed',c);if(c)$('l1').value=0.6;loop()};
+ $('lpT').addEventListener('click',()=>lm(false));$('lpC').addEventListener('click',()=>lm(true));
+ ['l1','l2','la'].forEach(i=>$(i).addEventListener('input',loop));loop();
+
+ const MODELS=[
+  {n:'General relativity',d:'All three parts present; swirl from Earth\'s spin.',g00:'−(1 − 1.26 × 10⁻⁹)',gij:'1 + 1.26 × 10⁻⁹',g0i:'≈ 6 × 10⁻¹⁶',geo:6606.1,fd:39.2},
+  {n:'Still medium (exponential index)',d:'Clock and ruler parts from n = e^(2GM/rc²); the medium does not move.',g00:'−e^(−1.26 × 10⁻⁹)',gij:'e^(1.26 × 10⁻⁹)',g0i:'0',geo:6606.1,fd:0},
+  {n:'Flowing medium, no swirl',d:'River flowing straight in at √(2GM/r): exactly Schwarzschild. The radial g₀ᵢ is removable by a change of coordinates.',g00:'−(1 − 1.26 × 10⁻⁹)',gij:'1 (flat slices)',g0i:'radial, removable',geo:6606.1,fd:0},
+  {n:'Swirling medium (spin-2)',d:'River plus a swirl dragged round by Earth\'s spin, as in the workbook\'s tensor step. Same numbers as GR.',g00:'−(1 − 1.26 × 10⁻⁹)',gij:'1 + 1.26 × 10⁻⁹',g0i:'≈ 6 × 10⁻¹⁶',geo:6606.1,fd:39.2},
+  {n:'Nordström scalar gravity (1913)',d:'A single scalar field that shrinks rulers instead of stretching them: PPN γ = −1.',g00:'−(1 − 1.26 × 10⁻⁹)',gij:'1 − 1.26 × 10⁻⁹',g0i:'0',geo:-2202,fd:0}];
+ let gm=1;
+ $('gmods').innerHTML=MODELS.map((m,i)=>`<button data-m="${i}">${m.n}</button>`).join('');
+ function gpb(){const m=MODELS[gm];document.querySelectorAll('#gmods button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===gm));
+  $('gdesc').textContent=m.d;
+  const cell=(t,c)=>`<td style="padding:5px 8px;border:1px solid var(--line);white-space:nowrap;${c?'background:var(--fill);font-weight:600':''}">${t}</td>`;
+  const z=m.g0i==='0';
+  $('gmat').innerHTML=`<tr>${cell(m.g00,1)}${[0,1,2].map(()=>cell(m.g0i,!z)).join('')}</tr>`+[0,1,2].map(i=>`<tr>${cell(m.g0i,!z)}${[0,1,2].map(j=>cell(i===j?m.gij:'0',i===j)).join('')}</tr>`).join('');
+  const bar=(v,max)=>Math.max(0,v)/max*100;
+  $('gb1').innerHTML=[['this model',m.geo,''],['measured',6601.8,'r']].map(([k,v,c])=>`<div><span>${k}</span><i class="${c}" style="width:${bar(v,7000).toFixed(1)}%"></i><span>${v}${k==='measured'?' ± 18.3':''}</span></div>`).join('');
+  $('gb2').innerHTML=[['this model',m.fd,''],['measured',37.2,'r']].map(([k,v,c])=>`<div><span>${k}</span><i class="${c}" style="width:${bar(v,45).toFixed(1)}%"></i><span>${v}${k==='measured'?' ± 7.2':''}</span></div>`).join('');
+  const s1=Math.abs(m.geo-6601.8)/18.3,s2=Math.abs(m.fd-37.2)/7.2,v=x=>x<2?'passes':'fails';
+  $('gread').innerHTML=[['geodetic',s1.toFixed(1)+'σ off: '+v(s1)],['frame dragging',s2.toFixed(1)+'σ off: '+v(s2)]].map(([k,x])=>`<div><b style="font-size:18px">${x}</b><span>${k}</span></div>`).join('');}
+ $('gmods').addEventListener('click',e=>{const i=e.target.dataset?.m;if(i!==undefined){gm=+i;gpb()}});gpb();}
 
 {const cv=$('sph'),ctx=cv.getContext('2d');let yaw=-0.75,pitch=0.42,hyp=false,drag=null;
  const col=v=>getComputedStyle(document.body).getPropertyValue(v).trim()||'#888';

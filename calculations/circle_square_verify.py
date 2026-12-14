@@ -114,3 +114,29 @@ for u, v in [(0.6, 0.6), (0.9, 0.9), (0.8, 0.6)]:
     assert abs(V[0]**2+V[1]**2+1/w[0]**2-1) < 1e-12   # on the sphere
     print(f"u={u} v={v}: V=({V[0]:.4f},{V[1]:.4f}) gamma={w[0]:.4f} Wigner={f:.3f} deg = angle between the two orders")
 ok("Wigner angle = gap between boost orders; both on the sphere", True)
+
+print("\n# 13. Closed loop: gyroscope turn = hyperbolic area; circle lap = 360(gamma-1)")
+def step(L, V):
+    x = L@np.linalg.inv(boost(V))@np.array([1, 0, 0, 0]); u = x[1:]/x[0]; return boost(u)@L
+def rap(a, b):
+    a = np.array(a); b = np.array(b); return math.acosh((1-a@b)/math.sqrt((1-a@a)*(1-b@b)))
+for v1, v2 in [((0.9, 0), (0, 0.9)), ((0.5, 0), (0.3, 0.5))]:
+    L = np.eye(4)
+    for V in [v1+(0,), v2+(0,), (0, 0, 0)]: L = step(L, V)
+    A, B, C = rap((0, 0), v1), rap((0, 0), v2), rap(v1, v2)
+    an = lambda a, b, c: math.acos((math.cosh(a)*math.cosh(b)-math.cosh(c))/(math.sinh(a)*math.sinh(b)))
+    area = math.degrees(math.pi-an(A, B, C)-an(A, C, B)-an(B, C, A)); turn = abs(math.degrees(math.atan2(L[2, 1], L[1, 1])))
+    assert abs(area-turn) < 1e-9 and abs(L[0, 0]-1) < 1e-9
+    print(f"loop 0->{v1}->{v2}->0: turn {turn:.6f} deg = area {area:.6f} deg")
+v = 0.6; N = 4000; L = boost((v, 0, 0))
+for k in range(1, N+1): L = step(L, (v*math.cos(2*math.pi*k/N), v*math.sin(2*math.pi*k/N), 0))
+Rm = L@np.linalg.inv(boost((v, 0, 0))); print("0.6c lap:", round(abs(math.degrees(math.atan2(Rm[2, 1], Rm[1, 1]))), 4), "deg vs 360(gamma-1) =", 360*(1/math.sqrt(1-v*v)-1))
+
+print("\n# 14. Gravity Probe B, circular-orbit formulas at r = 7027.4 km")
+GM = 3.986004418e14; Ie = 8.034e37; omE = 7.2921159e-5; r = 7027.4e3
+mas = 180/math.pi*3600e3*3.15576e7
+geo = 1.5*GM**1.5/(c*c*r**2.5)*mas; lt = G*Ie*omE/(2*c*c*r**3)*mas
+print(f"geodetic (gamma+1/2) = {geo:.1f} mas/yr (clock third {geo/3:.1f}, space two-thirds {2*geo/3:.1f}); published 6606.1, measured 6601.8 +- 18.3")
+print(f"frame dragging {lt:.2f} x cos16.8 = {lt*math.cos(math.radians(16.8)):.2f} mas/yr; published 39.2, measured 37.2 +- 7.2")
+print(f"Nordstrom (gamma=-1): {(-1+0.5)/1.5*6606.1:.0f} mas/yr; still medium frame dragging 0 is {37.2/7.2:.1f} sigma off")
+print(f"U/c^2 = {GM/(r*c*c):.3e}, g0i ~ 2GJ/(c^3 r^2) = {2*G*Ie*omE/(c**3*r*r):.2e}, swirl 2GJ/(c^2 r^3) = {2*G*Ie*omE/(c*c*r**3):.2e} rad/s")
