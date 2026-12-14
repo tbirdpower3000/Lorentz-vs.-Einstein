@@ -139,7 +139,7 @@ TERMS = [
 ("Euler–Heisenberg vacuum", "Δn", Q, "Quantum effects make the vacuum slightly birefringent in a strong magnetic field: empty space becomes a weak optical material.", "Δn ≈ 4 × 10⁻²⁴ B² (B in tesla)", r"euler.heisenberg|birefring"),
 ("GZK limit", "", Q, "Ultra-high-energy protons lose energy by hitting CMB photons, which caps how far they can travel. The near-light page uses it as an analogue for a fast ship.", "≈ 5 × 10¹⁹ eV", r"(?-i:GZK)"),
 ("Ionization", "dE/dx", Q, "Knocking electrons off atoms. A charged particle leaves a trail of ions, which is what a cloud chamber shows.", "minimum-ionizing muon ≈ 2 MeV per g/cm²", r"ioniz"),
-("Lattice QCD", "", Q, "Computer calculations of the strong force on a grid of spacetime points, from first principles.", "", r"lattice"),
+("Lattice QCD", "", Q, "Computer calculations of the strong force on a grid of spacetime points, from first principles.", "", r"lattice QCD|lattice calculation"),
 
 # ---- fields, charge, plasma
 ("Maxwell's equations", "", E, "The four laws of electricity, magnetism and light. In the project they are read as the laws of the medium.", "", r"maxwell"),
