@@ -1,0 +1,933 @@
+{
+ "gpu": "NVIDIA GeForce RTX 3060",
+ "A_kinks": {
+  "dx": 0.005,
+  "dt": 0.0025,
+  "rows": [
+   {
+    "v": 0.0,
+    "gamma": 1.0,
+    "E": 8.006429672241211,
+    "E_pred": 8.0,
+    "P": -0.01772277243435383,
+    "P_pred": 0.0,
+    "width": 0.9997983574867249,
+    "width_pred": 1.0,
+    "speed": -0.0011181458242595656
+   },
+   {
+    "v": 0.6,
+    "gamma": 1.25,
+    "E": 9.991987228393555,
+    "E_pred": 10.0,
+    "P": 5.981917381286621,
+    "P_pred": 6.0,
+    "width": 0.8006383180618286,
+    "width_pred": 0.8,
+    "speed": 0.5994392084857064
+   },
+   {
+    "v": 0.9,
+    "gamma": 2.294157338705618,
+    "E": 18.33791160583496,
+    "E_pred": 18.353258709644944,
+    "P": 16.499969482421875,
+    "P_pred": 16.51793283868045,
+    "width": 0.4360187351703644,
+    "width_pred": 0.4358898943540673,
+    "speed": 0.8999209001040008
+   },
+   {
+    "v": 0.99,
+    "gamma": 7.088812050083354,
+    "E": 56.686195373535156,
+    "E_pred": 56.710496400666834,
+    "P": 56.11651611328125,
+    "P_pred": 56.14339143666017,
+    "width": 0.1406535804271698,
+    "width_pred": 0.14106735979665894,
+    "speed": 0.9899506723355673
+   }
+  ]
+ },
+ "B_breathers": {
+  "omega": 0.5,
+  "dx": 0.02,
+  "dt": 0.01,
+  "rows": [
+   {
+    "v": 0.0,
+    "gamma": 1.0,
+    "period": 12.563786420301396,
+    "period_pred": 12.566370614359172,
+    "n_half_periods": 32
+   },
+   {
+    "v": 0.6,
+    "gamma": 1.25,
+    "period": 15.706893882396669,
+    "period_pred": 15.707963267948966,
+    "n_half_periods": 26
+   },
+   {
+    "v": 0.9,
+    "gamma": 2.294157338705618,
+    "period": 28.811066833043583,
+    "period_pred": 28.829231365826722,
+    "n_half_periods": 14
+   }
+  ],
+  "energy_drift": -3.464778704445571e-05,
+  "E_rest_pred": 13.856406460551018
+ },
+ "C_sg_collision": {
+  "v": 0.3,
+  "E_init": [
+   16.77209470710986
+  ],
+  "E_pred": 16.77255738755069,
+  "energy_lost_to_sponge_by_t120": -3.607794623489054e-05,
+  "kink_positions_t120": [
+   -30.29939919969079,
+   30.303743254692577
+  ],
+  "free_flight_positions_t120": [
+   -28.0,
+   28.0
+  ],
+  "forward_shift_measured": 2.3015712271916833,
+  "forward_shift_exact": 2.2970337109728085
+ },
+ "D_phi4_capture": {
+  "v": 0.1,
+  "E_init": [
+   1.895065644517706
+  ],
+  "E_pred": 1.8951174787165375,
+  "radiated_fraction": {
+   "250": [
+    0.09952439382179573
+   ],
+   "1000": [
+    0.24806762341884514
+   ],
+   "2000": [
+    0.29187183855554505
+   ]
+  },
+  "workbook": {
+   "t250": 0.11,
+   "t1000": 0.25,
+   "t2000": 0.29
+  }
+ },
+ "E_phi4_scan": {
+  "dx": 0.02,
+  "dv": 0.001,
+  "v_c": 0.261,
+  "windows": [
+   [
+    0.183,
+    0.183,
+    3
+   ],
+   [
+    0.188,
+    0.188,
+    5
+   ],
+   [
+    0.192,
+    0.203,
+    2
+   ],
+   [
+    0.225,
+    0.225,
+    2
+   ],
+   [
+    0.228,
+    0.229,
+    3
+   ],
+   [
+    0.238,
+    0.238,
+    2
+   ],
+   [
+    0.249,
+    0.249,
+    2
+   ],
+   [
+    0.257,
+    0.258,
+    2
+   ]
+  ],
+  "rows": [
+   {
+    "v": 0.15,
+    "escaped": false,
+    "bounces": 35
+   },
+   {
+    "v": 0.151,
+    "escaped": false,
+    "bounces": 32
+   },
+   {
+    "v": 0.152,
+    "escaped": false,
+    "bounces": 31
+   },
+   {
+    "v": 0.153,
+    "escaped": false,
+    "bounces": 25
+   },
+   {
+    "v": 0.154,
+    "escaped": false,
+    "bounces": 26
+   },
+   {
+    "v": 0.155,
+    "escaped": false,
+    "bounces": 26
+   },
+   {
+    "v": 0.156,
+    "escaped": false,
+    "bounces": 33
+   },
+   {
+    "v": 0.157,
+    "escaped": false,
+    "bounces": 22
+   },
+   {
+    "v": 0.158,
+    "escaped": false,
+    "bounces": 33
+   },
+   {
+    "v": 0.159,
+    "escaped": false,
+    "bounces": 25
+   },
+   {
+    "v": 0.16,
+    "escaped": false,
+    "bounces": 36
+   },
+   {
+    "v": 0.161,
+    "escaped": false,
+    "bounces": 26
+   },
+   {
+    "v": 0.162,
+    "escaped": false,
+    "bounces": 27
+   },
+   {
+    "v": 0.163,
+    "escaped": false,
+    "bounces": 23
+   },
+   {
+    "v": 0.164,
+    "escaped": false,
+    "bounces": 29
+   },
+   {
+    "v": 0.165,
+    "escaped": false,
+    "bounces": 25
+   },
+   {
+    "v": 0.166,
+    "escaped": false,
+    "bounces": 19
+   },
+   {
+    "v": 0.167,
+    "escaped": false,
+    "bounces": 27
+   },
+   {
+    "v": 0.168,
+    "escaped": false,
+    "bounces": 21
+   },
+   {
+    "v": 0.169,
+    "escaped": false,
+    "bounces": 32
+   },
+   {
+    "v": 0.17,
+    "escaped": false,
+    "bounces": 20
+   },
+   {
+    "v": 0.171,
+    "escaped": false,
+    "bounces": 14
+   },
+   {
+    "v": 0.172,
+    "escaped": false,
+    "bounces": 19
+   },
+   {
+    "v": 0.173,
+    "escaped": false,
+    "bounces": 25
+   },
+   {
+    "v": 0.174,
+    "escaped": false,
+    "bounces": 36
+   },
+   {
+    "v": 0.175,
+    "escaped": false,
+    "bounces": 23
+   },
+   {
+    "v": 0.176,
+    "escaped": false,
+    "bounces": 23
+   },
+   {
+    "v": 0.177,
+    "escaped": false,
+    "bounces": 22
+   },
+   {
+    "v": 0.178,
+    "escaped": false,
+    "bounces": 18
+   },
+   {
+    "v": 0.179,
+    "escaped": false,
+    "bounces": 34
+   },
+   {
+    "v": 0.18,
+    "escaped": false,
+    "bounces": 19
+   },
+   {
+    "v": 0.181,
+    "escaped": false,
+    "bounces": 25
+   },
+   {
+    "v": 0.182,
+    "escaped": false,
+    "bounces": 19
+   },
+   {
+    "v": 0.183,
+    "escaped": true,
+    "bounces": 3
+   },
+   {
+    "v": 0.184,
+    "escaped": false,
+    "bounces": 30
+   },
+   {
+    "v": 0.185,
+    "escaped": false,
+    "bounces": 23
+   },
+   {
+    "v": 0.186,
+    "escaped": false,
+    "bounces": 34
+   },
+   {
+    "v": 0.187,
+    "escaped": false,
+    "bounces": 20
+   },
+   {
+    "v": 0.188,
+    "escaped": true,
+    "bounces": 5
+   },
+   {
+    "v": 0.189,
+    "escaped": false,
+    "bounces": 21
+   },
+   {
+    "v": 0.19,
+    "escaped": false,
+    "bounces": 31
+   },
+   {
+    "v": 0.191,
+    "escaped": false,
+    "bounces": 17
+   },
+   {
+    "v": 0.192,
+    "escaped": true,
+    "bounces": 3
+   },
+   {
+    "v": 0.193,
+    "escaped": true,
+    "bounces": 2
+   },
+   {
+    "v": 0.194,
+    "escaped": true,
+    "bounces": 2
+   },
+   {
+    "v": 0.195,
+    "escaped": true,
+    "bounces": 2
+   },
+   {
+    "v": 0.196,
+    "escaped": true,
+    "bounces": 2
+   },
+   {
+    "v": 0.197,
+    "escaped": true,
+    "bounces": 2
+   },
+   {
+    "v": 0.198,
+    "escaped": true,
+    "bounces": 2
+   },
+   {
+    "v": 0.199,
+    "escaped": true,
+    "bounces": 2
+   },
+   {
+    "v": 0.2,
+    "escaped": true,
+    "bounces": 2
+   },
+   {
+    "v": 0.201,
+    "escaped": true,
+    "bounces": 2
+   },
+   {
+    "v": 0.202,
+    "escaped": true,
+    "bounces": 2
+   },
+   {
+    "v": 0.203,
+    "escaped": true,
+    "bounces": 2
+   },
+   {
+    "v": 0.204,
+    "escaped": false,
+    "bounces": 15
+   },
+   {
+    "v": 0.205,
+    "escaped": false,
+    "bounces": 14
+   },
+   {
+    "v": 0.206,
+    "escaped": false,
+    "bounces": 28
+   },
+   {
+    "v": 0.207,
+    "escaped": false,
+    "bounces": 23
+   },
+   {
+    "v": 0.208,
+    "escaped": false,
+    "bounces": 31
+   },
+   {
+    "v": 0.209,
+    "escaped": false,
+    "bounces": 25
+   },
+   {
+    "v": 0.21,
+    "escaped": false,
+    "bounces": 22
+   },
+   {
+    "v": 0.211,
+    "escaped": false,
+    "bounces": 30
+   },
+   {
+    "v": 0.212,
+    "escaped": false,
+    "bounces": 30
+   },
+   {
+    "v": 0.213,
+    "escaped": false,
+    "bounces": 31
+   },
+   {
+    "v": 0.214,
+    "escaped": false,
+    "bounces": 34
+   },
+   {
+    "v": 0.215,
+    "escaped": false,
+    "bounces": 26
+   },
+   {
+    "v": 0.216,
+    "escaped": false,
+    "bounces": 25
+   },
+   {
+    "v": 0.217,
+    "escaped": false,
+    "bounces": 26
+   },
+   {
+    "v": 0.218,
+    "escaped": false,
+    "bounces": 17
+   },
+   {
+    "v": 0.219,
+    "escaped": false,
+    "bounces": 26
+   },
+   {
+    "v": 0.22,
+    "escaped": false,
+    "bounces": 23
+   },
+   {
+    "v": 0.221,
+    "escaped": false,
+    "bounces": 24
+   },
+   {
+    "v": 0.222,
+    "escaped": false,
+    "bounces": 27
+   },
+   {
+    "v": 0.223,
+    "escaped": false,
+    "bounces": 29
+   },
+   {
+    "v": 0.224,
+    "escaped": false,
+    "bounces": 2
+   },
+   {
+    "v": 0.225,
+    "escaped": true,
+    "bounces": 2
+   },
+   {
+    "v": 0.226,
+    "escaped": false,
+    "bounces": 2
+   },
+   {
+    "v": 0.227,
+    "escaped": false,
+    "bounces": 2
+   },
+   {
+    "v": 0.228,
+    "escaped": true,
+    "bounces": 2
+   },
+   {
+    "v": 0.229,
+    "escaped": true,
+    "bounces": 3
+   },
+   {
+    "v": 0.23,
+    "escaped": false,
+    "bounces": 21
+   },
+   {
+    "v": 0.231,
+    "escaped": false,
+    "bounces": 25
+   },
+   {
+    "v": 0.232,
+    "escaped": false,
+    "bounces": 34
+   },
+   {
+    "v": 0.233,
+    "escaped": false,
+    "bounces": 25
+   },
+   {
+    "v": 0.234,
+    "escaped": false,
+    "bounces": 38
+   },
+   {
+    "v": 0.235,
+    "escaped": false,
+    "bounces": 35
+   },
+   {
+    "v": 0.236,
+    "escaped": false,
+    "bounces": 30
+   },
+   {
+    "v": 0.237,
+    "escaped": false,
+    "bounces": 27
+   },
+   {
+    "v": 0.238,
+    "escaped": true,
+    "bounces": 2
+   },
+   {
+    "v": 0.239,
+    "escaped": false,
+    "bounces": 2
+   },
+   {
+    "v": 0.24,
+    "escaped": false,
+    "bounces": 21
+   },
+   {
+    "v": 0.241,
+    "escaped": false,
+    "bounces": 24
+   },
+   {
+    "v": 0.242,
+    "escaped": false,
+    "bounces": 36
+   },
+   {
+    "v": 0.243,
+    "escaped": false,
+    "bounces": 16
+   },
+   {
+    "v": 0.244,
+    "escaped": false,
+    "bounces": 11
+   },
+   {
+    "v": 0.245,
+    "escaped": false,
+    "bounces": 2
+   },
+   {
+    "v": 0.246,
+    "escaped": false,
+    "bounces": 26
+   },
+   {
+    "v": 0.247,
+    "escaped": false,
+    "bounces": 20
+   },
+   {
+    "v": 0.248,
+    "escaped": false,
+    "bounces": 19
+   },
+   {
+    "v": 0.249,
+    "escaped": true,
+    "bounces": 2
+   },
+   {
+    "v": 0.25,
+    "escaped": false,
+    "bounces": 21
+   },
+   {
+    "v": 0.251,
+    "escaped": false,
+    "bounces": 2
+   },
+   {
+    "v": 0.252,
+    "escaped": false,
+    "bounces": 16
+   },
+   {
+    "v": 0.253,
+    "escaped": false,
+    "bounces": 23
+   },
+   {
+    "v": 0.254,
+    "escaped": false,
+    "bounces": 2
+   },
+   {
+    "v": 0.255,
+    "escaped": false,
+    "bounces": 2
+   },
+   {
+    "v": 0.256,
+    "escaped": false,
+    "bounces": 21
+   },
+   {
+    "v": 0.257,
+    "escaped": true,
+    "bounces": 2
+   },
+   {
+    "v": 0.258,
+    "escaped": true,
+    "bounces": 2
+   },
+   {
+    "v": 0.259,
+    "escaped": false,
+    "bounces": 14
+   },
+   {
+    "v": 0.26,
+    "escaped": false,
+    "bounces": 1
+   },
+   {
+    "v": 0.261,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.262,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.263,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.264,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.265,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.266,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.267,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.268,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.269,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.27,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.271,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.272,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.273,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.274,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.275,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.276,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.277,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.278,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.279,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.28,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.281,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.282,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.283,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.284,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.285,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.286,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.287,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.288,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.289,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.29,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.291,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.292,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.293,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.294,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.295,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.296,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.297,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.298,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.299,
+    "escaped": true,
+    "bounces": 1
+   },
+   {
+    "v": 0.3,
+    "escaped": true,
+    "bounces": 1
+   }
+  ],
+  "literature": {
+   "v_c": 0.2598,
+   "source": "Campbell, Schonfeld & Wingate, Physica D 9, 1 (1983); Anninos, Oliveira & Matzner, PRD 44, 1147 (1991)"
+  }
+ },
+ "wall_seconds": 5.670693635940552
+}

@@ -67,6 +67,32 @@ svg .ax{stroke:var(--line)}
 @keyframes spin{to{transform:rotate(360deg)}}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:20px 0 40px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-weight:400}.stack td:empty{display:none}.stack tr.hd td{padding-inline-start:0}.stack tr.hd td::before{display:none}}
+/*f3-css*/
+/* Fig3 3D figures: a dark "space" panel with HTML labels over the canvas (same look as the planetary atlas) */
+.f3{margin:18px 0 22px;padding:14px;border:1px solid var(--line,#2a3157);border-radius:14px;background:rgba(127,140,180,.06)}
+.f3>h3{margin:0 0 4px;font-size:1.06em}
+.f3>p{margin:4px 0 10px}
+.g3d{position:relative;border-radius:12px;overflow:hidden;background:#04060c;border:1px solid var(--line,#2a3157)}
+.g3d canvas{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab;background:#04060c;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.g3d canvas:active{cursor:grabbing}.g3d canvas:focus-visible{outline:3px solid #7fb0ff;outline-offset:-3px}
+.g3l{position:absolute;inset:0;pointer-events:none;overflow:hidden;font:500 12.5px/1.15 Inter,system-ui,sans-serif;color:#e9eef8;-webkit-user-select:none;user-select:none}
+.g3l>i{position:absolute;left:0;top:0;font-style:normal;white-space:nowrap}
+.g3l>i>span{position:absolute;transform:translate(-50%,-50%);padding:0 2px;text-shadow:0 0 2px #03050a,0 0 5px #03050a,0 0 9px #03050a,0 1px 2px #03050a}
+.g3l>i.l>span{transform:translate(0,-50%)}.g3l>i.r>span{transform:translate(-100%,-50%)}
+.g3l sub{font-size:.72em}
+.g3l .b>span{color:#9cc4ff;font-weight:600}.g3l .d>span{color:#ff8b97;font-weight:600}.g3l .w>span{color:#fff;font-weight:600}.g3l .t>span{color:#5ff0d6;font-weight:600}.g3l .a>span{color:#ffd071;font-weight:600}.g3l .g>span{color:#9be89b;font-weight:600}.g3l .m>span{color:#d7b4ff;font-weight:600}.g3l .s>span{color:#aab6cc}
+.g3l>b{position:absolute;font-weight:500;color:#aab6cc;white-space:nowrap;text-shadow:0 0 4px #03050a,0 0 8px #03050a}
+.g3l>b.n{left:50%;bottom:8px;transform:translateX(-50%)}.g3l>b.tr{right:10px;top:9px}.g3l>b.tl{left:10px;top:9px}
+.g3h{font-size:.8em;opacity:.72;margin:5px 2px 0}
+.f3c{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0 4px;font-size:.93em}
+.f3c label{display:flex;align-items:center;gap:6px}.f3c input[type=range]{width:min(220px,44vw)}
+.f3c button{font:inherit;padding:4px 10px;border-radius:8px;border:1px solid var(--line,#2a3157);background:transparent;color:inherit;cursor:pointer}
+.f3c button[aria-pressed=true]{background:rgba(127,176,255,.18);border-color:#7fb0ff}
+.f3o{font-variant-numeric:tabular-nums;font-size:.93em;margin:6px 0 0}
+.f3o b{font-weight:650}
+.f3n{font-size:.78em;opacity:.65;margin:8px 0 0}
+@media(max-width:600px){.g3l{font-size:11.5px}.f3{padding:10px}}
+/*/f3-css*/
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -75,7 +101,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <h1>Space physics simulator</h1>
 <p>Type a value or drag a slider; every result updates with its formula beside it. Speed is shared across tabs. Red flags mark where the idealized model stops matching real matter or measurement. Companion pages: <a href="https://claude.ai/artifact/Rt5ve3YBidnT13eQyeQFja">derivatives and limits flow chart</a> · <a href="https://claude.ai/artifact/HxEbqhKbtRmZW5GnVhWNib">near-light bodies and space</a>.</p>
 <nav class="tabs" id="tabs">
-<a href="#kinematics">Kinematics</a><a href="#sheet">Thin sheet</a><a href="#interferometers">Light clock · MM · Sagnac</a><a href="#disk-spin">Spinning disk</a><a href="#medium">Near-light medium</a><a href="#gravity">Gravity</a><a href="#muon">Muons</a><a href="#aether-test">Aether direction test</a><a href="#strong-gravity">Strong-gravity test</a>
+<a href="#kinematics">Kinematics</a><a href="#sheet">Thin sheet</a><a href="#interferometers">Light clock · MM · Sagnac</a><a href="#disk-spin">Spinning disk</a><a href="#medium">Near-light medium</a><a href="#gravity">Gravity</a><a href="#muon">Muons</a><a href="#aether-test">Aether direction test</a><a href="#strong-gravity">Strong-gravity test</a><a href="#speed-circle">Speed circle</a>
 </nav>
 </div></header>
 
@@ -162,6 +188,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <div class="card scroll"><table class="stack" id="t-disk"></table></div>
 </div>
 </div>
+<div class="f3" data-f3="dk3" style="margin-top:16px"><h3>The same disk in 3D</h3><p class="note" style="margin-top:0">The 24 rim rulers, six spokes and two clocks, using the γ from your inputs. Each rim ruler shrinks along its motion, so gaps open between them; the spokes move sideways and keep their length. The gold clock rides on the rim and its hand turns at 1/γ the rate of the white centre clock. At everyday spin rates the gaps are far too small to see; the “Rim at 0.9c, 1 m” preset makes them obvious, though no real material could survive it.</p><div id="dk3"></div><p class="f3n">3D view: three.js r128 loaded from cdnjs and jsDelivr. If those can't load, or WebGL is off, a flat 2D drawing of the same scene appears instead.</p></div>
+<!--/f3fig-->
 </section>
 
 <!-- MEDIUM -->
@@ -253,9 +281,26 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 </div>
 </div>
 </section>
+<!-- SPEED CIRCLE -->
+<section id="s-speed-circle" hidden>
+<h2>Speed circle: where this speed sits on the arc</h2>
+<p class="lead">Put speed through space across and clock rate × c up. Every speed lands on a circle of radius c, because v² + (c/γ)² = c² exactly. Top: at rest. Right: light. The same picture, scaled by γmc, is the energy triangle E² = (pc)² + (mc²)². Full explanation: <a href="https://claude.ai/artifact/9tWF7CBqQ4JS4mUuAR222t">Circle and square of c</a>.</p>
+<div class="grid">
+<div>
+<div class="card"><h3>Speed</h3><div class="spd" data-k="cir"></div></div>
+<div class="card"><h3>Model limits</h3><ul class="flags" id="fl-cir"></ul></div>
+</div>
+<div>
+<div class="card"><div class="big" id="big-cir"></div>
+<svg id="g-cir" viewBox="-135 -140 270 285" style="width:100%;max-width:420px;display:block;margin:0 auto" role="img" aria-label="Speed circle with the current speed marked"></svg>
+<p class="note">Blue leg: v. Red leg: c/γ, the moving clock's tick rate. Dashed chord: c√2 from rest to light; its midpoint is β = 0.707, γ = √2. Near c the point hugs the light end; the table gives the exact gap.</p></div>
+<div class="card scroll"><table class="stack" id="t-cir"></table></div>
+</div>
+</div>
+</section>
 </main>
 
-<footer><div class="wrap">Version 4, 13 December 2026 (aether direction and strong-gravity test tabs added). SI units throughout; constants CODATA 2022 (c, G, mₚ, mₑ, e) and Planck/FIRAS for the CMB (T₀ = 2.7255 K). Inputs are remembered in this browser. Ask in the project to add formulas or tabs.</div></footer>
+<footer><div class="wrap">Version 5, 14 December 2026 (speed circle tab added; version 4 added the aether direction and strong-gravity tabs). SI units throughout; constants CODATA 2022 (c, G, mₚ, mₑ, e) and Planck/FIRAS for the CMB (T₀ = 2.7255 K). Inputs are remembered in this browser. Ask in the project to add formulas or tabs.</div></footer>
 
 <script>
 {
@@ -451,7 +496,7 @@ function disk(){const {R,f}=S.disk,w=2*Math.PI*f,v=w*R,b=v/c,ok=b<1,g1=ok?fromB(
   h+=`<path d="M${cx+r*Math.cos(a0)} ${cy+r*Math.sin(a0)} A${r} ${r} 0 ${lg} 1 ${cx+r*Math.cos(a1)} ${cy+r*Math.sin(a1)}" fill="none" stroke="${i%2?'#ff4d2e':'var(--vio)'}" stroke-width="16"/>`}
  for(let i=0;i<6;i++){const a=i*Math.PI/3;h+=`<line x1="${cx}" y1="${cy}" x2="${cx+(r-12)*Math.cos(a)}" y2="${cy+(r-12)*Math.sin(a)}" stroke="var(--teal)" stroke-width="5"/>`}
  h+=`</g><circle cx="${cx}" cy="${cy}" r="7" fill="var(--ink)"/><text x="${cx}" y="${cy+r+38}" text-anchor="middle" style="font-size:14px">rim rulers cover ${ok?fmt(100*fr,'%',6):'—'} of the rim</text>`;
- $('disk').innerHTML=h}
+ $('disk').innerHTML=h;window.SIMDISK={b,g,fr,ok,R,f};document.dispatchEvent(new Event('simdisk'))}
 
 /* ---------- MEDIUM ---------- */
 const cmbP=(b,g,omb)=>{const u0=aR*T0**4;let val=0;if(b<0.5){for(let n=1;n<400;n+=2){const t=(n+1)*(n+2)/3*b**n;val+=t;if(t<1e-17*val)break}}else{const Fw=w=>(1/(3*w**3)-1/w**2+1/w);val=(Fw(omb)+Fw(1+b)-2*Fw(1))/b**3}return u0*val/(2*g**4)};
@@ -595,7 +640,21 @@ function bh(){const o=S.bh,M=o.M*Ms,D=o.D*3.0857e16,tg=G*M/(c*c*D)/(Math.PI/180/
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=h}
 
 /* ---------- routing / update ---------- */
-const TABS=['kinematics','sheet','interferometers','disk-spin','medium','gravity','muon','aether-test','strong-gravity'],RUN={kinematics:kin,sheet,interferometers:inter,'disk-spin':disk,medium:med,gravity:grav,muon,'aether-test':aeth,'strong-gravity':bh};
+/* ---------- SPEED CIRCLE ---------- */
+function cir(){const k=K(),th=Math.atan(k.bg),gap=Math.atan(1/k.bg),S0=100,px=S0*Math.sin(th),py=-S0*Math.cos(th),mpc=938.27208816;
+ big('big-cir',[['Angle from rest θ',fmt(th*180/Math.PI,'°',6),1],['Gap to the light point',fmt(gap*180/Math.PI,'°',3)],['Clock rate 1/γ',fmt(1/k.g)]]);
+ let h=`<rect x="-100" y="-100" width="200" height="200" fill="none" stroke="var(--line)" stroke-width="1.5"/><circle r="100" fill="none" stroke="var(--mute)" stroke-width="2"/>`;
+ h+=`<line x1="0" y1="0" x2="0" y2="-100" stroke="var(--mute)" stroke-dasharray="4 3"/><line x1="0" y1="0" x2="100" y2="0" stroke="var(--mute)" stroke-dasharray="4 3"/><line x1="0" y1="-100" x2="100" y2="0" stroke="var(--vio)" stroke-dasharray="4 3"/>`;
+ h+=`<line x1="0" y1="${py}" x2="${px}" y2="${py}" stroke="var(--vio)" stroke-width="2.5"/><line x1="${px}" y1="0" x2="${px}" y2="${py}" stroke="#ff4d2e" stroke-width="2.5"/><line x1="0" y1="0" x2="${px}" y2="${py}" stroke="var(--ink)" stroke-width="2"/><circle cx="${px}" cy="${py}" r="5" fill="var(--ink)"/>`;
+ h+=`<text x="0" y="-108" text-anchor="middle">at rest</text><text x="104" y="16" text-anchor="end">light</text><text x="0" y="122" text-anchor="middle">across: v · up: c/γ · radius c</text>`;
+ $('g-cir').innerHTML=h;
+ table('t-cir',['On the circle',['v/c = sin θ',fmt(k.b,'',8),'horizontal leg ÷ c'],['1 − v/c',fmt(k.omb),'how far from light speed'],['Clock rate 1/γ = cos θ',fmt(1/k.g,'',8),'vertical leg ÷ c'],['θ',fmt(th*180/Math.PI,'°',8),'atan(βγ)'],['90° − θ',fmt(gap*180/Math.PI,'°',4),'atan(1/βγ)'],
+ 'On the hyperbola',['Rapidity φ',fmt(k.phi,'',6),'asinh(βγ); rapidities add'],['γ = cosh φ',fmt(k.g,'',8),''],['βγ = sinh φ = tan θ',fmt(k.bg,'',8),'θ = gd(φ), the Gudermannian'],
+ 'Energy triangle for one proton',['Rest leg mc²',fmt(mpc,'MeV',7),'vertical'],['Momentum leg pc',fmt(k.bg*mpc,'MeV',6),'βγ mc²'],['Total E (hypotenuse)',fmt(k.g*mpc,'MeV',6),'γ mc²'],['Kinetic E − mc²',fmt(k.g1*mpc,'MeV',6),'(γ − 1) mc²']]);
+ flags('fl-cir',[['ok','Exact: β² + (1/γ)² = 1 at every speed, and the circle scaled by γmc is E² = (pc)² + (mc²)².'],
+ ['w','The circle is Euclidean bookkeeping. Angles θ do not add when speeds combine; rapidities φ do (0.6c ⊕ 0.6c = 0.882c). The true spacetime geometry is the hyperbola.'],
+ ['w','Lorentz reading (clock slowed by motion through the medium) and Einstein reading (frame geometry) give the same circle; this tab does not tell them apart.']])}
+const TABS=['kinematics','sheet','interferometers','disk-spin','medium','gravity','muon','aether-test','strong-gravity','speed-circle'],RUN={kinematics:kin,sheet,interferometers:inter,'disk-spin':disk,medium:med,gravity:grav,muon,'aether-test':aeth,'strong-gravity':bh,'speed-circle':cir};
 let cur=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'kinematics';
 function show(){TABS.forEach(t=>{$('s-'+t).hidden=t!==cur});document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+cur));upd()}
 function upd(){try{RUN[cur]()}catch(e){console.error(e)}save()}
@@ -605,5 +664,246 @@ syncSpeed();syncFields();show();
 let lw=0;const ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.width);if(w!==lw){lw=w;upd()}});ro.observe(document.querySelector('main'));
 }
 </script>
+<!--f3-js-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/* ── Fig3: 3D figures in the style of the planetary atlas (dark space, starfield, glowing lit objects, damped orbit).
+   three.js r128 + OrbitControls draw the scene; if either is missing, or WebGL is off, the same scene is drawn
+   in Canvas 2D (a simple perspective projection you can still drag). Figures describe their objects once and
+   then move them, so both renderers stay in step. ── */
+const Fig3=(()=>{
+ const T=window.THREE,HAS=!!(T&&T.WebGLRenderer&&T.OrbitControls&&T.ShaderMaterial);
+ const still=matchMedia('(prefers-reduced-motion: reduce)'),TAU=2*Math.PI,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ const strip=h=>String(h).replace(/<sub>(.*?)<\/sub>/g,'$1').replace(/<sup>(.*?)<\/sup>/g,'^$1').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ');
+ const hex=c=>typeof c==='number'?'#'+c.toString(16).padStart(6,'0'):c;
+ const rgba=(c,a)=>{c=hex(c);const n=parseInt(c.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
+ const LABC={b:'#9cc4ff',d:'#ff8b97',w:'#ffffff',t:'#5ff0d6',a:'#ffd071',g:'#9be89b',m:'#d7b4ff',s:'#aab6cc'};
+ // fixed-seed starfield, the same on every load
+ const starPts=(()=>{const n=520,p=[];let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<n;i++){const u=2*r()-1,ph=TAU*r(),q=Math.sqrt(1-u*u);p.push([q*Math.cos(ph),u,q*Math.sin(ph),Math.pow(r(),3)])}return p})();
+
+ // ───────────── three.js renderer ─────────────
+ let gtex=null,sg=null;
+ const glowTex=()=>{if(gtex)return gtex;const s=document.createElement('canvas');s.width=s.height=64;const x=s.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba(255,255,255,.75)');g.addColorStop(.42,'rgba(255,255,255,.2)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return gtex=new T.CanvasTexture(s)};
+ const RIMV='varying vec3 vN,vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vV=-mv.xyz;vN=normalMatrix*normal;gl_Position=projectionMatrix*mv;}';
+ const RIMF='uniform vec3 uCol,uRim;uniform float uFill,uK;varying vec3 vN,vV;void main(){vec3 n=normalize(vN),v=normalize(vV);float d=abs(dot(n,v)),fr=pow(1.-d,uK);vec3 L=normalize(vec3(-.4,.7,.6));float dif=max(dot(n,L),0.);gl_FragColor=vec4(uCol*(.35+.75*dif)+uRim*fr*1.3,clamp(uFill*(.5+.6*dif)+fr*.9,0.,1.));}';
+ function glView(host,cv,o){
+  let gl=null,R=null;const at={antialias:true,alpha:false,depth:true,stencil:false};
+  try{gl=cv.getContext('webgl2',at)||cv.getContext('webgl',at)}catch(_){}
+  if(gl){try{R=new T.WebGLRenderer({canvas:cv,context:gl})}catch(_){R=null}}
+  if(!R)return null;
+  const pr=Math.min(window.devicePixelRatio||1,2);R.setPixelRatio(pr);R.setClearColor(0x04060c,1);
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(o.fov||34,1,.02,400);cam.position.fromArray(o.pos);
+  scene.add(new T.AmbientLight(0x8090b0,.55));const sun=new T.DirectionalLight(0xffffff,.95);sun.position.set(-4,7,5);scene.add(sun);const fill=new T.DirectionalLight(0x6b8cff,.35);fill.position.set(5,-2,-4);scene.add(fill);
+  // starfield
+  {const n=starPts.length,p=new Float32Array(n*3),a=new Float32Array(n),D=o.starR||90;starPts.forEach((s,i)=>{p[i*3]=s[0]*D;p[i*3+1]=s[1]*D;p[i*3+2]=s[2]*D;a[i]=s[3]});
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('aS',new T.BufferAttribute(a,1));
+   const m=new T.ShaderMaterial({uniforms:{uPR:{value:pr}},transparent:true,depthWrite:false,
+    vertexShader:'attribute float aS;uniform float uPR;varying float vS;void main(){vS=aS;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=(1.5+aS*2.4)*uPR;}',
+    fragmentShader:'varying float vS;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(.74,.82,1.,(1.-smoothstep(.25,1.,r))*(.42+.58*vS));}'});
+   const pts=new T.Points(g,m);pts.frustumCulled=false;pts.renderOrder=-2;scene.add(pts)}
+  const lab=document.createElement('div');lab.className='g3l';lab.setAttribute('aria-hidden','true');host.appendChild(lab);
+  // touch never reaches OrbitControls (it would block page scrolling); the wheel reaches it only after a click on the picture
+  let armed=false;const hush=e=>e.stopImmediatePropagation();for(const n of ['touchstart','touchmove','touchend'])cv.addEventListener(n,hush,{capture:true,passive:true});
+  cv.addEventListener('wheel',e=>{if(!armed)e.stopImmediatePropagation()},{capture:true,passive:true});
+  const ctl=new T.OrbitControls(cam,cv);ctl.target.fromArray(o.target||[0,0,0]);ctl.enableDamping=!still.matches;ctl.dampingFactor=.09;ctl.enablePan=false;ctl.zoomSpeed=.7;ctl.rotateSpeed=.75;
+  ctl.minPolarAngle=o.minPolar??.05;ctl.maxPolarAngle=o.maxPolar??Math.PI-.05;const d0=cam.position.distanceTo(ctl.target);ctl.minDistance=o.minD??d0*.4;ctl.maxDistance=o.maxD??d0*2.2;ctl.update();
+  const off=new T.Vector3(),sp=new T.Spherical(),tmp=new T.Vector3(),labels=[];
+  const rot=(da,dp)=>{off.copy(cam.position).sub(ctl.target);sp.setFromVector3(off);sp.theta+=da;sp.phi=clamp(sp.phi+dp,Math.max(.01,ctl.minPolarAngle),Math.min(Math.PI-.01,ctl.maxPolarAngle));off.setFromSpherical(sp);cam.position.copy(ctl.target).add(off);cam.lookAt(ctl.target)};
+  const zoom=k=>{off.copy(cam.position).sub(ctl.target);off.setLength(clamp(off.length()*k,ctl.minDistance,ctl.maxDistance));cam.position.copy(ctl.target).add(off)};
+  let busy=false,again=false,raf=0,last=0,auto=!still.matches&&o.sway!==0,vis=false,ph=0,W=0,H=0;const sway=o.sway??.22;
+  const v={gl:true,scene,cam,ctl,anim:null,w:0,h:0};
+  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(w<10||h<10)return false;if(w!==W||h!==H){W=w;H=h;v.w=w;v.h=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}return true};
+  const place=()=>{for(const L of labels){tmp.copy(L.p).project(cam);let on=L.on&&tmp.z<1&&tmp.z>-1;const x=(tmp.x*.5+.5)*W+L.dx,y=(.5-tmp.y*.5)*H+L.dy;if(on&&(x<-30||x>W+30||y<-20||y>H+20))on=false;
+    if(on!==L._on){L._on=on;L.el.style.display=on?'':'none'}
+    if(on){const cx=clamp(x,L.pad,W-L.pad),cy=clamp(y,9,H-9);if(!(Math.abs(cx-L._x)<=.2&&Math.abs(cy-L._y)<=.2)){L._x=cx;L._y=cy;L.el.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px)'}}}};
+  const tick=t=>{raf=0;const dt=clamp((t-last)/1000,0,.05);last=t;if(!fit())return;let go=false;busy=true;again=false;
+   if(auto&&vis&&!document.hidden){const a0=sway*Math.sin(ph*.42);ph+=dt;rot(sway*Math.sin(ph*.42)-a0,0);go=true}
+   if(v.anim&&vis&&!document.hidden&&v.anim(dt))go=true;
+   if(ctl.update())go=true;R.render(scene,cam);place();busy=false;if(go||again)raf=requestAnimationFrame(tick)};
+  const kick=()=>{if(busy)again=true;else if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+  const stop=()=>{auto=false};
+  ctl.addEventListener('start',stop);ctl.addEventListener('change',kick);
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')armed=true});cv.addEventListener('pointerleave',()=>{armed=false});cv.addEventListener('blur',()=>{armed=false});
+  const tid=[-1,-1],tx=[0,0],ty=[0,0];let pinch=0;const tdist=()=>Math.hypot(tx[0]-tx[1],ty[0]-ty[1]);
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;stop();const k=tid[0]<0?0:tid[1]<0?1:-1;if(k<0)return;tid[k]=e.pointerId;tx[k]=e.clientX;ty[k]=e.clientY;if(tid[0]>=0&&tid[1]>=0)pinch=tdist();try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')return;const k=e.pointerId===tid[0]?0:e.pointerId===tid[1]?1:-1;if(k<0)return;const dx=e.clientX-tx[k],dy=e.clientY-ty[k];tx[k]=e.clientX;ty[k]=e.clientY;
+   if(tid[0]>=0&&tid[1]>=0){const d=tdist();if(pinch>8&&d>8)zoom(pinch/d);pinch=d}else rot(-dx*.009,-dy*.009);kick()});
+  const tend=e=>{const k=e.pointerId===tid[0]?0:e.pointerId===tid[1]?1:-1;if(k>=0){tid[k]=-1;pinch=0}};cv.addEventListener('pointerup',tend);cv.addEventListener('pointercancel',tend);
+  cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key],z=e.key==='+'||e.key==='='?1/1.12:e.key==='-'||e.key==='_'?1.12:0;if(!k&&!z)return;e.preventDefault();stop();if(k)rot(k[0],k[1]);else zoom(z);kick()});
+  host.addEventListener('input',stop);host.addEventListener('click',stop);
+  cv.addEventListener('webglcontextrestored',kick);
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis)kick()},{threshold:.1}).observe(cv);else vis=true;
+  if('ResizeObserver' in window)new ResizeObserver(kick).observe(cv);else addEventListener('resize',kick);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+  // ── objects ──
+  const col=c=>new T.Color(hex(c));
+  v.line=(n,c,op={})=>{const rs=op.rs||6,radius=op.w??.012,pos=new Float32Array(n*rs*3),idx=[];
+   for(let i=0;i<n-1;i++)for(let j=0;j<rs;j++){const a=i*rs+j,b=i*rs+(j+1)%rs,cc=a+rs,d=b+rs;idx.push(a,cc,b,b,cc,d)}
+   const g=new T.BufferGeometry(),atr=new T.BufferAttribute(pos,3);g.setAttribute('position',atr);g.setIndex(idx);
+   const mat=new T.MeshBasicMaterial({color:col(c),transparent:(op.op??1)<1||!!op.add,opacity:op.op??1,blending:op.add?T.AdditiveBlending:T.NormalBlending,depthWrite:!(op.add||(op.op??1)<1)});
+   const m=new T.Mesh(g,mat);m.frustumCulled=false;scene.add(m);
+   const cs=new Float32Array(rs),sn=new Float32Array(rs);for(let j=0;j<rs;j++){cs[j]=Math.cos(TAU*j/rs);sn[j]=Math.sin(TAU*j/rs)}
+   return {set(p,k=n){let tx=1,ty=0,tz=0,nx=0,ny=0,nz=0,have=false;
+     for(let i=0;i<n;i++){const ii=Math.min(i,k-1),a=Math.max(ii-1,0),b=Math.min(ii+1,k-1);let dx=p[b*3]-p[a*3],dy=p[b*3+1]-p[a*3+1],dz=p[b*3+2]-p[a*3+2];const l=Math.hypot(dx,dy,dz);if(l>1e-9){tx=dx/l;ty=dy/l;tz=dz/l}
+      if(!have){if(Math.abs(ty)<.9){nx=0;ny=1;nz=0}else{nx=1;ny=0;nz=0}have=true}
+      let d=nx*tx+ny*ty+nz*tz;nx-=d*tx;ny-=d*ty;nz-=d*tz;let nl=Math.hypot(nx,ny,nz);if(nl<1e-5){nx=Math.abs(ty)<.9?-ty*tx:1-tx*tx;ny=Math.abs(ty)<.9?1-ty*ty:-tx*ty;nz=Math.abs(ty)<.9?-ty*tz:-tx*tz;nl=Math.hypot(nx,ny,nz)||1}nx/=nl;ny/=nl;nz/=nl;
+      const bx=ty*nz-tz*ny,by=tz*nx-tx*nz,bz=tx*ny-ty*nx,x=p[ii*3],y=p[ii*3+1],z=p[ii*3+2],r=i<k?radius:0;
+      for(let j=0;j<rs;j++){const o3=(i*rs+j)*3;pos[o3]=x+r*(cs[j]*nx+sn[j]*bx);pos[o3+1]=y+r*(cs[j]*ny+sn[j]*by);pos[o3+2]=z+r*(cs[j]*nz+sn[j]*bz)}}
+     atr.needsUpdate=true;return this},
+    show(b){m.visible=b;return this},color(c){mat.color.set(hex(c));return this},opacity(a){mat.opacity=a;return this}}};
+  v.dot=(c,r=.03,op={})=>{sg=sg||new T.SphereGeometry(1,20,14);const g=new T.Group(),mat=new T.MeshBasicMaterial({color:col(c)}),m=new T.Mesh(sg,mat);m.scale.setScalar(r);g.add(m);
+   let s=null;if(op.halo!==0){s=new T.Sprite(new T.SpriteMaterial({map:glowTex(),color:col(c),blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:op.glow??1}));s.scale.setScalar(r*(op.halo||6));s.renderOrder=6;g.add(s)}
+   scene.add(g);return {at(x,y,z){g.position.set(x,y,z);return this},show(b){g.visible=b;return this},size(k){m.scale.setScalar(k);if(s)s.scale.setScalar(k*(op.halo||6));return this},color(c){mat.color.set(hex(c));if(s)s.material.color.set(hex(c));return this}}};
+  v.ball=(r,c,op={})=>{const m=new T.Mesh(new T.SphereGeometry(1,48,32),new T.ShaderMaterial({uniforms:{uCol:{value:col(c)},uRim:{value:col(op.rim||c)},uFill:{value:op.fill??.18},uK:{value:op.k??2.5}},vertexShader:RIMV,fragmentShader:RIMF,transparent:true,depthWrite:false,side:op.back?T.DoubleSide:T.FrontSide}));
+   m.scale.setScalar(r);m.renderOrder=op.order??1;scene.add(m);return {at(x,y,z){m.position.set(x,y,z);return this},scale(a,b=a,c2=a){m.scale.set(a,b,c2);return this},show(b){m.visible=b;return this},fill(f){m.material.uniforms.uFill.value=f;return this},color(c2){m.material.uniforms.uCol.value.set(hex(c2));m.material.uniforms.uRim.value.set(hex(c2));return this}}};
+  v.solid=(r,c,op={})=>{const m=new T.Mesh(new T.SphereGeometry(1,40,28),new T.MeshPhongMaterial({color:col(c),emissive:col(op.emis||c),emissiveIntensity:op.ei??.25,shininess:70}));m.scale.setScalar(r);scene.add(m);
+   return {at(x,y,z){m.position.set(x,y,z);return this},scale(a,b=a,c2=a){m.scale.set(a,b,c2);return this},show(b){m.visible=b;return this},color(c2){m.material.color.set(hex(c2));m.material.emissive.set(hex(c2));return this}}};
+  v.surf=(nu,nv,c,op={})=>{const n=nu*nv,pos=new Float32Array(n*3),cols=new Float32Array(n*3),idx=[];
+   for(let i=0;i<nu-1;i++)for(let j=0;j<nv-1;j++){const a=i*nv+j,b=a+1,cc=a+nv,d=cc+1;idx.push(a,cc,b,b,cc,d)}
+   const g=new T.BufferGeometry(),pa=new T.BufferAttribute(pos,3),ca=new T.BufferAttribute(cols,3);g.setAttribute('position',pa);g.setAttribute('color',ca);g.setIndex(idx);
+   const mat=new T.MeshPhongMaterial({color:op.vc?0xffffff:col(c),vertexColors:!!op.vc,transparent:(op.op??1)<1,opacity:op.op??1,side:T.DoubleSide,shininess:op.shine??55,emissive:col(op.emis||'#000000'),depthWrite:(op.op??1)>=.99});
+   const m=new T.Mesh(g,mat);m.frustumCulled=false;scene.add(m);let w=null;
+   if(op.wire){w=new T.Mesh(g,new T.MeshBasicMaterial({color:col(op.wire),wireframe:true,transparent:true,opacity:op.wireOp??.25,depthWrite:false}));w.frustumCulled=false;scene.add(w)}
+   const tc=new T.Color();
+   return {set(f,fc){let k=0;for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const p=f(i/(nu-1),j/(nv-1));pos[k*3]=p[0];pos[k*3+1]=p[1];pos[k*3+2]=p[2];if(fc){tc.set(hex(fc(i/(nu-1),j/(nv-1),p)));cols[k*3]=tc.r;cols[k*3+1]=tc.g;cols[k*3+2]=tc.b}k++}
+     pa.needsUpdate=true;if(fc)ca.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();return this},show(b){m.visible=b;if(w)w.visible=b;return this},opacity(a){mat.opacity=a;return this}}};
+  v.label=(html,cls,pad=30)=>{const el=document.createElement('i');if(cls)el.className=cls;const s=document.createElement('span');s.innerHTML=html;el.appendChild(s);lab.appendChild(el);
+   const L={el,p:new T.Vector3(),dx:0,dy:0,on:true,pad,_x:NaN,_y:NaN,_on:true,txt:html};labels.push(L);
+   return {at(x,y,z){L.p.set(x,y,z);return this},set(t){if(t!==L.txt){L.txt=t;s.innerHTML=t}return this},show(b){L.on=b;return this},off(dx,dy){L.dx=dx;L.dy=dy;return this}}};
+  v.note=(html,cls='n')=>{const el=document.createElement('b');el.className=cls;el.innerHTML=html;lab.appendChild(el);return {set(t){el.innerHTML=t}}};
+  v.kick=kick;v.stop=stop;return v}
+
+ // ───────────── Canvas 2D fallback: same objects, painted back to front ─────────────
+ function flatView(host,cv,o){
+  const c=cv.getContext('2d');if(!c)return null;
+  const tg=o.target||[0,0,0],p0=o.pos,dx=p0[0]-tg[0],dy=p0[1]-tg[1],dz=p0[2]-tg[2];
+  const st={dist:Math.hypot(dx,dy,dz),yaw:Math.atan2(dx,dz),pitch:Math.asin(clamp(dy/Math.hypot(dx,dy,dz),-1,1))},yaw0=st.yaw;
+  const minD=o.minD??st.dist*.4,maxD=o.maxD??st.dist*2.2,fov=(o.fov||34)*Math.PI/180,objs=[],labels=[],notes=[];
+  let W=0,H=0,raf=0,last=0,vis=false,auto=!still.matches&&o.sway!==0,ph=0,vy=0,vp=0,drag=null;const sway=o.sway??.22;
+  const v={gl:false,anim:null,w:0,h:0};
+  // camera basis
+  let cy,sy,cp,sp,ex,ey,ez,F;
+  const setCam=()=>{cy=Math.cos(st.yaw);sy=Math.sin(st.yaw);cp=Math.cos(st.pitch);sp=Math.sin(st.pitch);ex=tg[0]+st.dist*cp*sy;ey=tg[1]+st.dist*sp;ez=tg[2]+st.dist*cp*cy;F=H/2/Math.tan(fov/2)};
+  // world → screen: returns [sx,sy,depth] or null behind the eye
+  const P=(x,y,z)=>{const rx=x-ex,ry=y-ey,rz=z-ez;const X=rx*cy-rz*sy,Z0=rx*sy+rz*cy,Y=ry*cp-Z0*sp,Z=-(ry*sp+Z0*cp);if(Z<.02)return null;return [W/2+F*X/Z,H/2-F*Y/Z,Z]};
+  const draw=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(w<10||h<10)return;const d=Math.min(window.devicePixelRatio||1,2);
+   if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}W=w;H=h;v.w=w;v.h=h;c.setTransform(d,0,0,d,0,0);
+   c.fillStyle='#04060c';c.fillRect(0,0,w,h);setCam();
+   // stars: direction only (rotate with the view, never translate)
+   for(const s of starPts){const X=s[0]*cy-s[2]*sy,Z0=s[0]*sy+s[2]*cy,Y=s[1]*cp-Z0*sp,Z=-(s[1]*sp+Z0*cp);if(Z<.05)continue;const sx=W/2+F*X/Z,sY=H/2-F*Y/Z;if(sx<0||sx>W||sY<0||sY>H)continue;c.fillStyle=`rgba(190,210,255,${.35+.55*s[3]})`;c.fillRect(sx,sY,1+s[3]*1.6,1+s[3]*1.6)}
+   const items=[];for(const ob of objs)if(ob.vis)ob.paint(items);
+   items.sort((a,b)=>b.z-a.z);c.lineCap='round';c.lineJoin='round';for(const it of items)it.f();
+   c.textBaseline='middle';c.font='500 12.5px Inter,system-ui,sans-serif';
+   for(const L of labels){if(!L.on)continue;const q=P(L.p[0],L.p[1],L.p[2]);if(!q)continue;let x=q[0]+L.dx,y=q[1]+L.dy;const t=strip(L.txt),tw=c.measureText(t).width;
+    let al=L.cls&&L.cls.includes('l')?0:L.cls&&L.cls.includes('r')?1:.5;x=clamp(x-al*tw,2,W-tw-2);y=clamp(y,9,H-9);
+    c.lineWidth=3.5;c.strokeStyle='#03050a';c.strokeText(t,x,y);const k=(L.cls||'').split(' ').find(s=>LABC[s]);c.fillStyle=k?LABC[k]:'#e9eef8';c.fillText(t,x,y)}
+   for(const N of notes){const t=strip(N.txt);c.font='500 12px Inter,system-ui,sans-serif';const tw=c.measureText(t).width;c.fillStyle='#aab6cc';c.lineWidth=3;c.strokeStyle='#03050a';
+    const x=N.cls.includes('tr')?W-tw-10:N.cls.includes('tl')?10:(W-tw)/2,y=N.cls.includes('tr')||N.cls.includes('tl')?16:H-14;c.strokeText(t,x,y);c.fillText(t,x,y)}};
+  const tick=t=>{raf=0;const dt=clamp((t-last)/1000,0,.05);last=t;let go=false;
+   if(!drag&&(vy||vp)){st.yaw-=vy*dt;st.pitch=clamp(st.pitch+vp*dt,-1.45,1.45);const k=Math.exp(-dt*4.5);vy*=k;vp*=k;if(Math.hypot(vy,vp)<.03)vy=vp=0;else go=true}
+   if(auto&&vis&&!document.hidden){ph+=dt;st.yaw=yaw0+sway*Math.sin(ph*.42);go=true}
+   if(v.anim&&vis&&!document.hidden&&v.anim(dt))go=true;
+   draw();if(go)raf=requestAnimationFrame(tick)};
+  const kick=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+  const stop=()=>{auto=false};
+  cv.addEventListener('pointerdown',e=>{if(e.button)return;stop();vy=vp=0;drag={x:e.clientX,y:e.clientY,t:e.timeStamp};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const ddx=(e.clientX-drag.x)*.009,ddy=(e.clientY-drag.y)*.009,dt=Math.max(.004,(e.timeStamp-drag.t)/1000);
+   st.yaw-=ddx;st.pitch=clamp(st.pitch+ddy,-1.45,1.45);vy=.6*vy+.4*ddx/dt;vp=.6*vp+.4*ddy/dt;drag.x=e.clientX;drag.y=e.clientY;drag.t=e.timeStamp;kick()});
+  const end=e=>{if(!drag)return;if(still.matches||e.type==='pointercancel'||e.timeStamp-drag.t>90)vy=vp=0;vy=clamp(vy,-6,6);vp=clamp(vp,-6,6);drag=null;kick()};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  let armed=false;cv.addEventListener('pointerdown',()=>{armed=true});cv.addEventListener('pointerleave',()=>{armed=false});
+  cv.addEventListener('wheel',e=>{if(!armed)return;e.preventDefault();st.dist=clamp(st.dist*(e.deltaY>0?1.07:1/1.07),minD,maxD);kick()},{passive:false});
+  cv.addEventListener('keydown',e=>{const k={ArrowLeft:[.1,0],ArrowRight:[-.1,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key],z=e.key==='+'||e.key==='='?1/1.12:e.key==='-'||e.key==='_'?1.12:0;if(!k&&!z)return;e.preventDefault();stop();
+   if(k){st.yaw+=k[0];st.pitch=clamp(st.pitch+k[1],-1.45,1.45)}else st.dist=clamp(st.dist*z,minD,maxD);kick()});
+  host.addEventListener('input',stop);host.addEventListener('click',stop);
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis)kick()},{threshold:.1}).observe(cv);else vis=true;
+  if('ResizeObserver' in window)new ResizeObserver(kick).observe(cv);else addEventListener('resize',kick);
+  // ── objects ──
+  v.line=(n,col,op={})=>{const pts=new Float32Array(n*3);let k=n;const ob={vis:true,col:hex(col),a:op.op??1,
+   paint(items){const lw=Math.max(1.2,(op.w??.012)*F/st.dist*1.6);let seg=[];const flush=()=>{if(seg.length<2){seg=[];return}const s=seg;let zz=0;for(const q of s)zz+=q[2];zz/=s.length;
+     items.push({z:zz,f:()=>{c.globalAlpha=ob.a;if(op.add){c.strokeStyle=rgba(ob.col,.25);c.lineWidth=lw*3;c.beginPath();s.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}
+      c.strokeStyle=ob.col;c.lineWidth=lw;c.beginPath();s.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke();c.globalAlpha=1}});seg=[]};
+     // split long polylines so depth sorting stays sensible
+     for(let i=0;i<k;i++){const q=P(pts[i*3],pts[i*3+1],pts[i*3+2]);if(!q){flush();continue}seg.push(q);if(seg.length>=12){const lastq=seg[seg.length-1];flush();seg=[lastq]}}flush()}};
+   objs.push(ob);return {set(p,kk=n){k=Math.min(kk,n);for(let i=0;i<k*3;i++)pts[i]=p[i];return this},show(b){ob.vis=b;return this},color(cc){ob.col=hex(cc);return this},opacity(a){ob.a=a;return this}}};
+  v.dot=(col,r=.03,op={})=>{const ob={vis:true,p:[0,0,0],col:hex(col),r,
+   paint(items){const q=P(ob.p[0],ob.p[1],ob.p[2]);if(!q)return;const R=Math.max(1.5,ob.r*F/q[2]);items.push({z:q[2]-1e-3,f:()=>{if(op.halo!==0){const hR=R*(op.halo||6)/2,g=c.createRadialGradient(q[0],q[1],0,q[0],q[1],hR);g.addColorStop(0,rgba(ob.col,.6*(op.glow??1)));g.addColorStop(1,rgba(ob.col,0));c.fillStyle=g;c.beginPath();c.arc(q[0],q[1],hR,0,TAU);c.fill()}
+    c.fillStyle=ob.col;c.beginPath();c.arc(q[0],q[1],R,0,TAU);c.fill()}})}};
+   objs.push(ob);return {at(x,y,z){ob.p=[x,y,z];return this},show(b){ob.vis=b;return this},size(k){ob.r=k;return this},color(cc){ob.col=hex(cc);return this}}};
+  const ballOb=(r,col,op,solid)=>{const ob={vis:true,p:[0,0,0],s:[r,r,r],col:hex(col),
+   paint(items){const q=P(ob.p[0],ob.p[1],ob.p[2]);if(!q)return;const rx=ob.s[0]*F/q[2],ry=ob.s[1]*F/q[2],R=Math.max(rx,ry);items.push({z:q[2]+(solid?0:R*0),f:()=>{
+     const g=c.createRadialGradient(q[0]-R*.3,q[1]-R*.35,R*.1,q[0],q[1],R);
+     if(solid){g.addColorStop(0,'#ffffff');g.addColorStop(.25,ob.col);g.addColorStop(1,rgba(ob.col,.55))}else{g.addColorStop(0,rgba(ob.col,(op.fill??.18)*.6));g.addColorStop(.8,rgba(ob.col,(op.fill??.18)*.8));g.addColorStop(1,rgba(ob.col,.7))}
+     c.fillStyle=g;c.beginPath();c.ellipse(q[0],q[1],Math.max(.5,(ob.s[0]+ob.s[2])/2*F/q[2]),Math.max(.5,ry),0,0,TAU);c.fill()}})}};
+   objs.push(ob);return {at(x,y,z){ob.p=[x,y,z];return this},scale(a,b=a,cc=a){ob.s=[a,b,cc];return this},show(b){ob.vis=b;return this},fill(f){op.fill=f;return this},color(cc){ob.col=hex(cc);return this}}};
+  v.ball=(r,col,op={})=>ballOb(r,col,op,false);
+  v.solid=(r,col,op={})=>ballOb(r,col,op,true);
+  v.surf=(nu,nv,col,op={})=>{const pts=new Float32Array(nu*nv*3),cols=new Array(nu*nv).fill(hex(col));const ob={vis:true,a:op.op??1,
+   paint(items){const Q=new Array(nu*nv);for(let k=0;k<nu*nv;k++)Q[k]=P(pts[k*3],pts[k*3+1],pts[k*3+2]);const wc=op.wire?hex(op.wire):null;
+    for(let i=0;i<nu-1;i++)for(let j=0;j<nv-1;j++){const a=i*nv+j,b=a+1,cc=a+nv,d=cc+1,qa=Q[a],qb=Q[b],qc=Q[cc],qd=Q[d];if(!qa||!qb||!qc||!qd)continue;
+     // simple light: the face normal against a fixed sun
+     const ax=pts[cc*3]-pts[a*3],ay=pts[cc*3+1]-pts[a*3+1],az=pts[cc*3+2]-pts[a*3+2],bx=pts[b*3]-pts[a*3],by=pts[b*3+1]-pts[a*3+1],bz=pts[b*3+2]-pts[a*3+2];
+     let nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;const nl=Math.hypot(nx,ny,nz)||1;const sh=.45+.55*Math.abs((-.4*nx+.7*ny+.6*nz)/nl/1.02);
+     items.push({z:(qa[2]+qb[2]+qc[2]+qd[2])/4,f:()=>{c.globalAlpha=ob.a*.92;c.fillStyle=shade(cols[a],sh);c.beginPath();c.moveTo(qa[0],qa[1]);c.lineTo(qb[0],qb[1]);c.lineTo(qd[0],qd[1]);c.lineTo(qc[0],qc[1]);c.closePath();c.fill();
+      if(wc){c.globalAlpha=(op.wireOp??.25)*1.2;c.strokeStyle=wc;c.lineWidth=.7;c.stroke()}c.globalAlpha=1}})}}};
+   objs.push(ob);return {set(f,fc){let k=0;for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const p=f(i/(nu-1),j/(nv-1));pts[k*3]=p[0];pts[k*3+1]=p[1];pts[k*3+2]=p[2];if(fc)cols[k]=hex(fc(i/(nu-1),j/(nv-1),p));k++}return this},show(b){ob.vis=b;return this},opacity(a){ob.a=a;return this}}};
+  const shade=(h,k)=>{const n=parseInt(hex(h).slice(1),16);return `rgb(${Math.min(255,(n>>16&255)*k)|0},${Math.min(255,(n>>8&255)*k)|0},${Math.min(255,(n&255)*k)|0})`};
+  v.label=(html,cls)=>{const L={p:[0,0,0],txt:html,cls:cls||'',on:true,dx:0,dy:0};labels.push(L);return {at(x,y,z){L.p=[x,y,z];return this},set(t){L.txt=t;return this},show(b){L.on=b;return this},off(a,b){L.dx=a;L.dy=b;return this}}};
+  v.note=(html,cls='n')=>{const N={txt:html,cls};notes.push(N);return {set(t){N.txt=t}}};
+  v.kick=kick;v.stop=stop;return v}
+
+ // make(host, opts, setup): host is an empty element; opts: pos, target, ar (width/height), fov, minD, maxD, sway, minPolar, maxPolar, label
+ function make(host,o,setup){
+  if(typeof host==='string')host=document.getElementById(host);
+  host.classList.add('g3d');
+  const cv=document.createElement('canvas');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label',o.label||'3D figure: drag to turn');cv.style.aspectRatio=String(o.ar||16/9);
+  host.appendChild(cv);
+  let v=null;if(HAS&&!o.force2d){try{v=glView(host,cv,o)}catch(e){console.warn('Fig3: WebGL view failed, drawing in 2D',e);v=null}}
+  if(!v){const n=cv.cloneNode(false);cv.replaceWith(n);host.querySelector('.g3l')?.remove();v=flatView(host,n,o)}
+  const help=document.createElement('div');help.className='g3h';
+  help.textContent=v.gl?'Drag to turn · click then scroll (or pinch) to zoom · arrow keys work too':'Flat 2D drawing of the same scene (three.js or WebGL could not load) · drag to turn';
+  host.after(help);
+  try{setup(v)}catch(e){console.error('Fig3 setup failed',e)}
+  v.kick();return v}
+ return {make,gl:HAS,TAU};
+})();
+
+</script>
+<script>
+/* 3D Ehrenfest disk, driven by the simulator's own disk() results (window.SIMDISK = {b, g, fr, ok, R, f}).
+   24 rim rulers that fitted end to end at rest each cover a fraction fr = 1/γ of their slot; 6 spokes stay full length;
+   a rim clock's hand turns at 1/γ the rate of the centre clock. Uses the real γ, so gaps only show at relativistic rim speeds. */
+(()=>{
+ const host=document.getElementById('dk3');if(!host)return;
+ Fig3.make(host,{pos:[0,2.3,2.6],target:[0,-.1,0],ar:16/9,fov:40,minD:1.6,maxD:8,label:'The spinning disk in 3D: rim rulers shrink and leave gaps, spokes do not, and the rim clock runs slow. Drag to turn.'},V=>{
+  const R=1.1,N=24,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  V.surf(2,72,'#3a4258',{op:.85,shine:50,emis:'#0b0e16'}).set((u,v)=>[R*u*Math.cos(v*Fig3.TAU),-.03,R*u*Math.sin(v*Fig3.TAU)]);
+  const rul=Array.from({length:N},(_,i)=>V.line(16,i%2?'#ff6b4d':'#a78bfa',{w:.035}));
+  const sp=Array.from({length:6},()=>V.line(2,'#4fd1c5',{w:.02}));
+  const face=(c)=>{const l=V.line(41,'#e8eef8',{w:.006}),q=[];for(let i=0;i<=40;i++){const a=i/40*Fig3.TAU;q.push(c[0]+.13*Math.cos(a),c[1],c[2]+.13*Math.sin(a))}l.set(q);return l};
+  face([0,.06,0]);const hc=V.line(2,'#ffffff',{w:.012}),hr=V.line(2,'#ffd27a',{w:.012}),rimFace=V.line(41,'#ffd27a',{w:.006});
+  const lC=V.label('centre clock','w').off(0,-18).at(0,.06,0),lR=V.label('','a l').off(10,0),hd=V.note('','tl'),nt=V.note('','n');
+  let st={b:0,g:1,fr:1,ok:true},ang=0,tc=0,tr=0;
+  const pull=()=>{if(window.SIMDISK)st=window.SIMDISK;const fmt=x=>x<1e-3?x.toExponential(2):(+x.toPrecision(6)).toString();
+   hd.set(st.ok?`rim β = ${fmt(st.b)} · γ = ${(+st.g.toPrecision(7))} · rulers cover ${(100*st.fr).toPrecision(6)}% of the rim · co-rotating C ÷ D = πγ = ${(Math.PI*st.g).toPrecision(7)}`:'rim speed at or above c: no rotating body can do this');
+   nt.set(st.ok&&st.g<1.001?'gaps are far too small to see at this speed: try the “Rim at 0.9c, 1 m” preset · spin speed in the drawing is symbolic':'purple/red: rim rulers (gaps = 1 − 1/γ of the rim) · teal: spokes, full length · gold: rim clock, ticking at 1/γ');V.kick()};
+  document.addEventListener('simdisk',pull);
+  V.anim=dt=>{const k=still?0:dt;ang+=k*.6;tc+=k*1.2;tr+=k*1.2*(st.ok?st.fr:0);
+   const fr=st.ok?st.fr:0,y=.0;
+   rul.forEach((l,i)=>{const a0=ang+i*Fig3.TAU/N,a1=a0+fr*Fig3.TAU/N,q=[];for(let j=0;j<16;j++){const a=a0+(a1-a0)*j/15;q.push(R*Math.cos(a),y,-R*Math.sin(a))}l.set(q).show(fr>0)});
+   sp.forEach((l,i)=>{const a=ang+i*Math.PI/3;l.set([0,.005,0,(R-.06)*Math.cos(a),.005,-(R-.06)*Math.sin(a)])});
+   hc.set([0,.07,0,.12*Math.sin(tc),.07,-.12*Math.cos(tc)]);
+   const ra=ang+Fig3.TAU/(2*N),cx=(R-.22)*Math.cos(ra),cz=-(R-.22)*Math.sin(ra),q=[];for(let i=0;i<=40;i++){const a=i/40*Fig3.TAU;q.push(cx+.13*Math.cos(a),.06,cz+.13*Math.sin(a))}rimFace.set(q);
+   hr.set([cx,.07,cz,cx+.12*Math.sin(tr),.07,cz-.12*Math.cos(tr)]);lR.at(cx,.06,cz).set('rim clock');
+   return !still};
+  pull();
+ });
+})();
+
+</script>
+<!--/f3-js-->
 </body>
 </html>
