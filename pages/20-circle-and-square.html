@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Circle and square of c</title>
-<meta name="claude:search" content="An interactive explainer built from a pencil sketch of a circle of radius c inside a square, with E = mc² and 1/c² = μ0ε0. Drag a speed slider to see the circle work as the speed circle of special relativity, the energy-momentum triangle, and the hyperbola of rapidity in a spacetime diagram. A further section reads the circle as the wave rule of a medium and lets you test how a grainy space would nudge light off its point.">
+<meta name="claude:search" content="An interactive explainer built from a pencil sketch of a circle of radius c inside a square, with E = mc² and 1/c² = μ0ε0. Drag a speed slider to see the circle work as the speed circle of special relativity, the energy-momentum triangle, and the hyperbola of rapidity in a spacetime diagram. Further sections read the circle as the wave rule of a medium, test how a grainy space would nudge light off its point, map circles around a star for a still and a flowing medium, and turn a muon decay length into a point on the arc.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Inter:wght@400;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -64,7 +64,7 @@ footer{font-size:14px;color:var(--soft)}
 </head>
 <body>
 <nav class="scroll" aria-label="Sections">
-<a href="#sketch">The sketch</a><a href="#labels">Equations</a><a href="#speed">Speed circle</a><a href="#energy">Energy triangle</a><a href="#hyperbola">The true geometry</a><a href="#square">The square and π/4</a><a href="#medium">μ0ε0 as the medium</a><a href="#waves">Wave rule and grain</a><a href="#next">Next</a><a href="#checks">Checks</a>
+<a href="#sketch">The sketch</a><a href="#labels">Equations</a><a href="#speed">Speed circle</a><a href="#energy">Energy triangle</a><a href="#hyperbola">The true geometry</a><a href="#square">The square and π/4</a><a href="#medium">μ0ε0 as the medium</a><a href="#waves">Wave rule and grain</a><a href="#gravmap">Gravity map</a><a href="#muon">Your muons</a><a href="#next">Next</a><a href="#checks">Checks</a>
 </nav>
 
 <header class="band" id="sketch">
@@ -189,7 +189,7 @@ footer{font-size:14px;color:var(--soft)}
 </div>
 </section>
 
-<section class="band" id="waves">
+<section class="band alt" id="waves">
 <div class="wrap two">
 <div>
 <h2>The circle is the medium's own wave rule</h2>
@@ -214,21 +214,56 @@ footer{font-size:14px;color:var(--soft)}
 </div>
 </section>
 
-<section class="band alt" id="next">
+<section class="band" id="gravmap">
 <div class="wrap">
-<h2>What the sketch can become next</h2>
-<div class="verdict">
-<article><h3>A speed sphere</h3><p>Add a second space direction: (vx, vy, c/γ) on a sphere of radius c. Combining two boosts in different directions then shows Thomas–Wigner rotation, a measured effect (it sets the Thomas precession of atomic spin, a factor of ½ in fine structure).</p></article>
-<article><h3>A map of the medium</h3><p>Draw one circle per place, radius c/n(r), around a star. With a flowing medium the circle's centre shifts inward by u = √(2GM/r) instead, and where u reaches c the outward light stands still: the horizon. That is a concrete step toward the frame-dragging test K2.</p></article>
-<article><h3>Your muons on the arc</h3><p>A muon's decay length gives tan θ = L/659 m, so the cloud chamber logger's altitude fit becomes one point on this circle. Force carriers fit too: a heavy carrier's tall mc² leg is why its force is short-range.</p></article>
+<h2>One circle per place: a map of the medium around a star</h2>
+<p class="plain"><b>In plain words:</b> give every spot near a star its own speed circle. How the circles change as you go inward is the gravity model, drawn.</p>
+<div class="two">
+<div>
+<p><b>Still medium (top row).</b> In the <a href="https://claude.ai/artifact/WQyHzycXzAYnuDoAKF82zB">Gravity as a medium</a> model the index is n = e^(2GM/rc²), so each circle shrinks to radius c/n as seen from far away. The circles get small but never vanish: no horizon. This version passes the first-order tests but fails frame dragging (K2).</p>
+<p><b>Flowing medium (bottom row).</b> Let the medium flow inward at u = √(2GM/r) and keep every circle at full radius c, but shift its centre inward by u. Light going out then moves at c − u, light going in at c + u. Where u reaches c, at r = 2GM/c², even outward light is carried inward: that is the horizon. This flowing picture reproduces the Schwarzschild solution of general relativity exactly (the Gullstrand–Painlevé "river" form, checked with sympy in the workbook).</p>
+<p class="flag"><b>Limit:</b> a spinning star needs the flow to swirl as well as fall, and passing Gravity Probe B (K2) needs the medium to carry shear (the spin-2 step in the workbook and the <a href="https://claude.ai/artifact/JJ7cdpC3Eo9ehD35kBvsD7">Lagrangian</a> starter). One circle per place shows speed, not that twist. Drawn in units of GM/c².</p>
+</div>
+<div class="fig"><div class="scroll"><svg id="gmap" viewBox="0 0 590 292" role="img" aria-label="Rows of speed circles at seven distances from a star, still medium above and flowing medium below"></svg></div></div>
+</div>
+<div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Distance r (GM/c²)</th><th>Still: radius c/n</th><th>Flow speed u</th><th>Outward light c − u</th><th>Inward light</th></tr></thead><tbody id="gtab"></tbody></table></div>
+</div>
+</section>
+
+<section class="band alt" id="muon">
+<div class="wrap two">
+<div>
+<h2>Put your own muon measurement on the arc</h2>
+<p class="plain"><b>In plain words:</b> muons from cosmic rays fall apart in about 2.2 millionths of a second. How far they get before that tells you how far around the arc they sit.</p>
+<p>A muon's mean decay length is L = βγ·cτ, with cτ = 659 m. On the speed circle tan θ = βγ, so</p>
+<div class="eq">tan θ = L / 659 m</div>
+<p>A muon with L = 659 m sits exactly at your chord's midpoint, θ = 45°. The <a href="https://claude.ai/artifact/DZbeoEPRrkvrKB98RAF1WZ">Cloud chamber logger</a> fits how the count rate changes with altitude; that fit gives an effective L, and this box turns it into a point on the circle. Without time dilation the rate would fall by a factor e for every 659 m of air.</p>
+<p class="flag"><b>Limit:</b> real muon counts versus altitude also depend on energy loss in air (about 2 GeV from 15 km down) and on where muons are made, so a home fit gives a rough, effective βγ, not a precise one. A typical sea-level muon has about 4 GeV, γ ≈ 38, θ ≈ 88.5°.</p>
+</div>
+<div class="fig">
+<label for="mL">Measured decay length L (metres)</label>
+<input id="mL" type="number" inputmode="decimal" min="1" step="any" value="6600" style="width:100%;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">
+<svg id="marc" viewBox="-30 -125 165 145" style="max-width:340px;margin:8px auto" role="img" aria-label="Quarter arc with the measured muon point"></svg>
+<div class="read" id="mread"></div>
 </div>
 </div>
 </section>
 
-<section class="band" id="checks">
+<section class="band" id="next">
+<div class="wrap">
+<h2>What the sketch can become next</h2>
+<div class="verdict">
+<article><h3>A speed sphere</h3><p>Add a second space direction: (vx, vy, c/γ) on a sphere of radius c. Combining two boosts in different directions then shows Thomas–Wigner rotation, a measured effect (it sets the Thomas precession of atomic spin, a factor of ½ in fine structure).</p></article>
+<article><h3>A swirling river</h3><p>Add sideways swirl to the flowing circles to draw a spinning black hole (the Kerr "river" of Hamilton and Lisle, 2008). That is the picture the frame-dragging test K2 needs.</p></article>
+<article><h3>Force carriers on the arc</h3><p>Give every carrier the same momentum and place it by tan θ = pc/mc². The photon sits at the light point; the W, Z and Higgs sit high on the arc, and their tall mc² leg (range ≈ ħc/mc², about 0.002 fm) is why their forces are short-range.</p></article>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="checks">
 <div class="wrap">
 <h2>How these numbers were checked</h2>
-<p>Every number on this page comes from one script, <code>verify_circle_square.py</code>, saved with the page. It uses c exact, μ0 = 1.25663706127 × 10⁻⁶ N/A² and ε0 = 8.8541878188 × 10⁻¹² F/m (CODATA 2022), and confirms: μ0ε0c² = 1 to 10⁻⁹; chord = centre-to-corner = c√2; β² + 1/γ² = 1, θ = gd(φ), γ = cosh φ, βγ = sinh φ at nine speeds; rapidities add (0.6c ⊕ 0.6c = 0.882c); the energy triangle for electron and proton; and the gravity-index radii. Added check: the grain slowdown (Δv/c = 8.4 × 10⁻³² at 10 TeV for a Planck grain).</p>
+<p>Every number on this page comes from one script, <code>verify_circle_square.py</code>, saved with the page. It uses c exact, μ0 = 1.25663706127 × 10⁻⁶ N/A² and ε0 = 8.8541878188 × 10⁻¹² F/m (CODATA 2022), and confirms: μ0ε0c² = 1 to 10⁻⁹; chord = centre-to-corner = c√2; β² + 1/γ² = 1, θ = gd(φ), γ = cosh φ, βγ = sinh φ at nine speeds; rapidities add (0.6c ⊕ 0.6c = 0.882c); the energy triangle for electron and proton; and the gravity-index radii. Added checks: the grain slowdown (Δv/c = 8.4 × 10⁻³² at 10 TeV for a Planck grain), the still and flowing circles at seven distances (flow reaches c at 2GM/c²), and the muon βγ = L/659 m (659 m gives 45°, 25 km gives 88.5° and about 4 GeV).</p>
 <footer><p>Built from a pencil sketch: E = mc², m = E(μ0ε0), 1/c² = μ0ε0, r = c, a circle of radius c in a square of side 2c. Part of the "How objects interact with space" project.</p></footer>
 </div>
 </section>
@@ -333,6 +368,29 @@ function grain(){
 $('gE').addEventListener('input',grain);$('gL').addEventListener('input',grain);
 document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{$('gL').value=b.dataset.l;grain()}));
 grain();
+
+{const xs=[20,10,6,4,3,2,1.5], X=[80,150,220,290,370,450,540];
+ let g=`<circle cx="22" cy="135" r="16" fill="var(--ink)"/><text x="22" y="168" text-anchor="middle" font-size="11" fill="var(--soft)">star</text>`;
+ g+=`<text x="60" y="20" font-size="12" fill="var(--ink)">still medium: radius c/n</text><text x="60" y="152" font-size="12" fill="var(--ink)">flowing medium: centre shifted inward by u</text>`;
+ const R0=26;
+ xs.forEach((x,i)=>{const n=Math.exp(2/x),u=Math.sqrt(2/x),cx=X[i];
+  g+=`<circle cx="${cx}" cy="70" r="${R0/n}" fill="none" stroke="var(--blue)" stroke-width="2"/><circle cx="${cx}" cy="70" r="2" fill="var(--ink)"/>`;
+  const hz=u>=1;
+  g+=`<circle cx="${cx-u*R0}" cy="200" r="${R0}" fill="none" stroke="${hz?'var(--red)':'var(--blue)'}" stroke-width="2"/><line x1="${cx}" y1="190" x2="${cx}" y2="210" stroke="var(--ink)" stroke-width="2"/>`;
+  g+=`<circle cx="${cx-u*R0+R0}" cy="200" r="3.5" fill="var(--red)"/>`;
+  g+=`<text x="${cx}" y="114" text-anchor="middle" font-size="11" fill="var(--soft)">${x}</text><text x="${cx}" y="244" text-anchor="middle" font-size="11" fill="var(--soft)">${x}</text>`;});
+ g+=`<text x="450" y="258" text-anchor="middle" font-size="10" fill="var(--red)">horizon</text><text x="60" y="284" font-size="10" fill="var(--soft)">r in GM/c² · black tick = the place · red dot = outward-going light</text>`;
+ $('gmap').innerHTML=g;
+ $('gtab').innerHTML=xs.map(x=>{const n=Math.exp(2/x),u=Math.sqrt(2/x);return `<tr><td>${x}</td><td>${(1/n).toFixed(3)}c</td><td>${u.toFixed(3)}c</td><td>${(1-u>=0?'+':'')+(1-u).toFixed(3)}c</td><td>${(1+u).toFixed(3)}c inward</td></tr>`}).join('');}
+
+const arc=(pts,big=100)=>{let a=`<path d="M0 -${big} A${big} ${big} 0 0 1 ${big} 0" fill="none" stroke="var(--soft)" stroke-width="2"/><line x1="0" y1="0" x2="0" y2="-${big}" stroke="var(--line)"/><line x1="0" y1="0" x2="${big}" y2="0" stroke="var(--line)"/><line x1="0" y1="-${big}" x2="${big}" y2="0" stroke="var(--blue)" stroke-dasharray="4 3" opacity=".6"/>`;
+  pts.forEach(p=>{const x=big*Math.sin(p.t),y=-big*Math.cos(p.t);a+=`<line x1="0" y1="0" x2="${x}" y2="${y}" stroke="${p.c}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="4.5" fill="${p.c}"/><text x="${x-8}" y="${y-9+(p.dy||0)}" text-anchor="end" font-size="10" fill="var(--ink)">${p.n}</text>`});
+  return a+`<text x="-4" y="-${big+6}" font-size="9" fill="var(--soft)">rest</text><text x="${big-10}" y="12" font-size="9" fill="var(--soft)">light</text>`};
+function muon(){const L=+$('mL').value;if(!(L>0))return;const bg=L/658.638,g=Math.sqrt(1+bg*bg),t=Math.atan(bg);
+  $('marc').innerHTML=arc([{t,n:'your muons',c:'var(--red)'}]);
+  $('mread').innerHTML=[['βγ = L/659 m',fmt(bg)],['γ',fmt(g)],['angle θ',(t*180/Math.PI).toFixed(2)+'°'],['muon energy',(g*0.1056584).toFixed(3)+' GeV']].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('')}
+$('mL').addEventListener('input',muon);muon();
+
 
 }
 </script>
