@@ -96,3 +96,21 @@ print("\n# 11. Near-light cases: angle, gas proton KE, CMB ahead")
 for b in [0.5, 0.9, 0.99, 0.999]:
     g = 1/math.sqrt(1-b*b)
     print(b, round(math.degrees(math.asin(b)), 2), round((g-1)*938.27208816, 1), "MeV", round(2.7255*math.sqrt((1+b)/(1-b)), 2), "K")
+
+print("\n# 12. Speed sphere: two perpendicular boosts, Thomas-Wigner rotation (matrix check)")
+import numpy as np
+def boost(b):
+    b = np.array(b, float); bb = b@b; g = 1/math.sqrt(1-bb); L = np.eye(4)
+    L[0, 0] = g; L[0, 1:] = L[1:, 0] = -g*b
+    if bb > 0: L[1:, 1:] += (g-1)*np.outer(b, b)/bb
+    return L
+for u, v in [(0.6, 0.6), (0.9, 0.9), (0.8, 0.6)]:
+    gu, gv = 1/math.sqrt(1-u*u), 1/math.sqrt(1-v*v)
+    L = boost([0, v, 0])@boost([u, 0, 0]); w = np.linalg.inv(L)@np.array([1, 0, 0, 0]); V = w[1:]/w[0]
+    R = L@np.linalg.inv(boost(V)); ang = math.degrees(math.atan2(R[2, 1], R[1, 1]))
+    f = math.degrees(math.acos((gu+gv)/(1+gu*gv)))
+    gap = math.degrees(math.atan2(V[1], V[0]) - math.atan2(v, u/gv))
+    assert abs(abs(ang)-f) < 1e-9 and abs(abs(gap)-f) < 1e-9 and abs(w[0]-gu*gv) < 1e-9
+    assert abs(V[0]**2+V[1]**2+1/w[0]**2-1) < 1e-12   # on the sphere
+    print(f"u={u} v={v}: V=({V[0]:.4f},{V[1]:.4f}) gamma={w[0]:.4f} Wigner={f:.3f} deg = angle between the two orders")
+ok("Wigner angle = gap between boost orders; both on the sphere", True)
