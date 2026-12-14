@@ -87,9 +87,15 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
    <div class="tabs" role="group" aria-label="Simulation">
     <button id="tK" aria-pressed="true">Kink (a ruler)</button>
     <button id="tB" aria-pressed="false">Breather (a clock)</button>
+    <button id="tC" aria-pressed="false">Collision (matter → waves)</button>
     <button id="pp" aria-pressed="false">Pause</button>
    </div>
    <canvas id="cv" width="900" height="420" aria-label="Simulation of the sine-Gordon medium"></canvas>
+   <div class="tabs" id="cmr" role="group" aria-label="Collision model" hidden>
+    <button id="mP" aria-pressed="true">φ⁴ medium (can annihilate)</button>
+    <button id="mS" aria-pressed="false">Sine-Gordon (can't)</button>
+    <button id="ff" aria-pressed="false">Fast-forward ×6</button>
+   </div>
    <div class="ctl">
     <label for="vs">Speed v / c<sub>s</sub></label><input id="vs" type="range" min="0" max="0.95" step="0.01" value="0.80"><span id="vv" class="num">0.80</span>
     <label for="ws" id="wl">Breather ω</label><input id="ws" type="range" min="0.2" max="0.9" step="0.01" value="0.5"><span id="wv" class="num">0.50</span>
@@ -101,7 +107,7 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
 </header>
 
 <nav class="scroll" aria-label="Sections">
- <a href="#q">Waves or particles?</a><a href="#s1">1 String</a><a href="#s2">2 Kinks</a><a href="#emc">2b E = m/μ₀ε₀</a><a href="#s3">3 Clocks</a><a href="#s4">4 Geometry</a><a href="#s5">5 Where it differs</a><a href="#s6">6 Gravity from energy</a><a href="#sum">Summary</a><a href="#refs">Sources</a>
+ <a href="#q">Waves or particles?</a><a href="#s1">1 String</a><a href="#s2">2 Kinks</a><a href="#emc">2b E = m/μ₀ε₀</a><a href="#s2c">2c Annihilation</a><a href="#s3">3 Clocks</a><a href="#s4">4 Geometry</a><a href="#s5">5 Where it differs</a><a href="#s6">6 Gravity from energy</a><a href="#s7">7 Tensors</a><a href="#sum">Summary</a><a href="#refs">Sources</a>
 </nav>
 
 <section class="band" id="q">
@@ -121,7 +127,9 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
      <li><a href="#s3"><b>3 · Clocks</b>breathers slow by γ</a></li>
      <li><a href="#s4"><b>4 · Geometry</b>a metric emerges</a></li>
      <li><a href="#s5"><b>5 · Differences</b>grain, frame, strong field</a></li>
+     <li><a href="#s2c"><b>2c · Annihilation</b>matter → waves</a></li>
      <li><a href="#s6"><b>6 · Gravity</b>energy coupled to n(r)</a></li>
+     <li><a href="#s7"><b>7 · Tensors</b>shear, + and × waves</a></li>
     </ol>
    </div>
   </div>
@@ -230,6 +238,34 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
  </div>
 </section>
 
+
+<section class="band alt" id="s2c">
+ <div class="wrap">
+  <h2>Step 2c · Matter turning into radiation (and back)</h2>
+  <div class="plain"><b>Plain version.</b> A kink is a twist one way, an antikink a twist the other way. Push them together and the twists can cancel. Their rest energy has to go somewhere, and in most media it becomes ripples that run away: matter turning into radiation. Press <b>Collision</b> in the simulation at the top to watch it. The bar shows where the energy is.</div>
+  <div class="grid2">
+   <div>
+    <h3>What the simulation shows</h3>
+    <ul>
+     <li><b>Sine-Gordon can't annihilate.</b> It is an "integrable" equation, with infinitely many conserved quantities. A kink and antikink pass straight through each other and come out unchanged, apart from a small time shift. Radiated energy stays at 0.0000. <span class="tag d">derived</span></li>
+     <li><b>φ⁴ can.</b> Swap the potential for V = ¼(φ² − 1)², with kink φ = tanh(x/√2) and rest energy E₀ = 2√2/3. At 0.10 c<sub>s</sub> the pair is captured into a wobbling lump (a "bion" or oscillon) that sheds waves: about 11% of the energy is radiated by t = 250, 25% by t = 1,000 and 29% by t = 2,000, and the lump keeps fading. The total stays fixed to about 1% (grid error). <span class="tag d">derived (numerical)</span></li>
+     <li><b>Resonance windows.</b> Above about 0.26 c<sub>s</sub> the pair bounces apart. Below that they are usually captured, except in narrow windows (for example near 0.20) where they bounce twice and escape. Energy goes into the kink's internal wobble and comes back (Campbell, Schonfeld and Wingate, 1983). Try 0.10, 0.20 and 0.30. <span class="tag d">derived</span></li>
+    </ul>
+   </div>
+   <div>
+    <h3>The real-world version</h3>
+    <p><b>Electron + positron → two photons.</b> Each has rest energy m<sub>e</sub>c² = 511 keV. Annihilating at rest gives two 511 keV gamma rays going in opposite directions (PET scanners use exactly this). <span class="tag m">measured</span></p>
+    <p><b>The reverse also happens.</b> Two photons colliding can make an electron–positron pair (Breit–Wheeler, 1934). STAR at RHIC reported it in 2021, using the clouds of photons around gold nuclei passing each other (Phys. Rev. Lett. 127, 052302). <span class="tag m">measured</span></p>
+    <div class="warn"><b>Where the toy differs.</b> The φ⁴ "radiation" is ripples with a minimum frequency (mass √2), not massless photons. The toy also has one field, while real annihilation goes through the electron field coupling to the electromagnetic field. The lesson that carries over: rest energy is field energy, and it can change form while the total stays conserved. Whether the real vacuum is a medium in this sense is your hypothesis. <span class="tag s">speculative</span></div>
+   </div>
+  </div>
+  <h3>Exercises</h3>
+  <details class="ex"><summary>2c.1 How much energy is released when 1 g of matter meets 1 g of antimatter?</summary><div class="ans">E = 2 × 0.001 × (2.998 × 10⁸)² = <b>1.80 × 10¹⁴ J</b>, about 43 kilotons of TNT.</div></details>
+  <details class="ex"><summary>2c.2 Why must e⁺e⁻ at rest make at least two photons, not one?</summary><div class="ans">The pair has zero total momentum. One photon always carries momentum E/c ≠ 0, so momentum wouldn't be conserved. Two photons going in opposite directions carry zero total momentum.</div></details>
+  <details class="ex"><summary>2c.3 Check the φ⁴ kink energy: E₀ = ∫ φ′² dx with φ = tanh(x/√2).</summary><div class="ans">φ′ = (1/√2) sech²(x/√2). ∫ φ′² dx = ½ ∫ sech⁴(x/√2) dx = ½ · √2 · (4/3) = <b>2√2/3 ≈ 0.943</b>.</div></details>
+ </div>
+</section>
+
 <section class="band" id="s3">
  <div class="wrap">
   <h2>Step 3 · Build a clock: the breather</h2>
@@ -323,9 +359,9 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
    <thead><tr><th>Kill criterion</th><th>Workbook step</th><th>Status</th></tr></thead>
    <tbody>
     <tr><td>K1 Scalar gravity medium (shadow +4.6%)</td><td>4c static index</td><td>open; needs ~1.5% shadow precision</td></tr>
-    <tr><td>K2 Frame dragging and tensor waves</td><td>4d flowing, swirling medium</td><td>static version fails; flow version passes kinematically, flow law missing</td></tr>
+    <tr><td>K2 Frame dragging and tensor waves</td><td>4d flow, 7d–7e shear medium</td><td>scalar fails; shear (spin-2) medium passes: GP-B 39.1 vs 37.2 ± 7.2 mas/yr, + and × only. With Feynman–Deser self-coupling it is GR, so it then counts as an interpretation</td></tr>
     <tr><td>K3 Frame coupling ε</td><td>5b</td><td>open; model must predict ε</td></tr>
-    <tr><td>K4 Grainy medium</td><td>5a dispersion</td><td>linear grain excluded; quadratic ξ ≲ 10⁻²⁶ m allowed</td></tr>
+    <tr><td>K4 Grainy medium</td><td>5a dispersion, 7e</td><td>linear grain excluded; quadratic ξ ≲ 10⁻²⁶ m allowed; gravity speed fixed to ~10⁻¹⁵ (GW170817)</td></tr>
     <tr><td>K5 Preferred "now"</td><td>3 (hidden frame)</td><td>untouched by this workbook</td></tr>
     <tr><td>K6 CMB frame</td><td>5b direction of any signal</td><td>open</td></tr>
    </tbody>
@@ -368,11 +404,73 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
     <tr><td>Black-hole shadow</td><td>+4.6% vs GR, untested</td><td>K1</td></tr>
    </tbody>
   </table>
-  <div class="warn"><b>What to do next.</b> To survive K2, Φ alone isn't enough. The medium needs a flow velocity (a vector, giving frame dragging, as in 4d) and a shear (a tensor, giving gravitational waves with LIGO's two polarizations). Carrying that through is known to lead back to GR on a flat background (Feynman, Deser). The real question for your model is then whether anything is left over, such as grain (5a) or a frame coupling (5b), that makes it testably different.</div>
+  <div class="warn"><b>What to do next.</b> To survive K2, Φ alone isn't enough. The medium needs a flow velocity (a vector, giving frame dragging, as in 4d) and a shear (a tensor, giving gravitational waves with LIGO's two polarizations). Carrying that through is known to lead back to GR on a flat background (Feynman, Deser). The real question for your model is then whether anything is left over, such as grain (5a) or a frame coupling (5b), that makes it testably different. Step 7 works this out.</div>
  </div>
 </section>
 
-<section class="band" id="sum">
+
+<section class="band" id="s7">
+ <div class="wrap">
+  <h2>Step 7 · A medium with shear: tensors, light and gravitational waves</h2>
+  <div class="plain"><b>Plain version.</b> A scalar is one number at each point (temperature). A vector is an arrow (wind). A tensor tells you how a small cube of the medium is being squeezed and sheared in each direction (stress in a steel beam). Step 6's medium only had a scalar, the index n. That can make light bend and clocks slow, but it can't twist or shear, so it has no frame dragging and its waves have the wrong shape. Real gravity needs a medium that can shear. That's what a tensor describes.</div>
+
+  <h3>7a · Index notation in five minutes</h3>
+  <p>Write a vector as u<sub>i</sub> with i = 1, 2, 3 (x, y, z), and ∂<sub>i</sub> = ∂/∂x<sub>i</sub>. <b>Einstein summation:</b> a repeated index is summed, so ∂<sub>i</sub>u<sub>i</sub> = ∂<sub>1</sub>u<sub>1</sub> + ∂<sub>2</sub>u<sub>2</sub> + ∂<sub>3</sub>u<sub>3</sub> = ∇·u. Two tools: δ<sub>ij</sub> (1 if i = j, else 0) and ε<sub>ijk</sub> (+1 for xyz in cyclic order, −1 for reversed, 0 otherwise). Then (∇×u)<sub>i</sub> = ε<sub>ijk</sub>∂<sub>j</sub>u<sub>k</sub>.</p>
+  <span class="eq">ε<sub>ijk</sub>ε<sub>imn</sub> = δ<sub>jm</sub>δ<sub>kn</sub> − δ<sub>jn</sub>δ<sub>km</sub>   ⟹   ∇×(∇×u) = ∇(∇·u) − ∇²u</span>
+  <p>Both identities checked with sympy. <span class="tag d">derived</span></p>
+  <details class="ex"><summary>7a.1 What is δ<sub>ii</sub>?</summary><div class="ans">Sum over i: δ<sub>11</sub> + δ<sub>22</sub> + δ<sub>33</sub> = <b>3</b>, the number of dimensions.</div></details>
+  <details class="ex"><summary>7a.2 Write ∇·(∇×u) in index notation and show it is zero.</summary><div class="ans">∂<sub>i</sub>(ε<sub>ijk</sub>∂<sub>j</sub>u<sub>k</sub>) = ε<sub>ijk</sub>∂<sub>i</sub>∂<sub>j</sub>u<sub>k</sub>. ε is antisymmetric in i, j and ∂<sub>i</sub>∂<sub>j</sub> is symmetric, so every term cancels with its swapped partner: 0.</div></details>
+
+  <h3>7b · Strain, stress and the two kinds of wave in a solid</h3>
+  <p>If each point of a solid moves by u<sub>i</sub>(x), the <b>strain tensor</b> measures real deformation:</p>
+  <span class="eq">u<sub>ij</sub> = ½(∂<sub>i</sub>u<sub>j</sub> + ∂<sub>j</sub>u<sub>i</sub>),   σ<sub>ij</sub> = λ u<sub>kk</sub> δ<sub>ij</sub> + 2μ u<sub>ij</sub><small>Hooke's law; λ, μ = Lamé constants, μ = shear stiffness</small></span>
+  <p>A rigid rotation u = θ(−y, x, 0) has zero strain (checked), so the tensor ignores motions that don't deform anything. Newton's law ρü<sub>i</sub> = ∂<sub>j</sub>σ<sub>ij</sub> becomes</p>
+  <span class="eq">ρ ü = (λ + 2μ) ∇(∇·u) − μ ∇×(∇×u)</span>
+  <p>Plane waves give two speeds: <b>longitudinal</b> (push-pull) c<sub>L</sub> = √((λ+2μ)/ρ) and <b>transverse</b> (shear) c<sub>T</sub> = √(μ/ρ). <span class="tag d">derived</span> Earthquakes show both as P and S waves. <span class="tag m">measured</span> A medium with no shear stiffness (μ = 0), like a fluid or a scalar index, has no transverse waves at all.</p>
+
+  <h3>7c · MacCullagh's 1839 aether: Maxwell from an elastic medium</h3>
+  <p>James MacCullagh proposed a medium whose energy depends only on <i>rotation</i>, (∇×u)², not on compression. Its equation of motion is ρü = −K ∇×(∇×u). Name the parts: A = u, E = −∂A/∂t, B = ∇×A, ε₀ = ρ, 1/μ₀ = K. Then</p>
+  <span class="eq">∇·B = 0,   ∇×E = −∂B/∂t,   ε₀ ∂E/∂t = (1/μ₀) ∇×B<small>Maxwell's equations in empty space</small></span>
+  <p>The first two hold automatically, and the third is exactly the medium's equation of motion (sympy residual 0). <span class="tag d">derived</span> Light is a transverse shear wave of this medium, which is why it has two polarizations. Because the energy ignores compression, push-pull motions cost nothing and carry no energy; in modern language that freedom is gauge symmetry. MacCullagh had no mechanical model for such a medium; Kelvin later built one from spinning gyroscopes (1889).</p>
+
+  <h3>7d · Gravity as the medium's strain: h<sub>μν</sub></h3>
+  <p>In weak gravity the spacetime metric is g<sub>μν</sub> = η<sub>μν</sub> + h<sub>μν</sub>, where η is flat spacetime and h is small. Read h<sub>μν</sub> as the strain of the medium in 4D. h<sub>00</sub> is Step 4's index (clock rate), h<sub>0i</sub> is the flow from Step 4d, and h<sub>ij</sub> is spatial shear. For a wave moving along z, h<sub>μν</sub>(t − z) has 10 components. Sympy shows the curvature (Riemann tensor) depends on only six combinations, and empty space (Ricci = 0) kills four of them. What's left:</p>
+  <span class="eq">h<sub>+</sub> = h<sub>xx</sub> = −h<sub>yy</sub>,   h<sub>×</sub> = h<sub>xy</sub><small>two polarizations; everything else is a change of coordinates</small></span>
+  <p>This is the massless spin-2 (Fierz–Pauli) wave. <span class="tag d">derived</span> LIGO and Virgo's three-detector event GW170814 favoured pure tensor polarizations over pure scalar or vector. <span class="tag m">measured</span> Pick a pattern below to see a ring of free particles as a wave passes through the page:</p>
+  <div class="grid2">
+   <div class="sim">
+    <div class="tabs" role="group" aria-label="Polarization">
+     <button id="pPlus" aria-pressed="true">+ (plus)</button><button id="pX" aria-pressed="false">× (cross)</button><button id="pS" aria-pressed="false">Breathing (scalar)</button>
+    </div>
+    <canvas id="ring" width="520" height="400" aria-label="Ring of particles deformed by a gravitational wave"></canvas>
+    <p class="mut" style="font-size:14px;margin:8px 0 0" id="ringcap"></p>
+   </div>
+   <div>
+    <h3>Gravitomagnetism and frame dragging</h3>
+    <p>The h<sub>0i</sub> part behaves like a magnetic vector potential: a spinning mass drags the medium around it (in Step 4d's language, the flow swirls). A gyroscope in polar orbit precesses at</p>
+    <span class="eq">Ω = G I ω / (2c² a³)</span>
+    <p>For Earth (I = 8.034 × 10³⁷ kg·m², ω = 7.292 × 10⁻⁵ s⁻¹) at GP-B's a = 7,027 km: <b>40.8 mas/yr</b>. GP-B measured the part along its axis, which pointed at the guide star IM Pegasi (declination ≈ 16.8°); 40.8 × cos 16.8° ≈ 39.1, matching the 39.2 mas/yr prediction. <span class="tag d">derived</span> Measured: <b>37.2 ± 7.2 mas/yr</b>. The geodetic effect from the same formulas is 6,604 mas/yr vs 6,601.8 ± 18.3 measured (Everitt et al. 2011). <span class="tag m">measured</span> A scalar medium predicts zero frame dragging.</p>
+   </div>
+  </div>
+
+  <h3>7e · Feynman–Deser: let the strain feel its own energy</h3>
+  <p>Linear spin-2 waves carry energy, and energy gravitates (Step 6). So the field must couple to its own stress-energy, then to the correction's energy, and so on. Gupta (1954), Kraichnan (1955), Feynman (1962–63) and Deser (1970) showed that summing this series gives <b>exactly Einstein's general relativity</b>, written on a flat background. <span class="tag d">established theory</span></p>
+  <div class="key"><b>What that means for your hypothesis.</b> A medium that can shear, with its strain feeling its own energy, <i>is</i> general relativity. That passes K2 completely. But by your own overall rule it becomes an interpretation, not a competing theory, unless one of your three free parameters is non-zero:
+   <ul>
+    <li><b>Grain:</b> gravitational waves would disperse at short wavelengths. GW170817 already fixes the speed of gravity to within −3 × 10⁻¹⁵ to +7 × 10⁻¹⁶ of c. <span class="tag m">measured</span></li>
+    <li><b>Detectable frame:</b> an Einstein-aether-type preferred frame adds extra polarizations and speed differences. Bounded, but a window remains. <span class="tag s">speculative</span></li>
+    <li><b>Flow law:</b> a medium flow equation that differs from GR at strong field (horizons, the Big Bang) and agrees in the weak field. Untested. <span class="tag s">speculative</span></li>
+   </ul>
+  </div>
+  <div class="warn"><b>One honest difficulty.</b> An ordinary solid also has a longitudinal wave (c<sub>L</sub>), and gravity has none. The medium has to be a strange solid whose push-pull motions carry no energy, which is gauge symmetry again (as in MacCullagh's aether). Any physical medium model has to explain where that symmetry comes from. <span class="tag s">open</span> One attempt: Kleinert's "world crystal", in which spacetime is a crystal and curvature and torsion are densities of its defects (disclinations and dislocations). <span class="tag s">speculative</span></div>
+  <h3>Exercises</h3>
+  <details class="ex"><summary>7.1 Steel has λ ≈ 115 GPa, μ ≈ 79 GPa, ρ = 7,850 kg/m³. Find c<sub>L</sub> and c<sub>T</sub>.</summary><div class="ans">c<sub>L</sub> = √((115 + 158) × 10⁹ / 7850) = √(3.48 × 10⁷) ≈ <b>5.9 km/s</b>; c<sub>T</sub> = √(79 × 10⁹ / 7850) ≈ <b>3.2 km/s</b>. Both match handbook values for steel.</div></details>
+  <details class="ex"><summary>7.2 Count the gravitational-wave degrees of freedom: 10 − 4 − 4 = ?</summary><div class="ans">A symmetric 4×4 tensor has 10 components. Choosing coordinates (gauge) removes 4, and the leftover gauge freedom removes 4 more: <b>2</b>, the + and × polarizations.</div></details>
+  <details class="ex"><summary>7.3 LIGO's arms are 4 km. A strain h = 10⁻²¹ changes an arm length by how much?</summary><div class="ans">ΔL = ½hL ≈ ½ × 10⁻²¹ × 4,000 = <b>2 × 10⁻¹⁸ m</b>, about a thousandth of a proton's width.</div></details>
+ </div>
+</section>
+
+<section class="band alt" id="sum">
  <div class="wrap">
   <h2>Summary: what you've derived and what's still yours to decide</h2>
   <table class="stack">
@@ -384,10 +482,12 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
     <tr><td>Clocks slow by γ; the medium's frame is hidden from its own observers</td><td><span class="tag d">derived</span></td><td>Step 3</td></tr>
     <tr><td>Effective metric from c and impedance; impedance-matched rule forced by light bending</td><td><span class="tag d">derived</span></td><td>Step 4</td></tr>
     <tr><td>Flowing medium = Schwarzschild exactly</td><td><span class="tag d">derived</span>; flow law <span class="tag s">open</span></td><td>Step 4d</td></tr>
+    <tr><td>Kink–antikink annihilation into waves (φ⁴), none in sine-Gordon</td><td><span class="tag d">derived (numerical)</span></td><td>Step 2c</td></tr>
     <tr><td>Gravity as energy coupling to n</td><td><span class="tag s">speculative</span>; fails K2 as a pure scalar</td><td>Step 6</td></tr>
+    <tr><td>MacCullagh medium = Maxwell; shear medium = 2 GW polarizations, frame dragging; self-coupled = GR</td><td><span class="tag d">derived</span> / established</td><td>Step 7</td></tr>
    </tbody>
   </table>
-  <p><b>Your free parameters:</b> the grain size ξ (or a), the frame coupling ε, and the law the medium's flow obeys. <b>Next workbook, if you want it:</b> go to 3D. MacCullagh (1839) showed that an elastic solid that resists <i>twisting</i> rather than compression gives Maxwell's equations for light exactly. That is the natural 3D version of this string.</p>
+  <p><b>Your free parameters:</b> the grain size ξ (or a), the frame coupling ε, and the law the medium's flow obeys. <b>Next, if you want it:</b> pick one free parameter and make a prediction. For example, choose a grain size and work out how much it would spread the arrival of a gravitational-wave chirp or a gamma-ray burst.</p>
   <p>Related pages: <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">combined big-picture page</a> (kill criteria) · <a href="https://claude.ai/artifact/WQyHzycXzAYnuDoAKF82zB">gravity as a medium</a> · <a href="https://claude.ai/artifact/2imx1KwB73XR9dfWttPq2m">physics simulator</a></p>
  </div>
 </section>
@@ -406,8 +506,15 @@ footer{padding:40px 0 60px;color:var(--mut);font-size:14.5px}
    <li>C. W. Chou et al., "Optical clocks and relativity," Science 329, 1630 (2010); R. V. Pound and G. A. Rebka, Phys. Rev. Lett. 4, 337 (1960).</li>
    <li>CODATA 2022 recommended values (μ₀, ε₀); 2019 SI redefinition.</li>
    <li>Time dilation of a bound half-fluxon pair, arXiv:0710.0947.</li>
+   <li>D. K. Campbell, J. F. Schonfeld, C. A. Wingate, "Resonance structure in kink-antikink interactions in φ⁴ theory," Physica D 9, 1 (1983).</li>
+   <li>STAR Collaboration, "Measurement of e⁺e⁻ momentum and angular distributions from linearly polarized photon collisions," Phys. Rev. Lett. 127, 052302 (2021); G. Breit and J. A. Wheeler, Phys. Rev. 46, 1087 (1934).</li>
+   <li>J. MacCullagh, "An essay towards a dynamical theory of crystalline reflexion and refraction," Trans. R. Irish Acad. 21 (1839); E. T. Whittaker, A History of the Theories of Aether and Electricity.</li>
+   <li>S. Deser, "Self-interaction and gauge invariance," Gen. Rel. Grav. 1, 9 (1970); R. P. Feynman, Lectures on Gravitation (1962–63).</li>
+   <li>C. W. F. Everitt et al., "Gravity Probe B: final results," Phys. Rev. Lett. 106, 221101 (2011).</li>
+   <li>LIGO/Virgo, GW170814, Phys. Rev. Lett. 119, 141101 (2017); LIGO/Virgo/Fermi/INTEGRAL, GW170817 and GRB 170817A, ApJL 848, L13 (2017).</li>
+   <li>H. Kleinert, Multivalued Fields in Condensed Matter, Electromagnetism, and Gravitation (World Scientific, 2008).</li>
   </ul>
-  <p class="mut">All derivations on this page were checked with sympy and numerical integration: Euler–Lagrange equations, moving-kink and breather residuals (≈10⁻¹⁶), E = γE₀ and P = γM₀v at three speeds, breather energy, the effective-metric match, the scaling table, the light-bending integral, and Ricci-flatness of the river metric.</p>
+  <p class="mut">All derivations on this page were checked with sympy and numerical integration: Euler–Lagrange equations, moving-kink and breather residuals (≈10⁻¹⁶), E = γE₀ and P = γM₀v at three speeds, breather energy, the effective-metric match, the scaling table, the light-bending integral, Ricci-flatness of the river metric, the index identities, elastic wave speeds, MacCullagh → Maxwell, the gravitational-wave polarization count and the GP-B numbers. Collision results come from the same grid solver as the simulation.</p>
  </div>
 </section>
 
@@ -465,8 +572,55 @@ function readouts(){
   h=`<div>Rest period, measured<b>${ps?ps.toFixed(2):'…'}</b></div><div>Moving period, measured<b>${pm?pm.toFixed(2):'…'}</b></div><div>Ratio measured<b>${ps&&pm?(pm/ps).toFixed(3):'…'}</b></div><div>Predicted γ<b>${g.toFixed(3)}</b></div>`;}
  $('rd').innerHTML=h;
 }
+
+/* ---------- collisions ---------- */
+let cmodel='P',fast=false,C=null;
+const SP=12,spg=new Float64Array(N);for(let i=0;i<N;i++){const d=Math.abs(xs[i])-(L/2-SP);spg[i]=d>0?0.5*(d/SP)**2:0}
+const Vp=p=>cmodel==='P'?.25*(p*p-1)**2:1-Math.cos(p);
+const Fp=p=>cmodel==='P'?-p*(p*p-1):-Math.sin(p);
+const dev=p=>cmodel==='P'?Math.min(Math.abs(p-1),Math.abs(p+1)):Math.abs(p-2*Math.PI*Math.round(p/(2*Math.PI)));
+function pair(x,t){const g=1/Math.sqrt(1-v*v),x0=8;
+ if(cmodel==='P'){const r=Math.SQRT2;return Math.tanh(g*(x+x0-v*t)/r)-Math.tanh(g*(x-x0+v*t)/r)-1}
+ return 4*Math.atan(Math.exp(g*(x+x0-v*t)))-4*Math.atan(Math.exp(g*(x-x0+v*t)))}
+function initC(){C={a:new Float64Array(N),b:new Float64Array(N),t:0,abs:0,E0:cmodel==='P'?2*Math.SQRT2/3:8};
+ for(let i=0;i<N;i++){C.a[i]=pair(xs[i],0);C.b[i]=pair(xs[i],-dt)}C.start=2*C.E0/Math.sqrt(1-v*v)}
+function stepC(){const a=C.a,b=C.b,r=(dt/dx)**2,n=new Float64Array(N);let ab=0;
+ for(let i=0;i<N;i++){const l=a[i>0?i-1:1],R=a[i<N-1?i+1:N-2],c=spg[i]*dt/2;
+  n[i]=(2*a[i]-(1-c)*b[i]+r*(R-2*a[i]+l)+dt*dt*Fp(a[i]))/(1+c);
+  if(spg[i]){const pt=(n[i]-b[i])/(2*dt);ab+=spg[i]*pt*pt*dx*dt}}
+ C.abs+=ab;C.b=a;C.a=n;C.t+=dt;}
+function accountC(){const a=C.a,b=C.b;let lo=1e9,hi=-1e9;
+ for(let i=0;i<N;i++)if(!spg[i]&&dev(a[i])>0.1){lo=Math.min(lo,xs[i]);hi=Math.max(hi,xs[i])}
+ if(C.lo===undefined||C.t<dt*2){C.lo=lo;C.hi=hi}
+ // hold the matter region for a while so a lump passing near the vacuum isn't miscounted as waves
+ if(hi>lo){C.lo=Math.min(lo,C.lo+0.02);C.hi=Math.max(hi,C.hi-0.02)}else{C.lo+=0.02;C.hi-=0.02}
+ lo=C.lo;hi=C.hi;
+ let m=0,w2=0;for(let i=0;i<N-1;i++){const pt=(a[i]-b[i])/dt,px=(a[i+1]-a[i])/dx,e=(.5*pt*pt+.5*px*px+Vp(a[i]))*dx;
+  if(xs[i]>lo-6&&xs[i]<hi+6)m+=e;else w2+=e}
+ return{m,w:w2+C.abs,tot:m+w2+C.abs,lo,hi}}
+let acct={m:0,w:0,tot:0,lo:0,hi:0};
+function drawC(){const W=cv.width,H=cv.height,span=L-2*SP-4,left=-span/2,px=x=>(x-left)/span*W;
+ const acc=col('--acc'),sup=col('--sup'),mut=col('--mut');
+ cx.fillStyle=mut;cx.font='600 22px Inter,sans-serif';
+ cx.fillText(cmodel==='P'?`φ⁴ medium: kink and antikink at ${v.toFixed(2)} cₛ, t = ${C.t.toFixed(0)}`:`Sine-Gordon: kink and antikink at ${v.toFixed(2)} cₛ, t = ${C.t.toFixed(0)}`,14,28);
+ const base=cmodel==='P'?H*.38:H*.56,sc=cmodel==='P'?H*.15:H*.045;
+ cx.strokeStyle=col('--line');cx.lineWidth=1.5;cx.beginPath();cx.moveTo(0,base);cx.lineTo(W,base);cx.stroke();
+ const M=600;cx.lineWidth=3.5;
+ for(let j=0;j<M;j++){const x1=left+j/M*span,x2=left+(j+1)/M*span,i1=idx(x1),i2=idx(x2);
+  cx.strokeStyle=(x1>acct.lo-6&&x1<acct.hi+6)?acc:sup;cx.beginPath();cx.moveTo(px(x1),base-C.a[i1]*sc);cx.lineTo(px(x2),base-C.a[i2]*sc);cx.stroke()}
+ // energy bar
+ const y=H*.78,bh=34,tot=Math.max(acct.tot,1e-9),wm=acct.m/tot*(W-28);
+ cx.fillStyle=acc;cx.fillRect(14,y,wm,bh);cx.fillStyle=sup;cx.fillRect(14+wm,y,(W-28)-wm,bh);
+ cx.fillStyle=col('--ink');cx.font='600 19px Inter,sans-serif';
+ cx.fillText(`Matter (kinks, bound lump) ${(100*acct.m/tot).toFixed(1)}%`,14,y-10);
+ cx.textAlign='right';cx.fillText(`Waves radiated ${(100*acct.w/tot).toFixed(1)}%`,W-14,y-10);cx.textAlign='left';
+ cx.fillStyle=mut;cx.font='17px Inter,sans-serif';cx.fillText('coral = matter, teal = radiation (waves that run off and are absorbed at the edges)',14,y+bh+26)}
+function readC(){const g=1/Math.sqrt(1-v*v);
+ return `<div>Start: 2γE₀<b>${C.start.toFixed(3)}</b></div><div>Matter now<b>${acct.m.toFixed(3)}</b></div><div>Radiated now<b>${acct.w.toFixed(4)}</b></div><div>Total now (conserved?)<b>${acct.tot.toFixed(3)}</b></div>`}
 let fr=0;
 function frame(){
+ if(mode==='C'){if(!paused){const n=fast?48:8;for(let k=0;k<n;k++)stepC();acct=accountC();if((acct.hi>acct.lo)&&(acct.lo<-L/2+SP+4||acct.hi>L/2-SP-4)||C.t>4000)initC();}
+  cx.clearRect(0,0,cv.width,cv.height);drawC();if(++fr%10===0||paused)$('rd').innerHTML=readC();requestAnimationFrame(frame);return}
  if(!paused){for(let k=0;k<8;k++){step(F0);step(F1);
    if(mode==='B'){const xc=((F1.x0+v*F1.t-X0)%L+L)%L+X0;const s0=centreVal(F0,0),s1=centreVal(F1,xc);
     if(s0<-0.05)ticks.ps=1;if(ticks.ps&&s0>=0){ticks.s++;ticks.ts.push(F0.t);ticks.ps=0}
@@ -482,10 +636,14 @@ function frame(){
  if(++fr%10===0||paused)readouts();
  requestAnimationFrame(frame);
 }
-function setMode(m){mode=m;$('tK').setAttribute('aria-pressed',m==='K');$('tB').setAttribute('aria-pressed',m==='B');$('ws').disabled=m==='K';$('wl').style.opacity=m==='K'?.5:1;init();readouts()}
-$('tK').onclick=()=>setMode('K');$('tB').onclick=()=>setMode('B');
+function setMode(m){const prev=mode;mode=m;for(const[k,id]of[['K','tK'],['B','tB'],['C','tC']])$(id).setAttribute('aria-pressed',m===k);$('ws').disabled=m!=='B';$('wl').style.opacity=m==='B'?1:.5;$('cmr').hidden=m!=='C';
+ if(m==='C'&&prev!=='C'){v=0.10;$('vs').value=0.10;$('vv').textContent='0.10'}else if(m!=='C'&&prev==='C'){v=0.8;$('vs').value=0.8;$('vv').textContent='0.80'}
+ if(m==='C'){initC();acct=accountC();$('rd').innerHTML=readC()}else{init();readouts()}}
+$('tK').onclick=()=>setMode('K');$('tB').onclick=()=>setMode('B');$('tC').onclick=()=>setMode('C');
+const setM=m=>{cmodel=m;$('mP').setAttribute('aria-pressed',m==='P');$('mS').setAttribute('aria-pressed',m==='S');initC();acct=accountC()};
+$('mP').onclick=()=>setM('P');$('mS').onclick=()=>setM('S');$('ff').onclick=()=>{fast=!fast;$('ff').setAttribute('aria-pressed',fast)};
 $('pp').onclick=()=>{paused=!paused;$('pp').setAttribute('aria-pressed',paused);$('pp').textContent=paused?'Play':'Pause'};
-$('vs').oninput=e=>{v=+e.target.value;$('vv').textContent=v.toFixed(2);init()};
+$('vs').oninput=e=>{v=+e.target.value;$('vv').textContent=v.toFixed(2);mode==='C'?initC():init()};
 $('ws').oninput=e=>{w=+e.target.value;$('wv').textContent=w.toFixed(2);init()};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){paused=true;$('pp').textContent='Play';$('pp').setAttribute('aria-pressed',true)}
 setMode('K');requestAnimationFrame(frame);
@@ -513,6 +671,21 @@ function drawDisp(){const W=dc.width,H=dc.height,p=46;dg.clearRect(0,0,W,H);
  const curves=[[k=>1,col('--sup'),'smooth'],[k=>Math.cos(k/2),col('--acc'),'bead chain'],[k=>(1+2*k*k*0.04)/Math.sqrt(1+k*k*0.04),col('--pre'),'Bogoliubov']];
  curves.forEach(([f,col,lab],j)=>{dg.strokeStyle=col;dg.lineWidth=3;dg.beginPath();for(let i=0;i<=200;i++){const k=i/200*Math.PI;const y=vy(f(k));i?dg.lineTo(kx(k),y):dg.moveTo(kx(k),y)}dg.stroke();
   const k=Math.PI*.78;dg.fillStyle=col;dg.font='600 15px Inter,sans-serif';dg.fillText(lab,kx(k)-20,vy(f(k))+(j===1?22:-10))});}
+
+/* ---------- GW ring ---------- */
+const rc=$('ring'),rg=rc.getContext('2d');let pol='+';const caps={'+':'Plus: stretches along x while squeezing along y, then the reverse. General relativity allows this.','x':'Cross: the same pattern turned 45°. General relativity allows this.','s':'Breathing: the whole ring grows and shrinks. A scalar medium would make this; LIGO–Virgo data disfavour it.'};
+function setPol(p){pol=p;$('pPlus').setAttribute('aria-pressed',p==='+');$('pX').setAttribute('aria-pressed',p==='x');$('pS').setAttribute('aria-pressed',p==='s');$('ringcap').textContent=caps[p]}
+$('pPlus').onclick=()=>setPol('+');$('pX').onclick=()=>setPol('x');$('pS').onclick=()=>setPol('s');setPol('+');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ringFrame(ts){const W=rc.width,H=rc.height,R=130,h=0.35*Math.sin((still?0.8:ts/600));rg.clearRect(0,0,W,H);
+ rg.strokeStyle=col('--line');rg.setLineDash([6,6]);rg.beginPath();rg.arc(W/2,H/2,R,0,7);rg.stroke();rg.setLineDash([]);
+ rg.fillStyle=col('--acc');
+ for(let k=0;k<16;k++){const a=k/16*2*Math.PI,x=Math.cos(a),y=Math.sin(a);let dx2=0,dy2=0;
+  if(pol==='+'){dx2=.5*h*x;dy2=-.5*h*y}else if(pol==='x'){dx2=.5*h*y;dy2=.5*h*x}else{dx2=.5*h*x;dy2=.5*h*y}
+  rg.beginPath();rg.arc(W/2+R*(x+dx2),H/2-R*(y+dy2),8,0,7);rg.fill()}
+ rg.fillStyle=col('--mut');rg.font='15px Inter,sans-serif';rg.fillText('wave travels straight out of the page',12,H-12);
+ if(!still)requestAnimationFrame(ringFrame)}
+requestAnimationFrame(ringFrame);
 const ro=new ResizeObserver(drawDisp);ro.observe(dc);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',drawDisp);
 }

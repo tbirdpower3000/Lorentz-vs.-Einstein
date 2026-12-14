@@ -84,7 +84,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 | 11 | Home cloud chamber | [open](https://claude.ai/artifact/Sg48myVX1iA1VsqNRXHRBC) | [experiments/cloud-chamber.html](experiments/cloud-chamber.html) | Build a $70 to $130 chamber, read particle tracks, and count muons as a home-made time-dilation measurement. Includes safety and a data sheet. |
 | 12 | Experiments: home and Stony Brook | [open](https://claude.ai/artifact/NwjPx6nEzG5hLiziP89WsV) | [experiments/home-and-stony-brook.html](experiments/home-and-stony-brook.html) | Ten home builds (Michelson, cosmic-ray counter, Foucault, Cavendish, fiber Sagnac and more) plus the Stony Brook PHY 445/515 lab and Brookhaven programs. |
 | 13 | Tesla disc pump study | [open](https://claude.ai/artifact/HmPK5D7r4q2UKHcAM8oosJ) | [pages/11-tesla-disc-pump.html](pages/11-tesla-disc-pump.html) | Tesla's bladeless pump moves fluid by viscosity alone. Includes a calculator, measured efficiency against the claims (rotor high, whole machine about 25 to 40%), a bench test of the boundary layer δ = √(ν/ω), and what it says by contrast about empty space. |
-| 14 | **Deriving the medium** (workbook) | [open](https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF) | [pages/12-deriving-the-medium.html](pages/12-deriving-the-medium.html) | Start from one springy wave field and derive contraction, slower clocks, E = γmc², an effective geometry and gravity-like attraction. Ends with the three free parameters that make it your theory, mapped onto the kill criteria. |
+| 14 | **Deriving the medium** (workbook) | [open](https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF) | [pages/12-deriving-the-medium.html](pages/12-deriving-the-medium.html) | Start from one springy wave field and derive contraction, slower clocks, E = γmc², an effective geometry and gravity-like attraction. Also kink–antikink annihilation (φ⁴) and a tensor (shear) medium giving Maxwell, the two gravitational-wave polarizations and GP-B frame dragging. Ends with the three free parameters that make it your theory, mapped onto the kill criteria. |
 
 ---
 
@@ -94,7 +94,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 |--------|---------------|
 | [reports/space-physics-audit.md](reports/space-physics-audit.md) | Full math and physics audit of the first seven pages (December 13). The math held up; about 26 wrong statements were found and fixed on the pages. |
 | [reports/audit-notes/](reports/audit-notes/) | The audit's detailed notes, one file per page. |
-| [calculations/](calculations/) | Per-page fix logs and worked-calculation checks, plus [worked-calculations-summary.md](calculations/worked-calculations-summary.md) and the Python script used for the gravity-medium numbers. |
+| [calculations/](calculations/) | Per-page fix logs and worked-calculation checks, plus [worked-calculations-summary.md](calculations/worked-calculations-summary.md) and the Python script used for the gravity-medium numbers, and [medium_workbook_verify.py](calculations/medium_workbook_verify.py), the sympy checks for the derivation workbook (plus medium_workbook_collisions.py for the collision runs). |
 | [experiments/](experiments/) | Experiment plans and build guides (pages 11 and 12 above). |
 | [pages/](pages/) | Snapshot copies of the theory pages, studies, workbook and simulator. |
 
@@ -138,3 +138,4 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 | 2026-12-13 | Repository created. Added this index, snapshot copies of all 12 pages, the audit report and notes, and the worked calculations. |
 | 2026-12-13 | Hypothesis locked: "Space is a physical medium, described by Lorentz ether theory extended with modern quantum-field and gravitational additions." Experiments page (home and Stony Brook) and cloud chamber page finished. |
 | 2026-12-13 | Audit of the first seven pages completed; fixes applied to every page. |
+| 2026-12-13 | Updated the "Deriving the medium" workbook snapshot (annihilation and tensor steps) and added its sympy and collision scripts. |
