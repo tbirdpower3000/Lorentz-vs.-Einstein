@@ -1,0 +1,54 @@
+name: README index
+
+# The page table, folder table and changelog in README.md are built from the
+# files in catalog/. Pull requests only add or edit those files; this job
+# checks them, and after a merge to main it rebuilds README.md.
+
+on:
+  pull_request:
+    paths: ["catalog/**", "tools/build_readme.py", "README.md"]
+  push:
+    branches: [main]
+    paths: ["catalog/**", "tools/build_readme.py", "README.md", "pages/**", "experiments/**", "reports/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check catalog entries
+        run: python3 tools/build_readme.py --validate
+
+  rebuild:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild README.md from catalog/
+        run: python3 tools/build_readme.py
+      - name: Commit if it changed
+        run: |
+          if git diff --quiet README.md; then
+            echo "README.md already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "Rebuild README index from catalog/"
+          git push
