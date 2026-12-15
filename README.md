@@ -150,7 +150,6 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 <!-- GENERATED changes: built from catalog/changes/ by tools/build_readme.py; edit those files, not these lines -->
 | Date | Change |
 |------|--------|
-| 2026-12-15 | Moved the page table, folder table and changelog into one file per row under catalog/, built into this README by tools/build_readme.py and a GitHub Action, so pull requests running at the same time stop conflicting on README.md. Added section 6 on how to add a page. Fixed the grain-size row, whose \|η\| split the table cell. |
 | 2026-12-14 | Merged PRs 7 to 17. Renumbered the new rows (18 Bell, 19 grain size, 20 vacuum energy, 21 Lagrangian, 22 circle and square) and removed a duplicate experiments row. Re-snapshotted the Bell, grain-size, vacuum energy and Lagrangian pages and the combined and cloud chamber pages from the live versions, so they include their 3D figures. |
 | 2026-12-14 | Added the Bell tests and a preferred now page (row 18) and its check script. Re-snapshotted the combined page, which now links to it (and corrects the Yin 2013 baseline to 15.3 km). Flagged that K5 cannot be triggered by a speed bound alone; a rewording is proposed on the new page. |
 | 2026-12-14 | Added the Grain-size prediction page (row 19) and its check script. Corrects the quadratic grain bound to 9.3×10⁻²⁸ m for a cubic lattice (research-path page used 2.9×10⁻²⁸ m without the lattice factor). |
