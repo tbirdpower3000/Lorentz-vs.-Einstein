@@ -8,6 +8,18 @@ This repository is the home of an independent study of one question: **is space 
 
 ---
 
+## AI use and responsibility
+
+This project is written with an AI assistant (Claude, by Anthropic). It follows the 4D AI Fluency framework (Dakan, Feller and Anthropic, 2025, CC BY-NC-SA 4.0).
+
+- **What Claude does:** drafts the pages, derivations, check scripts and simulations; searches and summarizes papers; runs math reviews; prepares repo snapshots and pull requests.
+- **What the project owner does:** chooses the questions and the working framework, sets the kill criteria, makes every safety, legal and spending decision, reviews each page before it is filed here, and decides what is published.
+- **How the work is checked:** numbers are worked in scripts or written checks in calculations/ that anyone can rerun; each page cites its sources; two project-wide math reviews have been run (26 and 13 fixes). A hand-check list (row 26) gives one number per page to recompute by hand; not every row has been hand-checked yet.
+- **Limits:** AI output can be wrong while sounding confident, and none of this is peer reviewed. Treat the pages as a worked notebook, not as established results. If you find an error, please open an issue.
+- **Responsibility:** the project owner takes responsibility for what is published here. Any prediction sent to a physicist is written by the owner, with AI used only to check it.
+
+---
+
 ## 1. Scientific statement
 
 **Research question.** How do material objects interact with space, especially at speeds approaching the speed of light (c) and near large masses? Is space better described as a physical medium (a Lorentz-type aether) or as a geometry with no preferred frame (Einstein)?
@@ -94,6 +106,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 | 20 | **Vacuum energy test** | [open](https://claude.ai/artifact/VaW41goK9arD6o4ePRe9m3) | [pages/18-vacuum-energy-test.html](pages/18-vacuum-energy-test.html) | Can the medium cancel its own 10¹²⁰ vacuum energy the way Volovik's superfluid does? Yes: a settled grain medium has ε − μn = −P = 0, shown in an interactive grain chain (zero-point energy absorbed by a 4.8% spacing change). No: the leftover. Matter residue gives 2.6×10⁻⁵ of the measured 5.25×10⁻¹⁰ J/m³, a fixed share of critical density is ruled out, and Klinkhamer–Volovik relaxation gives 0.36 of it but behaves like matter. Also shows the workbook's "tension" must be a stiffness. Includes a relaxation simulator and DES/DESI evolving dark-energy hints. Numbers from `calculations/vacuum_energy_verify.py`. |
 | 21 | **The medium as a Lagrangian** (starter workbook) | [open](https://claude.ai/artifact/JJ7cdpC3Eo9ehD35kBvsD7) | [pages/19-medium-as-lagrangian.html](pages/19-medium-as-lagrangian.html) | The Lagrangian toolkit from a thrown ball up (action, Euler–Lagrange, Noether, field Lagrangians), then the medium rewritten in it: wave field, Maxwell, gravity index, river flow, grain term. The flow is exactly the shift of Hořava gravity, and u = √(2GM/r) follows from one constraint. Ends side by side with GR, Einstein-aether and Hořava. 22 sympy checks in `calculations/lagrangian_workbook_verify.py`. |
 | 22 | **Circle and square of c** | [open](https://claude.ai/artifact/9tWF7CBqQ4JS4mUuAR222t) | [pages/20-circle-and-square.html](pages/20-circle-and-square.html) | Built from a hand sketch (circle of radius c in a square, with E = mc² and 1/c² = μ0ε0). Read as a speed circle, v² + (c/γ)² = c² exactly: the light clock seen from the medium. Scaling it gives the energy triangle E² = (pc)² + (mc²)²; the Gudermannian links its angle to rapidity on the Minkowski hyperbola. True lengths (chord c√2, arc πc/2), the square as forbidden states, and μ0ε0 setting the circle's size, which shrinks to c/n in the gravity-medium model. Checks in [calculations/circle_square_verify.py](calculations/circle_square_verify.py). |
+| 26 | **Using AI well: the 4Ds** | [open](https://claude.ai/artifact/5u83bGEfWcJD9JEHWsPgbr) | [pages/22-ai-fluency.html](pages/22-ai-fluency.html) | The AI Fluency framework (Delegation, Description, Discernment, Diligence; Dakan, Feller and Anthropic 2025) applied to this project: decisions the AI must not make (physics verdicts, framework, kill criteria, safety, legal, money, what goes public, the prediction card), a request template for new studies, a five-minute check, one hand-check number per page with its source, kill criteria K1–K7 tied to checkable numbers, and the AI-use note above. Numbers from [calculations/ai_fluency_verify_boxes.py](calculations/ai_fluency_verify_boxes.py). |
 
 ---
 
@@ -146,6 +159,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 
 | Date | Change |
 |------|--------|
+| 2026-12-15 | Added an "AI use and responsibility" section at the top and the Using AI well (4Ds) page (row 26; rows 23 to 25 are in open PRs) with its hand-check script. |
 | 2026-12-14 | Merged PRs 7 to 17. Renumbered the new rows (18 Bell, 19 grain size, 20 vacuum energy, 21 Lagrangian, 22 circle and square) and removed a duplicate experiments row. Re-snapshotted the Bell, grain-size, vacuum energy and Lagrangian pages and the combined and cloud chamber pages from the live versions, so they include their 3D figures. |
 | 2026-12-14 | Added the Bell tests and a preferred now page (row 18) and its check script. Re-snapshotted the combined page, which now links to it (and corrects the Yin 2013 baseline to 15.3 km). Flagged that K5 cannot be triggered by a speed bound alone; a rewording is proposed on the new page. |
 | 2026-12-14 | Added the Grain-size prediction page (row 19) and its check script. Corrects the quadratic grain bound to 9.3×10⁻²⁸ m for a cubic lattice (research-path page used 2.9×10⁻²⁸ m without the lattice factor). |
