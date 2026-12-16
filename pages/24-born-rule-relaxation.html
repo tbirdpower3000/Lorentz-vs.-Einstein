@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settling to the Born rule</title>
+<meta name="claude:search" content="A simulation study of pilot-wave (Bohmian) quantum mechanics: particles started out of quantum equilibrium in a box relax toward the Born rule, and the page measures how fast, for 4 to 25 wave modes. A second simulation shows that unsettled entangled particles would allow an instant signal between two labs, while settled ones do not. Charts of the H-function decay and the signal, plus notes for researchers on the preferred frame, the cosmic microwave background test and propulsion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#170a14);--ink:light-dark(#22101c,#f5e9f0);--soft:light-dark(#6a4f60,#c7aebd);
+--field:#3a0f2c;--fieldink:#fbeef5;--alt:light-dark(#f7ecf2,#22101c);--rule:light-dark(#ead3df,#4a2a3d);
+--acc:light-dark(#c2410c,#ff9a6a);--card:light-dark(#fcf6f9,#1d0d18);
+--ok:light-dark(#d7f0df,#16382a);--okt:light-dark(#11552e,#8fe0ae);
+--bd:light-dark(#fdf0c9,#3a2f10);--bdt:light-dark(#6b4d00,#f2cf6b);
+--no:light-dark(#fbdcd6,#45161a);--not:light-dark(#8a1c0e,#ff9c8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:20px}
+a{color:var(--acc);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.6vw,50px)}h2{font-size:clamp(25px,3.2vw,36px)}h3{font-size:20px;margin:1.2em 0 .3em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding-block:clamp(28px,4vw,60px)}
+.alt{background:var(--alt)}
+p{max-width:72ch}
+header{background:var(--field);color:var(--fieldink);padding:clamp(26px,4vw,50px) 0 clamp(24px,3vw,40px)}
+header p{color:#f2dbe7;margin:.35em 0}
+header a{color:#ffc29e}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kicker{font-size:15px;color:#e3b9cf;margin-bottom:10px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.fig{background:#55183f;border-radius:12px;padding:12px 14px}
+.fig b{display:block;font:700 clamp(22px,2.6vw,30px)/1.1 "Space Grotesk",sans-serif;color:#fff}
+.fig span{font-size:14px;color:#ecc8da}
+.fig.hot b{color:#ffb48a}
+.panel{background:#55183f;border-radius:14px;padding:16px}
+.panel h2{font-size:20px;color:#fff;margin:0 0 4px}
+.panel .sub{font-size:14px;color:#ecc8da;margin:0 0 8px}
+svg text{font-family:Inter,sans-serif}
+#hchart{width:100%;height:340px;display:block}#schart{width:100%;height:300px;display:block;background:var(--card);border:1px solid var(--rule);border-radius:12px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:#f4dbe8;margin-top:6px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+nav.scroll{display:flex;gap:18px;padding-block:12px;border-bottom:1px solid var(--rule);white-space:nowrap;font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(16px,2.4vw,32px)}
+.plain{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.plain h3{margin-top:0}
+.eq{background:var(--card);border-radius:10px;padding:10px 14px;font:15.5px/1.7 "Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto;white-space:nowrap;margin:.6em 0}
+.lbl{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:10px;margin-right:6px}
+.lbl.m{background:var(--ok);color:var(--okt)}.lbl.o{background:var(--bd);color:var(--bdt)}.lbl.f{background:var(--no);color:var(--not)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:.6em 0}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--soft)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.checks{list-style:none;padding:0;margin:.4em 0;display:grid;gap:6px}
+.checks li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;align-items:baseline}
+.checks b{font:600 13px Inter,sans-serif;background:var(--ok);color:var(--okt);border-radius:8px;padding:1px 6px;text-align:center}
+.tracer{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:20px;align-items:start}
+@media(max-width:880px){.tracer{grid-template-columns:minmax(0,1fr)}}
+#ray{width:100%;height:380px;display:block;background:var(--card);border-radius:12px;border:1px solid var(--rule)}
+.ctl label{display:block;font-size:14.5px;margin-top:10px}
+.ctl output{font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.out div{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:8px 10px;font-size:13.5px;color:var(--soft)}
+.out b{display:block;font:600 18px "Space Grotesk",sans-serif;color:var(--ink)}
+.bars{display:grid;gap:8px;margin:.6em 0}
+.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14.5px}
+.bar .t{height:20px;background:var(--alt);border-radius:6px;overflow:hidden;border:1px solid var(--rule)}
+.bar .t i{display:block;height:100%;background:var(--acc)}
+.bar .v{font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 4.8em}.bar .t{grid-column:1/-1;grid-row:2}}
+pre{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;font-size:14px}
+.copy{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+footer{background:var(--field);color:#f2dbe7;padding:24px 0;font-size:14px}
+footer a{color:#ffc29e}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header>
+<div class="wrap hero">
+<div>
+<div class="kicker">Free-thinker direction 2 · Quantum nonlocality needs a "now"</div>
+<h1>Out-of-balance quantum particles settle in a few wave periods, and before they do, they can signal instantly</h1>
+<p>In pilot-wave theory, quantum randomness is a balance state, like cream fully stirred into coffee. We started particles out of balance in a box and watched them settle. The coarse-grained gap from quantum balance fell by half every <b>3.0</b> time units with 16 modes mixed. More modes meant faster settling: time ∝ M<sup>−1.24</sup> over 4 to 25 modes. The published result is M<sup>−1</sup>. In a second simulation, lab A's local choice shifted lab B's results <b>34×</b> above the noise for unsettled particles, and by zero for settled ones.</p>
+<div class="figs">
+<div class="fig hot"><b>τ ∝ M<sup>−1.24</sup></b><span>settling time against number of modes M (published: M⁻¹)</span></div>
+<div class="fig"><b>τ = 4.40</b><span>settling time τ for 16 modes, in box units (average of 4 waves)</span></div>
+<div class="fig hot"><b>34×</b><span>signal above noise at lab B from lab A's choice, unsettled particles</span></div>
+<div class="fig"><b>10⁻¹⁵</b><span>B's shift for settled (Born-rule) particles: the no-signalling theorem holds</span></div>
+</div>
+</div>
+<div class="panel">
+<h2>Settling toward the Born rule</h2>
+<p class="sub">Coarse-grained gap from quantum balance, H̄(t), log scale, for 4 to 25 modes. Dotted: particles started in balance, which stay at the noise floor.</p>
+<svg id="hchart" role="img" aria-label="H function decaying over time for four mode numbers"></svg>
+<div class="key" id="hkey"></div>
+</div>
+</div>
+</header>
+
+<div class="wrap"><nav class="scroll" aria-label="Sections">
+<a href="#plain">Plain idea</a><a href="#model">The model</a><a href="#results">Settling times</a><a href="#signal">Instant signal</a><a href="#unify">For unification</a><a href="#cosmo">The sky test</a><a href="#propulsion">For propulsion</a><a href="#run">Run it yourself</a><a href="#sources">Sources</a>
+</nav></div>
+
+<section class="band" id="plain">
+<div class="wrap cols">
+<div>
+<h2>The plain idea</h2>
+<p>Bohm's version of quantum theory says every particle has a real position at all times, steered by its wave. The famous randomness of quantum results (the Born rule: probability = |ψ|²) is then not a law. It is a balance state, like a gas that has spread evenly through a room, or cream fully stirred into coffee.</p>
+<p>Antony Valentini asked the obvious next question: what if some particles were never stirred? Then they would break quantum rules. They could be measured more sharply than the uncertainty principle allows, and an entangled pair could carry a real instant signal. That signal would reveal the hidden "now" that your ether picture needs.</p>
+<p>So two numbers matter. How fast does an unstirred system stir itself? And how big is the signal before it does? This page computes both.</p>
+</div>
+<div class="plain">
+<h3>Symbols on this page</h3>
+<p><b>ψ</b> (psi): the wave. <b>|ψ|²</b>: the Born-rule density. <b>ρ</b> (rho): where the particles actually are. <b>M</b>: number of wave modes mixed together. <b>H̄</b> (H-bar): the gap between ρ and |ψ|², averaged over small cells. H̄ = 0 means quantum balance. <b>τ</b> (tau): settling time, the time for H̄ to fall by a factor e ≈ 2.72. <b>ħ, m</b>: Planck's constant and the particle mass, both set to 1.</p>
+<p><span class="lbl m">Measured</span> an experiment found it. <span class="lbl o">Model</span> a theory predicts it. <span class="lbl f">Open</span> nobody knows yet. <span class="lbl m">Simulated</span> this page's code computed it.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="model">
+<div class="wrap cols">
+<div>
+<h2>The model</h2>
+<p>One particle in a square box of side π (ħ = m = 1), the standard test case of Valentini &amp; Westman (2005) and Towler, Russell &amp; Valentini (2012). The wave mixes M = K² box modes with equal weights and random phases:</p>
+<div class="eq">ψ = Σ c<sub>mn</sub> (2/π) sin(mx) sin(ny) e<sup>−iE<sub>mn</sub>t</sup>,  E<sub>mn</sub> = (m² + n²)/2</div>
+<p>Each particle moves with the guidance law (velocity = how fast the wave's phase changes in space):</p>
+<div class="eq">v = Im(∇ψ / ψ)</div>
+<p>Start: particles drawn from sin²x sin²y, the shape of the lowest mode, which is not |ψ(0)|². That is the same start the 2012 paper used. Gap measure, over a 16 × 16 grid of cells:</p>
+<div class="eq">H̄(t) = Σ<sub>cells</sub> ρ̄ ln(ρ̄ / |ψ|²‾)</div>
+</div>
+<div class="plain">
+<h3>Built-in checks</h3>
+<p><span class="lbl m">Pass</span> <b>Balance is kept.</b> Particles started from |ψ(0)|² stay at H̄ ≤ 0.0027, close to the sampling-noise floor of 0.0013 for 100,000 particles (theory: (cells − 1)/2N). The small excess grows with M and comes from integration error near the wave's nodes; it is under 0.3% of the starting gap.</p>
+<p><span class="lbl m">Pass</span> <b>Step size.</b> Cutting the time step from 0.005 to 0.0025 changes H̄ by under 1% at all times (16 modes, t ≤ 6).</p>
+<p><span class="lbl m">Pass</span> <b>Walls.</b> ψ vanishes on the walls, so no particle can leave the box.</p>
+<p><span class="lbl f">Limit</span> 16 × 16 cells and 100,000 particles. The 2012 paper used 1024 cells and a backward-tracking method that is free of sampling noise. Our τ values are for this cell size. The paper found τ depends on cell size in no simple way.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="results">
+<div class="wrap cols">
+<div>
+<h2>Settling times</h2>
+<p>H̄ falls roughly exponentially, with wiggles as the wave's pattern beats. Settling time τ is fitted from the start until the gap reaches 3× the noise floor. Each size was run with 4 different random sets of wave phases, because a single wave can settle unusually fast or slow. Bars: average (geometric mean); grey text: slowest and fastest of the four.</p>
+<div class="bars" id="taubars"></div>
+<p>Fit across the four sizes: <b>τ ∝ M<sup>−1.24</sup></b>. With 4 modes the gap is still large at the end of the run (H̄ about 0.25), so its τ is an extrapolation past the run's end. Towler, Russell &amp; Valentini (2012) report "τ ∝ M<sup>−1</sup> … fairly robust for all coarse-graining lengths", for M = 4 to 64. Our exponent agrees with that law within the scatter between random waves of the same size.</p>
+</div>
+<div class="plain">
+<h3>What a box unit is in real life</h3>
+<p>The time unit is m ℓ²/ħ, where ℓ is the box side divided by π. For an electron in a 1 nm box that is 8.8×10⁻¹⁶ s, so τ for 16 modes is about <b>3.8×10⁻¹⁵ s</b>. For an atom-sized box it is shorter still.</p>
+<p><span class="lbl o">Model</span> So any lab system made of ordinary matter, which has been bumped and mixed for billions of years, should be in quantum balance to astonishing precision. That is why the search looks at the early universe (below), not at a lab bench.</p>
+<p><span class="lbl f">Open</span> Not every state settles. Abraham, Colin &amp; Valentini (2014) found 4-mode oscillator states whose gap levels off above 10% of its start, depending on the phases. Which systems keep a residue is an open question.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="signal">
+<div class="wrap cols">
+<div>
+<h2>The instant signal, simulated</h2>
+<p>Two particles in separate traps share one entangled wave: ψ<sub>0</sub> = [φ<sub>0</sub>(x<sub>1</sub>)φ<sub>0</sub>(x<sub>2</sub>) + φ<sub>1</sub>(x<sub>1</sub>)φ<sub>1</sub>(x<sub>2</sub>)]/√2. At t = 0, lab A either leaves trap 1 alone or tightens it to twice the frequency. Nothing touches particle 2. Lab B records the spread ⟨x<sub>2</sub>²⟩ of its particles.</p>
+<svg id="schart" role="img" aria-label="Lab B spread over time for A's two choices, settled and unsettled particles"></svg>
+<div class="key" id="skey" style="color:var(--soft)"></div>
+</div>
+<div>
+<h3>Result</h3>
+<p><span class="lbl m">Simulated</span> <b>Settled particles</b> (ρ = |ψ|²): B's spread is the same whatever A does. The exact quantum prediction differs by 1.6×10⁻¹⁵ (rounding), and the particle ensemble by at most 0.0068, its finite-sample noise.</p>
+<p><span class="lbl m">Simulated</span> <b>Unsettled particles</b> (|ψ|² squeezed by 0.6): B's spread changes by up to 0.23 (out of 0.55) at t = 1.7, which is <b>34×</b> the settled case's noise. Nothing travels from A to B in the model. The change is instant along the model's "now", whatever the distance.</p>
+<p><span class="lbl o">Model</span> This is Valentini's 1991 result made concrete: the no-signalling rule of quantum theory holds only in balance. Out of balance, the hidden preferred frame becomes a measurable fact.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="unify">
+<div class="wrap cols">
+<div>
+<h2>For a researcher: what this says about unification</h2>
+<p><span class="lbl o">Model</span> Pilot-wave theory with a preferred "now" reproduces all of standard quantum mechanics in balance, including Bell violations (see <a href="https://claude.ai/artifact/27hwK9c6sE9hQPJu7trBn9">Bell tests and a preferred now</a>). In balance the "now" is invisible, so it is interpretation, not physics.</p>
+<p><span class="lbl m">Simulated</span> Out of balance, the "now" is visible: lab B can read lab A's choice instantly. This is the one route by which an ether's preferred frame could show up in quantum experiments. It turns the Bell page's K5 question ("can the frame be detected?") into a concrete one: find unsettled matter.</p>
+<p><span class="lbl f">Open</span> This conflicts head-on with relativity's equal footing of all frames. A unified theory built on a medium would have to say what sets the "now" (the CMB frame is the natural candidate) and why we see balance everywhere today. The settling times above answer the second half: mixing is very fast.</p>
+</div>
+<div class="plain">
+<h3>Concrete next problems</h3>
+<p>1. Run the box with 36 and 64 modes and finer cells on the RTX 3060, to check the M<sup>−1</sup> law past where this cloud run stops.</p>
+<p>2. Look for residue: scan the random phases for 4-mode states that never settle (Abraham et al. 2014) and measure what fraction do.</p>
+<p>3. Put the signal test in the simulator as a tab: slider for the squeeze factor, readout of B's shift against the noise.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="cosmo">
+<div class="wrap cols">
+<div>
+<h2>The sky test: leftover imbalance from the Big Bang</h2>
+<p><span class="lbl o">Model</span> Valentini (2010) argued that if the universe started out of balance, inflation could freeze the imbalance into very long wavelengths. Waves stretched beyond the horizon stop evolving, so they never get the chance to settle. Short wavelengths settle; the longest ones may not.</p>
+<p><span class="lbl o">Model</span> The prediction is a shortfall of power in the cosmic microwave background at the largest angles. Colin &amp; Valentini (2015) give its shape as a function of wavenumber, with power suppressed at long wavelengths and approaching a constant at short ones.</p>
+<p><span class="lbl m">Measured</span> Planck does see less power than expected at the largest angles (the low-multipole deficit), and a two-point correlation that is smaller than expected at large separations. Cosmic variance makes these features only weakly significant, and other explanations exist.</p>
+<p><span class="lbl f">Open</span> Whether that deficit is relic quantum imbalance. A clean test would need the predicted shape matched across several data sets.</p>
+</div>
+<div class="plain">
+<h3>Why settling time is the key number</h3>
+<p>A mode settles if it gets several τ of evolution before it is stretched past the horizon. Our runs show τ falls as more modes mix in, which is why short wavelengths, with many interacting modes, settle first. That is the whole logic of the sky test in one line.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="propulsion">
+<div class="wrap">
+<h2>For a researcher: what this says about propulsion</h2>
+<p><span class="lbl o">Model</span> Nothing here gives thrust. Unsettled matter would allow instant signalling and measurements finer than the uncertainty principle, but forces still act through the same wave, and no mechanism for net push appears. If a relic of unsettled matter were ever found, its first use would be communication and precision measurement, not a drive.</p>
+<p><span class="lbl f">Limit</span> No unsettled matter has ever been found, and the settling times above suggest none survives in ordinary matter.</p>
+</div>
+</section>
+
+<section class="band alt" id="run">
+<div class="wrap">
+<h2>Run it yourself</h2>
+<p>Scripts are in the repo under <code>simulations/born-rule-relaxation/</code>. The box simulation uses your NVIDIA card if CuPy is installed.</p>
+<pre id="cmd">pip install numpy scipy
+pip install cupy-cuda12x                    # optional, RTX 3060
+python relax_sim.py --K 2 3 4 5 --control   # settling times, 4 to 25 modes
+python relax_sim.py --K 6 8 --N 1000000     # 36 and 64 modes (GPU)
+python signal_sim.py                        # the instant-signal test</pre>
+<button class="copy" id="cp" type="button">Copy commands</button>
+<p>Each box run took about 13 minutes on one cloud CPU core (with its control run).</p>
+</div>
+</section>
+
+<section class="band" id="sources">
+<div class="wrap">
+<h2>Sources</h2>
+<ul>
+<li>D. Bohm, "A suggested interpretation of the quantum theory in terms of hidden variables I", Phys. Rev. 85, 166 (1952).</li>
+<li>A. Valentini, "Signal-locality, uncertainty, and the subquantum H-theorem. I", Phys. Lett. A 156, 5 (1991).</li>
+<li>A. Valentini &amp; H. Westman, "Dynamical origin of quantum probabilities", Proc. R. Soc. A 461, 253 (2005). <a href="https://arxiv.org/abs/quant-ph/0403034">arXiv:quant-ph/0403034</a></li>
+<li>M. D. Towler, N. J. Russell &amp; A. Valentini, "Time scales for dynamical relaxation to the Born rule", Proc. R. Soc. A 468, 990 (2012). <a href="https://arxiv.org/abs/1103.1589">arXiv:1103.1589</a></li>
+<li>E. Abraham, S. Colin &amp; A. Valentini, "Long-time relaxation in pilot-wave theory", J. Phys. A 47, 395306 (2014). <a href="https://arxiv.org/abs/1310.1899">arXiv:1310.1899</a></li>
+<li>A. Valentini, "Inflationary cosmology as a probe of primordial quantum mechanics", Phys. Rev. D 82, 063513 (2010). <a href="https://arxiv.org/abs/0805.0163">arXiv:0805.0163</a></li>
+<li>S. Colin &amp; A. Valentini, "Robust predictions for the large-scale cosmological power deficit from primordial quantum nonequilibrium" (2015). <a href="https://arxiv.org/abs/1510.03508">arXiv:1510.03508</a></li>
+<li>S. Colin &amp; A. Valentini, "Primordial quantum nonequilibrium and large-scale cosmic anomalies", Phys. Rev. D 92, 043520 (2015). <a href="https://arxiv.org/abs/1407.8262">arXiv:1407.8262</a></li>
+</ul>
+<p>Back to the <a href="https://claude.ai/artifact/W6Q57A57Limkd2ywTayci6">Free-thinker research path</a> · <a href="https://claude.ai/artifact/27hwK9c6sE9hQPJu7trBn9">Bell tests and a preferred now</a> · <a href="https://claude.ai/artifact/1RVrbSfdqdmAgD1gwggEc4">A sonic black hole, simulated</a></p>
+</div>
+</section>
+<footer><div class="wrap">Every simulated number on this page comes from relax_sim.py and signal_sim.py, run Dec 2026. Paper results checked against the arXiv texts, Dec 2026.</div></footer>
+
+<script>
+{
+const R = [{"M":4,"tau":25.50750351270923,"tmin":13.548406554094203,"tmaxs":45.996295919181236,"t":[0.0,0.47,0.94,1.41,1.88,2.35,2.82,3.29,3.76,4.23,4.7,5.17,5.64,6.11,6.58,7.05,7.52,7.99,8.46,8.93,9.4,9.87,10.34,10.81,11.28,11.75,12.22,12.69,13.16,13.63,14.1,14.57,15.04,15.51,15.98,16.45,16.92,17.39,17.86,18.33,18.8],"H":[0.49241,0.42163,0.39023,0.37742,0.35127,0.32817,0.26187,0.27218,0.26048,0.25959,0.29635,0.27725,0.26195,0.24313,0.26668,0.2465,0.21724,0.19714,0.17635,0.1879,0.17168,0.1744,0.17806,0.17918,0.1747,0.16227,0.16673,0.17136,0.15201,0.13717,0.13752,0.11804,0.11095,0.12146,0.12148,0.12681,0.12383,0.11566,0.10875,0.10467,0.10881],"H_control":[0.00135,0.00115,0.00132,0.00121,0.00137,0.00118,0.00136,0.0011,0.00136,0.00123,0.00128,0.00131,0.00117,0.00138,0.00131,0.00131,0.00132,0.00134,0.00138,0.00143,0.0013,0.00131,0.00131,0.0014,0.00148,0.00123,0.00138,0.00124,0.00123,0.00143,0.00154,0.00145,0.00142,0.00136,0.00129,0.00135,0.00135,0.00149,0.00153,0.00137,0.00133]},{"M":9,"tau":12.063879505005739,"tmin":8.011829725926354,"tmaxs":18.522242710053845,"t":[0.0,0.47,0.94,1.41,1.88,2.35,2.82,3.29,3.76,4.23,4.7,5.17,5.64,6.11,6.58,7.05,7.52,7.99,8.46,8.93,9.4,9.87,10.34,10.81,11.28,11.75,12.22,12.69,13.16,13.63,14.1,14.57,15.04,15.51,15.98,16.45,16.92,17.39,17.86,18.33,18.8],"H":[0.48514,0.33032,0.33275,0.31801,0.32641,0.30452,0.27967,0.29306,0.26876,0.2547,0.2913,0.25241,0.25653,0.2709,0.27772,0.26049,0.28592,0.25296,0.23924,0.21629,0.19728,0.20174,0.19619,0.21777,0.20199,0.16667,0.19386,0.20659,0.20248,0.20675,0.17994,0.15678,0.14842,0.16616,0.14716,0.10946,0.14193,0.17132,0.12364,0.1407,0.13478],"H_control":[0.00135,0.00136,0.00116,0.00137,0.00142,0.00129,0.00121,0.00146,0.00119,0.00156,0.00128,0.00126,0.00129,0.00131,0.00141,0.0012,0.00141,0.00147,0.00142,0.00122,0.00135,0.00123,0.00115,0.00115,0.0014,0.00137,0.00133,0.00135,0.00115,0.0013,0.0014,0.00159,0.00136,0.00139,0.00133,0.00151,0.00128,0.00129,0.00127,0.00136,0.00147]},{"M":16,"tau":4.3958828253086075,"tmin":4.076424155491234,"tmaxs":4.900546472023832,"t":[0.0,0.47,0.94,1.41,1.88,2.35,2.82,3.29,3.76,4.23,4.7,5.17,5.64,6.11,6.58,7.05,7.52,7.99,8.46,8.93,9.4,9.87,10.34,10.81,11.28,11.75,12.22,12.69,13.16,13.63,14.1,14.57,15.04,15.51,15.98,16.45,16.92,17.39,17.86,18.33,18.8],"H":[0.90084,0.64585,0.5128,0.47486,0.47225,0.4256,0.3733,0.35225,0.35658,0.29495,0.2846,0.26991,0.2275,0.19319,0.17554,0.13964,0.1196,0.11594,0.08453,0.09612,0.08434,0.08309,0.06194,0.05914,0.05443,0.05238,0.03752,0.03545,0.03209,0.02756,0.02366,0.02358,0.02185,0.01944,0.01537,0.01709,0.0147,0.01392,0.01121,0.01096,0.00964],"H_control":[0.00134,0.00121,0.00138,0.00143,0.00141,0.00128,0.00142,0.00158,0.00137,0.00138,0.00148,0.00172,0.00156,0.00179,0.00146,0.00153,0.00168,0.00149,0.00168,0.00153,0.00157,0.00159,0.00156,0.00154,0.00177,0.00192,0.00183,0.00163,0.00171,0.0016,0.0017,0.00163,0.0017,0.0017,0.00145,0.00161,0.00196,0.00146,0.00175,0.00164,0.00195]},{"M":25,"tau":2.8648878993492053,"tmin":2.268921375099544,"tmaxs":3.44534288329337,"t":[0.0,0.47,0.94,1.41,1.88,2.35,2.82,3.29,3.76,4.23,4.7,5.17,5.64,6.11,6.58,7.05,7.52,7.99,8.46,8.93,9.4,9.87,10.34,10.81,11.28,11.75,12.22,12.69,13.16,13.63,14.1,14.57,15.04,15.51,15.98,16.45,16.92,17.39,17.86,18.33,18.8],"H":[1.25314,0.86336,0.69823,0.57278,0.52251,0.42625,0.37061,0.34608,0.25566,0.21715,0.16411,0.1517,0.10766,0.07674,0.06732,0.05329,0.04598,0.03971,0.03108,0.02492,0.02336,0.01778,0.01166,0.01018,0.00924,0.0078,0.00633,0.00627,0.00539,0.00451,0.00464,0.00393,0.0036,0.00331,0.0028,0.00292,0.00261,0.00253,0.00291,0.00252,0.0023],"H_control":[0.00138,0.00143,0.00168,0.00222,0.00214,0.00226,0.00205,0.00204,0.00235,0.00234,0.00234,0.00275,0.00196,0.00232,0.00251,0.00219,0.002,0.00265,0.00249,0.00236,0.00253,0.00247,0.00214,0.00249,0.0024,0.00207,0.00245,0.00211,0.00214,0.00204,0.00271,0.00236,0.00206,0.00252,0.00236,0.0022,0.00207,0.00233,0.00251,0.00202,0.002]}], S = {"t":[0.0,0.01,0.02,0.03,0.04,0.05,0.06,0.07,0.08,0.09,0.1,0.11,0.12,0.13,0.14,0.15,0.16,0.17,0.18,0.19,0.2,0.21,0.22,0.23,0.24,0.25,0.26,0.27,0.28,0.29,0.3,0.31,0.32,0.33,0.34,0.35,0.36,0.37,0.38,0.39,0.4,0.41,0.42,0.43,0.44,0.45,0.46,0.47,0.48,0.49,0.5,0.51,0.52,0.53,0.54,0.55,0.56,0.57,0.58,0.59,0.6,0.61,0.62,0.63,0.64,0.65,0.66,0.67,0.68,0.69,0.7,0.71,0.72,0.73,0.74,0.75,0.76,0.77,0.78,0.79,0.8,0.81,0.82,0.83,0.84,0.85,0.86,0.87,0.88,0.89,0.9,0.91,0.92,0.93,0.94,0.95,0.96,0.97,0.98,0.99,1.0,1.01,1.02,1.03,1.04,1.05,1.06,1.07,1.08,1.09,1.1,1.11,1.12,1.13,1.14,1.15,1.16,1.17,1.18,1.19,1.2,1.21,1.22,1.23,1.24,1.25,1.26,1.27,1.28,1.29,1.3,1.31,1.32,1.33,1.34,1.35,1.36,1.37,1.38,1.39,1.4,1.41,1.42,1.43,1.44,1.45,1.46,1.47,1.48,1.49,1.5,1.51,1.52,1.53,1.54,1.55,1.56,1.57,1.58,1.59,1.6,1.61,1.62,1.63,1.64,1.65,1.66,1.67,1.68,1.69,1.7,1.71,1.72,1.73,1.74,1.75,1.76,1.77,1.78,1.79,1.8,1.81,1.82,1.83,1.84,1.85,1.86,1.87,1.88,1.89,1.9,1.91,1.92,1.93,1.94,1.95,1.96,1.97,1.98,1.99,2.0,2.01,2.02,2.03,2.04,2.05,2.06,2.07,2.08,2.09,2.1,2.11,2.12,2.13,2.14,2.15,2.16,2.17,2.18,2.19,2.2,2.21,2.22,2.23,2.24,2.25,2.26,2.27,2.28,2.29,2.3,2.31,2.32,2.33,2.34,2.35,2.36,2.37,2.38,2.39,2.4,2.41,2.42,2.43,2.44,2.45,2.46,2.47,2.48,2.49,2.5,2.51,2.52,2.53,2.54,2.55,2.56,2.57,2.58,2.59,2.6,2.61,2.62,2.63,2.64,2.65,2.66,2.67,2.68,2.69,2.7,2.71,2.72,2.73,2.74,2.75,2.76,2.77,2.78,2.79,2.8,2.81,2.82,2.83,2.84,2.85,2.86,2.87,2.88,2.89,2.9,2.91,2.92,2.93,2.94,2.95,2.96,2.97,2.98,2.99,3.0],"s1.0":{"a":[1.002,1.002,1.002,1.002,1.002,1.002,1.002,1.002,1.0019,1.0019,1.0019,1.0018,1.0018,1.0017,1.0017,1.0016,1.0016,1.0015,1.0014,1.0013,1.0013,1.0012,1.0011,1.001,1.001,1.0009,1.0008,1.0008,1.0007,1.0007,1.0006,1.0005,1.0005,1.0004,1.0003,1.0003,1.0002,1.0001,1.0001,1.0,0.9999,0.9998,0.9998,0.9997,0.9996,0.9995,0.9995,0.9994,0.9994,0.9993,0.9992,0.9992,0.9991,0.9991,0.9991,0.999,0.999,0.9989,0.9989,0.9988,0.9988,0.9987,0.9987,0.9986,0.9985,0.9985,0.9984,0.9984,0.9983,0.9982,0.9982,0.9981,0.998,0.998,0.9979,0.9978,0.9978,0.9977,0.9976,0.9976,0.9975,0.9974,0.9974,0.9973,0.9973,0.9972,0.9972,0.9971,0.9971,0.997,0.997,0.9969,0.9969,0.9968,0.9968,0.9967,0.9967,0.9967,0.9966,0.9966,0.9965,0.9965,0.9965,0.9964,0.9964,0.9964,0.9963,0.9963,0.9962,0.9962,0.9962,0.9961,0.9961,0.996,0.996,0.9959,0.9959,0.9958,0.9958,0.9957,0.9957,0.9956,0.9956,0.9955,0.9955,0.9954,0.9953,0.9953,0.9952,0.9952,0.9952,0.9952,0.9951,0.9951,0.9951,0.9952,0.9952,0.9952,0.9952,0.9952,0.9952,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.995,0.995,0.995,0.995,0.995,0.995,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9951,0.9952,0.9952,0.9953,0.9953,0.9954,0.9954,0.9955,0.9955,0.9956,0.9956,0.9957,0.9957,0.9958,0.9958,0.9959,0.9959,0.996,0.996,0.9961,0.9961,0.9962,0.9962,0.9962,0.9963,0.9963,0.9964,0.9964,0.9964,0.9965,0.9965,0.9965,0.9966,0.9966,0.9967,0.9967,0.9968,0.9968,0.9968,0.9969,0.9969,0.997,0.997,0.9971,0.9971,0.9972,0.9972,0.9973,0.9974,0.9974,0.9975,0.9975,0.9976,0.9977,0.9977,0.9978,0.9979,0.9979,0.998,0.9981,0.9981,0.9982,0.9983,0.9983,0.9984,0.9985,0.9985,0.9986,0.9986,0.9987,0.9987,0.9988,0.9988,0.9989,0.9989,0.999,0.999,0.9991,0.9991,0.9992,0.9992,0.9993,0.9993,0.9994,0.9994,0.9995,0.9996,0.9997,0.9997,0.9998,0.9999,0.9999,1.0,1.0001,1.0002,1.0002,1.0003,1.0004,1.0004,1.0005,1.0006,1.0006,1.0007,1.0008,1.0008,1.0009,1.0009,1.001,1.0011,1.0011,1.0012,1.0013,1.0014,1.0015,1.0015,1.0016,1.0016],"b":[1.002,1.002,1.002,1.002,1.002,1.002,1.002,1.002,1.0019,1.0019,1.0019,1.0018,1.0018,1.0017,1.0017,1.0016,1.0016,1.0015,1.0014,1.0013,1.0013,1.0012,1.0011,1.001,1.001,1.0009,1.0009,1.0008,1.0007,1.0007,1.0006,1.0005,1.0005,1.0004,1.0003,1.0002,1.0002,1.0001,1.0,0.9999,0.9999,0.9998,0.9998,0.9997,0.9997,0.9996,0.9996,0.9995,0.9995,0.9994,0.9994,0.9993,0.9993,0.9992,0.9991,0.999,0.999,0.9989,0.9988,0.9987,0.9987,0.9986,0.9985,0.9984,0.9984,0.9983,0.9983,0.9982,0.9982,0.9981,0.9981,0.998,0.998,0.9979,0.9979,0.9978,0.9978,0.9977,0.9977,0.9977,0.9976,0.9976,0.9975,0.9975,0.9975,0.9975,0.9975,0.9974,0.9974,0.9974,0.9974,0.9974,0.9973,0.9973,0.9973,0.9973,0.9973,0.9973,0.9973,0.9972,0.9972,0.9972,0.9972,0.9973,0.9973,0.9973,0.9974,0.9974,0.9974,0.9974,0.9975,0.9975,0.9975,0.9975,0.9975,0.9976,0.9976,0.9976,0.9977,0.9977,0.9977,0.9978,0.9978,0.9978,0.9979,0.9979,0.9979,0.998,0.998,0.9981,0.9981,0.9982,0.9983,0.9983,0.9984,0.9985,0.9985,0.9986,0.9987,0.9988,0.9988,0.9989,0.999,0.9991,0.9991,0.9992,0.9993,0.9994,0.9994,0.9995,0.9996,0.9996,0.9997,0.9997,0.9998,0.9999,0.9999,1.0,1.0,1.0001,1.0001,1.0001,1.0002,1.0002,1.0003,1.0003,1.0004,1.0005,1.0005,1.0006,1.0006,1.0007,1.0007,1.0008,1.0009,1.0009,1.001,1.001,1.0011,1.0012,1.0012,1.0013,1.0013,1.0014,1.0015,1.0015,1.0016,1.0016,1.0017,1.0017,1.0018,1.0018,1.0019,1.0019,1.002,1.0021,1.0021,1.0022,1.0023,1.0023,1.0024,1.0025,1.0026,1.0027,1.0028,1.0029,1.0029,1.003,1.003,1.0031,1.0031,1.0031,1.0031,1.0032,1.0032,1.0032,1.0032,1.0032,1.0032,1.0032,1.0032,1.0031,1.0031,1.0031,1.003,1.003,1.003,1.003,1.003,1.0029,1.0028,1.0027,1.0027,1.0026,1.0025,1.0025,1.0024,1.0024,1.0023,1.0022,1.0021,1.0021,1.002,1.0019,1.0019,1.0019,1.0018,1.0018,1.0018,1.0017,1.0017,1.0016,1.0016,1.0015,1.0015,1.0014,1.0014,1.0013,1.0012,1.0012,1.0011,1.0011,1.001,1.001,1.0009,1.0009,1.0008,1.0008,1.0007,1.0006,1.0006,1.0005,1.0005,1.0005,1.0004,1.0004,1.0003,1.0003,1.0003,1.0003,1.0003,1.0002,1.0002,1.0002,1.0002,1.0002,1.0001,1.0001,1.0001,1.0001,1.0001,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9999,0.9999]},"s0.6":{"a":[0.3592,0.362,0.3633,0.3643,0.3653,0.3662,0.367,0.3679,0.3687,0.3694,0.37,0.3706,0.3711,0.3716,0.372,0.3722,0.3725,0.3726,0.3727,0.3728,0.3728,0.3727,0.3726,0.3725,0.3723,0.3721,0.3718,0.3716,0.3713,0.371,0.3707,0.3704,0.3701,0.3698,0.3695,0.3692,0.3689,0.3687,0.3685,0.3683,0.3681,0.368,0.3679,0.3678,0.3678,0.3678,0.3679,0.368,0.3682,0.3684,0.3686,0.369,0.3693,0.3698,0.3703,0.3708,0.3714,0.3721,0.3729,0.3737,0.3745,0.3755,0.3765,0.3776,0.3787,0.3799,0.3812,0.3826,0.384,0.3855,0.387,0.3886,0.3903,0.392,0.3938,0.3957,0.3976,0.3996,0.4016,0.4037,0.4058,0.408,0.4102,0.4125,0.4148,0.4171,0.4195,0.422,0.4244,0.4269,0.4295,0.432,0.4346,0.4372,0.4398,0.4425,0.4451,0.4478,0.4505,0.4532,0.4559,0.4586,0.4613,0.464,0.4666,0.4693,0.472,0.4746,0.4773,0.4799,0.4825,0.4851,0.4876,0.4901,0.4926,0.4951,0.4975,0.4999,0.5023,0.5046,0.5069,0.5091,0.5113,0.5135,0.5156,0.5176,0.5196,0.5216,0.5235,0.5253,0.5271,0.5288,0.5305,0.5321,0.5337,0.5352,0.5366,0.538,0.5393,0.5406,0.5418,0.5429,0.544,0.545,0.5459,0.5468,0.5476,0.5483,0.5489,0.5495,0.5501,0.5505,0.5509,0.5512,0.5515,0.5517,0.5518,0.5518,0.5518,0.5517,0.5515,0.5513,0.551,0.5506,0.5501,0.5496,0.549,0.5484,0.5477,0.5469,0.546,0.5451,0.5441,0.5431,0.5419,0.5408,0.5395,0.5382,0.5368,0.5354,0.5339,0.5324,0.5308,0.5291,0.5274,0.5256,0.5237,0.5219,0.5199,0.5179,0.5159,0.5138,0.5117,0.5095,0.5072,0.505,0.5027,0.5003,0.4979,0.4955,0.493,0.4905,0.488,0.4855,0.4829,0.4803,0.4777,0.4751,0.4724,0.4697,0.4671,0.4644,0.4617,0.459,0.4563,0.4536,0.4509,0.4482,0.4456,0.4429,0.4403,0.4376,0.435,0.4324,0.4299,0.4273,0.4248,0.4224,0.4199,0.4175,0.4151,0.4128,0.4105,0.4083,0.4061,0.404,0.4019,0.3999,0.3979,0.396,0.3941,0.3923,0.3906,0.3889,0.3873,0.3857,0.3842,0.3828,0.3814,0.3801,0.3789,0.3778,0.3767,0.3756,0.3747,0.3738,0.373,0.3722,0.3715,0.3709,0.3703,0.3698,0.3694,0.369,0.3687,0.3684,0.3682,0.368,0.3679,0.3678,0.3678,0.3678,0.3678,0.3679,0.3681,0.3682,0.3684,0.3686,0.3689,0.3692,0.3694,0.3697,0.37,0.3703,0.3707,0.371,0.3712,0.3715,0.3718,0.372,0.3722,0.3724,0.3726,0.3727,0.3728,0.3728,0.3727,0.3726,0.3725,0.3723,0.372],"b":[0.3592,0.362,0.3633,0.3643,0.3653,0.3662,0.367,0.3679,0.3687,0.3694,0.37,0.3706,0.3711,0.3716,0.3719,0.3722,0.3724,0.3726,0.3726,0.3727,0.3726,0.3726,0.3724,0.3723,0.3721,0.3718,0.3716,0.3713,0.371,0.3707,0.3704,0.3701,0.3698,0.3695,0.3692,0.369,0.3688,0.3686,0.3685,0.3684,0.3684,0.3684,0.3685,0.3686,0.3688,0.3691,0.3695,0.37,0.3705,0.3712,0.3719,0.3728,0.3737,0.3748,0.376,0.3773,0.3787,0.3802,0.3819,0.3836,0.3855,0.3875,0.3896,0.3918,0.3941,0.3965,0.399,0.4015,0.4041,0.4067,0.4094,0.4121,0.4148,0.4174,0.4201,0.4227,0.4253,0.4278,0.4302,0.4325,0.4347,0.4368,0.4388,0.4407,0.4424,0.444,0.4454,0.4467,0.4479,0.4489,0.4498,0.4505,0.4511,0.4515,0.4518,0.4519,0.4519,0.4518,0.4515,0.4511,0.4506,0.45,0.4492,0.4483,0.4474,0.4463,0.4451,0.4438,0.4424,0.441,0.4394,0.4377,0.436,0.4342,0.4323,0.4304,0.4284,0.4263,0.4242,0.422,0.4198,0.4175,0.4152,0.4128,0.4104,0.408,0.4055,0.4031,0.4006,0.3981,0.3956,0.393,0.3905,0.388,0.3855,0.3829,0.3804,0.3779,0.3755,0.373,0.3706,0.3682,0.3658,0.3635,0.3612,0.3589,0.3567,0.3545,0.3524,0.3503,0.3482,0.3463,0.3443,0.3425,0.3406,0.3389,0.3372,0.3355,0.3339,0.3324,0.3309,0.3295,0.3281,0.3268,0.3256,0.3244,0.3233,0.3222,0.3212,0.3203,0.3194,0.3186,0.3178,0.3171,0.3165,0.3159,0.3154,0.3149,0.3144,0.3141,0.3137,0.3135,0.3132,0.313,0.3129,0.3128,0.3127,0.3127,0.3127,0.3128,0.3129,0.313,0.3131,0.3132,0.3134,0.3136,0.3138,0.314,0.3142,0.3144,0.3145,0.3147,0.3149,0.315,0.3151,0.3151,0.3151,0.315,0.3148,0.3144,0.314,0.3133,0.3125,0.3116,0.3105,0.3094,0.3084,0.3076,0.3071,0.307,0.3072,0.3076,0.3084,0.3097,0.3108,0.3118,0.3125,0.313,0.3133,0.3134,0.3135,0.3135,0.3134,0.3133,0.3131,0.313,0.3128,0.3127,0.3126,0.3125,0.3125,0.3126,0.3127,0.3128,0.3131,0.3134,0.3137,0.3142,0.3147,0.3153,0.316,0.3168,0.3176,0.3185,0.3195,0.3206,0.3218,0.323,0.3244,0.3257,0.3272,0.3287,0.3303,0.332,0.3337,0.3354,0.3372,0.339,0.3409,0.3427,0.3446,0.3466,0.3485,0.3505,0.3524,0.3544,0.3563,0.3582,0.3601,0.362,0.3639,0.3657,0.3675,0.3693,0.3711,0.3728,0.3744,0.376,0.3776,0.3791,0.3806,0.382,0.3834,0.3847,0.386,0.3872,0.3884,0.3895,0.3905,0.3915,0.3924]}};
+const NS='http://www.w3.org/2000/svg';
+const cols=['#ffd166','#7fd3ff','#ff9a6a','#c3a6ff'];
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function tx(p,x,y,s,a,fill){const e=el('text',Object.assign({x,y,fill:fill||'#f2dbe7','font-size':12},a||{}),p);e.textContent=s}
+
+const hc=document.getElementById('hchart');
+function drawH(){
+  hc.innerHTML='';const W=hc.clientWidth,H=hc.clientHeight,l=48,r=10,t=10,b=36;
+  const tmax=Math.max(...R[0].t), y0=-3, y1=0.2;
+  const X=v=>l+v/tmax*(W-l-r), Y=v=>t+(y1-Math.log10(Math.max(v,1e-3)))/(y1-y0)*(H-t-b);
+  for(let e=-3;e<=0;e++){el('line',{x1:l,x2:W-r,y1:Y(10**e),y2:Y(10**e),stroke:'#7a3a62'},hc);tx(hc,l-6,Y(10**e)+4,e===0?'1':'10'+['⁻³','⁻²','⁻¹'][e+3],{'text-anchor':'end'})}
+  for(let v=0;v<=tmax;v+=5)tx(hc,X(v),H-b+16,String(v),{'text-anchor':'middle'});
+  tx(hc,(l+W-r)/2,H-4,'time (box units)',{'text-anchor':'middle'});
+  R.forEach((r,i)=>{
+    el('path',{d:r.t.map((v,j)=>(j?'L':'M')+X(v).toFixed(1)+' '+Y(r.H[j]).toFixed(1)).join(''),fill:'none',stroke:cols[i],'stroke-width':2.4},hc);
+    if(r.H_control)el('path',{d:r.t.map((v,j)=>(j?'L':'M')+X(v).toFixed(1)+' '+Y(r.H_control[j]).toFixed(1)).join(''),fill:'none',stroke:cols[i],'stroke-width':1.2,'stroke-dasharray':'2 3',opacity:.8},hc);
+  });
+}
+document.getElementById('hkey').innerHTML=R.map((r,i)=>`<span><i style="background:${cols[i]}"></i>M = ${r.M} modes</span>`).join('')+'<span>dotted: started in balance</span>';
+const roH=new ResizeObserver(drawH);roH.observe(hc);
+
+const tmax=Math.max(...R.map(r=>r.tau));
+document.getElementById('taubars').innerHTML=R.map(r=>`<div class="bar"><span>M = ${r.M} modes <small style="color:var(--soft)">(${r.tmin.toFixed(1)}–${r.tmaxs.toFixed(1)})</small></span><div class="t"><i style="width:${(r.tau/tmax*100).toFixed(1)}%"></i></div><span class="v">τ = ${r.tau.toFixed(2)}</span></div>`).join('');
+
+const sc=document.getElementById('schart');
+function drawS(){
+  sc.innerHTML='';const W=sc.clientWidth,H=sc.clientHeight,l=48,r=10,t=10,b=36;
+  const ink=getComputedStyle(document.documentElement).getPropertyValue('--soft')||'#777';
+  const all=[...S['s1.0'].a,...S['s1.0'].b,...S['s0.6'].a,...S['s0.6'].b];
+  const lo=Math.min(...all)*0.95, hi=Math.max(...all)*1.03, tm=S.t[S.t.length-1];
+  const X=v=>l+v/tm*(W-l-r), Y=v=>t+(hi-v)/(hi-lo)*(H-t-b);
+  for(let v=Math.ceil(lo*10)/10;v<=hi;v+=0.2){el('line',{x1:l,x2:W-r,y1:Y(v),y2:Y(v),stroke:'var(--rule)'},sc);tx(sc,l-6,Y(v)+4,v.toFixed(1),{'text-anchor':'end'},ink)}
+  for(let v=0;v<=tm;v+=1)tx(sc,X(v),H-b+16,String(v),{'text-anchor':'middle'},ink);
+  tx(sc,(l+W-r)/2,H-4,'time after A acts (units of 1/ω; one trap period = 6.28)',{'text-anchor':'middle'},ink);
+  const line=(arr,c,w,dash)=>el('path',{d:arr.map((v,j)=>(j?'L':'M')+X(S.t[j]).toFixed(1)+' '+Y(v).toFixed(1)).join(''),fill:'none',stroke:c,'stroke-width':w,'stroke-dasharray':dash||''},sc);
+  line(S['s1.0'].a,'#2a7fa8',2.4);line(S['s1.0'].b,'#2a7fa8',2.4,'6 4');
+  line(S['s0.6'].a,'#c2410c',2.4);line(S['s0.6'].b,'#c2410c',2.4,'6 4');
+}
+document.getElementById('skey').innerHTML='<span><i style="background:#2a7fa8"></i>settled particles</span><span><i style="background:#c2410c"></i>unsettled particles</span><span>solid: A does nothing · dashed: A tightens its trap</span>';
+const roS=new ResizeObserver(drawS);roS.observe(sc);
+
+document.getElementById('cp').addEventListener('click',async()=>{const b=document.getElementById('cp');try{await navigator.clipboard.writeText(document.getElementById('cmd').textContent);b.textContent='Copied'}catch(e){b.textContent='Select the text above to copy'}});
+}
+</script>
+</body>
+</html>
