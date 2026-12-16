@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rockoon propellant study</title>
+<meta name="claude:search" content="A paper study of a rockoon, a small rocket launched from a high-altitude balloon at about 28 km. Compares a hobby solid motor (APCP) with hypergolic propellants (Aerozine 50 or hydrazine with nitrogen tetroxide) on performance, worked apogee from the ground and from the balloon, toxicity limits, freezing points and whether they can be obtained, and sets out the FAA Part 101 rocket and balloon rules. No build or handling steps. Also called balloon-launched rocket, rockoon, hypergolic fuel comparison.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#4a505c,#a4abb8);--line:light-dark(#d9dce2,#2a303a);--soft:light-dark(#f1f3f6,#181c24);--sky:light-dark(#0b3d91,#8db4ff);--red:light-dark(#c1121f,#ff6b6b);--warn:light-dark(#fff4d6,#2b2413);--grn:light-dark(#2d6a2e,#8fd18f);--night:#07101f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+a{color:var(--sky)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--night);color:#e9eef8;padding:36px 0 30px}
+header a{color:#9cc4ff}
+.hero{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:34px;align-items:center}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 16px}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 10px}
+h3{font-size:21px;line-height:1.2;margin:18px 0 6px}
+p{max-width:70ch}
+.lead{font-size:18.5px}
+.mute{color:var(--mute)}header .mute{color:#aab6cc}
+.small{font-size:14px}
+nav.scroll{display:flex;gap:6px;white-space:nowrap;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{padding:8px 12px;border-radius:6px;text-decoration:none;font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+.fig{background:#0b1730;border-radius:12px;padding:14px;color:#e9eef8}
+#chart{width:100%;height:340px;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 2px 4px;font-size:15px}
+.ctl label{display:flex;gap:8px;align-items:center}
+.ctl input[type=range]{width:min(200px,40vw);accent-color:#ffd071}
+.seg{display:flex;border:1px solid #3a4a6a;border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;background:none;color:#e9eef8;border:0;padding:0 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#ffd071;color:#10131a;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid #7fb0ff;outline-offset:2px}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:10px}
+.read div{background:rgba(255,255,255,.06);border-radius:8px;padding:8px 10px;font-size:13.5px;color:#aab6cc}
+.read b{display:block;font-size:20px;color:#fff}
+.math{background:var(--soft);border-radius:8px;padding:12px 14px;font-size:15px;margin:10px 0}
+.math b{color:var(--red)}
+.tie{border-left:3px solid var(--sky);padding:4px 0 4px 12px;margin-top:12px}
+.flag{background:var(--warn);border-radius:10px;padding:14px 18px;margin:14px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:26px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}td.n,th.n{text-align:right;white-space:nowrap}
+tfoot td{font-weight:700}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;padding:10px 0 10px 46px;position:relative;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:32px;height:32px;border-radius:50%;background:var(--sky);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.rows .t{height:20px;background:var(--soft);border-radius:4px;position:relative}
+.rows .b{position:absolute;inset:0 auto 0 0;background:var(--sky);border-radius:4px}
+.rows .b span{position:absolute;left:calc(100% + 6px);white-space:nowrap;font-size:13px;top:1px}
+.ok{color:var(--grn);font-weight:600}.no{color:var(--red);font-weight:600}
+ul,ol{padding-left:22px}li{margin:3px 0}
+footer{padding:30px 0 60px;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}#chart{height:300px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.rows .r{grid-template-columns:minmax(0,8em) minmax(0,1fr)}}
+
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header><div class="wrap hero">
+<div>
+<h1>A rocket from the balloon: hypergolic or solid?</h1>
+<p class="lead">A <b>rockoon</b> is a rocket carried up by a balloon and fired from about 28 km, where the air is only 2% as thick as at the ground. This study compares hypergolic propellants with a hobby solid motor, on paper only.</p>
+<p>The short answer: <b>at this size, hypergolics lose.</b> A 5 kg rocket on a hobby solid motor reaches about <b>140 km</b> from the balloon. The same rocket on hypergolics reaches <b>115 to 137 km</b>, because tanks, valves and pressure gas leave room for less propellant. From the ground, all three only reach <b>5 to 10 km</b>, because the thick air eats the speed. The balloon is what makes the difference, not the propellant.</p>
+<p class="mute small">Hypergolics are also among the most toxic chemicals in rocketry and are not sold to hobbyists, so they are not a home option. This page gives no build or handling steps for either propellant.</p>
+</div>
+<figure class="fig" aria-label="Chart of apogee from the ground and from 28 km for each propellant">
+<svg viewBox="0 0 640 350" style="width:100%;height:auto;display:block" role="img" aria-label="Apogee of a 5 kg rocket from the ground and from 28 km, by propellant"><line x1="215" y1="30" x2="215" y2="270" stroke="#2a3a5a"/><text x="215" y="290" fill="#aab6cc" font-size="13" text-anchor="middle" font-family="system-ui">0 km</text><line x1="311" y1="30" x2="311" y2="270" stroke="#2a3a5a"/><text x="311" y="290" fill="#aab6cc" font-size="13" text-anchor="middle" font-family="system-ui">40 km</text><line x1="408" y1="30" x2="408" y2="270" stroke="#2a3a5a"/><text x="408" y="290" fill="#aab6cc" font-size="13" text-anchor="middle" font-family="system-ui">80 km</text><line x1="504" y1="30" x2="504" y2="270" stroke="#2a3a5a"/><text x="504" y="290" fill="#aab6cc" font-size="13" text-anchor="middle" font-family="system-ui">120 km</text><line x1="600" y1="30" x2="600" y2="270" stroke="#2a3a5a"/><text x="600" y="290" fill="#aab6cc" font-size="13" text-anchor="middle" font-family="system-ui">160 km</text><line x1="456" y1="32" x2="456" y2="270" stroke="#8db4ff" stroke-dasharray="5 4" stroke-width="1.5"/><text x="452" y="28" fill="#8db4ff" font-size="12" text-anchor="end" font-family="system-ui">Kármán line 100 km</text><line x1="576" y1="16" x2="576" y2="270" stroke="#ff6b6b" stroke-dasharray="5 4" stroke-width="1.5"/><text x="572" y="12" fill="#ff6b6b" font-size="12" text-anchor="end" font-family="system-ui">amateur-rocket limit 150 km</text><text x="205" y="66" fill="#e9eef8" font-size="14" text-anchor="end" font-family="system-ui">Hobby solid (APCP)</text><rect x="215" y="44" width="12.0" height="18" fill="#9aa6bb" rx="3"/><text x="233" y="58" fill="#c9d2e2" font-size="12.5" font-family="system-ui">5 km from the ground</text><rect x="215" y="68" width="335.9" height="18" fill="#ffd071" rx="3"/><text x="545" y="82" fill="#10131a" font-size="12.5" font-weight="700" text-anchor="end" font-family="system-ui">139.6 km from 28 km</text><text x="205" y="144" fill="#e9eef8" font-size="14" text-anchor="end" font-family="system-ui">Hypergolic, small engine</text><rect x="215" y="122" width="21.9" height="18" fill="#9aa6bb" rx="3"/><text x="243" y="136" fill="#c9d2e2" font-size="12.5" font-family="system-ui">9.1 km from the ground</text><rect x="215" y="146" width="277.0" height="18" fill="#ffd071" rx="3"/><text x="486" y="160" fill="#10131a" font-size="12.5" font-weight="700" text-anchor="end" font-family="system-ui">115.1 km from 28 km</text><text x="205" y="222" fill="#e9eef8" font-size="14" text-anchor="end" font-family="system-ui">Hypergolic, best figure</text><rect x="215" y="200" width="23.6" height="18" fill="#9aa6bb" rx="3"/><text x="245" y="214" fill="#c9d2e2" font-size="12.5" font-family="system-ui">9.8 km from the ground</text><rect x="215" y="224" width="330.1" height="18" fill="#ffd071" rx="3"/><text x="539" y="238" fill="#10131a" font-size="12.5" font-weight="700" text-anchor="end" font-family="system-ui">137.2 km from 28 km</text><text x="10" y="318" fill="#aab6cc" font-size="12.5" font-family="system-ui">Same 5 kg, 8 cm rocket in each case.</text><text x="10" y="338" fill="#aab6cc" font-size="12.5" font-family="system-ui">Grey: launched from the ground. Gold: launched from a balloon at 28 km.</text></svg>
+</figure>
+</div></header>
+<nav class="scroll" aria-label="Sections"><a href="#idea">The idea</a><a href="#numbers">Worked numbers</a><a href="#compare">Propellants compared</a><a href="#why">Why not hypergolics</a><a href="#rules">Rules</a><a href="#path">A real path</a><a href="#sources">Sources</a></nav>
+<main class="wrap">
+
+<section id="idea">
+<h2>The idea in plain words</h2>
+<div class="two">
+<div>
+<p>A rocket near the ground spends most of its effort pushing air out of the way. Drag grows with air density times speed squared, so a fast rocket in thick air loses a lot. Lift the same rocket to 28 km first and almost all of that air is below it.</p>
+<p>That is why the U.S. flew rockoons from 1949 into the 1950s: a small rocket from a balloon reached heights that would have needed a much bigger rocket from the ground.</p>
+<p><b>Hypergolic</b> means two liquids that catch fire on their own the moment they touch: a fuel (hydrazine or a mix like Aerozine 50) and an oxidizer (nitrogen tetroxide, N₂O₄). No igniter is needed and the engine can restart, which is why spacecraft use them. <b>APCP</b> is the rubbery solid in hobby and many military motors: ammonium perchlorate, aluminium powder and a rubber binder, cast as one block.</p>
+</div>
+<div>
+<div class="math">
+<b>Symbols</b><br>
+I<sub>sp</sub> (specific impulse, seconds): how much push each kilogram of propellant gives. Higher is better.<br>
+Δv (delta-v, m/s): the most speed the rocket could gain with no air and no gravity.<br>
+m₀ full mass, m₁ mass when empty, g₀ = 9.81 m/s².<br><br>
+<b>Rocket equation</b>: Δv = I<sub>sp</sub> · g₀ · ln(m₀ / m₁)
+</div>
+<p>The rocket equation shows the trade. Hypergolics have a higher I<sub>sp</sub>, but a liquid engine needs tanks, a pressure system and valves, so less of the rocket's mass is propellant. The logarithm punishes that more than the higher I<sub>sp</sub> helps.</p>
+</div>
+</div>
+</section>
+
+<section id="numbers">
+<h2>Worked numbers</h2>
+<p>All three cases use the same rocket: 5 kg at launch, 8 cm across, fired straight up. The model (in <code>rockoon_calc.py</code>) uses the standard atmosphere up to 86 km and a drag curve that rises near the speed of sound. It is a point mass with no guidance, so treat the heights as estimates within about 20%.</p>
+<div class="math">
+Air at 28 km: −48.6 °C, 16.2 hPa, density 0.0251 kg/m³ (2.0% of sea level).<br>
+Solid: Δv = 200 × 9.81 × ln(5 / 2.25) = <b>1,566 m/s</b><br>
+Hypergolic, small engine: Δv = 290 × 9.81 × ln(5 / 3.0) = <b>1,453 m/s</b><br>
+Hypergolic, best figure (a Delta II upper-stage engine in vacuum): Δv = 320.5 × 9.81 × ln(5 / 3.0) = <b>1,606 m/s</b>
+</div>
+<table class="stack">
+<thead><tr><th>Case</th><th class="n">I<sub>sp</sub></th><th class="n">Propellant share</th><th class="n">Total impulse</th><th class="n">From the ground</th><th class="n">From 28 km</th><th class="n">Top speed (28 km)</th><th class="n">Peak air load (28 km)</th></tr></thead>
+<tbody>
+<tr><td>Hobby solid (APCP)</td><td class="n">200 s</td><td class="n">55% (2.75 kg)</td><td class="n">5,394 N·s</td><td class="n">5.0 km</td><td class="n"><b>139.6 km</b></td><td class="n">1,510 m/s</td><td class="n">19 kPa</td></tr>
+<tr><td>Hypergolic, small engine</td><td class="n">290 s</td><td class="n">40% (2.0 kg)</td><td class="n">5,688 N·s</td><td class="n">9.1 km</td><td class="n"><b>115.1 km</b></td><td class="n">1,222 m/s</td><td class="n">3.7 kPa</td></tr>
+<tr><td>Hypergolic, best figure</td><td class="n">320.5 s</td><td class="n">40% (2.0 kg)</td><td class="n">6,286 N·s</td><td class="n">9.8 km</td><td class="n"><b>137.2 km</b></td><td class="n">1,372 m/s</td><td class="n">4.0 kPa</td></tr>
+</tbody></table>
+<div class="tie">
+<p><b>What the numbers say.</b> From 28 km the rocket keeps 90 to 96% of its ideal Δv, so the case with the most Δv goes highest. From the ground the solid burns out at 807 m/s in thick air and hits a peak air load of 331 kPa, so it loses most of its speed to drag; the slower-burning liquid cases lose less (5.0 km against 9–10 km) but none gets near space.</p>
+<p><b>Assumptions to replace with real figures:</b> the propellant shares (55% for a solid motor case, 40% for a small pressure-fed liquid), the burn times (4 s solid, 20 s liquid) and the drag curve. The same I<sub>sp</sub> is used at both heights; a real nozzle does a few percent better in thin air.</p>
+</div>
+</section>
+
+<section id="compare">
+<h2>Propellants compared</h2>
+<table class="stack">
+<thead><tr><th></th><th>Hobby solid (APCP)</th><th>Hydrazine or Aerozine 50 (fuel)</th><th>Nitrogen tetroxide (oxidizer)</th></tr></thead>
+<tbody>
+<tr><td>I<sub>sp</sub></td><td>180–260 s</td><td colspan="2">About 290 s for a small engine; 320.5 s for the Delta II upper-stage engine in vacuum</td></tr>
+<tr><td>Workplace limit (NIOSH)</td><td>No such inhaled limit for the solid; its exhaust has hydrogen chloride</td><td>Ceiling 0.03 ppm over 2 hours; potential cancer cause; absorbed through skin</td><td>Short-term limit 1 ppm (as NO₂)</td></tr>
+<tr><td>Immediately dangerous level (IDLH)</td><td>Not applicable</td><td>50 ppm</td><td>13 ppm</td></tr>
+<tr><td>Freezes at</td><td>Does not freeze; gets stiffer and more brittle in the cold</td><td>2 °C (hydrazine)</td><td>−9 °C; boils at 21 °C</td></tr>
+<tr><td>At −49 °C on a 2-hour climb</td><td>Cold-soaked; motors are rated for a temperature range</td><td colspan="2">Both would freeze without heated tanks and lines</td></tr>
+<tr><td>Can a hobbyist get it?</td><td><span class="ok">Yes</span>: certified motors sold to NAR or Tripoli certified flyers (an M-class motor of this size needs Level 3)</td><td colspan="2"><span class="no">No</span>: sold to industry and government buyers with hazardous-materials programs</td></tr>
+<tr><td>Track record</td><td>Most hobby and amateur high-altitude rockets</td><td colspan="2">Titan II, the Apollo service and lunar modules, Delta II upper stage. A fuel leak led to the 1980 Titan II explosion at Damascus, Arkansas.</td></tr>
+</tbody></table>
+</section>
+
+<section id="why">
+<h2>Why hypergolics are not a home option</h2>
+<ol class="steps">
+<li><b>They don't win at this size.</b> The tank and valve mass cancels the higher I<sub>sp</sub>: 115–137 km against 140 km for the solid.</li>
+<li><b>The toxicity is extreme.</b> Hydrazine's ceiling limit, 0.03 ppm, is about 30 times stricter than the short-term limit for the oxidizer. Professional crews handle both in sealed suits with vapor monitoring.</li>
+<li><b>The cold works against them.</b> At 28 km the air is −49 °C. Both liquids freeze well above that, so the rocket would need heated tanks for the whole climb.</li>
+<li><b>They can't be bought.</b> Suppliers sell them only to licensed industrial and government users.</li>
+<li><b>A leak can't be undone.</b> The two catch fire on contact. A leak under a balloon, over land, would rain toxic liquid with no way to stop it.</li>
+</ol>
+</section>
+
+<section id="rules">
+<h2>Rules that apply (verified Dec 2026, 14 CFR Part 101)</h2>
+<div class="two">
+<div>
+<h3>The rocket</h3>
+<ul>
+<li><b>Class 1</b>: up to 125 g of propellant and 1,500 g total. <b>Class 2</b>: up to 40,960 N·s total impulse. <b>Class 3</b>: anything bigger. Every case here, at 5,400–6,300 N·s, is Class 2.</li>
+<li>Class 2 needs FAA authorization, filed at least <b>45 days</b> before (101.29); the filing form already asks about "airborne platforms".</li>
+<li>Limits in 101.25: no more than 5/10 cloud cover, at least 5 miles visibility, authorization in controlled airspace, and a set distance from people and property.</li>
+<li>ATC must be told 24 hours to 3 days before (101.27).</li>
+<li>An amateur rocket must stay under <b>150 km</b> and 889,600 N·s. The solid case reaches 139.6 km, so a slightly bigger rocket would cross 150 km and need a commercial launch license instead.</li>
+</ul>
+</div>
+<div>
+<h3>The balloon</h3>
+<ul>
+<li>A small balloon is exempt from most of Part 101 only while no single payload package weighs more than 6 lb (2.7 kg). A 5 kg rocket breaks that, so the balloon then falls under the Subpart D rules for unmanned free balloons: ATC notices, tracking and a cut-down system.</li>
+<li>Part 101 has no rule written for firing a rocket from a balloon. Expect the FAA to treat it case by case.</li>
+<li>An unguided rocket fired from a swinging balloon has an uncertain aim; at 140 km apogee its landing zone can be tens of km wide, which the FAA will want worked out.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="path">
+<h2>A real path, if you want to go further</h2>
+<ol class="steps">
+<li>Join a NAR or Tripoli club and work up through the Level 1, 2 and 3 certifications. Clubs run launches with the FAA authorizations already in place.</li>
+<li>Fly the balloon glider first. It teaches tracking, recovery and the balloon rules without a rocket.</li>
+<li>Model the rockoon in software: this page's script, then the GEO-VR Balloon drop with a rocket added.</li>
+<li>Talk to a university rocketry or balloon group; a real rockoon needs an FAA waiver plan and a recovery plan they already know how to write.</li>
+</ol>
+<p class="mute small">Related: <a href="https://claude.ai/artifact/UX2uEX5mowCxHf1MSuvybe">Balloon-launched return glider</a>.</p>
+</section>
+
+<section id="sources">
+<h2>Sources</h2>
+<ul class="small">
+<li>NIOSH Pocket Guide: <a href="https://www.cdc.gov/niosh/npg/npgd0329.html">Hydrazine</a> (REL, IDLH, freezing point) and <a href="https://www.cdc.gov/niosh/npg/npgd0454.html">Nitrogen dioxide</a>.</li>
+<li><a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-101">14 CFR Part 101</a>: Subpart C (rockets, 101.21–101.29) and Subpart D (unmanned free balloons).</li>
+<li><a href="https://en.wikipedia.org/wiki/AJ10">AJ10 engine</a> (AJ10-118K, 320.5 s in vacuum) and <a href="https://en.wikipedia.org/wiki/Aerozine_50">Aerozine 50</a>.</li>
+<li><a href="https://en.wikipedia.org/wiki/Ammonium_perchlorate_composite_propellant">APCP</a> (I<sub>sp</sub> range) and <a href="https://en.wikipedia.org/wiki/Rockoon">Rockoon</a> (history).</li>
+<li><a href="https://en.wikipedia.org/wiki/1980_Damascus_Titan_missile_explosion">1980 Damascus Titan missile explosion</a>.</li>
+<li>Model: <code>rockoon_calc.py</code> (standard atmosphere, assumed drag curve, vertical flight).</li>
+</ul>
+</section>
+</main>
+<footer class="wrap">Paper study, Dec 14, 2026. Heights are model estimates. No build or handling steps are given for any propellant.</footer>
+</body></html>

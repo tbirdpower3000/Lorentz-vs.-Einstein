@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balloon-launched return glider</title>
+<meta name="claude:search" content="A design study for a high-altitude research balloon that lifts a small autonomous glider, which releases near 25 to 28 km, collects cosmic-ray, pressure and magnetic data, and glides or motors back toward the launch site. An interactive altitude-versus-distance chart shows ascent drift and the return glide in winter and summer winds, with balloon sizing, mass and power budgets, a parts list with costs, and the FAA and radio rules that apply. Also called a HAB glider, balloon drop UAV, or near-space glider.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#4a505c,#a4abb8);--line:light-dark(#d9dce2,#2a303a);--soft:light-dark(#f1f3f6,#181c24);--sky:light-dark(#0b3d91,#8db4ff);--red:light-dark(#c1121f,#ff6b6b);--warn:light-dark(#fff4d6,#2b2413);--grn:light-dark(#2d6a2e,#8fd18f);--night:#07101f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+a{color:var(--sky)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--night);color:#e9eef8;padding:36px 0 30px}
+header a{color:#9cc4ff}
+.hero{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:34px;align-items:center}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 16px}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 10px}
+h3{font-size:21px;line-height:1.2;margin:18px 0 6px}
+p{max-width:70ch}
+.lead{font-size:18.5px}
+.mute{color:var(--mute)}header .mute{color:#aab6cc}
+.small{font-size:14px}
+nav.scroll{display:flex;gap:6px;white-space:nowrap;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{padding:8px 12px;border-radius:6px;text-decoration:none;font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+.fig{background:#0b1730;border-radius:12px;padding:14px;color:#e9eef8}
+#chart{width:100%;height:340px;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 2px 4px;font-size:15px}
+.ctl label{display:flex;gap:8px;align-items:center}
+.ctl input[type=range]{width:min(200px,40vw);accent-color:#ffd071}
+.seg{display:flex;border:1px solid #3a4a6a;border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;background:none;color:#e9eef8;border:0;padding:0 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#ffd071;color:#10131a;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid #7fb0ff;outline-offset:2px}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin-top:10px}
+.read div{background:rgba(255,255,255,.06);border-radius:8px;padding:8px 10px;font-size:13.5px;color:#aab6cc}
+.read b{display:block;font-size:20px;color:#fff}
+.math{background:var(--soft);border-radius:8px;padding:12px 14px;font-size:15px;margin:10px 0}
+.math b{color:var(--red)}
+.tie{border-left:3px solid var(--sky);padding:4px 0 4px 12px;margin-top:12px}
+.flag{background:var(--warn);border-radius:10px;padding:14px 18px;margin:14px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:26px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}td.n,th.n{text-align:right;white-space:nowrap}
+tfoot td{font-weight:700}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;padding:10px 0 10px 46px;position:relative;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:32px;height:32px;border-radius:50%;background:var(--sky);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.rows .r{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.rows .t{height:20px;background:var(--soft);border-radius:4px;position:relative}
+.rows .b{position:absolute;inset:0 auto 0 0;background:var(--sky);border-radius:4px}
+.rows .b span{position:absolute;left:calc(100% + 6px);white-space:nowrap;font-size:13px;top:1px}
+.ok{color:var(--grn);font-weight:600}.no{color:var(--red);font-weight:600}
+ul,ol{padding-left:22px}li{margin:3px 0}
+footer{padding:30px 0 60px;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}#chart{height:300px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.rows .r{grid-template-columns:minmax(0,8em) minmax(0,1fr)}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header><div class="wrap hero">
+<div>
+<h1>The balloon carries it up. The glider flies the data home.</h1>
+<p class="lead">From a hand sketch: a gas balloon lifts a small autonomous glider to about 25–28 km, the glider cuts loose, and it glides (or motors) back toward the launch site while logging cosmic rays, pressure, temperature and the magnetic field.</p>
+<p>Worked answer to the sketch's <b>Δy = ?</b> and <b>Δx = ?</b>: Δy ≈ 28 km up. On the way up the wind carries it <b>44 to 129 km east</b> (Δx of the ascent). A 1.5 kg foam glider with a glide ratio of about 9–12 covers <b>about 320 km in still air</b> from 30 km, so it can win most of that back. In summer it reaches home with height to spare. In winter it lands <b>12 to 49 km short</b>, and a 50 Wh battery and motor cover <b>about 19 km</b> into an 8 m/s headwind.</p>
+<p class="mute small">Winds below are typical profiles, not a forecast. The legal catch: the balloon flight is legal today, but releasing a drone at 28 km needs FAA waivers that hobbyists rarely get. See <a href="#rules">the rules</a> for the legal first steps.</p>
+</div>
+<figure class="fig" aria-label="Altitude versus distance from launch for the balloon ascent and the glider return">
+<svg id="chart" role="img" aria-label="Flight profile chart"></svg>
+<div class="ctl">
+<div class="seg" role="group" aria-label="Season winds"><button id="sw" aria-pressed="true">Winter winds</button><button id="ss" aria-pressed="false">Summer winds</button></div>
+<label>Release <input id="rel" type="range" min="15" max="29" step="1" value="28"><span id="relv">28 km</span></label>
+<label>Battery <input id="bat" type="range" min="0" max="75" step="5" value="50"><span id="batv">50 Wh</span></label>
+</div>
+<div class="read" id="read"></div>
+</figure>
+</div></header>
+<nav class="scroll" aria-label="Sections"><a href="#how">How it works</a><a href="#dxdy">Δy and Δx</a><a href="#balloon">Balloon</a><a href="#glider">Glider</a><a href="#bays">Payload bays</a><a href="#science">Science payload</a><a href="#track">Tracking and radio</a><a href="#rules">Rules</a><a href="#site">Where to launch</a><a href="#sim">Simulate in GEO-VR</a><a href="#parts">Parts and costs</a><a href="#plan">Plan</a><a href="#sources">Sources</a></nav>
+<main class="wrap">
+
+<section id="how">
+<h2>How the flight works, in five steps</h2>
+<p><b>Plain idea.</b> A weather balloon is a rubber bag of gas lighter than air. As it climbs the outside pressure drops, so the bag swells, until at about 8–9 m across the rubber bursts. Your sketch puts a glider where the usual box would hang. Instead of falling under a parachute wherever the wind leaves it, the glider lets go before the burst and steers itself home.</p>
+<ol class="steps">
+<li><b>Fill and launch.</b> About 4.5 m³ (160 ft³) of helium in a 1,200 g latex balloon. Net upward pull at the neck: about 3.5 kg, for a 5 m/s climb.</li>
+<li><b>Climb and log (about 90 minutes).</b> The glider hangs nose-up under the balloon, logging the Pfotzer cosmic-ray peak near 15–20 km. The autopilot sits in a "wait for altitude" mode, moving its control surfaces now and then so they don't freeze.</li>
+<li><b>Release at 25–28 km.</b> A servo opens the nose hook (a backup burn-wire cuts the line if it fails). The glider dives to pick up airspeed in the thin air, pulls out, and turns for home.</li>
+<li><b>Glide back (1–2.5 hours).</b> The autopilot picks its speed for the wind at each height: fast into headwinds, slow with tailwinds. It keeps logging the whole way down. This gives a second profile.</li>
+<li><b>Motor home or land.</b> Below about 1 km it starts the motor if it is still short, then lands near the launch point. If anything fails (lost link, low battery, lost control), it opens its own parachute. That's the canopy in your sketch.</li>
+</ol>
+</section>
+
+<section id="dxdy">
+<h2>Δy and Δx, worked out</h2>
+<div class="two">
+<div>
+<h3>Thin air makes the glider fly fast</h3>
+<p>A wing makes lift L = ½ρv²SC<sub>L</sub>. Here ρ is air density, v is airspeed, S is wing area and C<sub>L</sub> is how hard the wing works. To hold up the same weight in thinner air, it has to go faster: v ∝ 1/√ρ.</p>
+<table class="stack"><thead><tr><th>Height</th><th>Temp</th><th>Pressure</th><th>Density</th><th>Glide speed</th><th>Sink</th><th>Glide ratio</th></tr></thead><tbody id="atm"></tbody></table>
+<p class="small mute">Standard atmosphere (ISA). The glider weighs 1.8 kg (the design limit; the planned build is lighter), with a 0.32 m² wing at its best-glide C<sub>L</sub> = 0.6. The glide ratio falls with altitude because the air is so thin that the wing acts small and slow. Aerodynamicists call this a low Reynolds number (Re 168,000 at sea level, about 25,000 at 30 km). Here that is an assumed penalty, (150k/Re)<sup>0.3</sup> on the drag, not a wind-tunnel number.</p>
+</div>
+<div>
+<h3>The wind is the real problem</h3>
+<p>Δx on the way up is the wind added up over the climb: Δx = ∫ u(h) dh / v<sub>climb</sub>. Over New York in winter the jet stream blows at about 45 m/s (100 mph) near 10–12 km. A 5 m/s climb spends about 7 minutes crossing it.</p>
+<div class="rows" id="winds"></div>
+<p class="small mute">Assumed typical west-to-east (+) wind profiles for 40–41° N. In summer the stratosphere above about 22 km turns east-to-west. That gives the glider a tailwind home, the biggest single gift in this design. A real flight uses that day's forecast winds (see <a href="#site">launch site</a>).</p>
+</div>
+</div>
+<h3>Results (same model as the chart, checked in Python)</h3>
+<table class="stack"><thead><tr><th>Winds</th><th>Release</th><th>Ascent Δx (east)</th><th>After the glide</th><th>Glide time</th><th>Fastest Mach</th></tr></thead><tbody>
+<tr><td>Winter</td><td>20 km</td><td>105 km</td><td>49 km short</td><td>61 min</td><td>0.20</td></tr>
+<tr><td>Winter</td><td>25 km</td><td>118 km</td><td>23 km short</td><td>75 min</td><td>0.23</td></tr>
+<tr><td>Winter</td><td>28 km</td><td>129 km</td><td>12 km short</td><td>81 min</td><td>0.29</td></tr>
+<tr><td>Summer</td><td>20 km</td><td>55 km</td><td><span class="ok">home</span>, 12 km up</td><td>114 min</td><td>0.15</td></tr>
+<tr><td>Summer</td><td>25 km</td><td>51 km</td><td><span class="ok">home</span>, 20 km up</td><td>130 min</td><td>0.20</td></tr>
+<tr><td>Summer</td><td>28 km</td><td>44 km</td><td><span class="ok">home</span>, 24 km up</td><td>137 min</td><td>0.25</td></tr>
+</tbody></table>
+<div class="math">Still air from 30 km: <b>321 km</b> of glide in about 3.4 hours. From 25 km: <b>275 km</b>.<br>
+Powered return, at 300 m, with a 45% motor and propeller efficiency and 80% of the battery used. The autopilot flies 16 m/s into an 8 m/s headwind, using <b>61 W</b>, so <b>19 km on 50 Wh</b> (10 km on 25 Wh). In calm air, 41 W and 44 km.<br>
+Release higher, not lower. Every extra kilometer of height is worth about 9–12 km of glide, and in winter the top layers have the weakest headwinds.</div>
+<p class="tie"><b>What this shows.</b> A glider-only design works in summer. A winter flight needs the motor, or a launch site picked so that a landing short and east of the launch point is still fine. Fastest airspeed stays under Mach 0.3, so the air acts incompressible and the simple formulas hold. The weakest numbers here are the glide ratio at high altitude and the wind profile. Measure the first in test flights, and take the second from the forecast.</p>
+</section>
+
+<section id="balloon">
+<h2>Balloon sizing: 1,200 g latex, helium, 160 ft³</h2>
+<div class="two">
+<div>
+<p>Method (the same one the Cambridge CUSF burst calculator uses): pick the gas volume that gives a 5 m/s climb, with drag coefficient 0.3. The balloon bursts when that gas, expanding as the pressure falls, reaches the maker's listed burst diameter.</p>
+<table class="stack"><thead><tr><th>Balloon</th><th>Payload</th><th>Gas</th><th class="n">Fill</th><th class="n">Neck lift</th><th class="n">Burst</th></tr></thead><tbody>
+<tr><td>1,000 g</td><td>1.8 kg</td><td>He</td><td class="n">143 ft³</td><td class="n">3.24 kg</td><td class="n">27.9 km</td></tr>
+<tr><td><b>1,200 g</b></td><td><b>2.0 kg</b></td><td><b>He</b></td><td class="n"><b>160 ft³</b></td><td class="n"><b>3.55 kg</b></td><td class="n"><b>29.0 km</b></td></tr>
+<tr><td>1,200 g</td><td>2.0 kg</td><td>H₂</td><td class="n">145 ft³</td><td class="n">3.45 kg</td><td class="n">29.7 km</td></tr>
+<tr><td>1,500 g</td><td>1.8 kg</td><td>He</td><td class="n">165 ft³</td><td class="n">3.38 kg</td><td class="n">30.6 km</td></tr>
+</tbody></table>
+<p class="small mute">Burst diameters used: 1,000 g 7.86 m, 1,200 g 8.63 m, 1,500 g 9.44 m (Kaymont/Totex listings). Real bursts scatter by ±2 km, so release by command at 25–28 km. Don't wait for the burst, because the shredded latex falls onto the glider.</p>
+</div>
+<div>
+<h3>Hydrogen (your sketch) or helium?</h3>
+<p>Lift per cubic meter: hydrogen 1.135 kg, helium 1.046 kg. So hydrogen lifts <b>8.5% more</b>, and it costs far less. The National Weather Service fills its own balloons with it twice a day.</p>
+<div class="flag"><b>Hydrogen safety.</b> It burns at anything from 4% to 75% in air, and a spark of about 0.02 mJ will light it. That's less than the static shock from a sweater. Fill outdoors, upwind, with the cylinder and filler grounded. Wear cotton, use no plastic tarps, and keep phones and radios off within a few meters. Never vent it indoors. <b>Use helium for the first flights</b> and move to hydrogen once you have a routine.</div>
+</div>
+</div>
+</section>
+
+<section id="glider">
+<h2>The glider: a 1.2 m foam flying wing, 1.67 kg</h2>
+<div class="two">
+<div>
+<h3>Build</h3>
+<ul>
+<li><b>Airframe.</b> A tough foam flying wing of 1.1–1.2 m span. It has no tail to snap off at release, and it survives hard landings.</li>
+<li><b>Autopilot.</b> ArduPilot (ArduPlane) on a wing-type flight controller. It has a "wait for altitude" mission command made for balloon drops: it holds the plane inactive, moves the control surfaces now and then, and starts the mission at a set height. It also has a glider pull-up mode for recovering from the release dive.</li>
+<li><b>Airspeed sensor is not optional.</b> At 28 km the glider needs about 90 m/s true airspeed just to fly. GPS speed alone can't tell it that.</li>
+<li><b>Release.</b> The release is a nose hook held by a servo, with a nichrome burn-wire across the same line as a backup. Both sit on the glider, so nothing hard stays on the balloon. The suspension line is light nylon that breaks well under 50 lb (see the rules).</li>
+<li><b>Cold.</b> Expect −50 to −57 °C near 11–20 km. Use a foam box, a small heater pad, and lithium AA cells for the avionics (rated to −40 °C). Pre-warm the Li-ion motor pack and test the servos in a freezer.</li>
+<li><b>Failsafes.</b> A parachute opens on lost link, low battery, a geofence breach or an attitude upset. A separate LoRa tracker has its own battery.</li>
+</ul>
+</div>
+<div>
+<h3>Mass and power budget</h3>
+<table class="stack"><thead><tr><th>Item</th><th class="n">Mass</th><th class="n">Power</th></tr></thead><tbody id="mass"></tbody><tfoot><tr><td>Total</td><td class="n" id="mt"></td><td class="n" id="pt"></td></tr></tfoot></table>
+<p class="small">Limit 1,814 g (4 lb) keeps the payload clear of the Part 101 rules. Margin: <b id="mm"></b>. Avionics at <span id="pa"></span> for a 5.5-hour flight (summer, circling down over home) need <b id="wh"></b>. Six lithium AA cells give about 27 Wh. The motor pack is kept for flying only.</p>
+</div>
+</div>
+</section>
+
+<section id="bays">
+<h2>Swap-in payload bays: one mount, one plug</h2>
+<p>The glider has four bays. Every module uses the same tray, fixings and plug, so you can change an experiment without rewiring or re-trimming the aircraft.</p>
+<svg viewBox="0 0 680 380" role="img" aria-label="Top view of the glider showing the four bays: nose bay at the front of the pod, centre bay under the pod, and one bay in each wing, all but the nose on the dashed balance line." style="width:100%;max-width:680px;height:auto;display:block;margin:8px auto">
+<style>.w{fill:var(--soft);stroke:var(--mute);stroke-width:1.2}.pod{fill:var(--bg);stroke:var(--mute);stroke-width:1.2}.bay{fill:#ff6a13;fill-opacity:.85;stroke:#b84300;stroke-width:1}.cg{stroke:var(--sky);stroke-width:1.5;stroke-dasharray:6 5}.lb{font:13px system-ui,sans-serif;fill:var(--ink)}.lm{font:12px system-ui,sans-serif;fill:var(--mute)}</style>
+<polygon class="w" points="355,130 640,270 640,350 355,290"/><polygon class="w" points="325,130 40,270 40,350 325,290"/>
+<rect class="pod" x="317" y="40" width="46" height="272" rx="23"/>
+<line class="cg" x1="20" y1="209" x2="660" y2="209"/>
+<rect x="330" y="78" width="20" height="25" rx="3" class="bay"/><rect x="320" y="179" width="40" height="60" rx="3" class="bay"/><rect x="188" y="194" width="65" height="30" rx="3" class="bay"/><rect x="428" y="194" width="65" height="30" rx="3" class="bay"/>
+<text class="lb" x="374" y="95">Nose bay: camera, ≤40 g (ballast to 40 g)</text>
+<text class="lb" x="374" y="261">Centre bay: cosmic-ray pair, ≤200 g</text>
+<text class="lb" x="220" y="185" text-anchor="middle">Left wing: Geiger, ≤90 g</text>
+<text class="lb" x="460" y="185" text-anchor="middle">Right wing: air sensors, ≤90 g</text>
+<text class="lm" x="24" y="227">balance line</text>
+<text class="lm" x="340" y="372" text-anchor="middle">Top view, to scale (1.2 m span). Nose up.</text>
+</svg>
+<div class="two">
+<div>
+<h3>The bays</h3>
+<table class="stack"><thead><tr><th>Bay</th><th class="n">Inside (mm)</th><th class="n">Max</th><th>Planned module</th></tr></thead><tbody>
+<tr><td>Nose</td><td class="n">50 × 40 × 35</td><td class="n">40 g</td><td>Camera, 15 g, 0.3 W on average (records about a quarter of the time)</td></tr>
+<tr><td>Centre (pod + belly fairing)</td><td class="n">110 × 75 × 55</td><td class="n">200 g</td><td>Cosmic-ray pair (two stacked scintillators), 160 g, 0.54 W</td></tr>
+<tr><td>Left wing (flush hatch)</td><td class="n">130 × 60 × 20</td><td class="n">90 g</td><td>Geiger tube module, 60 g, 0.15 W</td></tr>
+<tr><td>Right wing (vented hatch)</td><td class="n">130 × 60 × 20</td><td class="n">90 g</td><td>Air sensors (pressure, temperature, humidity) and magnetometer, 20 g, 0.16 W</td></tr>
+</tbody></table>
+<p class="small">The wing is about 26 mm thick at the bay (10% of a 0.26 m chord), so a wing bay is 20 mm deep, between the skins, with the spar just behind it. The magnetometer sits in the wing, well away from the motor.</p>
+</div>
+<div>
+<h3>The rules that keep it flying straight</h3>
+<ul>
+<li><b>Balance.</b> A flying wing has no tail to fix a trim change. The centre and wing bays sit on the balance line, 0.158 m behind the root's leading edge, so a module there doesn't change the pitch trim. The aircraft's balance point goes on this line too. A vortex-lattice check that counts the pod puts the neutral point (where a nose-down push turns into a nose-up one) at about 0.175–0.186 m. The 0.158 m line leaves a 7–11% static margin, which is normal for a flying wing. The earlier 0.174 m line left only about 1%. The nose bay is ahead of the line, so it is always made up to 40 g with ballast.</li>
+<li><b>Left and right match within 10 g.</b> Otherwise the lighter side gets ballast. The planned load-out needs 25 g in the nose and 30 g in the right wing.</li>
+<li><b>Power: 1.4 W for all bays together.</b> The six lithium AA cells (about 27 Wh, 80% usable in the cold) must last a 5.5-hour summer flight. The rest of the avionics draw 2.45 W, which leaves about 1.48 W for the bays; the limit is rounded down. The planned modules draw 1.15 W. A module that needs more brings its own cells.</li>
+<li><b>Mount.</b> A printed tray on two locating pins and one nylon thumbscrew. The lid is the tray's outer face, flush with the foam. Each bay is vented, so it doesn't bulge at 10 hPa.</li>
+<li><b>Plug.</b> A JST-GH 4-pin plug (5 V, ground, serial out, serial in) to the logger. On power-up each module sends one line, <code>BAY,id,grams,milliwatts</code>, so the flight log records what flew.</li>
+<li><b>Weight.</b> Trays, hatches and leads weigh 40 g. With the planned modules and ballast the glider weighs 1,668 g, leaving 146 g under the 4 lb limit.</li>
+</ul>
+</div>
+</div>
+<p class="tie"><b>Checked in code.</b> GEO-VR's <code>src/hab/bays.js</code> refuses a load-out that doesn't fit its bay, is too heavy, is out of balance or draws too much power, and explains why in plain words. The extra weight helps in winter: in the model the 1.67 kg build ends its glide 13.0 km short, against 16.8 km for the 1.56 kg build without bays, because a heavier glider flies faster into the headwind.</p>
+</section>
+
+<section id="science">
+<h2>Science payload, and what each one can really show</h2>
+<table class="stack"><thead><tr><th>Instrument</th><th>What you'll see</th><th>Ties to</th><th>Honest limit</th></tr></thead><tbody>
+<tr><td>Two stacked CosmicWatch-type scintillators (coincidence)</td><td>The count rate rises from about 1 per second per detector at sea level to a broad peak near 15–20 km (the Regener–Pfotzer maximum), then falls. A 2026 CosmicWatch v3X flight to 31 km saw the peak near 20 km. You get the profile twice, once going up and once coming down.</td><td><a href="https://claude.ai/artifact/NwjPx6nEzG5hLiziP89WsV#muons">Experiments, muon card</a>, <a href="https://claude.ai/artifact/9tWF7CBqQ4JS4mUuAR222t#muon">speed circle</a></td><td>Above about 5 km most hits are not muons. They're electrons, protons and gammas from the cascade. A rate profile is not a clean time-dilation test, because muons are made all along the way down. The clean test (Rossi–Hall, Frisch–Smith) compares muons of a set energy at two heights, using an absorber.</td></tr>
+<tr><td>Geiger tube</td><td>The same peak in a different detector. Comparing it with the scintillator shows which particles dominate at each height.</td><td><a href="https://claude.ai/artifact/NwjPx6nEzG5hLiziP89WsV">Experiments</a>, cloud chamber</td><td>The height of the peak depends on the instrument (Reading 2017: about 15 km for one Geiger tube, no clear peak for another).</td></tr>
+<tr><td>Pressure, temperature, humidity</td><td>The full temperature profile: cooling to the tropopause near 11 km, the −56 °C layer, then warming in the stratosphere. Pressure converts counts into "per gram of air above you."</td><td>Muon-versus-pressure card (−0.15%/hPa)</td><td>The sensor must be shaded and ventilated, or sunlight on it reads 10–20 °C too warm.</td></tr>
+<tr><td>3-axis magnetometer</td><td>Earth's field (about 52 µT here) and how it changes with height and track, plus the glider's heading.</td><td>Magnetometer card</td><td>The motor and wiring disturb it. Mount it on a wingtip and calibrate it.</td></tr>
+<tr><td>Camera</td><td>Earth's curvature, a black sky, and the release itself.</td><td>Outreach</td><td>None for science.</td></tr>
+</tbody></table>
+<p class="tie"><b>Drone alone, near the ground.</b> At 120 m (400 ft) the muon rate is only about 2% higher than at the ground (−0.15%/hPa × 14 hPa). At about 10 per minute, a 10-minute hover gives 100 counts, ±10%. That can't see 2%, so don't use the drone for muon profiles. It is useful for magnetic maps, low-level temperature profiles, and as a spotter to find the glider or parachute after landing.</p>
+</section>
+
+<section id="track">
+<h2>Tracking and radio: get the Technician ham license</h2>
+<div class="two">
+<div>
+<ul>
+<li><b>APRS on 144.390 MHz</b> is the standard balloon tracker. Ham radio stations all over the area relay your position to the internet (aprs.fi, SondeHub). It needs an <b>amateur license</b>, since you are transmitting on ham frequencies.</li>
+<li><b>LoRa</b> as a backup tracker. Use 915 MHz with no license (Part 15 low power) or 433 MHz with a ham license. At altitude it has line of sight for hundreds of km.</li>
+<li><b>RC and telemetry link</b> (for example ExpressLRS at 2.4 GHz or 900 MHz), so you can take manual control near home.</li>
+</ul>
+</div>
+<div>
+<h3>Technician license, step by step</h3>
+<ol><li>Study the 35-question Technician pool (free online question banks).</li><li>Take the exam with a volunteer examiner team (many sessions on Long Island; fees run $0–15).</li><li>Pay the FCC's $35 application fee. You get a call sign within days, good for 10 years.</li></ol>
+<p class="small mute">The fee has been $35 since April 2022 (ARRL). Put your call sign in every APRS packet.</p>
+</div>
+</div>
+</section>
+
+<section id="rules">
+<h2>The rules: the balloon is legal today, the drop needs FAA permission</h2>
+<table class="stack"><thead><tr><th>Part</th><th>Rule (verified Dec 2026)</th><th>What it means here</th></tr></thead><tbody>
+<tr><td>Balloon, 14 CFR 101.1(a)(4)</td><td>Part 101's balloon rules apply if any one package weighs more than 4 lb with more than 3 oz/in² on its smallest face, any package is over 6 lb, the payload totals over 12 lb, or the line needs more than 50 lb of force to separate.</td><td><span class="ok">Exempt</span> with a 1.67 kg (3.7 lb) glider and a light line. Then 101.33–101.39 (cut-downs, radar reflector, ATC notices, position reports) don't apply.</td></tr>
+<tr><td>101.7 (always applies)</td><td>Don't operate in a way that creates a hazard to other people or their property. Don't drop objects if that creates a hazard.</td><td>Launch clear of airports and crowds, in good weather. Calling the local ATC facility before launch is optional when exempt, but it is good practice.</td></tr>
+<tr><td>Recreational drone (49 USC 44809)</td><td>Pass TRUST (free) and register if over 250 g. Broadcast Remote ID. Fly at or below 400 ft in Class G airspace, within visual line of sight. Controlled airspace needs LAANC authorization.</td><td>Fine for the low test flights. <span class="no">Not</span> a glider released at 28 km.</td></tr>
+<tr><td>Part 107 (commercial or certified)</td><td>Pass the knowledge test ($175). The 400 ft limit (107.51) and visual line of sight (107.31) can be waived. Controlled airspace needs authorization.</td><td>The legal route to a high release is a Part 107 certificate plus waivers of 107.31 and 107.51, and approval to pass through Class A airspace (18,000–60,000 ft). Expect a long review and possibly a no for a hobbyist. A partner with a Certificate of Authorization, such as a university, is the likelier route.</td></tr>
+<tr><td>Part 108 (BVLOS)</td><td>Proposed Aug 2025. The final rule missed Congress's Dec 7, 2026 deadline and is still under White House review.</td><td>Not usable yet. When it arrives it is aimed at low-altitude BVLOS, not stratosphere drops.</td></tr>
+</tbody></table>
+<div class="flag"><b>Legal route that works now.</b> (1) Fly the balloon with the glider attached but <b>not released</b>: it is just a balloon payload, and it lands under its parachute. The autopilot runs in "shadow mode", logging what it would have done. (2) Do glide and release tests at or below 400 ft under the recreational rules (drop it from a quadcopter or a hand launch). (3) Apply for the Part 107 waivers with that flight data as evidence. Previous hobby and student balloon-drop gliders (Vulture 2 in Spain, the Raspberry Pi "Zero" glider, a Rutgers student project, an 18,000 ft drop on Hackaday) all did it with their aviation authority's permission.</div>
+</section>
+
+<section id="site">
+<h2>Where to launch: not from Long Island</h2>
+<p>The ascent alone drifts 44–129 km east, and a winter descent can add more. Launched from near Stony Brook, a balloon lands in the Atlantic. Long Island also sits under New York's Class B airspace shelves and Long Island MacArthur's Class C. Launch from rural Pennsylvania or the Hudson Valley instead, far enough west that the worst-case landing is still on land. For each flight, run that day's forecast through the SondeHub/CUSF flight predictor the day before and again on the morning of the launch. Add a float bag to the payload anyway.</p>
+</section>
+
+<section id="sim">
+<h2>Fly it first in GEO-VR</h2>
+<p>Your GEO-VR app already has most of what a flight simulator for this glider needs. It has a lift, drag and thrust flight model (jet flight, <code>src/flight.js</code>) that thins with altitude and stalls when slow. It has an aircraft spec standard (<code>docs/AIRCRAFT.md</code>), a wind layer, and real terrain to land on. The glider is already written up in that standard as <code>hab-glider.json</code> (in this project's balloon-glider folder), and it passes GEO-VR's own checker (<code>node scripts/check-aircraft.cjs</code> → PASS).</p>
+<table class="stack"><thead><tr><th>GEO-VR has</th><th>Needed for the balloon drop</th></tr></thead><tbody>
+<tr><td>Flight ceiling capped at 6,000 m (<code>CEIL</code>)</td><td>Raise it to 30 km for this aircraft</td></tr>
+<tr><td>Air density as e<sup>−h/8.5 km</sup></td><td>The standard atmosphere (above): at 28 km the simple curve gives 25% too much air</td></tr>
+<tr><td>One wind for the whole sky</td><td>Wind that changes with height (the jet stream, summer easterlies), ideally from that day's forecast</td></tr>
+<tr><td>Starts flying at 300 m</td><td>A balloon stage: a 5 m/s climb drifting with the wind, then release, the pull-out dive, and the glide home</td></tr>
+<tr><td>Jet thrust and afterburner</td><td>Zero thrust when gliding, then a small motor with the 50 Wh battery for the return</td></tr>
+</tbody></table>
+<p class="tie"><b>What each tool is for.</b> GEO-VR is for seeing and feeling the flight over real ground and for trying the release in the headset. The numbers that decide whether it gets home come from this page's model, and later from ArduPilot's own simulator (SITL) running the real autopilot code. Use GEO-VR for the look and the practice, and SITL for the go/no-go.</p>
+</section>
+
+<section id="parts">
+<h2>Parts list: about $1,500–2,500 to the first flight</h2>
+<table class="stack"><thead><tr><th>Item</th><th>Example</th><th class="n">Approx. cost</th></tr></thead><tbody id="plist"></tbody><tfoot><tr><td>Total</td><td></td><td class="n" id="ct"></td></tr></tfoot></table>
+<p class="small mute">Prices are rough US street prices, Dec 2026. Helium prices swing a lot, so call local gas suppliers. Example parts are suggestions, not tested picks.</p>
+</section>
+
+<section id="rockoon"><h2>Next idea: a rocket from the balloon</h2><p>A paper study compares a hobby solid motor with hypergolic propellants for a small rocket fired from the balloon at 28 km. A 5 kg rocket reaches about 140 km on a solid motor and 115–137 km on hypergolics, which are also too toxic and not sold to hobbyists. See the <a href="../rockoon/rockoon.html">Rockoon propellant study</a>.</p></section>
+<section id="plan">
+<h2>Plan, in the order that keeps it legal</h2>
+<ol class="steps">
+<li><b>Paperwork (weeks 1–4).</b> TRUST, FAA drone registration, and the Technician ham license. Start studying for Part 107.</li>
+<li><b>Bench and freezer (weeks 2–6).</b> Build the science box and loggers. Run them for 5 hours in a freezer at −30 °C or colder. Set up ArduPilot in simulation (SITL) and practice the release-dive-pullout sequence there first.</li>
+<li><b>Low glider tests (weeks 4–10).</b> Hand launches, then drops from 100 m (330 ft) off a quadcopter, under the recreational rules. Measure the real glide ratio and sink rate. This replaces the assumed numbers above.</li>
+<li><b>Balloon flight 1 (weeks 8–12).</b> Helium, Pennsylvania launch, glider attached but not released, autopilot in shadow mode, parachute landing. You get your first Pfotzer curve and real cold-soak data.</li>
+<li><b>Waiver application.</b> Part 107 certificate, then waivers of 107.31 and 107.51, with flight 1's data, a safety case and a geofence. Or partner with a university that holds a Certificate of Authorization.</li>
+<li><b>Balloon flight 2: the drop.</b> Only with written FAA approval.</li>
+</ol>
+</section>
+
+<section id="sources">
+<h2>Sources</h2>
+<ul class="small">
+<li>14 CFR Part 101 text (101.1, 101.7, 101.33–101.39): <a href="https://www.law.cornell.edu/cfr/text/14/101.1">Cornell LII</a>; the official copy is at <a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-101">eCFR</a>.</li>
+<li>FAA recreational flyers page (last updated Oct 29, 2026): <a href="https://www.faa.gov/uas/recreational_flyers">faa.gov</a>. Part 107 test cost: <a href="https://faa.gov/faq/how-much-does-it-cost-get-remote-pilot-certificate">FAA FAQ</a>.</li>
+<li>Part 108 status: <a href="https://uavcoach.com/faa-misses-part-108-deadline/">UAV Coach</a>, <a href="https://avweb.com/aviation-news/faa-misses-congressional-part-108-deadline/">AVweb</a>.</li>
+<li>FCC $35 amateur fee: <a href="https://www.arrl.org/fcc-application-fee">ARRL</a>.</li>
+<li>Pfotzer maximum and CosmicWatch: <a href="https://arxiv.org/abs/2610.07199">CosmicWatch v3X balloon flight (arXiv 2610.07199)</a>, <a href="https://arxiv.org/abs/1804.07532">Reading Geiger/PiN flight (arXiv 1804.07532)</a>, <a href="https://arxiv.org/abs/1908.00146">CosmicWatch physics (arXiv 1908.00146)</a>.</li>
+<li>Balloon-drop gliders and ArduPilot: <a href="https://discuss.ardupilot.org/t/mission-set-up-for-high-altitude-drop-down-no-takeoff/23649">ArduPilot high-altitude drop thread</a>, <a href="https://ardupilot.org/plane/docs/glider-pullup.html">ArduPlane glider pull-up</a>, <a href="https://www.raspberrypi.com/news/zero-hab-glider/">Raspberry Pi Zero HAB glider</a>, <a href="https://hackaday.com/2020/04/17/dropping-a-glider-from-18000-feet">Hackaday 18,000 ft drop</a>, <a href="https://bpp.umd.edu/archives/TO_REVIEW/Library/ControlledDescent/RutgersGliderFinalReport.pdf">Rutgers glider report</a>.</li>
+<li>Hydrogen flammability: <a href="https://en.wikipedia.com/wiki/Hydrogen_safety">Hydrogen safety overview</a>.</li>
+<li>All numbers on this page: <code>balloon-glider/glider_calc.py</code> in the project files and repo (ISA atmosphere, CUSF-style burst, glide and powered-return model). The chart runs the same model in your browser.</li>
+</ul>
+</section>
+</main>
+<footer class="wrap">Design study, Dec 14, 2026. Model numbers are estimates: measure the glide ratio, and use forecast winds before any flight.</footer>
+<script>
+{
+const g=9.80665,R=287.053;
+const isa=h=>{const L=[[0,288.15,-0.0065,101325],[11000,216.65,0,22632.06],[20000,216.65,0.001,5474.889],[32000,228.65,0.0028,868.0187]];let i=0;while(i<L.length-1&&h>=L[i+1][0])i++;const[hb,Tb,l,pb]=L[i];const T=Tb+l*(h-hb);const p=l===0?pb*Math.exp(-g*(h-hb)/(R*Tb)):pb*Math.pow(T/Tb,-g/(l*R));return[T,p,p/(R*T)]};
+const W=1.8*g,S=0.32,c=0.20,CD0=0.025,k=0.0694;
+const mu=T=>1.458e-6*T**1.5/(T+110.4);
+const polar=(h,CL)=>{const[T,,rho]=isa(h);const v=Math.sqrt(2*W/(rho*S*CL));const Re=rho*v*c/mu(T);const f=Math.max(1,(150e3/Re)**0.3);const CD=f*CD0+k*CL*CL;return[v,v*CD/CL,Re,CL/CD]};
+const PROF={w:[[0,6],[2e3,12],[5e3,25],[10e3,45],[12e3,42],[16e3,22],[20e3,10],[25e3,15],[30e3,25]],s:[[0,4],[2e3,7],[5e3,12],[10e3,22],[12e3,25],[16e3,12],[20e3,2],[25e3,-10],[30e3,-15]]};
+const wind=(P,h)=>{for(let i=0;i<P.length-1;i++)if(h<=P[i+1][0]){const[a,u0]=P[i],[b,u1]=P[i+1];return u0+(u1-u0)*(h-a)/(b-a)}return P[P.length-1][1]};
+function fly(season,rel,Wh){
+  const P=PROF[season];const up=[[0,0]];let x=0,h=0;
+  while(h<rel){x+=wind(P,h)*10/5;h+=10;if(h%500<10)up.push([x,h])}
+  up.push([x,rel]);const ax=x;
+  const dn=[[x,h]];let t=0,harr=null,mm=0;
+  while(h>300){const u=wind(P,h);const d=x>0?-1:1;let b=null;
+    for(let i=1;i<90;i++){const CL=0.1+i*0.01;const[v,s]=polar(h,CL);const sc=(d*u+v)/s;if(!b||sc>b[0])b=[sc,v,s]}
+    const[,v,s]=b;mm=Math.max(mm,v/Math.sqrt(1.4*R*isa(h)[0]));
+    if(Math.abs(x)<200){if(harr===null)harr=h;if(v<Math.abs(u))x+=u-Math.sign(u)*v}else x+=u+(x>0?-v:v);
+    h-=s;t++;if(t%20===0)dn.push([x,h])}
+  dn.push([x,300]);
+  // powered leg from 300 m
+  const pw=[];let left=x,dist=0;
+  if(Math.abs(x)>200&&Wh>0){const u=Math.abs(wind(P,300))*(x>0?1:-1)*(x>0?1:-1);let b=null;
+    for(let i=30;i<110;i++){const CL=i/100;const[v,s]=polar(300,CL);if(v<=u)continue;const e=W*s/0.45/(v-u);if(!b||e<b[0])b=[e,v]}
+    if(b){dist=Math.min(Math.abs(x),0.8*Wh*3600/b[0]);left=x-Math.sign(x)*dist;pw.push([x,300],[left,300])}}
+  return{up,dn,pw,ax,land:x,left,harr,t,mm,dist}}
+const svg=document.getElementById('chart'),read=document.getElementById('read');
+let season='w';
+const st={rel:28,bat:50};
+function draw(){
+  const r=fly(season,st.rel*1000,st.bat);
+  const w=svg.clientWidth||600,hh=svg.clientHeight||340,m={l:44,r:12,t:14,b:34};
+  const xs=[-40,170],X=v=>m.l+(v/1000-xs[0])/(xs[1]-xs[0])*(w-m.l-m.r),Y=v=>hh-m.b-v/31000*(hh-m.t-m.b);
+  const path=a=>a.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+  let s='';
+  for(let k=0;k<=30;k+=10)s+=`<line x1="${m.l}" x2="${w-m.r}" y1="${Y(k*1000)}" y2="${Y(k*1000)}" stroke="#2a3a5a"/><text x="${m.l-6}" y="${Y(k*1000)+4}" fill="#aab6cc" font-size="12" text-anchor="end">${k} km</text>`;
+  for(let k=0;k<=100;k+=50)s+=`<text x="${X(k*1000)}" y="${hh-12}" fill="#aab6cc" font-size="12" text-anchor="middle">${k} km</text>`;
+  s+=`<text x="${w-m.r}" y="${hh-12}" fill="#aab6cc" font-size="12" text-anchor="end">east →</text>`;
+  s+=`<rect x="${X(-40000)}" y="${Y(11000)}" width="${X(170000)-X(-40000)}" height="${Y(0)-Y(11000)}" fill="#1a3a6a" opacity=".25"/><text x="${X(160000)}" y="${Y(11000)+14}" fill="#6f86b0" font-size="12" text-anchor="end">weather layer (troposphere)</text>`;
+  s+=`<line x1="${X(0)}" x2="${X(0)}" y1="${Y(0)}" y2="${Y(31000)}" stroke="#5ff0d6" stroke-dasharray="3 4"/><text x="${X(0)+5}" y="${Y(29800)}" fill="#5ff0d6" font-size="12">launch / home</text>`;
+  s+=`<path d="${path(r.up)}" fill="none" stroke="#9cc4ff" stroke-width="2.5"/>`;
+  s+=`<path d="${path(r.dn)}" fill="none" stroke="#ffd071" stroke-width="2.5"/>`;
+  if(r.pw.length)s+=`<path d="${path(r.pw)}" fill="none" stroke="#ff8b97" stroke-width="4"/>`;
+  const top=r.up[r.up.length-1];
+  s+=`<circle cx="${X(top[0])}" cy="${Y(top[1])}" r="5" fill="#fff"/><text x="${X(top[0])+8}" y="${Y(top[1])-6}" fill="#fff" font-size="13">release</text>`;
+  s+=`<text x="${X(r.up[Math.floor(r.up.length*.45)][0])+8}" y="${Y(r.up[Math.floor(r.up.length*.45)][1])}" fill="#9cc4ff" font-size="13">balloon climb</text>`;
+  const md=r.dn[Math.floor(r.dn.length*.35)];
+  s+=`<text x="${X(md[0])-8}" y="${Y(md[1])}" fill="#ffd071" font-size="13" text-anchor="end">glide home</text>`;
+  if(r.pw.length)s+=`<text x="${X((r.pw[0][0]+r.pw[1][0])/2)}" y="${Y(300)-10}" fill="#ff8b97" font-size="13" text-anchor="middle">motor</text>`;
+  svg.innerHTML=s;
+  const short=Math.abs(r.left)<=200?'home':(Math.abs(r.left)/1000).toFixed(0)+' km short';
+  read.innerHTML=[['Ascent Δx',(r.ax/1000).toFixed(0)+' km east'],['Glide ends',Math.abs(r.land)<=200?'home':(r.land/1000).toFixed(0)+' km east'],['Arrives over home',r.harr?(r.harr/1000).toFixed(1)+' km up':'no'],['Motor covers',(r.dist/1000).toFixed(0)+' km'],['Final',short],['Glide time',(r.t/60).toFixed(0)+' min']].map(a=>`<div>${a[0]}<b>${a[1]}</b></div>`).join('');
+}
+const set=s=>{season=s;document.getElementById('sw').setAttribute('aria-pressed',s==='w');document.getElementById('ss').setAttribute('aria-pressed',s==='s');draw()};
+document.getElementById('sw').addEventListener('click',()=>set('w'));
+document.getElementById('ss').addEventListener('click',()=>set('s'));
+for(const id of['rel','bat'])document.getElementById(id).addEventListener('input',e=>{st[id]=+e.target.value;document.getElementById(id+'v').textContent=e.target.value+(id==='rel'?' km':' Wh');draw()});
+const ro=new ResizeObserver(draw);ro.observe(svg);
+// atmosphere table
+document.getElementById('atm').innerHTML=[0,5,10,15,20,25,30].map(km=>{const[T,p,rho]=isa(km*1000);const[v,s,,LD]=polar(km*1000,0.6);return`<tr><td>${km} km</td><td>${(T-273.15).toFixed(0)} °C</td><td>${(p/100).toFixed(0)} hPa</td><td>${rho.toFixed(3)} kg/m³</td><td>${v.toFixed(0)} m/s</td><td>${s.toFixed(1)} m/s</td><td>${LD.toFixed(1)}</td></tr>`}).join('');
+document.getElementById('winds').innerHTML=[0,5,10,12,16,20,25,30].map(km=>{const a=wind(PROF.w,km*1000),b=wind(PROF.s,km*1000);const bar=(u,col)=>`<div class="t"><div class="b" style="width:${Math.abs(u)/50*80}%;background:${col}"><span>${u>0?'+':''}${u.toFixed(0)} m/s</span></div></div>`;return`<div class="r"><span>${km} km winter</span>${bar(a,'var(--sky)')}</div><div class="r"><span>${km} km summer</span>${bar(b,u=b<0?'var(--red)':'var(--grn)')}</div>`}).join('');
+// mass and power
+const M=[['Foam flying wing 1.1–1.2 m, servos, linkages',520,0.4],['Flight controller (ArduPilot)',35,1.0],['GPS + compass',25,0.3],['Airspeed sensor + pitot',20,0.2],['RC receiver (ELRS)',5,0.1],['Motor, ESC, folding prop',105,0],['Motor battery: Li-ion 2S2P 18650, 50 Wh',210,0],['Avionics battery: 6 lithium AA, ~27 Wh',93,0],['APRS tracker + antenna',30,0.2],['LoRa backup tracker + own cell',55,0.15],['Logger and bay hub (Pico + SD)',10,0.1],['Centre bay: cosmic-ray pair (2 CosmicWatch-type)',160,0.54],['Left wing bay: Geiger tube module',60,0.15],['Right wing bay: air sensors + magnetometer',20,0.16],['Nose bay: camera (records about 1/4 of the time)',15,0.3],['Bay trays, hatches, plugs',40,0],['Trim ballast (nose 25 g, right wing 30 g)',55,0],['Foam insulation + heater pad',60,0],['Emergency parachute + deploy servo',75,0],['Release hook servo + burn-wire',15,0],['Wiring, connectors, tape',60,0]];
+document.getElementById('mass').innerHTML=M.map(a=>`<tr><td>${a[0]}</td><td class="n">${a[1]} g</td><td class="n">${a[2]?a[2]+' W':'–'}</td></tr>`).join('');
+const mt=M.reduce((s,a)=>s+a[1],0),pt=M.reduce((s,a)=>s+a[2],0);
+document.getElementById('mt').textContent=mt.toLocaleString()+' g';document.getElementById('pt').textContent=pt.toFixed(1)+' W';
+document.getElementById('mm').textContent=(1814-mt)+' g';document.getElementById('pa').textContent=pt.toFixed(1)+' W';document.getElementById('wh').textContent=(pt*5.5).toFixed(0)+' Wh';
+const C=[['1,200 g latex balloon','Kaymont / Hwoyee / Totex',[110,160]],['Helium, ~160 ft³ (or hydrogen cylinder + regulator)','Local welding/gas supplier',[200,400]],['Filler, scale, line, swivel','Balloon fill kit',[40,70]],['Foam flying wing kit','1.1–1.2 m EPP/EPO wing',[100,180]],['Flight controller + GPS + airspeed','Wing-type ArduPilot board, M10 GPS, digital pitot',[150,220]],['Motor, ESC, folding prop, servos','2212-size motor, 30 A ESC',[70,110]],['Batteries','Li-ion 18650 pack + lithium AA',[50,80]],['RC transmitter + receiver','ExpressLRS radio',[100,180]],['APRS tracker','LightAPRS-class board',[80,120]],['LoRa trackers (air + ground)','ESP32 LoRa boards, 915 MHz',[60,90]],['Ground station','RTL-SDR, handheld radio, Yagi antenna',[90,160]],['Science: 2 muon detectors','CosmicWatch builds',[200,300]],['Science: Geiger, sensors, logger, magnetometer','SBM-20 module, BME280, Pico + SD, RM3100',[90,140]],['Camera','Small action/FPV camera',[40,100]],['Parachutes + release','0.9 m chute, servo hook, nichrome',[60,100]],['Licenses','FCC $35 + exam, TRUST free, FAA registration $5',[40,55]]];
+document.getElementById("plist").innerHTML=C.map(a=>`<tr><td>${a[0]}</td><td>${a[1]}</td><td class="n">$${a[2][0]}–${a[2][1]}</td></tr>`).join('');
+const lo=C.reduce((s,a)=>s+a[2][0],0),hi=C.reduce((s,a)=>s+a[2][1],0);
+document.getElementById('ct').textContent='$'+lo.toLocaleString()+'–'+hi.toLocaleString();
+}
+</script>
+</body>
+</html>
