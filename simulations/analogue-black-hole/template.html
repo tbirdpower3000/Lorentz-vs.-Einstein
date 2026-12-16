@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A sonic black hole, simulated</title>
+<meta name="claude:search" content="A worked study of analogue gravity: sound in a flowing fluid obeys the same equations as light near a black hole. The page derives the acoustic metric from fluid equations, simulates a sonic horizon with and without a smallest grain size, and shows the simulated Hawking spectrum matching the thermal law. Includes an interactive ray tracer, lab numbers from water-tank and Bose-Einstein condensate experiments, and notes for researchers on unification and propulsion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08161e);--ink:light-dark(#10202a,#e6f1f6);--soft:light-dark(#4d6270,#a5bccb);
+--field:#0b2f40;--fieldink:#eaf6fb;--alt:light-dark(#e8f3f7,#0e212b);--rule:light-dark(#cfe0e8,#1f3a48);
+--acc:light-dark(#d94a14,#ff8a57);--card:light-dark(#f4f9fb,#0f1f28);
+--ok:light-dark(#d7f0df,#16382a);--okt:light-dark(#11552e,#8fe0ae);
+--bd:light-dark(#fdf0c9,#3a2f10);--bdt:light-dark(#6b4d00,#f2cf6b);
+--no:light-dark(#fbdcd6,#45161a);--not:light-dark(#8a1c0e,#ff9c8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:20px}
+a{color:var(--acc);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.6vw,50px)}h2{font-size:clamp(25px,3.2vw,36px)}h3{font-size:20px;margin:1.2em 0 .3em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding-block:clamp(28px,4vw,60px)}
+.alt{background:var(--alt)}
+p{max-width:72ch}
+header{background:var(--field);color:var(--fieldink);padding:clamp(26px,4vw,50px) 0 clamp(24px,3vw,40px)}
+header p{color:#cfe6ef;margin:.35em 0}
+header a{color:#ffb08a}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kicker{font-size:15px;color:#a9cfdd;margin-bottom:10px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.fig{background:#103d52;border-radius:12px;padding:12px 14px}
+.fig b{display:block;font:700 clamp(22px,2.6vw,30px)/1.1 "Space Grotesk",sans-serif;color:#fff}
+.fig span{font-size:14px;color:#b9d8e4}
+.fig.hot b{color:#ffa77c}
+.panel{background:#103d52;border-radius:14px;padding:16px}
+.panel h2{font-size:20px;color:#fff;margin:0 0 4px}
+.panel .sub{font-size:14px;color:#b9d8e4;margin:0 0 8px}
+svg text{font-family:Inter,sans-serif}
+#spec{width:100%;height:340px;display:block}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:#d5ebf3;margin-top:6px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+nav.scroll{display:flex;gap:18px;padding-block:12px;border-bottom:1px solid var(--rule);white-space:nowrap;font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(16px,2.4vw,32px)}
+.plain{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.plain h3{margin-top:0}
+.eq{background:var(--card);border-radius:10px;padding:10px 14px;font:15.5px/1.7 "Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto;white-space:nowrap;margin:.6em 0}
+.lbl{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:10px;margin-right:6px}
+.lbl.m{background:var(--ok);color:var(--okt)}.lbl.o{background:var(--bd);color:var(--bdt)}.lbl.f{background:var(--no);color:var(--not)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:.6em 0}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--soft)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.checks{list-style:none;padding:0;margin:.4em 0;display:grid;gap:6px}
+.checks li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;align-items:baseline}
+.checks b{font:600 13px Inter,sans-serif;background:var(--ok);color:var(--okt);border-radius:8px;padding:1px 6px;text-align:center}
+.tracer{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:20px;align-items:start}
+@media(max-width:880px){.tracer{grid-template-columns:minmax(0,1fr)}}
+#ray{width:100%;height:380px;display:block;background:var(--card);border-radius:12px;border:1px solid var(--rule)}
+.ctl label{display:block;font-size:14.5px;margin-top:10px}
+.ctl output{font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.out div{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:8px 10px;font-size:13.5px;color:var(--soft)}
+.out b{display:block;font:600 18px "Space Grotesk",sans-serif;color:var(--ink)}
+.bars{display:grid;gap:8px;margin:.6em 0}
+.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14.5px}
+.bar .t{height:20px;background:var(--alt);border-radius:6px;overflow:hidden;border:1px solid var(--rule)}
+.bar .t i{display:block;height:100%;background:var(--acc)}
+.bar .v{font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 4.8em}.bar .t{grid-column:1/-1;grid-row:2}}
+pre{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;font-size:14px}
+.copy{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+footer{background:var(--field);color:#cfe6ef;padding:24px 0;font-size:14px}
+footer a{color:#ffb08a}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header>
+<div class="wrap hero">
+<div>
+<div class="kicker">Free-thinker direction 1 · Why every force shares one speed limit</div>
+<h1>A sonic black hole, simulated: Hawking's glow comes out thermal, whatever the grain</h1>
+<p>We derived the "sound in a moving fluid" spacetime from the fluid equations (__NCHECK__ symbolic checks pass), then simulated a fluid flowing faster than its own sound and measured what its horizon gives off. The spectrum matches Hawking's thermal law to within <b>__MAXERR__</b> at every frequency tested, and it does not change when we add a smallest grain size, as long as the grain is much smaller than the horizon's steepness scale.</p>
+<div class="figs">
+<div class="fig hot"><b>__MAXERR__</b><span>worst gap between simulated and thermal Hawking spectrum (fine grain)</span></div>
+<div class="fig"><b>T = κ/2π</b><span>temperature set only by how steep the flow is at the horizon</span></div>
+<div class="fig"><b>0.35 nK</b><span>Hawking temperature of the real condensate black hole (rubidium-87, 2019)</span></div>
+<div class="fig"><b>__NCHECK__/__NCHECK__</b><span>exact symbolic checks: fluid equations → curved-spacetime wave equation</span></div>
+</div>
+</div>
+<div class="panel">
+<h2>Simulated Hawking spectrum</h2>
+<p class="sub">Number of quanta per mode, |β|², at each frequency ω (log scale). Line: Hawking's thermal law. Dots: simulation, for three grain sizes. Coarser grains stop emitting above their cutoff frequency, so their dots end early.</p>
+<svg id="spec" role="img" aria-label="Simulated Hawking spectrum against the thermal law"></svg>
+<div class="key" id="speckey"></div>
+</div>
+</div>
+</header>
+
+<div class="wrap"><nav class="scroll" aria-label="Sections">
+<a href="#plain">Plain idea</a><a href="#derive">Derivation</a><a href="#sim">Simulation</a><a href="#tracer">Ray tracer</a><a href="#grain">Grain test</a><a href="#labs">Real labs</a><a href="#unify">For unification</a><a href="#propulsion">For propulsion</a><a href="#run">Run it yourself</a><a href="#sources">Sources</a>
+</nav></div>
+
+<section class="band" id="plain">
+<div class="wrap cols">
+<div>
+<h2>The plain idea</h2>
+<p>Picture a river that speeds up toward a waterfall. A fish can swim upstream at a fixed speed. Where the river is slow, the fish makes headway. Past the point where the river flows faster than the fish can swim, the fish is carried over the edge whatever it does. That point is a horizon, a one-way door.</p>
+<p>Now replace the fish with sound. Sound moves through a fluid at a fixed speed, the speed of sound. Where the fluid flows faster than sound, no sound can get back upstream. That is a <b>sonic black hole</b>. In 1981 Bill Unruh showed that the maths of sound in that flow is the same maths as light near a real black hole, so Hawking's prediction (black holes glow faintly, at a temperature set by their horizon) should hold for sound too.</p>
+<p>Why this matters for your project: it is the clearest worked example of your locked hypothesis. A medium (the fluid) produces a spacetime with its own speed limit, its own horizons and its own "relativity", for every ripple that lives in it.</p>
+</div>
+<div class="plain">
+<h3>Symbols on this page</h3>
+<p><b>c</b>: wave speed in the medium (speed of sound, or of light). <b>v</b>: flow speed of the medium. <b>ρ</b> (rho): density. <b>φ</b> (phi): a small ripple of the flow. <b>κ</b> (kappa): surface gravity, how fast the flow speed changes across the horizon, in 1/s. <b>T</b>: Hawking temperature. <b>ω</b> (omega): wave frequency. <b>k</b>: wavenumber, 2π divided by wavelength. <b>Λ</b> (Lambda): grain wavenumber, where the medium stops being smooth; the grain length is 1/Λ. <b>|β|²</b>: number of Hawking quanta created per mode. <b>ħ, k<sub>B</sub></b>: Planck's and Boltzmann's constants.</p>
+<p><span class="lbl m">Measured</span> an experiment found it. <span class="lbl o">Model</span> a theory predicts it. <span class="lbl f">Open</span> nobody knows yet.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="derive">
+<div class="wrap">
+<h2>Step 1: the fluid equations give a curved spacetime</h2>
+<p>Start from two textbook equations for a fluid with no viscosity and no swirl: mass is conserved (continuity), and the flow obeys Bernoulli's law. Add a small ripple φ on top of the flow and keep only first-order terms. The ripple then obeys exactly the wave equation of a field in a curved spacetime, with this line element (the "acoustic metric"):</p>
+<div class="eq">ds² = (ρ/c) [ −(c² − v²) dt² − 2 v·dx dt + dx·dx ]</div>
+<p>This is where the extra work went past the research-path page: the script does it in full 3+1 dimensions, with density, sound speed and flow all free to vary in space and time, and checks every step exactly with sympy.</p>
+<ul class="checks">
+<li><b>A1</b><span>Linearised continuity + Bernoulli = Visser's perturbation equation.</span></li>
+<li><b>A2</b><span>That equation is exactly (1/√−g) ∂<sub>μ</sub>(√−g g<sup>μν</sup> ∂<sub>ν</sub>φ) = 0 for the metric above, with √−g = ρ²/c and inverse g<sup>μν</sup> = (1/ρc)[[−1, −v],[−v, c²I − vv]]. (3 checks)</span></li>
+<li><b>A3</b><span>Put c constant and v = −√(2GM/r) (fluid falling inward): the metric is ρ/c times Schwarzschild in Painlevé–Gullstrand form, the same flowing-medium form as Step 4 of <a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">Deriving the medium</a>. Horizon at r = 2GM/c², surface gravity c³/4GM. (3 checks)</span></li>
+<li><b>A4</b><span>Where the analogy breaks (3 checks, below).</span></li>
+</ul>
+<h3>Where the ideal maths breaks real physics</h3>
+<p><span class="lbl f">Limit</span> A steady inflow v ∝ r<sup>−1/2</sup> needs density ρ ∝ r<sup>−3/2</sup> (continuity), so the overall factor ρ/c is not constant. Light rays, horizons, κ and shadow sizes ignore an overall factor; wave <i>amplitudes</i> in 3+1 dimensions do not. A fluid copies the black hole's ray geometry exactly, but not every wave property.</p>
+<p><span class="lbl f">Limit</span> With no outside force, Bernoulli's law would need c² = −(2/3)GM/r, which is impossible. The flow has to be driven by an outside push, a potential −GM/r + (3/2)c² ln r. Real experiments drive their flows with pumps, obstacles or lasers for this reason.</p>
+<p><span class="lbl f">Limit</span> The metric only holds for waves much longer than the spacing between molecules or atoms. At short wavelengths the medium's graininess shows up as dispersion. Step 3 tests whether that changes Hawking's answer.</p>
+</div>
+</section>
+
+<section class="band" id="sim">
+<div class="wrap">
+<h2>Step 2: simulate the horizon and count the Hawking quanta</h2>
+<div class="cols">
+<div>
+<p>The simulation runs in one space dimension, where the overall factor ρ/c drops out, so the 1D fluid copies the black hole exactly. Units: c = 1, ħ = k<sub>B</sub> = 1. The fluid flows left. A smooth step takes it from v = −0.5 (slower than sound, outside) to v = −1.5 (faster than sound, inside), crossing −1 at the horizon with slope κ.</p>
+<div class="eq">ℒ = ½(φ<sub>t</sub> + vφ<sub>x</sub>)² − ½φ<sub>x</sub>² − (1/2Λ²)φ<sub>xx</sub>²</div>
+<p>The last term is the grain. It gives the dispersion Ω² = k² + k⁴/Λ², the same form as sound in a Bose–Einstein condensate: short waves travel faster than c.</p>
+<p><b>Method</b> (Unruh 1995; Corley &amp; Jacobson 1996): build a late-time Hawking wave packet of frequency ω escaping outward, then run time <i>backwards</i>. The packet falls back onto the horizon, squeezes to shorter and shorter wavelength, and at the grain scale turns into two incoming waves inside. The part with negative "norm" (a wave of negative energy in the fluid's frame) is |β|², the number of Hawking quanta in that mode. Hawking's prediction is a thermal (Planck) spectrum:</p>
+<div class="eq">|β(ω)|² = 1 / (e<sup>ω/T</sup> − 1),  T = κ/2π  (in SI: T = ħκ/2πk<sub>B</sub> = 1.216×10⁻¹² K × κ[1/s])</div>
+<p>Numerics: spectral derivatives on a ring of __NGRID__ points, 4th-order Runge–Kutta, time step 0.01, a batch of 7 frequencies per run. Checks built in: the Klein–Gordon norm is conserved to __NORMERR__, and |α|² − |β|² = 1 holds to __ABERR__, as quantum theory requires.</p>
+</div>
+<div>
+<h3>Results, fine grain (κ = 1, Λ = 10)</h3>
+<div class="scroll"><table class="stack" id="restab"><thead><tr><th>ω</th><th>|β|² simulated</th><th>|β|² thermal</th><th>ratio</th></tr></thead><tbody></tbody></table></div>
+<h3>A second, gentler horizon (κ = 0.5)</h3>
+<p>Halving κ should halve the temperature. Fitted temperature from the simulation: <b>__TFIT05__</b> (prediction 0.0796), and for κ = 1: <b>__TFIT1__</b> (prediction 0.1592).</p>
+<p><span class="lbl m">Simulated</span> Hawking's thermal law, with T set by κ alone, comes out of a plain fluid model with no gravity in it.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="tracer">
+<div class="wrap">
+<h2>See it: trace a Hawking wave backwards in time</h2>
+<div class="tracer">
+<svg id="ray" role="img" aria-label="Ray paths near a sonic horizon, position across and time upward"></svg>
+<div class="ctl">
+<p>Each curve is the path of a wave packet that ends up escaping to the right (time runs <i>down</i> the picture, into the past). Without grain, the path hugs the horizon forever going back in time, and its wavelength shrinks without limit. That is the "trans-Planckian problem" of real black holes. With grain, the squeezed wave speeds up, peels away and comes from inside the horizon.</p>
+<label for="g">Grain wavenumber Λ: <output id="go"></output></label>
+<input id="g" type="range" min="0" max="3" step="0.05" value="1">
+<label for="kk">Surface gravity κ: <output id="ko"></output></label>
+<input id="kk" type="range" min="0.3" max="2" step="0.05" value="1">
+<label for="w">Frequency ω: <output id="wo"></output></label>
+<input id="w" type="range" min="0.05" max="1" step="0.05" value="0.3">
+<div class="out">
+<div><b id="o1"></b>largest blue-shift k/k<sub>out</sub></div>
+<div><b id="o2"></b>time spent near the horizon</div>
+<div><b id="o3"></b>Hawking T = κ/2π</div>
+<div><b id="o4"></b>thermal |β|² at this ω</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="grain">
+<div class="wrap cols">
+<div>
+<h2>Step 3: does the grain change the answer?</h2>
+<p>This is direction 1's real question in miniature. Real particles agree on c to better than 1 part in 10³⁰, while a medium is grainy at small scales. The analogue gives a clean test: change the grain size and see whether the low-energy result moves.</p>
+<p>The dimensionless number that matters is κ/Λ: the horizon's steepness compared with the grain. Temperature fitted to the simulated spectrum, as a share of Hawking's κ/2π:</p>
+<div class="bars" id="gbars"></div>
+<p><span class="lbl m">Simulated</span> With the grain ten times finer than the horizon scale, the fitted temperature is Hawking's to within __G10__. At κ/Λ = 0.25 it is __G4__ of Hawking's value; at κ/Λ = 0.5 it falls to __G2__.</p>
+<p><span class="lbl m">Simulated</span> The grain also sets a hard <b>cutoff frequency</b>. Inside the horizon a negative-energy partner wave only exists below ω<sub>max</sub>, the largest value of |v|k − Ω(k). Above it, Hawking emission stops. With these flow speeds ω<sub>max</sub> = __WM10__, __WM4__ and __WM2__ for Λ = 10, 4 and 2, and the simulation shows the emission dying exactly there (dots missing from the chart at the top). A coarse grain does not change the temperature first: it chops off the top of the spectrum.</p>
+</div>
+<div class="plain">
+<h3>What this does and does not show</h3>
+<p><span class="lbl m">Shown</span> Hawking's result is insensitive to what the medium does at short distances, as long as the grain is fine compared with the horizon. Unruh (1995) and Corley &amp; Jacobson (1996) found this first; this is an independent re-run of their test with your own code.</p>
+<p><span class="lbl o">Model</span> The same logic covers your <a href="https://claude.ai/artifact/Hn1YEKSAKnA2c341r2pmYx">Grain-size prediction</a>: a real grain could change the arrival times of very high-energy light without touching low-energy physics.</p>
+<p><span class="lbl f">Open</span> This is one free field. Collins and co-authors (2004) showed that in interacting quantum field theories, grain effects normally leak into low energies through loop corrections. Liberati, Visser and Weinfurtner (2006) found the same problem in a two-component condensate: its two "speeds of light" agree only if the parameters are tuned. Why one universal c? That stays the open question.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="labs">
+<div class="wrap">
+<h2>Real experiments, in the same formula</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>System</th><th>What was measured</th><th>κ (1/s)</th><th>Hawking T</th></tr></thead><tbody>
+<tr><td>Water flume over an obstacle (Weinfurtner et al. 2011): 6.2 m channel, flow 0.045 m²/s, depth 0.194 m</td><td><span class="lbl m">Measured</span> Wave pairs converted at a white-hole horizon; amplitude ratio followed the thermal form e<sup>−4π²f/g<sub>H</sub></sup> over 0.02–0.67 Hz. Classical (stimulated) emission only.</td><td class="n">of order 1</td><td class="n">~10⁻¹² K</td></tr>
+<tr><td>Rubidium-87 condensate, 8000 atoms (Muñoz de Nova, Golubkov, Kolobov, Steinhauer 2019): sound speed 0.52 mm/s outside, flow 0.90 mm/s inside</td><td><span class="lbl m">Measured</span> Spontaneous quantum Hawking pairs. Spectrum thermal at the temperature set by the surface gravity, "with no free parameters".</td><td class="n">288</td><td class="n">0.35 nK</td></tr>
+<tr><td>Sun-mass black hole</td><td><span class="lbl o">Model</span> Hawking radiation, never observed: far colder than the 2.7 K cosmic background.</td><td class="n">5.1×10⁴</td><td class="n">6.2×10⁻⁸ K</td></tr>
+<tr><td>Sagittarius A* (4.3 million Suns)</td><td><span class="lbl o">Model</span> Same formula.</td><td class="n">0.012</td><td class="n">1.4×10⁻¹⁴ K</td></tr>
+</tbody></table></div>
+<p>The condensate's 0.35 nK corresponds to κ = 288 /s. The paper also writes it as 0.12 m c<sub>out</sub>²/k<sub>B</sub>, which gives 0.34 nK with rubidium's mass: consistent. The water tank's own temperature is far too low for quantum noise to show, which is why it measured the classical, stimulated version.</p>
+</div>
+</section>
+
+<section class="band" id="unify">
+<div class="wrap cols">
+<div>
+<h2>For a researcher: what this says about unification</h2>
+<p><span class="lbl m">Measured</span> A medium can produce a Lorentz-type spacetime for its ripples, with a shared speed limit, horizons and Hawking radiation, from ordinary non-relativistic equations. This is the strongest working example that "relativity for the ripples" can emerge from a medium, as your hypothesis claims.</p>
+<p><span class="lbl m">Simulated</span> The Hawking temperature does not depend on the medium's grain when κ/Λ ≪ 1. Black-hole thermodynamics, the main clue quantum gravity has, survives a grainy medium. A unified theory with a real grain is not ruled out by Hawking's result.</p>
+<p><span class="lbl f">Open</span> The weak point is universality. One fluid gives one sound speed. The real world has photons, electrons, quarks and gravitons all sharing c to 10⁻³⁰ or better. A medium theory has to explain that, or it needs fine tuning.</p>
+</div>
+<div class="plain">
+<h3>Concrete next problems</h3>
+<p>1. Two coupled fields in the simulation, with different sound speeds. Measure how fast interactions pull the speeds together or apart. That is a toy version of the Collins problem, and it fits on your RTX 3060.</p>
+<p>2. Add the flow law. Einstein-aether gravity is the professional version of "gravity as a flowing medium". The flow-law shadow number is item 3 on this thread's list.</p>
+<p>3. Swap superluminal for subluminal dispersion (water-like) and repeat the grain test.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="propulsion">
+<div class="wrap cols">
+<div>
+<h2>For a researcher: what this says about propulsion</h2>
+<p><span class="lbl o">Model</span> The acoustic metric governs ripples, not the fluid itself. A shaped flow can steer, trap or speed up sound with no limit, but the fluid still obeys ordinary momentum conservation. Read across: in a medium picture of space, shaping the medium's "flow" could in principle bend paths, but someone still has to push the medium, and that push costs at least the momentum you gain. Noether's theorem (<a href="https://claude.ai/artifact/JJ7cdpC3Eo9ehD35kBvsD7">Lagrangian workbook</a>, Step 3) makes that exact for any medium with the same laws everywhere.</p>
+<p><span class="lbl o">Model</span> Hawking radiation as an engine: the "black hole starship" idea (Crane &amp; Westmoreland 2009). Photon-only estimate, from the same T = ħκ/2πk<sub>B</sub>:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Hole mass</th><th>Size</th><th>Temperature</th><th>Power</th><th>Thrust, at best P/c</th><th>Lifetime</th></tr></thead><tbody>
+<tr><td>10⁸ kg</td><td class="n">1.5×10⁻¹⁹ m</td><td class="n">1.2×10¹⁵ K</td><td class="n">3.6×10¹⁶ W</td><td class="n">1.2×10⁸ N</td><td class="n">2.7 yr</td></tr>
+<tr><td>10⁹ kg</td><td class="n">1.5×10⁻¹⁸ m</td><td class="n">1.2×10¹⁴ K</td><td class="n">3.6×10¹⁴ W</td><td class="n">1.2×10⁶ N</td><td class="n">2,700 yr</td></tr>
+<tr><td>10¹⁰ kg</td><td class="n">1.5×10⁻¹⁷ m</td><td class="n">1.2×10¹³ K</td><td class="n">3.6×10¹² W</td><td class="n">1.2×10⁴ N</td><td class="n">2.7 million yr</td></tr>
+</tbody></table></div>
+<p><span class="lbl f">Limit</span> Above about 1 GeV (10¹³ K) the hole emits every particle type, not just light, so the real power is several times higher and the life shorter. Nobody knows how to make one: 10⁹ kg would have to be packed into 10⁻¹⁸ m, a thousandth of a proton.</p>
+</div>
+<div class="plain">
+<h3>What a propulsion researcher can take from it</h3>
+<p>The useful lesson is the method. Analogue systems let you test "metric engineering" ideas on a bench: the flowing-fluid metric is the same family as the Alcubierre warp metric. Any proposed drive that works by reshaping space can be built as a sound version first, to see whether the maths holds and what the momentum bill is.</p>
+<p>Scorecard: no analogue experiment has produced net thrust from reshaping the medium. That matches the thrust-per-kW table on the <a href="https://claude.ai/artifact/DzCQPR3QpkJMBEXkSCtmLc">High-voltage</a> page: the photon rocket's 3.34 µN/kW is the honest ceiling for a drive that pushes on nothing.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="run">
+<div class="wrap">
+<h2>Run it yourself</h2>
+<p>Three scripts, all in the repo under <code>simulations/analogue-black-hole/</code>. The simulation uses your NVIDIA card automatically if CuPy is installed, and the CPU otherwise.</p>
+<pre id="cmd">pip install numpy sympy
+pip install cupy-cuda12x          # optional, for the RTX 3060
+python acoustic_metric_verify.py  # derivation, 10 exact checks
+python hawking_sim.py --lam 2 4 10  # spectrum for three grain sizes
+python lab_numbers.py             # lab and black-hole numbers</pre>
+<button class="copy" id="cp" type="button">Copy commands</button>
+<p>On this cloud machine (CPU, one core per run) each batch of 7 frequencies took about __MINUTES__ minutes. Expect seconds per batch on the 3060.</p>
+</div>
+</section>
+
+<section class="band alt" id="sources">
+<div class="wrap">
+<h2>Sources</h2>
+<ul>
+<li>W. G. Unruh, "Experimental black-hole evaporation?", PRL 46, 1351 (1981).</li>
+<li>M. Visser, "Acoustic black holes: horizons, ergospheres and Hawking radiation", CQG 15, 1767 (1998). <a href="https://arxiv.org/abs/gr-qc/9712010">arXiv:gr-qc/9712010</a></li>
+<li>W. G. Unruh, "Sonic analogue of black holes and the effects of high frequencies on black hole evaporation", PRD 51, 2827 (1995). <a href="https://arxiv.org/abs/gr-qc/9409008">arXiv:gr-qc/9409008</a></li>
+<li>S. Corley &amp; T. Jacobson, "Hawking spectrum and high frequency dispersion", PRD 54, 1568 (1996). <a href="https://arxiv.org/abs/hep-th/9601073">arXiv:hep-th/9601073</a></li>
+<li>C. Barceló, S. Liberati &amp; M. Visser, "Analogue Gravity", Living Rev. Relativ. 14, 3 (2011). <a href="https://arxiv.org/abs/gr-qc/0505065">arXiv:gr-qc/0505065</a></li>
+<li>S. Weinfurtner et al., "Measurement of stimulated Hawking emission in an analogue system", PRL 106, 021302 (2011). <a href="https://arxiv.org/abs/1008.1911">arXiv:1008.1911</a></li>
+<li>J. R. Muñoz de Nova, K. Golubkov, V. I. Kolobov &amp; J. Steinhauer, "Observation of thermal Hawking radiation and its temperature in an analogue black hole", Nature 569, 688 (2019). <a href="https://arxiv.org/abs/1809.00913">arXiv:1809.00913</a></li>
+<li>J. Collins, A. Pérez, D. Sudarsky, L. Urrutia &amp; H. Vucetich, "Lorentz invariance and quantum gravity: an additional fine-tuning problem?", PRL 93, 191301 (2004). <a href="https://arxiv.org/abs/gr-qc/0403053">arXiv:gr-qc/0403053</a></li>
+<li>S. Liberati, M. Visser &amp; S. Weinfurtner, "Naturalness in an emergent analogue spacetime", PRL 96, 151301 (2006). <a href="https://arxiv.org/abs/gr-qc/0512139">arXiv:gr-qc/0512139</a></li>
+<li>L. Crane &amp; S. Westmoreland, "Are black hole starships possible?" (2009). <a href="https://arxiv.org/abs/0908.1803">arXiv:0908.1803</a></li>
+</ul>
+<p>Back to the <a href="https://claude.ai/artifact/W6Q57A57Limkd2ywTayci6">Free-thinker research path</a> · <a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">Deriving the medium</a> · <a href="https://claude.ai/artifact/Hn1YEKSAKnA2c341r2pmYx">Grain-size prediction</a></p>
+</div>
+</section>
+<footer><div class="wrap">Every number on this page comes from the three scripts. Simulation run Dec 2026; lab figures checked against the papers above, Dec 2026.</div></footer>
+
+<script>
+{
+const R = /*DATA*/null;
+const T = k => k/(2*Math.PI);
+const th = (w,t) => 1/(Math.exp(w/t)-1);
+const NS='http://www.w3.org/2000/svg';
+const col = {2:'#ffd166',4:'#7fd3ff',10:'#ff8a57'};
+const lamRuns = R.filter(r=>r.kappa===1).sort((a,b)=>a.Lam-b.Lam);
+
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function txt(p,x,y,s,a){const e=el('text',Object.assign({x,y,fill:'#cfe6ef','font-size':12},a||{}),p);e.textContent=s;return e}
+
+const spec=document.getElementById('spec');
+function drawSpec(){
+  spec.innerHTML='';
+  const W=spec.clientWidth,H=spec.clientHeight,l=52,r=12,t=12,b=40;
+  const x0=0,x1=1.05,y0=-3,y1=0.5;
+  const X=w=>l+(w-x0)/(x1-x0)*(W-l-r), Y=v=>t+(y1-Math.log10(v))/(y1-y0)*(H-t-b);
+  for(let e=-3;e<=0;e++){el('line',{x1:l,x2:W-r,y1:Y(10**e),y2:Y(10**e),stroke:'#2a5468'},spec);txt(spec,l-6,Y(10**e)+4,e===0?'1':'10'+['⁻³','⁻²','⁻¹'][e+3],{'text-anchor':'end'})}
+  for(const w of [0,0.2,0.4,0.6,0.8,1.0]){txt(spec,X(w),H-b+18,w.toFixed(1),{'text-anchor':'middle'})}
+  txt(spec,(l+W-r)/2,H-6,'frequency ω (units of c/length; T = 0.159)',{'text-anchor':'middle'});
+  let d='';for(let i=0;i<=200;i++){const w=0.04+i*(x1-0.04)/200;const v=th(w,T(1));if(Math.log10(v)<y0)break;d+=(i?'L':'M')+X(w).toFixed(1)+' '+Y(v).toFixed(1)}
+  el('path',{d,fill:'none',stroke:'#ffffff','stroke-width':2},spec);
+  for(const run of lamRuns){run.omega.forEach((w,i)=>{const v=run.beta2[i];if(run.valid[i]&&v>10**y0)el('circle',{cx:X(w),cy:Y(v),r:run.Lam===10?6:4.5,fill:col[run.Lam]||'#fff',stroke:'#0b2f40','stroke-width':1.5},spec)})}
+}
+document.getElementById('speckey').innerHTML='<span><i style="background:#fff;border-radius:2px;height:3px;vertical-align:3px"></i>thermal law, T = κ/2π</span>'+lamRuns.map(r=>`<span><i style="background:${col[r.Lam]}"></i>simulation, κ/Λ = ${(1/r.Lam).toFixed(2)}</span>`).join('');
+const roS=new ResizeObserver(drawSpec);roS.observe(spec);
+
+const main=R.find(r=>r.kappa===1&&r.Lam===10);
+document.querySelector('#restab tbody').innerHTML=main.omega.map((w,i)=>{const p=th(w,T(1));return `<tr><td class="n">${w.toFixed(2)}</td><td class="n">${main.beta2[i].toExponential(3)}</td><td class="n">${p.toExponential(3)}</td><td class="n">${(main.beta2[i]/p).toFixed(3)}</td></tr>`}).join('');
+
+document.getElementById('gbars').innerHTML=lamRuns.map(r=>{const s=r.T_fit/T(1);return `<div class="bar"><span>κ/Λ = ${(1/r.Lam).toFixed(2)} (Λ = ${r.Lam})</span><div class="t"><i style="width:${Math.min(100,s*80).toFixed(1)}%"></i></div><span class="v">${(100*s).toFixed(1)}%</span></div>`}).join('');
+
+/* ray tracer: omega = v(x) k + Omega(k), Omega = sqrt(k^2 + k^4/L^2) */
+const ray=document.getElementById('ray');
+const g=document.getElementById('g'),kk=document.getElementById('kk'),w=document.getElementById('w');
+function trace(kap,Lam,om){
+  const D=0.5, v=x=>-1+D*Math.tanh(kap*x/D), vp=x=>kap/Math.cosh(kap*x/D)**2;
+  const Om=k=>Math.sqrt(k*k+(Lam?k**4/Lam**2:0)), dOm=k=>(k+(Lam?2*k**3/Lam**2:0))/Om(k);
+  let x=12, k=om/(1+v(x));
+  for(let i=0;i<60;i++){k-= (v(x)*k+Om(k)-om)/(v(x)+dOm(k))}
+  const kout=k, pts=[[x,0]]; let t=0,kmax=k,near=0; const h=-0.002;
+  const f=(x,k)=>[v(x)+dOm(k), -vp(x)*k];
+  while(t>-40 && x>-6 && k<1e6){
+    const a=f(x,k),b=f(x+h/2*a[0],k+h/2*a[1]),c=f(x+h/2*b[0],k+h/2*b[1]),d=f(x+h*c[0],k+h*c[1]);
+    x+=h/6*(a[0]+2*b[0]+2*c[0]+d[0]);k+=h/6*(a[1]+2*b[1]+2*c[1]+d[1]);t+=h;
+    if(Math.abs(x)<0.5)near-=h; if(k>kmax)kmax=k;
+    if(Math.round(-t/h)%10===0)pts.push([x,t]);
+  }
+  return {pts,kmax:kmax/kout,near};
+}
+function drawRay(){
+  const Lam=+g.value===0?0:10**(+g.value), kap=+kk.value, om=+w.value;
+  document.getElementById('go').textContent=Lam?Lam.toFixed(Lam<10?1:0):'none (smooth medium)';
+  document.getElementById('ko').textContent=kap.toFixed(2);
+  document.getElementById('wo').textContent=om.toFixed(2);
+  ray.innerHTML='';
+  const W=ray.clientWidth,H=ray.clientHeight,l=44,r=10,t=14,b=34;
+  const X=x=>l+(x+6)/18*(W-l-r), Y=tt=>t+(-tt)/40*(H-t-b);
+  const css=getComputedStyle(document.documentElement), ink=css.getPropertyValue('--soft')||'#888';
+  el('rect',{x:l,y:t,width:X(0)-l,height:H-t-b,fill:'rgba(217,74,20,0.10)'},ray);
+  el('line',{x1:X(0),x2:X(0),y1:t,y2:H-b,stroke:'#d94a14','stroke-width':2,'stroke-dasharray':'5 4'},ray);
+  const tx=(x,y,s,a)=>{const e=el('text',Object.assign({x,y,fill:ink,'font-size':12},a||{}),ray);e.textContent=s};
+  tx(X(0)+6,t+14,'horizon');tx(l+6,t+14,'inside: flow faster than sound');tx(W-r-4,t+14,'outside',{'text-anchor':'end'});
+  for(const s of [0,-10,-20,-30,-40])tx(l-6,Y(s)+4,String(s),{'text-anchor':'end'});
+  for(const s of [-6,0,6,12])tx(X(s),H-b+16,String(s),{'text-anchor':'middle'});
+  tx((l+W-r)/2,H-4,'position x (time runs down, into the past)',{'text-anchor':'middle'});
+  const omegas=[om, om*0.5, om*2].filter(o=>o<=2);
+  const colors=['#d94a14','#2a7fa8','#7a5bd0'];
+  let first=null;
+  omegas.forEach((o,i)=>{const tr=trace(kap,Lam,o); if(!i)first=tr;
+    el('path',{d:tr.pts.map((p,j)=>(j?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(''),fill:'none',stroke:colors[i],'stroke-width':i?1.6:2.6,opacity:i?0.75:1},ray)});
+  document.getElementById('o1').textContent=first.kmax>=1e5?'over 100,000×':first.kmax.toFixed(first.kmax<100?1:0)+'×';
+  document.getElementById('o2').textContent=first.near>=39?'whole window (40)':first.near.toFixed(1)+' time units';
+  document.getElementById('o3').textContent=T(kap).toFixed(3);
+  document.getElementById('o4').textContent=th(om,T(kap)).toExponential(2);
+}
+[g,kk,w].forEach(e=>e.addEventListener('input',drawRay));
+const roR=new ResizeObserver(drawRay);roR.observe(ray);
+
+document.getElementById('cp').addEventListener('click',async()=>{const b=document.getElementById('cp');try{await navigator.clipboard.writeText(document.getElementById('cmd').textContent);b.textContent='Copied'}catch(e){b.textContent='Select the text above to copy'}});
+}
+</script>
+</body>
+</html>
