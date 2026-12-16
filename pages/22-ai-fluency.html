@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using AI well: the 4Ds</title>
+<meta name="claude:search" content="A guide that applies the 4D AI Fluency framework (Delegation, Description, Discernment, Diligence) to a home physics project on space as a medium. It has a list of decisions the AI must not make, a copyable request template for new studies, a hand-check list with one number per project page and a source to open, kill criteria tied to checkable numbers, and an AI-use note for a public repository. Laid out as a four-part loop with cards, tables and tick boxes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#071a22);--ink:light-dark(#10202a,#e6f1f5);--soft:light-dark(#4a5d68,#a9c0ca);
+--deep:light-dark(#0b4f6c,#5fb6d9);--ice:light-dark(#dcf0f7,#0d2c38);--acc:light-dark(#d9480f,#ff8a5c);
+--rule:light-dark(#cfdde3,#1e3e4b);--card:light-dark(#f3f9fb,#0b2430);
+--cl:light-dark(#0b7fab,#4cc3ee);--to:light-dark(#7c3aed,#b79bff);--me:light-dark(#c2410c,#ff9a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:"IBM Plex Mono",monospace;font-size:.92em}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:var(--deep);text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:"IBM Plex Serif",Georgia,serif;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px;margin-top:1.3em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+header{background:#0b4f6c;color:#fff;padding:34px 0 26px}
+:root[data-theme=dark] header{background:#0a3a50}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header{background:#0a3a50}}
+header p{max-width:66ch;font-size:18px;margin:.5em 0 0;color:#e3f3f9}
+header b{color:#ffd2bf}
+.lanes{background:var(--ice);padding:22px 0}
+.lanegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.lanegrid{grid-template-columns:minmax(0,1fr)}}
+.lane{background:var(--bg);border-radius:14px;padding:14px 14px 10px;border-top:6px solid var(--c)}
+.lane h3{margin:0 0 4px;color:var(--c);font-size:21px}
+.lane p{margin:0 0 10px;font-size:14.5px;color:var(--soft)}
+.chip{display:block;padding:7px 10px;margin:0 0 7px;border-radius:8px;background:var(--card);font-size:14.5px;line-height:1.35}
+.chip small{display:block;color:var(--soft);font-size:13px}
+nav.scroll{display:flex;gap:6px;padding:8px 0;white-space:nowrap;border-bottom:1px solid var(--rule)}
+nav.scroll a{flex:none;padding:10px 12px;border-radius:8px;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav.scroll a:hover{background:var(--ice)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:5}}
+section{padding:32px 0;border-bottom:1px solid var(--rule)}
+section>.wrap>p,li{max-width:74ch}
+.plain{background:var(--ice);border-radius:12px;padding:14px 18px;margin:14px 0;max-width:80ch}
+.plain h3{margin-top:0;font-size:17px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:start}
+.card{background:var(--card);border-radius:12px;padding:14px 16px}
+.card h3{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
+th{font-size:14px;color:var(--soft);font-weight:600}
+.who{font-weight:600;white-space:nowrap}
+.c{color:var(--cl)}.t{color:var(--to)}.b{color:var(--me)}
+.big{font-family:"IBM Plex Serif",serif;font-size:34px;line-height:1;color:var(--deep)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin:16px 0}
+.stats div{background:var(--card);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--soft)}
+.stats div b{display:block}
+.bar{height:22px;border-radius:6px;background:var(--rule);position:relative;margin:4px 0 10px}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--cl)}
+.bar i.no{background:var(--acc)}
+.bar span{position:absolute;left:8px;top:1px;font-size:13px;color:#fff;font-weight:600;white-space:nowrap}
+.note{font-size:14px;color:var(--soft)}
+.flag{border-left:4px solid var(--acc);padding:6px 12px;margin:12px 0;max-width:80ch;background:var(--card);border-radius:0 8px 8px 0}
+.loop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px}
+.loop span{padding:7px 10px;border-radius:8px;font-size:14px;background:var(--card);border:2px solid var(--c)}
+.loop em{color:var(--soft);font-style:normal}
+footer{padding:26px 0 40px;font-size:14px;color:var(--soft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}#ring{max-width:340px;margin:0 auto}}
+#ring{width:100%;height:auto;display:block}
+.small{font-size:14px!important;opacity:.85}
+.stats div .big{display:block;margin-bottom:4px}
+.d4{border-top:6px solid var(--c)}.d4 h3{color:var(--c)}.d4 q{display:block;font-style:italic;margin:4px 0 8px}.d4 small{color:var(--soft);font-size:13.5px}
+.tpl{position:relative;background:var(--card);border-radius:12px;padding:14px 16px;max-width:90ch}
+.tpl pre,.ex{white-space:pre-wrap;font-family:"IBM Plex Mono",monospace;font-size:14px;margin:0;line-height:1.5}
+.ex{background:var(--ice);border-radius:12px;padding:14px 16px;max-width:90ch}
+.tpl button{float:right;margin:0 0 8px 8px;min-height:44px;padding:0 16px;border-radius:8px;border:0;background:var(--deep);color:var(--bg);font:600 15px "IBM Plex Sans",sans-serif;cursor:pointer}
+.steps li{margin-bottom:8px}
+table.hc{min-width:820px}.hc td.val{font-weight:600;color:var(--acc);white-space:nowrap}
+.hc input{width:22px;height:22px;accent-color:var(--acc)}
+.prog{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600}
+.prog .bar{flex:1;min-width:160px;margin:0}
+.prog .bar i{background:var(--acc)}
+.checks li{list-style:"☐  "}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap hero">
+<div>
+<h1>Using AI well in the space project</h1>
+<p>The AI Fluency framework has four habits, the <b>4Ds</b>: <b>Delegation</b> (decide what Claude should and should not do), <b>Description</b> (ask clearly), <b>Discernment</b> (judge what comes back) and <b>Diligence</b> (own the result). This project already does parts of all four. This page turns them into tools: a "Claude must not decide" list, a request template, a hand-check list with one number per page, and an AI-use note for the public repo.</p>
+<p class="small">Framework by Rick Dakan (Ringling College of Art and Design) and Joseph Feller (University College Cork), with Anthropic, 2025, CC BY-NC-SA 4.0. Wording checked against the course pages on Dec 15, 2026.</p>
+</div>
+<svg id="ring" viewBox="0 0 420 420" role="img" aria-label="The four Ds as a loop: Delegation, Description, Discernment, Diligence, with the Description–Discernment loop in the middle">
+<circle cx="210" cy="210" r="150" fill="none" stroke="#ffffff55" stroke-width="2" stroke-dasharray="6 7"/>
+<g font-family="IBM Plex Sans,system-ui,sans-serif" text-anchor="middle">
+<circle cx="210" cy="60" r="56" fill="#0b7fab"/><text x="210" y="56" fill="#fff" font-size="19" font-weight="600">Delegation</text><text x="210" y="78" fill="#e3f3f9" font-size="13">who does what</text>
+<circle cx="360" cy="210" r="56" fill="#7c3aed"/><text x="360" y="206" fill="#fff" font-size="19" font-weight="600">Description</text><text x="360" y="228" fill="#efe7ff" font-size="13">ask clearly</text>
+<circle cx="210" cy="360" r="56" fill="#d9480f"/><text x="210" y="356" fill="#fff" font-size="19" font-weight="600">Discernment</text><text x="210" y="378" fill="#ffe6da" font-size="13">check the output</text>
+<circle cx="60" cy="210" r="56" fill="#0f766e"/><text x="60" y="206" fill="#fff" font-size="19" font-weight="600">Diligence</text><text x="60" y="228" fill="#d8f5f1" font-size="13">own the result</text>
+<text x="210" y="196" fill="#fff" font-size="15" font-weight="600">This project</text>
+<text x="210" y="218" fill="#e3f3f9" font-size="13">ask → compute → check</text>
+<text x="210" y="238" fill="#e3f3f9" font-size="13">→ fix → ask again</text>
+</g>
+</svg>
+</div></header>
+
+<div class="lanes"><div class="wrap"><div class="stats" id="stats"></div></div></div>
+
+<div class="wrap"><nav class="scroll" aria-label="Sections">
+<a href="#framework">The framework</a><a href="#delegation">Delegation</a><a href="#description">Description</a><a href="#discernment">Discernment</a><a href="#handcheck">Hand-check list</a><a href="#kill">Kill criteria</a><a href="#diligence">Diligence</a><a href="#sources">Sources</a>
+</nav></div>
+
+<section id="framework"><div class="wrap">
+<h2>What the framework says</h2>
+<div class="plain"><h3>The plain idea</h3>Using AI well is like working with a fast, well-read lab partner who sometimes makes things up. You still choose the question, explain it well, check the answer, and sign your name to what you publish. The 4Ds are just names for those four habits.</div>
+<p>The course defines AI Fluency as <q>interacting with AI systems in ways that are effective, efficient, ethical and safe.</q> The four competencies, in the framework's own words:</p>
+<div class="grid2" id="fourd"></div>
+<h3>Three ways to work with AI</h3>
+<p>The framework names three modes. All three already happen in this project.</p>
+<table class="stack"><thead><tr><th>Mode</th><th>Framework definition</th><th>In this project</th></tr></thead><tbody id="modes"></tbody></table>
+<p class="note">The sub-skill names (for example Problem, Platform and Task Awareness) come from the course's learning objectives. The course pages I could read name them without defining them, so the one-line meanings given below are this page's reading, not quotes.</p>
+</div></section>
+
+<section id="delegation"><div class="wrap">
+<h2>Delegation: the lanes exist, now add the "must not decide" list</h2>
+<div class="plain"><h3>The plain idea</h3>Delegation means deciding what to hand to the AI and what to keep. You already have the lanes on the <a href="https://claude.ai/artifact/JtWuVTRHXVYaU9Vp8WXxBw">Who does what</a> page: Claude takes anything on a screen, you take hands, money, signatures, safety and final judgment. What was missing is a hard line: decisions Claude can prepare but must never make, even when it would be faster.</div>
+<div class="grid2">
+<div class="card"><h3>Problem awareness</h3>Know what the question really is before handing it off. For example, "is the medium real?" is not a question Claude can answer; "does a static scalar medium pass Gravity Probe B?" is.</div>
+<div class="card"><h3>Platform awareness</h3>Know what this tool can and cannot do. Claude can't reach arXiv from its container, can't run your GPU, can't see your bench, and can sound sure while wrong.</div>
+<div class="card"><h3>Task delegation</h3>Split the work so the AI does the parts it is good at and you keep the parts that need a person. The lanes page does this item by item.</div>
+</div>
+<h3>Claude must not decide these</h3>
+<p>Claude can draft options, run numbers and argue each side for all of these. The decision, and the wording that records it, is yours.</p>
+<table class="stack"><thead><tr><th>Decision</th><th>Why it stays with you</th><th>What Claude does instead</th></tr></thead><tbody id="nodecide"></tbody></table>
+<div class="flag"><b>Open decisions of this kind today:</b> the K5 rewording, whether to adopt K7, and whether the rocket stays in scope. Claude has proposed text for each and has not changed the official kill criteria.</div>
+</div></section>
+
+<section id="description"><div class="wrap">
+<h2>Description: a request template for new studies</h2>
+<div class="plain"><h3>The plain idea</h3>A good request is like a good lab assignment: what to find, how you will know it is done, what numbers must be checked, and how it should be written. Your standing rules (check the math and the physics, keep observed apart from modelled, plain language first) are already a description that applies to every page. The template adds the parts that change from study to study.</div>
+<div class="grid2">
+<div class="card"><h3>Product description</h3>What you want back: a page, a script, a short answer, a decision card. Say the format and who will read it.</div>
+<div class="card"><h3>Process description</h3>How to get there: start from the locked hypothesis, compute in a script, cite the primary source, run a hostile review.</div>
+<div class="card"><h3>Performance description</h3>How Claude should behave while working: blunt about failures, short caveats, ask before anything that can't be undone.</div>
+</div>
+<h3>The template</h3>
+<p>Fill in the blanks, delete lines you don't need, and paste it into the project chat. The last block is your standing rules, so you never have to repeat them.</p>
+<div class="tpl"><button id="copyT" type="button">Copy template</button><pre id="tpl"></pre></div>
+<p class="note" id="copyMsg" aria-live="polite"></p>
+<h3>A filled-in example</h3>
+<p>This is how the grain-size study could have been asked with the template:</p>
+<pre class="ex" id="ex"></pre>
+</div></section>
+
+<section id="discernment"><div class="wrap">
+<h2>Discernment: check one number yourself on every page</h2>
+<div class="plain"><h3>The plain idea</h3>You can't recheck everything, and you don't need to. Spot-checking one number per page by hand, and opening the paper it came from, catches most copy errors and tells you whether the page deserves trust. If your number disagrees, the page is wrong until shown otherwise.</div>
+<div class="grid2">
+<div class="card"><h3>Product discernment</h3>Is the answer right? Recompute a number, check the units, check it against a measured value.</div>
+<div class="card"><h3>Process discernment</h3>Was it reached the right way? Is there a script? Is the source primary (the paper or agency page), not a summary? Are assumptions labelled?</div>
+<div class="card"><h3>Performance discernment</h3>Did Claude behave well? Did it say "observed X; the model predicts X", not "relativity causes X"? Did it flag where the math stops matching real physics?</div>
+</div>
+<h3>The five-minute check, for any page</h3>
+<ol class="steps" id="steps"></ol>
+<h3>The Description–Discernment loop</h3>
+<p>The course pairs these two: you describe, judge the result, then describe again with what you learned. In this project that loop has already found real errors: two math reviews found 26 and then 13 problems, the neutron-star redshift was a radius mix-up (0.842 became 0.808), and the Tajmar lifter test turned out to be in air, not vacuum. Each fix came from someone asking "check that again".</p>
+</div></section>
+
+<section id="handcheck"><div class="wrap">
+<h2>Hand-check list: one number per page</h2>
+<p>Each row has one number you can recompute with a calculator, the formula, and the source to open. Tick a row when you have done it; the ticks are saved in this browser only. All values were recomputed by <code>verify_boxes.py</code> (in the repo under <code>calculations/</code>), and every result agreed with the page.</p>
+<div class="flag"><b>Where these live.</b> For now the checks are listed here, not boxed on each page. Adding a box to all 27 live pages is 27 separate edits; say the word and it gets done page by page, starting with the core pages.</div>
+<p class="prog"><span id="done">0</span> of <span id="tot">0</span> checked by you <span class="bar"><i id="pbar" style="width:0%"></i></span></p>
+<div class="scroll"><table class="hc"><thead><tr><th>Done</th><th>Page</th><th>Recompute</th><th>You should get</th><th>Source to open</th></tr></thead><tbody id="hc"></tbody></table></div>
+<p class="note">Two rows are close but not identical: steel's shear-wave speed gives 3,170 m/s with G = 79 GPa (the workbook's 3,180 uses a slightly stiffer steel), and the simulator's no-dilation muon fraction depends on the speed you assume. Both are inside the spread of the inputs.</p>
+</div></section>
+
+<section id="kill"><div class="wrap">
+<h2>Discernment for the theory itself: the kill criteria</h2>
+<div class="plain"><h3>The plain idea</h3>Kill criteria are discernment at the level of the whole idea: you wrote down in advance what result would make you drop each part. Claude can compute where each one stands, but declaring one "fired" is your call (see the must-not-decide list).</div>
+<table class="stack"><thead><tr><th>Criterion</th><th>Number to check yourself</th><th>Status now</th></tr></thead><tbody id="ktab"></tbody></table>
+<p class="note">Overall rule: if the finished theory reproduces general relativity plus the Standard Model exactly, with no parameter experiments could measure, it is labelled an interpretation, not a competing theory.</p>
+</div></section>
+
+<section id="diligence"><div class="wrap">
+<h2>Diligence: own what goes out</h2>
+<div class="plain"><h3>The plain idea</h3>Diligence means taking responsibility: being honest that an AI helped, checking before you publish, and keeping the parts that carry your name truly yours. The repo is public, so this matters most there.</div>
+<div class="grid2">
+<div class="card"><h3>Creation diligence</h3>Choose how to use AI with care: no build or handling steps for dangerous propellants, safety calls stay yours, personal details stay out of public copies.</div>
+<div class="card"><h3>Transparency diligence</h3>Say plainly what the AI did. The repo README now has an "AI use and responsibility" section (text below).</div>
+<div class="card"><h3>Deployment diligence</h3>Check before you share. Before a page or a card goes to anyone outside, run the five-minute check and the publish checklist.</div>
+</div>
+<h3>The AI-use note for the public repo</h3>
+<p>This text is in the README through a pull request. Edit it before merging if any line doesn't match how you work.</p>
+<div class="tpl"><button id="copyN" type="button">Copy note</button><pre id="note"></pre></div>
+<h3>Keep the prediction card yours</h3>
+<p>The 12-week plan ends with a one-page prediction card sent to a physicist. That card is the one thing in the project that should read as your own work.</p>
+<ul id="card"></ul>
+<h3>Before anything goes public</h3>
+<ul class="checks" id="pub"></ul>
+</div></section>
+
+<section id="sources"><div class="wrap">
+<h2>Sources</h2>
+<ul id="src"></ul>
+</div></section>
+<footer><div class="wrap">Part of the space project. Related pages: <a href="https://claude.ai/artifact/JtWuVTRHXVYaU9Vp8WXxBw">Who does what</a> · <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">How objects interact with space</a> · <a href="https://claude.ai/artifact/K3KDMiTZxyiajwG9PCTYNF">Glossary and reading map</a>. Hand-check values from verify_boxes.py, Dec 15, 2026.</div></footer>
+<script>
+{
+const A='https://claude.ai/artifact/';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+$('fourd').innerHTML=[
+['Delegation','#0b7fab','Setting goals and deciding whether, when and how to engage with AI.','Problem awareness, platform awareness, task delegation'],
+['Description','#7c3aed','Effectively describing goals to prompt useful AI behaviors and outputs.','Product, process and performance description'],
+['Discernment','#d9480f','Accurately assessing the usefulness of AI outputs and behaviours.','Product, process and performance discernment'],
+['Diligence','#0f766e','Taking responsibility for what we do with AI and how we do it.','Creation, transparency and deployment diligence']
+].map(([n,c,d,s])=>`<div class="card d4" style="--c:${c}"><h3>${n}</h3><q>${d}</q><small>Parts: ${s}</small></div>`).join('');
+
+$('modes').innerHTML=[
+['Automation','AI executes specific tasks based on human instructions.','Rerun a check script, re-snapshot a page into the repo, recompute a table after a fix.'],
+['Augmentation','Humans and AI collaborate as thinking partners.','Deriving the medium, poking holes in relativity, choosing which kill criterion to test next.'],
+['Agency','Humans configure AI to independently perform future tasks on their behalf.','Separate threads that build and file a page end to end, saved skills such as the page pipeline and the delegation plan, PR watching.']
+].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+$('nodecide').innerHTML=[
+['Final physics judgment','Whether a model is ruled out, survives, or is "only an interpretation" is a scientific claim with your name on it.','Computes the numbers, states the strongest case for and against, says how sure the data are.'],
+['Choosing the framework','The locked hypothesis (space as a medium, Lorentz ether theory plus modern additions) is your position. A tool that drifts it would be choosing your beliefs.','Works inside it, tests it, and tells you plainly when a part fails.'],
+['Writing, changing or firing kill criteria (K1–K7)','The criteria only mean something if you set them before the data. If the AI edits them after a result, they stop being a test.','Proposes wording (as with K5 and K7), shows where each stands, never edits the official list.'],
+['Safety calls','High voltage, dry ice in closed rooms, magnets, balloons and rockets can hurt people. Claude can\'t see your bench or your room.','Lists hazards with sources (NIOSH, FAA), gives limits, refuses build or handling steps for dangerous propellants.'],
+['Legal and flight decisions','FAA filings, waivers, licences and the person in charge of a flight must be a real person.','Reads the regulation text, dates it, drafts forms for you to check and file.'],
+['Money and buying','Purchases, fees and memberships are yours.','Prices options and shows where the price was checked.'],
+['What becomes public','The repo is public. What carries your name, and which personal details appear, is your choice.','Strips personal details from public copies by default and asks before anything new goes out.'],
+['Your prediction card','The card sent to a physicist must be your own reasoning in your own words.','Checks your numbers and plays hostile reviewer when asked. Does not write it.']
+].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const tpl=`STUDY REQUEST
+Goal (one sentence, my words): ____
+The question this page must answer: ____
+Done when: ____ (e.g. "a page that says pass/fail for K2 with the number")
+Numbers that must be checked: ____ (and which paper or agency page they come from)
+Starting point: the locked hypothesis, unless I say otherwise
+What to compare against: GR / SR / measured data / ____
+Output: page / short answer / script / decision card / repo PR
+Plain-language level: ____ (e.g. analogies, every symbol defined)
+Do not: ____ (e.g. no build steps, don't change kill criteria)
+Kill criterion this touches: K__ (or none)
+
+STANDING RULES (always on)
+- Check every number for math AND physical validity; flag where idealized math breaks real physics.
+- Keep tested results apart from open problems.
+- Say "observed X; the model predicts X", never "relativity causes X".
+- Compute in a script; cite the primary source and the date checked.
+- Keep caveats short; work out the concrete math.
+- Give me one number I can check by hand, with its source.
+- Ask before anything that can't be undone or goes public.`;
+$('tpl').textContent=tpl;
+$('ex').textContent=`Goal: find out if a "grainy" medium makes a prediction relativity doesn't.
+Question: how big can the grain be before gamma-ray bursts or cosmic rays rule it out?
+Done when: a page with the largest allowed grain, light-only and matter-felt, and the lag it predicts.
+Numbers to check: LHAASO GRB 221009A limits (the paper itself), Planck length.
+Compare against: GR (no lag).
+Output: page + script in the repo.
+Kill criterion: K4.`;
+
+$('steps').innerHTML=[
+'Pick the row for the page in the hand-check list below and recompute it on a calculator. Write your answer before looking at the page\'s.',
+'Open the source in that row and find the input number yourself (the measured value, the constant, the date).',
+'Check units and limits: does the formula hold here? (Speeds below c, weak field, the right temperature, and so on.)',
+'Read one claim and check its label: is it marked as observed, as a model prediction, or as open?',
+'If anything disagrees, paste it into the chat as "this doesn\'t match: ____". Treat the page as wrong until it is fixed or explained.'
+].map(s=>`<li>${s}</li>`).join('');
+
+const HC=[
+['How objects interact with space','P7JpRmnM8y89mYBwqaKAZS','Muons at γ = 10 surviving 15 km of air: e^(−15 km / (γβ·cτ)), cτ = 658.6 m','10.1%','PDG muon lifetime 2.19698 µs','https://pdg.lbl.gov/'],
+['Derivatives and limits flow chart','Rt5ve3YBidnT13eQyeQFja','Gravity index at the Sun\'s surface: n − 1 = 2GM/(Rc²)','4.24 × 10⁻⁶','IAU 2015 nominal solar values (Prša et al. 2016, AJ 152, 41)','https://doi.org/10.3847/0004-6256/152/2/41'],
+['Aether hypothesis notes','K3FcJqkR3CiWQg8a4ceXPW','Expected 1887 fringe shift: 2L(v/c)²/λ, L = 11 m, v = 30 km/s, λ = 550 nm','0.40 fringe','Michelson & Morley 1887, Am. J. Sci. 34, 333','https://en.wikisource.org/wiki/On_the_Relative_Motion_of_the_Earth_and_the_Luminiferous_Ether'],
+['Modern Lorentzian aether','PbUyPzmX28LwtbJ9CNJcoF','Our speed through the CMB as a fraction of c: β = 369.8 km/s ÷ c','1.23 × 10⁻³','Planck 2018 results I, A&A 641, A1','https://doi.org/10.1051/0004-6361/201833880'],
+['Near-light bodies and space','HxEbqhKbtRmZW5GnVhWNib','CMB temperature straight ahead at 0.99c: 2.7255 K × √(1.99/0.01)','38.45 K','Fixsen 2009, ApJ 707, 916','https://doi.org/10.1088/0004-637X/707/2/916'],
+['Gravity as a medium','WQyHzycXzAYnuDoAKF82zB','GPS clock gain per day: GM/c²(1/R − 1/r) − GM/(2rc²), r = 26,554 km','38.5 µs/day (45.7 − 7.2)','Ashby 2003, Living Rev. Relativ. 6, 1','https://doi.org/10.12942/lrr-2003-1'],
+['Tesla, frequency and gravity','SZyMptZWhSUHi8K6nAxCRH','Pound–Rebka tower shift: gh/c², h = 22.5 m','2.46 × 10⁻¹⁵','Pound & Rebka 1960, PRL 4, 337','https://doi.org/10.1103/PhysRevLett.4.337'],
+['High-voltage experiments and space','DzCQPR3QpkJMBEXkSCtmLc','Best possible thrust from light: F = P/c for 1 kW','3.34 µN per kW','Radiation pressure, Griffiths, Introduction to Electrodynamics §9.2','https://en.wikipedia.org/wiki/Radiation_pressure'],
+['Alaska Geophysical Institute experiments','5HPPm7QZP9XSSmjjPNtUT1','Ionosphere plasma frequency: 8.98 × √(10¹² m⁻³) Hz','8.98 MHz','NRL Plasma Formulary','https://www.nrl.navy.mil/News-Media/Publications/NRL-Plasma-Formulary/'],
+['Space physics simulator','2imx1KwB73XR9dfWttPq2m','Muons left after 1,907 m with no time dilation: e^(−t/τ), t = 1907 m ÷ 0.995c','5.4%','Frisch & Smith 1963, Am. J. Phys. 31, 342','https://doi.org/10.1119/1.1969508'],
+['Home cloud chamber','Sg48myVX1iA1VsqNRXHRBC','Gas from 1 lb of dry ice: 453.6 g ÷ 44.01 g/mol × 24.5 L/mol','≈ 250 L','NIST Chemistry WebBook, CO₂','https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389'],
+['Cloud chamber logger','DZbeoEPRrkvrKB98RAF1WZ','Counting error for 100 tracks: √N / N','10%','Poisson counting statistics (Taylor, An Introduction to Error Analysis, ch. 11)','https://en.wikipedia.org/wiki/Poisson_distribution'],
+['Experiments: home and Stony Brook','NwjPx6nEzG5hLiziP89WsV','Foucault pendulum turn at 40.9° N: 15.04°/h × sin 40.9°','9.85°/h','Foucault pendulum, sidereal rate','https://en.wikipedia.org/wiki/Foucault_pendulum'],
+['Tesla disc pump study','HmPK5D7r4q2UKHcAM8oosJ','Water power in Tesla\'s demo: ρgQH, 40 US gal/min lifted 9 ft','68 W, more than the 62 W (1/12 hp) motor','Hydraulic power formula; Tesla 1911 accounts cited on the page','https://en.wikipedia.org/wiki/Tesla_turbine'],
+['Deriving the medium','3WkokEdfNhUvRHipR5YvAF','Shear-wave speed in steel: √(G/ρ), G = 79 GPa, ρ = 7,850 kg/m³','≈ 3,170 m/s','Engineering handbook values for carbon steel','https://www.engineeringtoolbox.com/modulus-rigidity-d_946.html'],
+['Seismograph of the forces','2oSfDZWDY99q6r4HCVCo9Q','Range of the pion force: ħc / m_πc² = 197.327 ÷ 139.570 MeV·fm','1.414 fm','PDG (pion mass), CODATA (ħc)','https://pdg.lbl.gov/'],
+['Free-thinker research path','W6Q57A57Limkd2ywTayci6','Analogue Hawking temperature per unit surface gravity: ħ / (2πk_B)','1.216 × 10⁻¹² K per 1/s','Unruh 1981, PRL 46, 1351','https://doi.org/10.1103/PhysRevLett.46.1351'],
+['Competing theories of space','Tm7kgVaVB1H85eNWRRebc4','Gravity vs light speed from GW170817: Δt·c / D, Δt = 1.7 s, D = 40 Mpc','4 × 10⁻¹⁶','Abbott et al. 2017, ApJL 848, L13','https://doi.org/10.3847/2041-8213/aa920c'],
+['Bell tests and a preferred now','27hwK9c6sE9hQPJu7trBn9','CMB-frame time offset across the 15.3 km Bell test: βL/c','63 ns','Yin et al. 2013, PRL 110, 260407','https://doi.org/10.1103/PhysRevLett.110.260407'],
+['Grain-size prediction','Hn1YEKSAKnA2c341r2pmYx','Grain length to the paper\'s ξ: ℓ / √12, ℓ = 9.3 × 10⁻²⁸ m','2.7 × 10⁻²⁸ m','LHAASO, Cao et al. 2024, PRL 133, 071501 (arXiv 2402.06009)','https://doi.org/10.1103/PhysRevLett.133.071501'],
+['Vacuum energy test','VaW41goK9arD6o4ePRe9m3','Dark-energy density as energy: ρ_Λc², ρ_Λ = 5.84 × 10⁻²⁷ kg/m³','5.25 × 10⁻¹⁰ J/m³','Planck 2018 results VI, A&A 641, A6','https://doi.org/10.1051/0004-6361/201833910'],
+['The medium as a Lagrangian','JJ7cdpC3Eo9ehD35kBvsD7','Starlight bending at the Sun\'s edge: 4GM/(c²R) in arcseconds','1.75″','Shapiro et al. 2004, PRL 92, 121101 (VLBI test)','https://doi.org/10.1103/PhysRevLett.92.121101'],
+['Circle and square of c','9tWF7CBqQ4JS4mUuAR222t','Speed-circle angle at 0.6c: θ = atan(βγ) = atan(0.75)','36.87°','Taylor & Wheeler, Spacetime Physics (rapidity)','https://en.wikipedia.org/wiki/Rapidity'],
+['Glossary and reading map','K3KDMiTZxyiajwG9PCTYNF','Impedance of empty space: √(μ0/ε0)','376.73 Ω','CODATA 2022 (NIST)','https://physics.nist.gov/cuu/Constants/'],
+['Balloon-launched return glider','UX2uEX5mowCxHf1MSuvybe','Weight margin: 4 lb limit (1,814 g) − 1,668 g glider','146 g','14 CFR 101.1(a)(4)','https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-101/subpart-A/section-101.1'],
+['Rockoon propellant study','68ciEoE9tpiutk54keWHfw','Ideal speed gain of the solid rocket: Isp·g0·ln(1/(1 − 0.55)), Isp = 200 s','1,566 m/s before drag and gravity','Sutton & Biblarz, Rocket Propulsion Elements (rocket equation)','https://en.wikipedia.org/wiki/Tsiolkovsky_rocket_equation'],
+['Who does what','JtWuVTRHXVYaU9Vp8WXxBw','Memory for a 1024³ lattice: 1024³ × 3 fields × 4 bytes','12.9 GB, more than the card\'s 12 GB','NVIDIA RTX 3060 specifications','https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3060-3060ti/']
+];
+const KEY='aif.handcheck.v1';
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+$('hc').innerHTML=HC.map((r,i)=>`<tr><td><input type="checkbox" id="hc${i}" data-k="${esc(r[1])}" aria-label="Checked ${esc(r[0])}" ${st[r[1]]?'checked':''}></td><td><a href="${A}${r[1]}">${esc(r[0])}</a></td><td>${esc(r[2])}</td><td class="val">${esc(r[3])}</td><td><a href="${r[5]}">${esc(r[4])}</a></td></tr>`).join('');
+const prog=()=>{const n=HC.filter(r=>st[r[1]]).length;$('done').textContent=n;$('tot').textContent=HC.length;$('pbar').style.width=(100*n/HC.length)+'%'};
+$('hc').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;st[k]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(err){}prog()});
+prog();
+
+$('ktab').innerHTML=[
+['K1 Shadow size (still medium)','Medium shadow ÷ GR shadow = 2e ÷ 3√3 = 1.046, so +4.6%','Open. Needs ~1.5% shadow precision with mass and distance known to ~0.5%.'],
+['K2 Frame dragging and wave type','Still medium predicts 0. Gravity Probe B measured 37.2 ± 7.2 mas/yr: 37.2 ÷ 7.2 = 5.2σ away from zero','The still medium fails. The flowing, swirling version must pass.'],
+['K3 A frame that does something','Bound on the direction signal ε ≈ 10⁻³⁰ (neutron Hughes–Drever tests)','Null so far. No Lagrangian yet predicts ε.'],
+['K4 Grain (linear)','LHAASO E_QG,1 > 10²⁰ GeV ÷ Planck energy 1.22 × 10¹⁹ GeV ≈ 8','Linear grain excluded; only a quadratic grain below 9.3 × 10⁻²⁸ m is allowed.'],
+['K5 A preferred "now"','Bell test speed bound > 1.38 × 10⁴ c (Yin 2013)','Open, but as written it can\'t fire (the model\'s speed is infinite). Rewording waits on you.'],
+['K6 CMB frame','Our CMB speed β = 1.23 × 10⁻³; a found signal must point along the dipole','No signal found yet.'],
+['K7 Vacuum leftover (proposed)','Best mechanism gives 0.36 of 5.25 × 10⁻¹⁰ J/m³, but it behaves like matter','Not adopted. Waiting on your yes or no.']
+].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const note=`## AI use and responsibility
+
+This project is written with an AI assistant (Claude, by Anthropic). It follows the 4D AI Fluency framework (Dakan, Feller and Anthropic, 2025, CC BY-NC-SA 4.0).
+
+- **What Claude does:** drafts the pages, derivations, check scripts and simulations; searches and summarizes papers; runs math reviews; prepares repo snapshots and pull requests.
+- **What the project owner does:** chooses the questions and the working framework, sets the kill criteria, makes every safety, legal and spending decision, reviews each page before it is filed here, and decides what is published.
+- **How the work is checked:** numbers are worked in scripts or written checks in calculations/ that anyone can rerun; each page cites its sources; two project-wide math reviews have been run (26 and 13 fixes). A hand-check list gives one number per page to recompute by hand; not every row has been hand-checked yet.
+- **Limits:** AI output can be wrong while sounding confident, and none of this is peer reviewed. Treat the pages as a worked notebook, not as established results. If you find an error, please open an issue.
+- **Responsibility:** the project owner takes responsibility for what is published here. Any prediction sent to a physicist is written by the owner, with AI used only to check it.`;
+$('note').textContent=note;
+
+$('card').innerHTML=[
+'You write it first, in your own words, before asking Claude anything about it.',
+'Every number on it is one you recomputed yourself (the hand-check method above).',
+'Claude may check it and argue against it, but its suggestions go in a separate note you accept or reject line by line.',
+'The card says that an AI assistant helped with the calculations and pages, in one sentence.',
+'If you can\'t explain a line to the physicist without notes, it comes off the card.'
+].map(s=>`<li>${s}</li>`).join('');
+$('pub').innerHTML=[
+'One number recomputed by you, and its source opened.',
+'Observed results and model predictions are labelled separately.',
+'No personal details (name, degree, contacts) in the public copy.',
+'Safety and legal statements dated, with the rule or agency linked.',
+'The AI-use note is in place and still true.'
+].map(s=>`<li>${s}</li>`).join('');
+
+$('src').innerHTML=[
+['AI Fluency: Framework and foundations (course page, Claude Academy; 4D names, sub-skill names, Description–Discernment loop)','https://academy.claude.com/courses/ai-fluency-framework-foundations'],
+['AI Fluency framework summary (PDF; definitions of AI Fluency, the 4Ds and the three modes; license)','https://assets.claude.com/334975cdec18f744b4fa511dc8518bd8d119d29d.pdf'],
+['AI Fluency key terms (PDF; three modes)','https://assets.claude.com/b383cf6baddbfc72fdf8b0ed533a518e2872d531.pdf'],
+['Who does what: the project\'s delegation plan',A+'JtWuVTRHXVYaU9Vp8WXxBw'],
+['Kill criteria K1–K6 and the overall rule: combined page and repo README',A+'P7JpRmnM8y89mYBwqaKAZS'],
+['Hand-check sources: listed row by row in the table above','#handcheck']
+].map(([t,u])=>`<li><a href="${u}">${esc(t)}</a></li>`).join('');
+
+$('stats').innerHTML=[
+['4','habits: delegate, describe, discern, be diligent'],
+['8','decisions Claude must not make'],
+[String(HC.length),'pages, one hand-check number each'],
+['7','kill criteria tied to a number you can check']
+].map(([n,t])=>`<div><span class="big">${n}</span>${t}</div>`).join('');
+
+const copy=(btn,id)=>$(btn).addEventListener('click',async()=>{try{await navigator.clipboard.writeText($(id).textContent);$('copyMsg').textContent='Copied.'}catch(e){$('copyMsg').textContent='Copy was blocked: select the text and copy it by hand.'}});
+copy('copyT','tpl');copy('copyN','note');
+}
+
+</script>
+</body>
+</html>

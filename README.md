@@ -8,6 +8,18 @@ This repository is the home of an independent study of one question: **is space 
 
 ---
 
+## AI use and responsibility
+
+This project is written with an AI assistant (Claude, by Anthropic). It follows the 4D AI Fluency framework (Dakan, Feller and Anthropic, 2025, CC BY-NC-SA 4.0).
+
+- **What Claude does:** drafts the pages, derivations, check scripts and simulations; searches and summarizes papers; runs math reviews; prepares repo snapshots and pull requests.
+- **What the project owner does:** chooses the questions and the working framework, sets the kill criteria, makes every safety, legal and spending decision, reviews each page before it is filed here, and decides what is published.
+- **How the work is checked:** numbers are worked in scripts or written checks in calculations/ that anyone can rerun; each page cites its sources; two project-wide math reviews have been run (26 and 13 fixes). A hand-check list (row 26) gives one number per page to recompute by hand; not every row has been hand-checked yet.
+- **Limits:** AI output can be wrong while sounding confident, and none of this is peer reviewed. Treat the pages as a worked notebook, not as established results. If you find an error, please open an issue.
+- **Responsibility:** the project owner takes responsibility for what is published here. Any prediction sent to a physicist is written by the owner, with AI used only to check it.
+
+---
+
 ## 1. Scientific statement
 
 **Research question.** How do material objects interact with space, especially at speeds approaching the speed of light (c) and near large masses? Is space better described as a physical medium (a Lorentz-type aether) or as a geometry with no preferred frame (Einstein)?
@@ -69,6 +81,7 @@ A kill criterion is a result, decided in advance, that would make us drop a part
 
 The live pages are private artifacts on claude.ai (the links work only for the project owner when signed in). The copies in this repo are snapshots taken December 13, 2026; **the live artifact is the current version** if the two differ. To read a copy, download the `.html` file and open it in any web browser.
 
+<!-- GENERATED pages: built from catalog/pages/ by tools/build_readme.py; edit those files, not these lines -->
 | # | Page | Live link | Copy in repo | One-line summary |
 |---|------|-----------|--------------|------------------|
 | 1 | **How objects interact with space** (combined big picture) | [open](https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS) | [pages/01-big-picture.html](pages/01-big-picture.html) | The hub: the locked hypothesis, Maxwell as the laws of the medium, motion, what space is made of, gravity as a medium, how to tell the two maps apart, and a concept map linking everything. |
@@ -90,16 +103,22 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 | 16 | Free-thinker research path | [open](https://claude.ai/artifact/W6Q57A57Limkd2ywTayci6) | [pages/14-research-path.html](pages/14-research-path.html) | Where a working physicist would push the medium idea next: one shared speed limit (analogue gravity), quantum nonlocality and a preferred "now", one prediction relativity doesn't make, vacuum energy, and the Lagrangian toolkit. Each has a plain-language box, a staged reading list of verified papers, and a next step; ends with a 12-week plan. |
 | 17 | **Competing theories of space** (comparison) | [open](https://claude.ai/artifact/Tm7kgVaVB1H85eNWRRebc4) | [pages/15-competing-theories.html](pages/15-competing-theories.html) | Nine theories side by side: special and general relativity, Lorentz ether theory, Einstein-aether, Hořava gravity, the SME, analogue/emergent gravity, Bohmian mechanics with a preferred frame, and the medium model. Each with core claim, what differs, current limits and status, plus a log-scale chart of how tightly relativity is tested. |
 | 18 | **Bell tests and a preferred now** | [open](https://claude.ai/artifact/27hwK9c6sE9hQPJu7trBn9) | [pages/16-bell-preferred-now.html](pages/16-bell-preferred-now.html) | How a medium with one real "now" (Bohmian mechanics on a preferred foliation) reproduces Bell-test correlations. CHSH math (local ceiling 2, quantum 2√2), eleven real experiments from 1972 to 2023, a two-lab simulator, why the link must be instantaneous and not a wave (Bancal 2012), speed-bound calculator including the 63 ns CMB-frame offset, what the model needs, comparison with standard QM, and a proposed fix to K5. Checks: [calculations/bell_verify.py](calculations/bell_verify.py). |
-| 19 | **Grain-size prediction** | [open](https://claude.ai/artifact/Hn1YEKSAKnA2c341r2pmYx) | [pages/17-grain-size-prediction.html](pages/17-grain-size-prediction.html) | One real prediction: a cubic grain of size ℓ makes high-energy light lag as E² (GR: no lag). Planck grain: 6.5×10⁻¹⁵ s lag for GRB 221009A, but a Planck grain felt by matter is ruled out by cosmic rays (|η| 0.083 vs ≤ 10⁻³). Largest grain: 9.3×10⁻²⁸ m light-only, 1.8×10⁻³⁶ m if matter feels it. Interactive grain-size dial; numbers from `calculations/grain_prediction.py`. |
+| 19 | **Grain-size prediction** | [open](https://claude.ai/artifact/Hn1YEKSAKnA2c341r2pmYx) | [pages/17-grain-size-prediction.html](pages/17-grain-size-prediction.html) | One real prediction: a cubic grain of size ℓ makes high-energy light lag as E² (GR: no lag). Planck grain: 6.5×10⁻¹⁵ s lag for GRB 221009A, but a Planck grain felt by matter is ruled out by cosmic rays (\|η\| 0.083 vs ≤ 10⁻³). Largest grain: 9.3×10⁻²⁸ m light-only, 1.8×10⁻³⁶ m if matter feels it. Interactive grain-size dial; numbers from `calculations/grain_prediction.py`. |
 | 20 | **Vacuum energy test** | [open](https://claude.ai/artifact/VaW41goK9arD6o4ePRe9m3) | [pages/18-vacuum-energy-test.html](pages/18-vacuum-energy-test.html) | Can the medium cancel its own 10¹²⁰ vacuum energy the way Volovik's superfluid does? Yes: a settled grain medium has ε − μn = −P = 0, shown in an interactive grain chain (zero-point energy absorbed by a 4.8% spacing change). No: the leftover. Matter residue gives 2.6×10⁻⁵ of the measured 5.25×10⁻¹⁰ J/m³, a fixed share of critical density is ruled out, and Klinkhamer–Volovik relaxation gives 0.36 of it but behaves like matter. Also shows the workbook's "tension" must be a stiffness. Includes a relaxation simulator and DES/DESI evolving dark-energy hints. Numbers from `calculations/vacuum_energy_verify.py`. |
 | 21 | **The medium as a Lagrangian** (starter workbook) | [open](https://claude.ai/artifact/JJ7cdpC3Eo9ehD35kBvsD7) | [pages/19-medium-as-lagrangian.html](pages/19-medium-as-lagrangian.html) | The Lagrangian toolkit from a thrown ball up (action, Euler–Lagrange, Noether, field Lagrangians), then the medium rewritten in it: wave field, Maxwell, gravity index, river flow, grain term. The flow is exactly the shift of Hořava gravity, and u = √(2GM/r) follows from one constraint. Ends side by side with GR, Einstein-aether and Hořava. 22 sympy checks in `calculations/lagrangian_workbook_verify.py`. |
 | 22 | **Circle and square of c** | [open](https://claude.ai/artifact/9tWF7CBqQ4JS4mUuAR222t) | [pages/20-circle-and-square.html](pages/20-circle-and-square.html) | Built from a hand sketch (circle of radius c in a square, with E = mc² and 1/c² = μ0ε0). Read as a speed circle, v² + (c/γ)² = c² exactly: the light clock seen from the medium. Scaling it gives the energy triangle E² = (pc)² + (mc²)²; the Gudermannian links its angle to rapidity on the Minkowski hyperbola. True lengths (chord c√2, arc πc/2), the square as forbidden states, and μ0ε0 setting the circle's size, which shrinks to c/n in the gravity-medium model. Checks in [calculations/circle_square_verify.py](calculations/circle_square_verify.py). |
+| 23 | **Balloon-launched return glider** (design) | [open](https://claude.ai/artifact/UX2uEX5mowCxHf1MSuvybe) | [experiments/balloon-glider/balloon-glider.html](experiments/balloon-glider/balloon-glider.html) | From a hand sketch: a latex balloon lifts a 1.56 kg autonomous glider to 25–28 km through the Pfotzer maximum (muon pair, Geiger, pressure, magnetometer); it releases and glides or motors home. Δx of the ascent 44–129 km east; still-air glide 321 km from 30 km; home in summer winds, 12–49 km short in winter (50 Wh motor covers ~19 km into 8 m/s). Balloon sizing, budgets, parts (~$1,500–2,500), FAA Part 101/107/108 and ham rules, GEO-VR aircraft spec. Model: glider_calc.py. |
+| 24 | **Rockoon propellant study** (paper only) | [open](https://claude.ai/artifact/68ciEoE9tpiutk54keWHfw) | [experiments/rockoon/rockoon.html](experiments/rockoon/rockoon.html) | A small rocket fired from the balloon at 28 km: a 5 kg rocket reaches ~140 km on a hobby solid (APCP) and 115–137 km on hypergolics (tank mass cuts the propellant share), against 5–10 km from the ground. Hypergolic toxicity limits, freezing points, availability; FAA Part 101 rocket classes and the balloon package limit. No build or handling steps. Model: rockoon_calc.py. |
+| 25 | **Who does what** (delegation plan) | [open](https://claude.ai/artifact/JtWuVTRHXVYaU9Vp8WXxBw) | [pages/21-delegation-plan.html](pages/21-delegation-plan.html) | Which jobs Claude does (calculations, GPU simulations, pages, paper searches, code, CAD), which only the researcher can do (builds, flights, licences, lab access, buying, reading, deciding the theory), and the shared loops between them. Includes decisions waiting now, an RTX 3060 memory and speed budget (largest float32 cube about 940³; 512³ step 10 ms measured vs 4.5 ms bandwidth floor), a simulation queue, a reading ladder and a 12-week split. Numbers from [calculations/delegation_gpu_budget.py](calculations/delegation_gpu_budget.py). |
+| 26 | **Using AI well: the 4Ds** | [open](https://claude.ai/artifact/5u83bGEfWcJD9JEHWsPgbr) | [pages/22-ai-fluency.html](pages/22-ai-fluency.html) | The AI Fluency framework (Delegation, Description, Discernment, Diligence; Dakan, Feller and Anthropic 2025) applied to this project: decisions the AI must not make (physics verdicts, framework, kill criteria, safety, legal, money, what goes public, the prediction card), a request template for new studies, a five-minute check, one hand-check number per page with its source, kill criteria K1–K7 tied to checkable numbers, and the AI-use note above. Numbers from [calculations/ai_fluency_verify_boxes.py](calculations/ai_fluency_verify_boxes.py). |
+| 27 | **A sonic black hole, simulated** (free-thinker direction 1) | [open](https://claude.ai/artifact/1RVrbSfdqdmAgD1gwggEc4) | [pages/23-analogue-black-hole.html](pages/23-analogue-black-hole.html) | Analogue gravity carried out. The acoustic metric derived from continuity + Bernoulli in full 3+1 D (10 exact sympy checks), including where it breaks (conformal factor ρ/c ∝ r^-3/2, outside force needed). A 1+1 D sonic-horizon simulation with a grain term reproduces Hawking's thermal spectrum within 2.6% (fitted T 99.8% of κ/2π; κ = 0.5 gives 99.9%); a coarse grain cuts emission off above ω_max instead of shifting T. Lab numbers (water flume, Rb-87 condensate 0.35 nK), notes on unification (universality stays open) and propulsion (momentum bill, black-hole drive table). Code (NumPy, or CuPy on a GPU) in [simulations/analogue-black-hole/](simulations/analogue-black-hole/). |
 | 28 | **STL glide test simulator** | [open](https://claude.ai/artifact/JWQtyBX8TKaU1jTxyCHRDh) | [simulations/glide-sim/](simulations/glide-sim/) | Drop a glider STL in and get its glide polar: the mesh is sliced into wing, body and winglets, a vortex-lattice model gives lift, moment and induced drag, and a low-Reynolds drag model fitted to NeuralFoil gives the rest. Reports glide ratio, sink, stall, neutral point, static margin and elevon trim. Checked against AeroSandbox (lift slope 0.6 %, neutral point 0.5 mm). Finding: the balloon glider's planned balance point sits almost on the neutral point; move it about 15 mm forward (9 mm on the 60 % test model). |
 
 ---
 
 ## 3. Reports and calculations
 
+<!-- GENERATED folders: built from catalog/folders/ by tools/build_readme.py; edit those files, not these lines -->
 | Folder | What is in it |
 |--------|---------------|
 | [reports/space-physics-audit.md](reports/space-physics-audit.md) | Full math and physics audit of the first seven pages (December 13). The math held up; about 26 wrong statements were found and fixed on the pages. |
@@ -108,9 +127,12 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 | [calculations/](calculations/) | Per-page fix logs and worked-calculation checks, plus [worked-calculations-summary.md](calculations/worked-calculations-summary.md) and the Python script used for the gravity-medium numbers, and [medium_workbook_verify.py](calculations/medium_workbook_verify.py), the sympy checks for the derivation workbook (plus medium_workbook_collisions.py for the collision runs). |
 | [experiments/](experiments/) | Experiment plans and build guides (pages 11 and 12 above). |
 | [simulations/lattice/](simulations/lattice/) | **GPU lattice of the medium** (up to 512³ points on an RTX 3060). Checks the solver against known 1D results, then measures in 3D: the wave rule on a grain (the speed circle bends inward and matter gets a top speed 1 − v ≈ m a/2), moving walls contracting by γ until they are about two grains thin, a moving 3D clock (oscillon) ticking slower by γ to about 1%, and a collapsing bubble annihilating into massive ripples. Results and plots in its README. |
+| [simulations/analogue-black-hole/](simulations/analogue-black-hole/) | **Sonic black hole** (row 27). Acoustic-metric sympy checks, the 1+1 D Hawking-spectrum simulation with a grain term (NumPy or CuPy), lab numbers and saved results. |
+| [simulations/glide-sim/](simulations/glide-sim/) | **STL glide test simulator** (row 28). The browser page and its JavaScript core (vortex lattice + fitted drag), check scripts against AeroSandbox, and the full-size and 60 % glider meshes. |
 | [tools/3d-kit/](tools/3d-kit/) | The kit used to add the interactive 3D figures (three.js) to the pages, with one figure script and spec per page. |
 | [glossary/](glossary/) | Glossary and reading map: a reading order for every page and plain definitions of the terms. |
 | [pages/](pages/) | Snapshot copies of the theory pages, studies, workbook and simulator. |
+| [catalog/](catalog/) | One small file per row of the page table, folder table and changelog in this README. [tools/build_readme.py](tools/build_readme.py) builds the tables from them, so parallel pull requests add files instead of editing the same lines. How to add a page: [catalog/README.md](catalog/README.md). |
 
 **Reference values used across the project (from the audit):** Sun's speed relative to the CMB 369.82 ± 0.11 km/s toward galactic l = 264.021°, b = 48.253° (Planck 2018); GPS clock offset about 38.5 to 38.6 µs/day (45.7 from gravity, −7.2 from speed); vacuum tension −5.25×10⁻¹⁰ Pa; n = 1 + 2GM/rc² is the first-order form only.
 
@@ -140,15 +162,22 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 - [ ] Optional next workbook: the 3D version of the medium (MacCullagh's 1839 elastic solid, which gives Maxwell's equations for light).
 - [ ] Look into access to the Stony Brook PHY 445/515 muon lifetime setup and Brookhaven programs.
 - [ ] Follow Event Horizon Telescope results on the Sgr A* shadow size.
-- [ ] Keep the live pages and these copies in sync; log each change below.
+- [ ] Keep the live pages and these copies in sync; log each change as a file in catalog/changes/ (see section 6).
 
 ---
 
 ## 5. Changelog
 
+<!-- GENERATED changes: built from catalog/changes/ by tools/build_readme.py; edit those files, not these lines -->
 | Date | Change |
 |------|--------|
 | 2026-12-16 | Added the STL glide test simulator (row 28) in simulations/glide-sim/ with its model, check scripts and the full-size and 60 % glider meshes. |
+| 2026-12-15 | Added A sonic black hole, simulated (row 27, page file 23): acoustic-metric derivation script, Hawking-spectrum simulation with grain scan, lab numbers, results. |
+| 2026-12-15 | Moved the page table, folder table and changelog into one file per row under catalog/, built into this README by tools/build_readme.py and a GitHub Action, so pull requests running at the same time stop conflicting on README.md. Added section 6 on how to add a page. Fixed the grain-size row, whose \|η\| split the table cell. |
+| 2026-12-15 | Added an "AI use and responsibility" section at the top and the Using AI well (4Ds) page (row 26; rows 23 to 25 are in open PRs) with its hand-check script. |
+| 2026-12-14 | Added the Who does what delegation plan (row 25) and its GPU budget script. |
+| 2026-12-14 | Added the Rockoon propellant study (row 24) in experiments/rockoon/ with its model script; the glider page links to it. |
+| 2026-12-14 | Added the Balloon-launched return glider design (row 23) in experiments/balloon-glider/ with its model script and a GEO-VR aircraft spec. The live Experiments page now links to it from the muon card. |
 | 2026-12-14 | Math review of all pages ([report](reports/math-review-dec14.md)): 13 fixes on 10 pages (Cavendish G formula factor 2, neutron-star redshift 0.808 vs 0.810, vacuum mismatch 10¹²⁰–10¹²³, proton split 33/37%, grain bounds harmonized to 9.3×10⁻²⁸ m, seismograph crossover, Tajmar, muon rate, circle arc, grain units). Re-snapshotted those 10 pages from the live versions. |
 | 2026-12-14 | Merged PRs 7 to 17. Renumbered the new rows (18 Bell, 19 grain size, 20 vacuum energy, 21 Lagrangian, 22 circle and square) and removed a duplicate experiments row. Re-snapshotted the Bell, grain-size, vacuum energy and Lagrangian pages and the combined and cloud chamber pages from the live versions, so they include their 3D figures. |
 | 2026-12-14 | Added the Bell tests and a preferred now page (row 18) and its check script. Re-snapshotted the combined page, which now links to it (and corrects the Yin 2013 baseline to 15.3 km). Flagged that K5 cannot be triggered by a speed bound alone; a rewording is proposed on the new page. |
@@ -171,3 +200,9 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 | 2026-12-13 | Hypothesis locked: "Space is a physical medium, described by Lorentz ether theory extended with modern quantum-field and gravitational additions." Experiments page (home and Stony Brook) and cloud chamber page finished. |
 | 2026-12-13 | Audit of the first seven pages completed; fixes applied to every page. |
 | 2026-12-13 | Repository created. Added this index, snapshot copies of all 12 pages, the audit report and notes, and the worked calculations. |
+
+---
+
+## 6. How to add a page or log a change
+
+The page table, folder table and changelog above are built from one small file per row in [catalog/](catalog/), so pull requests running at the same time no longer edit the same lines. To add a page: add its copy under `pages/` or `experiments/`, add `catalog/pages/<slug>.md` and `catalog/changes/<date>-<NN>-<slug>.md`, and leave the tables in this file alone. After a merge to main, the "README index" GitHub Action runs `tools/build_readme.py` and updates them. Full steps and the file format are in [catalog/README.md](catalog/README.md).
