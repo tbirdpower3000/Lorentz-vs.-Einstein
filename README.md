@@ -8,6 +8,18 @@ This repository is the home of an independent study of one question: **is space 
 
 ---
 
+## AI use and responsibility
+
+This project is written with an AI assistant (Claude, by Anthropic). It follows the 4D AI Fluency framework (Dakan, Feller and Anthropic, 2025, CC BY-NC-SA 4.0).
+
+- **What Claude does:** drafts the pages, derivations, check scripts and simulations; searches and summarizes papers; runs math reviews; prepares repo snapshots and pull requests.
+- **What the project owner does:** chooses the questions and the working framework, sets the kill criteria, makes every safety, legal and spending decision, reviews each page before it is filed here, and decides what is published.
+- **How the work is checked:** numbers are worked in scripts or written checks in calculations/ that anyone can rerun; each page cites its sources; two project-wide math reviews have been run (26 and 13 fixes). A hand-check list (row 26) gives one number per page to recompute by hand; not every row has been hand-checked yet.
+- **Limits:** AI output can be wrong while sounding confident, and none of this is peer reviewed. Treat the pages as a worked notebook, not as established results. If you find an error, please open an issue.
+- **Responsibility:** the project owner takes responsibility for what is published here. Any prediction sent to a physicist is written by the owner, with AI used only to check it.
+
+---
+
 ## 1. Scientific statement
 
 **Research question.** How do material objects interact with space, especially at speeds approaching the speed of light (c) and near large masses? Is space better described as a physical medium (a Lorentz-type aether) or as a geometry with no preferred frame (Einstein)?
@@ -97,6 +109,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 | 23 | **Balloon-launched return glider** (design) | [open](https://claude.ai/artifact/UX2uEX5mowCxHf1MSuvybe) | [experiments/balloon-glider/balloon-glider.html](experiments/balloon-glider/balloon-glider.html) | From a hand sketch: a latex balloon lifts a 1.56 kg autonomous glider to 25–28 km through the Pfotzer maximum (muon pair, Geiger, pressure, magnetometer); it releases and glides or motors home. Δx of the ascent 44–129 km east; still-air glide 321 km from 30 km; home in summer winds, 12–49 km short in winter (50 Wh motor covers ~19 km into 8 m/s). Balloon sizing, budgets, parts (~$1,500–2,500), FAA Part 101/107/108 and ham rules, GEO-VR aircraft spec. Model: glider_calc.py. |
 | 24 | **Rockoon propellant study** (paper only) | [open](https://claude.ai/artifact/68ciEoE9tpiutk54keWHfw) | [experiments/rockoon/rockoon.html](experiments/rockoon/rockoon.html) | A small rocket fired from the balloon at 28 km: a 5 kg rocket reaches ~140 km on a hobby solid (APCP) and 115–137 km on hypergolics (tank mass cuts the propellant share), against 5–10 km from the ground. Hypergolic toxicity limits, freezing points, availability; FAA Part 101 rocket classes and the balloon package limit. No build or handling steps. Model: rockoon_calc.py. |
 | 25 | **Who does what** (delegation plan) | [open](https://claude.ai/artifact/JtWuVTRHXVYaU9Vp8WXxBw) | [pages/21-delegation-plan.html](pages/21-delegation-plan.html) | Which jobs Claude does (calculations, GPU simulations, pages, paper searches, code, CAD), which only the researcher can do (builds, flights, licences, lab access, buying, reading, deciding the theory), and the shared loops between them. Includes decisions waiting now, an RTX 3060 memory and speed budget (largest float32 cube about 940³; 512³ step 10 ms measured vs 4.5 ms bandwidth floor), a simulation queue, a reading ladder and a 12-week split. Numbers from [calculations/delegation_gpu_budget.py](calculations/delegation_gpu_budget.py). Row number follows rows 23 and 24 in PR 19. |
+| 26 | **Using AI well: the 4Ds** | [open](https://claude.ai/artifact/5u83bGEfWcJD9JEHWsPgbr) | [pages/22-ai-fluency.html](pages/22-ai-fluency.html) | The AI Fluency framework (Delegation, Description, Discernment, Diligence; Dakan, Feller and Anthropic 2025) applied to this project: decisions the AI must not make (physics verdicts, framework, kill criteria, safety, legal, money, what goes public, the prediction card), a request template for new studies, a five-minute check, one hand-check number per page with its source, kill criteria K1–K7 tied to checkable numbers, and the AI-use note above. Numbers from [calculations/ai_fluency_verify_boxes.py](calculations/ai_fluency_verify_boxes.py). |
 
 ---
 
@@ -150,6 +163,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 
 | Date | Change |
 |------|--------|
+| 2026-12-15 | Added an "AI use and responsibility" section at the top and the Using AI well (4Ds) page (row 26; rows 23 to 25 are in open PRs) with its hand-check script. |
 | 2026-12-14 | Added the Who does what delegation plan (row 25) and its GPU budget script. |
 | 2026-12-14 | Added the Rockoon propellant study (row 24) in experiments/rockoon/ with its model script; the glider page links to it. |
 | 2026-12-14 | Added the Balloon-launched return glider design (row 23) in experiments/balloon-glider/ with its model script and a GEO-VR aircraft spec. The live Experiments page now links to it from the muon card. |
