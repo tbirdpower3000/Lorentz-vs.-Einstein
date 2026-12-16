@@ -178,13 +178,13 @@ Release higher, not lower. Every extra kilometer of height is worth about 9–12
 <style>.w{fill:var(--soft);stroke:var(--mute);stroke-width:1.2}.pod{fill:var(--bg);stroke:var(--mute);stroke-width:1.2}.bay{fill:#ff6a13;fill-opacity:.85;stroke:#b84300;stroke-width:1}.cg{stroke:var(--sky);stroke-width:1.5;stroke-dasharray:6 5}.lb{font:13px system-ui,sans-serif;fill:var(--ink)}.lm{font:12px system-ui,sans-serif;fill:var(--mute)}</style>
 <polygon class="w" points="355,130 640,270 640,350 355,290"/><polygon class="w" points="325,130 40,270 40,350 325,290"/>
 <rect class="pod" x="317" y="40" width="46" height="272" rx="23"/>
-<line class="cg" x1="20" y1="217" x2="660" y2="217"/>
-<rect x="330" y="78" width="20" height="25" rx="3" class="bay"/><rect x="320" y="187" width="40" height="60" rx="3" class="bay"/><rect x="188" y="202" width="65" height="30" rx="3" class="bay"/><rect x="428" y="202" width="65" height="30" rx="3" class="bay"/>
+<line class="cg" x1="20" y1="209" x2="660" y2="209"/>
+<rect x="330" y="78" width="20" height="25" rx="3" class="bay"/><rect x="320" y="179" width="40" height="60" rx="3" class="bay"/><rect x="188" y="194" width="65" height="30" rx="3" class="bay"/><rect x="428" y="194" width="65" height="30" rx="3" class="bay"/>
 <text class="lb" x="374" y="95">Nose bay: camera, ≤40 g (ballast to 40 g)</text>
 <text class="lb" x="374" y="261">Centre bay: cosmic-ray pair, ≤200 g</text>
-<text class="lb" x="220" y="193" text-anchor="middle">Left wing: Geiger, ≤90 g</text>
-<text class="lb" x="460" y="193" text-anchor="middle">Right wing: air sensors, ≤90 g</text>
-<text class="lm" x="24" y="235">balance line</text>
+<text class="lb" x="220" y="185" text-anchor="middle">Left wing: Geiger, ≤90 g</text>
+<text class="lb" x="460" y="185" text-anchor="middle">Right wing: air sensors, ≤90 g</text>
+<text class="lm" x="24" y="227">balance line</text>
 <text class="lm" x="340" y="372" text-anchor="middle">Top view, to scale (1.2 m span). Nose up.</text>
 </svg>
 <div class="two">
@@ -201,7 +201,7 @@ Release higher, not lower. Every extra kilometer of height is worth about 9–12
 <div>
 <h3>The rules that keep it flying straight</h3>
 <ul>
-<li><b>Balance.</b> A flying wing has no tail to fix a trim change. The centre and wing bays sit on the balance line (about 20% of the mean chord, 0.17 m behind the root's leading edge), so a module there doesn't change the pitch trim. The nose bay is ahead of the line, so it is always made up to 40 g with ballast.</li>
+<li><b>Balance.</b> A flying wing has no tail to fix a trim change. The centre and wing bays sit on the balance line, 0.158 m behind the root's leading edge, so a module there doesn't change the pitch trim. The aircraft's balance point goes on this line too. A vortex-lattice check that counts the pod puts the neutral point (where a nose-down push turns into a nose-up one) at about 0.175–0.186 m. The 0.158 m line leaves a 7–11% static margin, which is normal for a flying wing. The earlier 0.174 m line left only about 1%. The nose bay is ahead of the line, so it is always made up to 40 g with ballast.</li>
 <li><b>Left and right match within 10 g.</b> Otherwise the lighter side gets ballast. The planned load-out needs 25 g in the nose and 30 g in the right wing.</li>
 <li><b>Power: 1.4 W for all bays together.</b> The six lithium AA cells (about 27 Wh, 80% usable in the cold) must last a 5.5-hour summer flight. The rest of the avionics draw 2.45 W, which leaves about 1.48 W for the bays; the limit is rounded down. The planned modules draw 1.15 W. A module that needs more brings its own cells.</li>
 <li><b>Mount.</b> A printed tray on two locating pins and one nylon thumbscrew. The lid is the tray's outer face, flush with the foam. Each bay is vented, so it doesn't bulge at 10 hPa.</li>
