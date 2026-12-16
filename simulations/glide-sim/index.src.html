@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STL glide test simulator</title>
+<meta name="claude:search" content="A glide test bench in the browser: drop in the STL files of a model glider or flying wing and it finds the wing, tail and body, runs a vortex-lattice model with low-Reynolds-number drag, and plots the glide polar. Shows glide ratio, sink rate, stall speed, neutral point, balance point and elevon trim, with top and side views of the mesh. Also called a glider performance calculator or flying-wing stability checker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5b5a66,#a3a2b5);--line:light-dark(#dddce4,#2b2c3d);--card:light-dark(#f4f4f8,#161827);--acc:light-dark(#1d2bd8,#8b95ff);--warn:#ff7a1a;--good:light-dark(#0b7a43,#4fd18d);--sky:light-dark(#e8f1fd,#111a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:clamp(24px,3.4vw,32px);margin-top:1.4em}h3{font-size:19px;margin-top:1.2em}
+p{max-width:70ch}a{color:var(--acc)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--sky);padding:26px 0 20px;border-bottom:1px solid var(--line)}
+.lead{font-size:17px;color:var(--mute);max-width:75ch}
+.bench{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;margin-top:18px}
+@media(max-width:900px){.bench{grid-template-columns:minmax(0,1fr)}}
+.views{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;position:relative}
+.views canvas{width:100%;display:block}
+.vl{font-size:13px;color:var(--mute);margin:2px 4px}
+#drop{border:2px dashed var(--acc);border-radius:10px;padding:14px;text-align:center;background:var(--bg);cursor:pointer}
+#drop.on{background:var(--card)}
+#drop b{color:var(--acc)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0 4px}
+.fig{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.fig .n{font:600 28px/1.1 Literata,Georgia,serif}.fig .u{font-size:14px;color:var(--mute)}.fig .t{font-size:13px;color:var(--mute)}
+.fig.bad .n{color:var(--warn)}.fig.ok .n{color:var(--good)}
+.panel{background:var(--card);border-radius:10px;padding:12px 14px}
+.panel h3{margin-top:.2em}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 12px}
+label{font-size:13px;color:var(--mute);display:block}
+input,select,button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 9px;min-height:44px;width:100%}
+button{cursor:pointer;background:var(--acc);color:#fff;border:0;font-weight:600;width:auto;padding:8px 14px}
+button.alt{background:var(--bg);color:var(--acc);border:1px solid var(--acc)}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.msg{font-size:14px;margin:6px 0;color:var(--mute)}.msg.err{color:var(--warn)}
+.note{font-size:14px;color:var(--mute)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px}
+.chart{border:1px solid var(--line);border-radius:10px;padding:10px}
+.chart svg{width:100%;height:260px;display:block}
+.chart h3{margin:0 0 4px;font-size:17px}
+svg text{fill:var(--mute);font:12px Inter,sans-serif}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-weight:600}
+.verdict{border-left:4px solid var(--acc);background:var(--card);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.verdict.warn{border-color:var(--warn)}
+.bars div{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.bars i{display:block;height:14px;background:var(--acc);border-radius:3px}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0;color:var(--mute);font-size:14px}
+.scrollnav{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:10px 0;font-size:14px}
+@media(min-width:900px){.scrollnav{position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+<div class="wrap">
+<h1>STL glide test simulator</h1>
+<p class="lead">Drop in the STL of a glider and get its glide ratio, sink rate, stall speed and balance point before you print it. One standard bench for every design: the same slicing, the same lift model and the same drag data, so two designs can be compared fairly.</p>
+<div class="bench">
+ <div class="views">
+  <div class="vl">Top view: blue = the wing the model found, dashed = carried through the body, ● neutral point, ✚ balance point (CG)</div>
+  <canvas id="top" height="300"></canvas>
+  <div class="vl">Side view</div>
+  <canvas id="side" height="130"></canvas>
+ </div>
+ <div>
+  <div id="drop" tabindex="0" role="button" aria-label="Choose STL files"><b>Drop STL files here</b> or tap to choose.<br><span class="note">Use the <i>assembled</i> aircraft (one file, or several parts that share one coordinate frame). Print-posed parts will not work.</span><input id="file" type="file" accept=".stl" multiple hidden></div>
+  <div class="btns"><button id="s100" class="alt">Sample: full-size glider</button><button id="s60" class="alt">Sample: 60 % PLA test</button></div>
+  <div id="msg" class="msg">Loading the 60 % test glider…</div>
+  <div class="figs" id="figs"></div>
+ </div>
+</div>
+</div>
+</header>
+
+<nav class="wrap scrollnav"><a href="#setup">Set-up</a><a href="#results">Results</a><a href="#test">Flight test</a><a href="#plain">Plain idea</a><a href="#how">How it works</a><a href="#checks">Checks</a><a href="#limits">Limits</a><a href="#export">Export</a></nav>
+
+<main class="wrap">
+<section id="setup">
+<h2>Set-up</h2>
+<div class="cols">
+ <div class="panel">
+  <h3>Mesh</h3>
+  <div class="row">
+   <div><label for="unit">File units</label><select id="unit"><option value="auto">Auto</option><option value="0.001">Millimetres</option><option value="0.0254">Inches</option><option value="1">Metres</option></select></div>
+   <div><label for="scale">Scale (%)</label><input id="scale" type="number" step="1" min="5" max="400" value="100"></div>
+   <div><label for="span">Span axis</label><select id="span"><option value="auto">Auto</option><option value="0">X</option><option value="1">Y</option><option value="2">Z</option></select></div>
+   <div><label for="upax">Up axis</label><select id="upax"><option value="auto">Auto</option><option value="0">X</option><option value="1">Y</option><option value="2">Z</option></select></div>
+  </div>
+  <div class="btns"><button id="flipN" class="alt">Flip nose</button><button id="flipU" class="alt">Flip up</button></div>
+  <p class="note" id="frameNote"></p>
+ </div>
+ <div class="panel">
+  <h3>Weight and balance</h3>
+  <div class="row">
+   <div><label for="mass">Flying mass (g)</label><input id="mass" type="number" step="1" min="1" value="373"></div>
+   <div><label for="cg">Balance point, mm behind root leading edge</label><input id="cg" type="number" step="1" value="104"></div>
+   <div><label for="alt">Height above sea level (m)</label><input id="alt" type="number" step="100" value="0"></div>
+   <div><label for="dT">Temperature vs standard day (°C)</label><input id="dT" type="number" step="1" value="0"></div>
+  </div>
+  <div class="btns"><button id="cg8" class="alt">Set balance for 8 % margin</button><button id="cube" class="alt">Mass = full-size × scale³</button></div>
+  <p class="note">Root leading edge = the wing's leading edge extended straight to the centreline, the usual reference on plans.</p>
+ </div>
+ <div class="panel">
+  <h3>Controls and finish</h3>
+  <div class="row">
+   <div><label for="hinge">Elevon hinge (% chord)</label><input id="hinge" type="number" step="1" value="78"></div>
+   <div><label for="cmax">Max deflection (°)</label><input id="cmax" type="number" step="1" value="15"></div>
+   <div><label for="cy0">Elevon from (% half span)</label><input id="cy0" type="number" step="1" value="30"></div>
+   <div><label for="cy1">to (% half span)</label><input id="cy1" type="number" step="1" value="95"></div>
+   <div><label for="rough">Surface finish</label><select id="rough"><option value="1">Smooth (sanded, filled)</option><option value="1.15">Fine print lines</option><option value="1.3">Raw print, coarse</option></select></div>
+   <div><label for="xcda">Extra drag area (cm²)</label><input id="xcda" type="number" step="1" min="0" value="0"></div>
+  </div>
+  <p class="note">Extra drag area covers what the mesh lacks: a folded prop (about 5–10 cm²), hooks, wires, open gaps. Set the elevon span to 0–0 for a plain wing with no controls.</p>
+ </div>
+</div>
+</section>
+
+<section id="results">
+<h2>Results</h2>
+<div id="verdict"></div>
+<div class="charts">
+ <div class="chart"><h3>Glide polar: sink rate against speed</h3><svg id="cPolar" role="img" aria-label="Sink rate against airspeed"></svg><p class="note">Sink is drawn downward, like a real glide path. The top of the curve is minimum sink (longest time aloft); the dashed line from zero speed that just touches the curve marks best glide (furthest distance). Shaded band: parasite drag 30 % higher than the model.</p></div>
+ <div class="chart"><h3>Glide ratio against speed</h3><svg id="cLD" role="img" aria-label="Glide ratio against airspeed"></svg><p class="note">Glide ratio = metres forward per metre of height lost, in still air.</p></div>
+ <div class="chart"><h3>Where the wing stalls first</h3><svg id="cSpan" role="img" aria-label="Local lift coefficient across the span"></svg><p class="note">Local lift coefficient across the half span just before stall, against the section's limit. If the line meets the limit near the tip first, the glider will drop a wing at stall; washout is there to keep the tip below it.</p></div>
+ <div class="chart"><h3>Where the drag comes from, at best glide</h3><div id="bars" class="bars"></div><table class="stack" id="tbl"></table></div>
+</div>
+</section>
+
+<section id="test">
+<h2>Flight test predictions</h2>
+<div class="cols">
+ <div class="panel">
+  <div class="row">
+   <div><label for="h0">Launch height (m)</label><input id="h0" type="number" step="1" value="2"></div>
+   <div><label for="wind">Headwind (m/s)</label><input id="wind" type="number" step="0.5" value="0"></div>
+  </div>
+  <div id="testOut"></div>
+ </div>
+ <div>
+  <p>Hand glides only show trim and stability: from 2 m the glider has seconds of air, and any throw speed above best glide just turns into a swoop. For a real glide ratio, climb on the motor to 60–100 m, cut it, and log height and distance for 20–30 s with no control input. Fly upwind and downwind and average.</p>
+  <p>The model's numbers are for still air at a steady glide. Write the measured glide ratio and sink rate next to them: the gap is the model's error for this kind of build, and it carries over to the next design.</p>
+ </div>
+</div>
+</section>
+
+<section id="plain">
+<h2>The plain idea</h2>
+<div class="cols">
+<div>
+<p><b>A glider is always going downhill through the air.</b> Gravity pulls it down; the wing turns part of that pull into forward motion. How shallow the hill is depends on two forces: <b>lift</b> (up, from the wing pushing air down) and <b>drag</b> (backwards, the air's resistance). Glide ratio L/D is just lift divided by drag: an L/D of 12 means 12 m forward for each metre of height lost.</p>
+<p><b>Drag comes in two kinds.</b> <i>Induced drag</i> is the price of making lift: the wing leaves two spinning tip vortices behind it, like a boat's wake. It is big when flying slowly (the wing must work hard). <i>Parasite drag</i> is skin rubbing on air plus the shape pushing air aside; it grows with speed. Best glide is the speed where the two are equal.</p>
+</div>
+<div>
+<p><b>Small wings fly in "thicker" air.</b> The Reynolds number Re = speed × chord ÷ ν (ν, the air's kinematic viscosity, about 1.5 × 10⁻⁵ m²/s at sea level) says how sticky the air feels to the wing. A big airliner wing is at Re ≈ 10–50 million; this glider is at 70,000–300,000. Down there the air clings, the smooth (laminar) layer over the wing can separate, and drag per area is two to three times an airliner's. That is why the simulator uses low-Re drag data rather than textbook values.</p>
+<p><b>Balance decides whether it flies at all.</b> The <i>neutral point</i> is where the extra lift from a gust acts. If the balance point (CG) sits ahead of it, a gust that lifts the nose also pushes it back down: stable, like a dart. Behind it, the nose keeps rising: unflyable. The gap, as a fraction of the mean chord, is the <i>static margin</i>; flying wings like 5–10 %.</p>
+</div>
+</div>
+<details><summary>Symbols used on this page</summary>
+<table class="stack"><thead><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr></thead><tbody>
+<tr><td>S</td><td>Wing area seen from above, including the part inside the body</td><td>m²</td></tr>
+<tr><td>b, AR</td><td>Span, aspect ratio b²/S (long thin wings have high AR)</td><td>m, –</td></tr>
+<tr><td>c̄</td><td>Mean aerodynamic chord: the "average" chord used for balance</td><td>m</td></tr>
+<tr><td>C<sub>L</sub>, C<sub>D</sub></td><td>Lift and drag coefficients: force ÷ (½ρV²S)</td><td>–</td></tr>
+<tr><td>c<sub>l</sub></td><td>Local (section) lift coefficient at one station along the span</td><td>–</td></tr>
+<tr><td>ρ, ν</td><td>Air density, kinematic viscosity</td><td>kg/m³, m²/s</td></tr>
+<tr><td>V, w</td><td>Airspeed along the path, sink rate (vertical speed down)</td><td>m/s</td></tr>
+<tr><td>α, δ</td><td>Angle of attack of the root chord, elevon angle (+ = trailing edge down)</td><td>°</td></tr>
+<tr><td>Γ</td><td>Circulation: the strength of the swirl that makes lift</td><td>m²/s</td></tr>
+<tr><td>e</td><td>Span efficiency: 1 for a perfect (elliptic) lift spread</td><td>–</td></tr>
+<tr><td>SM</td><td>Static margin (neutral point − CG) ÷ c̄</td><td>%</td></tr>
+</tbody></table></details>
+</section>
+
+<section id="how">
+<h2>How it works</h2>
+<ol>
+<li><b>Read and orient.</b> The STL is read as triangles. The longest axis is taken as the span, the shortest as up. The nose is found from the airfoil shape (thickest point lies in the front half) and "up" from the camber. Units are guessed from size. All four can be overridden.</li>
+<li><b>Slice.</b> The mesh is cut by 72 planes across the half span. Each cut gives one or more outlines; outlines separated fore and aft are separate surfaces (wing, tail). For each outline the simulator measures leading and trailing edge, chord, twist, thickness and the camber line (fitted with four sine terms so print facets don't add noise).</li>
+<li><b>Separate wing from body.</b> Walking in from mid-span, a station must continue the straight line through the last two; a jump in chord, thickness or leading edge marks the body (or, at the tip, a winglet). One odd station, such as an elevon gap, is skipped. The wing is carried straight through the body to the centreline.</li>
+<li><b>Lift: vortex lattice.</b> Each half wing becomes 20 spanwise × 8 chordwise panels (cosine-spaced toward the tip). Each panel carries a horseshoe vortex on its quarter line; at its three-quarter point the flow must run along the surface, tilted by the measured camber slope, twist, dihedral and the elevon angle. Solving these 320 equations gives Γ on every panel. Lift and pitching moment come from the Kutta–Joukowski force ρ V × Γ l; induced drag from the wake in the Trefftz plane.</li>
+<li><b>Body.</b> The pod's destabilising pitch moment uses the Gilruth–White chart (Raymer, fig. 16.14): ΔC<sub>mα</sub> = K<sub>f</sub> w<sup>2</sup> L ÷ (c̄ S). Its drag uses turbulent skin friction 0.455/(log<sub>10</sub>Re)<sup>2.58</sup>, times a form factor 1 + 60/f³ + f/400 (f = length ÷ diameter), times wetted area. Winglets count as drag only.</li>
+<li><b>Section drag.</b> For each strip: c<sub>d</sub> = (a₀ + a₁/√Re)·FF(t/c)·finish + b₀(2×10⁵/Re)<sup>b₁</sup>(c<sub>l</sub> − c<sub>lm</sub>)² + c₀·max(0, c<sub>l</sub> − c<sub>lm</sub> − d)³, with c<sub>lm</sub> = k·c<sub>l0</sub> + m, c<sub>l0</sub> the thin-airfoil zero-angle lift of the measured camber line. The eight constants were fitted to NeuralFoil polars of six 9–12 % airfoils from Re 50,000 to 800,000. +5 % for interference and gaps.</li>
+<li><b>Trim and glide.</b> For each lift coefficient the angle α and elevon δ are solved so that lift = weight·cos γ and the moment about the CG is zero. Then V = √(2W cos γ ÷ ρ S C<sub>L</sub>), tan γ = C<sub>D</sub>/C<sub>L</sub>, sink w = V sin γ. Stall is the first point where any wing strip reaches its section c<sub>l,max</sub> (1.02 + 0.235 log<sub>10</sub>(Re/10⁵), from NeuralFoil on this glider's section).</li>
+</ol>
+</section>
+
+<section id="checks">
+<h2>Checks</h2>
+<p>Every step was tested against an independent answer (scripts <code>verify_glidesim.py</code>, <code>tests/</code>):</p>
+<table class="stack"><thead><tr><th>Test</th><th>This simulator</th><th>Independent answer</th><th>Gap</th></tr></thead><tbody>
+<tr><td>Rectangular wing, AR 6: lift slope /rad</td><td>4.276</td><td>4.297 (AeroSandbox VLM)</td><td>0.5 %</td></tr>
+<tr><td>Rectangular wing, AR 6: neutral point</td><td>0.240 c</td><td>0.240 c (AeroSandbox); 0.25 c thin-wing rule</td><td>0</td></tr>
+<tr><td>Rectangular wing, AR 20: lift slope /rad</td><td>5.474</td><td>5.494 (AeroSandbox)</td><td>0.4 %</td></tr>
+<tr><td>Elliptic wing, AR 6: span efficiency e</td><td>1.014–1.031</td><td>1.000 (exact)</td><td>1.5–3 % (mesh-limited)</td></tr>
+<tr><td>Balloon glider from its STL vs. AeroSandbox from the design numbers: wing area</td><td>0.2889 m²</td><td>0.2882 m²</td><td>0.3 %</td></tr>
+<tr><td>Same: lift slope /rad</td><td>4.050</td><td>4.074</td><td>0.6 %</td></tr>
+<tr><td>Same: wing-only neutral point from nose</td><td>364.95 mm</td><td>365.46 mm</td><td>0.5 mm</td></tr>
+<tr><td>Section drag of the glider's airfoil, Re 60k–500k, c<sub>l</sub> 0.2–0.8</td><td>model</td><td>NeuralFoil (XFoil-trained)</td><td>mean +1 %, −10 to +14 %</td></tr>
+<tr><td>Same model on six airfoils</td><td>model</td><td>NeuralFoil</td><td>rms 14 %</td></tr>
+<tr><td>Speed at best glide, full size 1,668 g, by hand: √(2·16.36 / (1.225·0.2889·0.39))</td><td>15.38 m/s</td><td>15.40 m/s</td><td>cos γ term</td></tr>
+</tbody></table>
+</section>
+
+<section id="limits">
+<h2>Where the model stops being physics</h2>
+<ul>
+<li><b>Linear lift.</b> The vortex lattice has no viscosity: lift keeps rising with angle forever. Stall is estimated from the section limit, not simulated, and what happens after stall (spin, tip drop) is not modelled.</li>
+<li><b>Low-Reynolds drag is the weak link.</b> Below about 100,000 a laminar bubble forms and drag can jump 30–50 % depending on surface, turbulence and the exact airfoil. NeuralFoil (and XFoil, which it was trained on) is itself about ±10 % against wind tunnels here. Treat glide ratio as ±15 %, and the 60 % model's as ±20 %.</li>
+<li><b>Mesh, not CAD.</b> Slicing only sees the outside shape. A hollow print is fine, but gaps, steps and layer lines are not in the drag model except through the finish setting.</li>
+<li><b>Longitudinal only.</b> Pitch balance, trim and glide are modelled. Roll and yaw (spiral stability, winglet sizing, Dutch roll) are not yet.</li>
+<li><b>Steady glide, still air.</b> No gusts, thermals, launch transients or ground effect (below about one span off the ground, induced drag falls and the glide looks better than it is).</li>
+<li><b>Low speed.</b> No compressibility: fine below Mach 0.3 (about 100 m/s at sea level, 90 m/s at 25 km).</li>
+</ul>
+</section>
+
+<section id="export">
+<h2>Export</h2>
+<p>Copy the results as JSON (in the GEO-VR aircraft figure standard, so the flight simulator can use them) or the polar as CSV for a spreadsheet.</p>
+<div class="btns"><button id="cpJSON">Copy JSON</button><button id="cpCSV" class="alt">Copy polar CSV</button></div>
+<div class="msg" id="cpMsg"></div>
+<details><summary>Show JSON</summary><pre id="jsonOut"></pre></details>
+</section>
+</main>
+<footer><div class="wrap">Part of the space project's balloon-glider work. Model code: <code>glidesim-core.js</code> (same file runs in the page and in the node test harness). Sources: Katz &amp; Plotkin, <i>Low-Speed Aerodynamics</i> (vortex lattice, ch. 12); Raymer, <i>Aircraft Design</i> (body moment, form factors); NeuralFoil (Sharpe &amp; Hansman, MIT); AeroSandbox VLM for cross-checks.</div></footer>
+
+<script>
+/*CORE*/
+</script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const D2R = Math.PI / 180;
+let tris = null, frame = null, base = null, cache = null, last = null, name = '';
+const FULL = { mass: 1668 };
+const fmt = (v, d = 1) => (v == null || !isFinite(v)) ? '–' : v.toFixed(d);
+function msg(t, err) { $('msg').textContent = t; $('msg').className = 'msg' + (err ? ' err' : ''); }
+
+async function loadBuffers(list, label) {
+  try {
+    const arr = list.map(b => GS.parseSTL(b));
+    tris = GS.merge(arr); name = label;
+    frame = GS.autoFrame(tris);
+    syncFrameInputs();
+    run(true);
+  } catch (e) { msg('Could not read that file: ' + e.message, true); }
+}
+async function sample(file, label, mass, cg, scale) {
+  msg('Loading ' + label + '…');
+  try {
+    const r = await fetch(file); if (!r.ok) throw new Error(r.status);
+    const j = await r.json(), bin = atob(j.stl_base64), u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    const b = u8.buffer;
+    $('mass').value = mass; $('cg').value = cg; $('scale').value = scale || 100; $('unit').value = 'auto'; $('span').value = 'auto'; $('upax').value = 'auto';
+    loadBuffers([b], label);
+  } catch (e) { msg('Sample not available here (' + e.message + '). Drop an STL instead.', true); }
+}
+function syncFrameInputs() {
+  const ax = 'XYZ';
+  $('frameNote').textContent = `Span along ${ax[frame.span]}, up along ${frame.upSign > 0 ? '+' : '−'}${ax[frame.up]}, nose toward ${frame.noseSign > 0 ? '+' : '−'}${ax[frame.chord]}, units ${frame.unit === 0.001 ? 'mm' : frame.unit === 1 ? 'm' : 'in'}. If the views look wrong, change these.`;
+}
+function currentFrame() {
+  const f = Object.assign({}, frame);
+  if ($('unit').value !== 'auto') f.unit = +$('unit').value;
+  const sp = $('span').value, up = $('upax').value;
+  if (sp !== 'auto') f.span = +sp;
+  if (up !== 'auto') f.up = +up;
+  if (f.span === f.up) f.up = (f.span + 1) % 3;
+  f.chord = 3 - f.span - f.up;
+  f.scale = (+$('scale').value || 100) / 100;
+  return f;
+}
+function cfg(geo) {
+  const wing = geo.surfaces.find(s => s.name === 'wing');
+  const rootLE = wing.strips[0].s.xle;
+  return { mass: (+$('mass').value || 1) / 1000, xcg: rootLE + (+$('cg').value || 0) / 1000, alt: +$('alt').value || 0, dT: +$('dT').value || 0,
+    rough: +$('rough').value, extraCDA: (+$('xcda').value || 0) / 1e4,
+    ctrl: { surface: 'wing', y0: (+$('cy0').value || 0) / 100, y1: (+$('cy1').value || 0) / 100, hinge: (+$('hinge').value || 78) / 100, maxDeg: +$('cmax').value || 15 } };
+}
+function run(newGeo) {
+  if (!tris) return;
+  try {
+    const f = currentFrame();
+    const key = JSON.stringify(f);
+    if (newGeo || !cache || cache.key !== key) {
+      const p = GS.toBody(tris, f);
+      const geo = GS.extract(p);
+      if (!geo.surfaces.length) throw new Error('no wing found');
+      cache = { key, p, geo };
+    }
+    const c = cfg(cache.geo);
+    const res = GS.analyse(cache.geo, c);
+    const rough = Object.assign({}, c, { rough: c.rough * 1.3, extraCDA: c.extraCDA });
+    const resHi = GS.analyse(cache.geo, Object.assign(rough, { nSpan: 12, nChord: 5 }));
+    last = { geo: cache.geo, res, resHi, c, f };
+    msg(`${name}: ${(tris.length / 9).toLocaleString()} triangles, ${res.lat.pans.length} vortex panels.` + (cache.geo.notes.length ? ' ' + cache.geo.notes.join(' ') : ''));
+    render();
+  } catch (e) { msg('Analysis failed: ' + e.message + '. Check the axes and units.', true); console.error(e); }
+}
+
+function render() {
+  const { geo, res, c } = last;
+  const wing = geo.surfaces.find(s => s.name === 'wing'), rootLE = wing.strips[0].s.xle;
+  const best = res.best, ms = res.minSink, st = res.stall;
+  const mmBehind = (x) => (x - rootLE) * 1000;
+  const smPct = res.SM * 100;
+  const fig = (n, u, t, cls) => `<div class="fig ${cls || ''}"><div class="n">${n}<span class="u"> ${u}</span></div><div class="t">${t}</div></div>`;
+  $('figs').innerHTML = [
+    fig(fmt(best && best.LD, 1), '', 'best glide ratio'),
+    fig(fmt(best && best.V, 1), 'm/s', 'best-glide speed'),
+    fig(fmt(ms && ms.sink, 2), 'm/s', 'minimum sink'),
+    fig(fmt(st && st.V, 1), 'm/s', 'stall speed'),
+    fig(fmt(smPct, 1), '%', 'static margin', smPct < 3 ? 'bad' : smPct <= 12 ? 'ok' : ''),
+    fig(fmt(res.ref.b * 1000, 0), 'mm', `span, area ${fmt(res.ref.S * 1e4, 0)} cm²`)
+  ].join('');
+  // verdict
+  const lo = mmBehind(res.cgForSM(0.10)), hi = mmBehind(res.cgForSM(0.05));
+  let v = '';
+  const np = mmBehind(res.xnp);
+  if (smPct < 0) v = `<div class="verdict warn"><b>Unstable in pitch:</b> the balance point is ${fmt(-smPct, 1)} % of the mean chord <i>behind</i> the neutral point (${fmt(np, 0)} mm behind the root leading edge). Move it forward to ${fmt(lo, 0)}–${fmt(hi, 0)} mm for a 5–10 % margin.</div>`;
+  else if (smPct < 4) v = `<div class="verdict warn"><b>Balance is marginal:</b> ${fmt(smPct, 1)} % static margin. The neutral point is ${fmt(np, 0)} mm behind the root leading edge; flying wings want 5–10 %, so balance at ${fmt(lo, 0)}–${fmt(hi, 0)} mm. Part of this answer rests on the body's pitch effect (${fmt(res.dCmaBody / res.CLa * res.ref.cbar * 1000, 0)} mm of neutral-point shift), an empirical chart good to about ±50 %.</div>`;
+  else if (smPct > 15) v = `<div class="verdict warn"><b>Very nose-heavy:</b> ${fmt(smPct, 1)} % margin. It will be stable but needs a lot of up-elevon, which costs glide. Balance at ${fmt(lo, 0)}–${fmt(hi, 0)} mm.</div>`;
+  else v = `<div class="verdict"><b>Balance looks right:</b> ${fmt(smPct, 1)} % static margin (neutral point ${fmt(np, 0)} mm behind the root leading edge; a 5–10 % margin is ${fmt(lo, 0)}–${fmt(hi, 0)} mm).</div>`;
+  if (best) v += `<div class="verdict">At best glide it flies at ${fmt(best.V, 1)} m/s (${fmt(best.V * 3.6, 0)} km/h), C<sub>L</sub> ${fmt(best.CL, 2)}, root at ${fmt(best.alpha, 1)}° with elevons at ${fmt(best.delta, 1)}° (${best.delta < 0 ? 'trailing edge up' : 'trailing edge down'}), wing Reynolds number ${fmt(best.Retip / 1000, 0)}k (tip) to ${fmt(best.Reroot / 1000, 0)}k (root). Wing loading ${fmt(res.wingLoading * 1000 / 10000 * 100, 1)} g/dm². Span efficiency e = ${fmt(res.e, 2)} (the lattice reads about 2 % high).${last.resHi.best ? ` With 30 % more parasite drag the best glide falls to ${fmt(last.resHi.best.LD, 1)}.` : ''}</div>`;
+  if (res.untrimmed) v += `<div class="verdict warn">No control surface set, so the polar is untrimmed (moment not balanced).</div>`;
+  else if (!res.polar.every(p => p.trimOK)) v += `<div class="verdict warn">The elevons run out of travel (over ±${c.ctrl.maxDeg}°) for part of the speed range: those points are left out.</div>`;
+  $('verdict').innerHTML = v;
+  drawViews(); drawPolar(); drawLD(); drawSpan(); drawBars(); drawTest(); exportData();
+}
+
+// ----- mesh views
+function drawViews() {
+  const { geo, res, c } = last, p = cache.p;
+  for (const [id, ax] of [['top', 1], ['side', 2]]) {
+    const cv = $(id), W = cv.clientWidth, H = +cv.getAttribute('height');
+    const dpr = window.devicePixelRatio || 1; cv.width = W * dpr; cv.height = H * dpr;
+    const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    const b = GS.bbox(p);
+    // top: horizontal = span (y), vertical = x (nose up the screen); side: horizontal = x, vertical = z
+    const hx = ax === 1 ? [b.lo[1], b.hi[1]] : [b.lo[0], b.hi[0]], vy = ax === 1 ? [b.lo[0], b.hi[0]] : [b.lo[2], b.hi[2]];
+    const s = Math.min((W - 20) / (hx[1] - hx[0]), (H - 20) / (vy[1] - vy[0]));
+    const ox = W / 2 - s * (hx[0] + hx[1]) / 2, oy = H / 2 - s * (vy[0] + vy[1]) / 2;
+    const P = ax === 1 ? (x, y, z) => [ox + s * y, oy + s * x] : (x, y, z) => [ox + s * x, H - (oy + s * z)];
+    const ink = getComputedStyle(document.body).color;
+    g.fillStyle = ink; g.globalAlpha = 0.05;
+    const step = p.length > 9 * 60000 ? 18 : 9;
+    for (let i = 0; i < p.length; i += step) {
+      const a = P(p[i], p[i + 1], p[i + 2]), bb = P(p[i + 3], p[i + 4], p[i + 5]), cc = P(p[i + 6], p[i + 7], p[i + 8]);
+      g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(bb[0], bb[1]); g.lineTo(cc[0], cc[1]); g.fill();
+    }
+    g.globalAlpha = 1;
+    const acc = getComputedStyle($('drop')).borderTopColor;
+    for (const sf of geo.surfaces) {
+      for (const side of [1, -1]) {
+        const pts = sf.strips.map(q => q.s);
+        const le = pts.map((q, i) => P(q.xle, side * sf.strips[i].y, q.zle)), te = pts.map((q, i) => P(q.xte, side * sf.strips[i].y, q.zte));
+        g.strokeStyle = acc; g.lineWidth = 2; g.setLineDash([]);
+        g.beginPath(); le.slice(1).forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke();
+        g.beginPath(); te.slice(1).forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke();
+        g.beginPath(); g.moveTo(...le[le.length - 1]); g.lineTo(...te[te.length - 1]); g.stroke();
+        g.setLineDash([5, 4]); g.beginPath(); g.moveTo(...le[0]); g.lineTo(...le[1]); g.moveTo(...te[0]); g.lineTo(...te[1]); g.stroke();
+        if (ax === 1 && sf.name === 'wing' && side === 1 && c.ctrl.y1 > c.ctrl.y0) {   // elevon outline
+          g.setLineDash([2, 3]); g.beginPath();
+          const yT = sf.strips[sf.strips.length - 1].y;
+          for (const yy of [c.ctrl.y0 * yT, c.ctrl.y1 * yT]) {
+            const k = sf.strips.reduce((a, q, i) => Math.abs(q.y - yy) < Math.abs(sf.strips[a].y - yy) ? i : a, 0), q = sf.strips[k].s;
+            const h = q.xle + c.ctrl.hinge * (q.xte - q.xle);
+            for (const sd of [1, -1]) { const A = P(h, sd * yy, 0), B = P(q.xte, sd * yy, 0); g.moveTo(...A); g.lineTo(...B); }
+          }
+          g.stroke();
+        }
+      }
+    }
+    g.setLineDash([]);
+    // NP and CG
+    const mark = (x, kind, col) => {
+      const [u, v] = ax === 1 ? P(x, 0, 0) : P(x, 0, (b.lo[2] + b.hi[2]) / 2);
+      g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 2;
+      if (kind === 'np') { g.beginPath(); g.arc(u, v, 5, 0, 7); g.fill(); }
+      else { g.beginPath(); g.moveTo(u - 8, v); g.lineTo(u + 8, v); g.moveTo(u, v - 8); g.lineTo(u, v + 8); g.stroke(); }
+    };
+    mark(res.xnp, 'np', acc); mark(res.xcg, 'cg', '#ff7a1a');
+  }
+}
+
+// ----- SVG charts
+function axes(svg, xr, yr, xl, yl, invY) {
+  const W = svg.clientWidth || 400, H = svg.clientHeight || 260, m = { l: 46, r: 12, t: 10, b: 36 };
+  const X = (x) => m.l + (x - xr[0]) / (xr[1] - xr[0]) * (W - m.l - m.r);
+  const Y = (y) => invY ? m.t + (y - yr[0]) / (yr[1] - yr[0]) * (H - m.t - m.b) : H - m.b - (y - yr[0]) / (yr[1] - yr[0]) * (H - m.t - m.b);
+  let s = '';
+  const tick = (a, b, n) => { const st = Math.pow(10, Math.floor(Math.log10((b - a) / n))); const k = [1, 2, 5, 10].find(q => (b - a) / (q * st) <= n) * st; const out = []; for (let v = Math.ceil(a / k) * k; v <= b + 1e-9; v += k) out.push(+v.toFixed(6)); return out; };
+  for (const t of tick(xr[0], xr[1], 6)) s += `<line x1="${X(t)}" x2="${X(t)}" y1="${m.t}" y2="${H - m.b}" stroke="currentColor" stroke-opacity=".12"/><text x="${X(t)}" y="${H - m.b + 15}" text-anchor="middle">${t}</text>`;
+  for (const t of tick(yr[0], yr[1], 5)) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="currentColor" stroke-opacity=".12"/><text x="${m.l - 6}" y="${Y(t) + 4}" text-anchor="end">${t}</text>`;
+  s += `<text x="${(m.l + W - m.r) / 2}" y="${H - 4}" text-anchor="middle">${xl}</text><text transform="translate(12 ${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${yl}</text>`;
+  return { X, Y, s, W, H };
+}
+const path = (pts, X, Y) => pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('');
+function flyable(r, all) { return r.polar.filter(p => p.stallRatio <= 1 && p.trimOK && (all || p.CL >= 0.15)); }
+function drawPolar() {
+  const svg = $('cPolar'), r = last.res, pts = flyable(r), hi = flyable(last.resHi);
+  if (!pts.length) { svg.innerHTML = ''; return; }
+  const vmax = Math.max(...pts.map(p => p.V)) * 1.05, vmin = Math.min(...pts.map(p => p.V)) * 0.9;
+  const smax = Math.max(...pts.map(p => p.sink), ...hi.map(p => p.sink)) * 1.1;
+  const A = axes(svg, [Math.floor(vmin), Math.ceil(vmax)], [0, +smax.toFixed(1) + 0.1], 'airspeed V (m/s)', 'sink rate w (m/s)', true);
+  const acc = getComputedStyle($('drop')).borderTopColor;
+  let s = A.s;
+  if (hi.length) {
+    const band = pts.map(p => [p.V, p.sink]).concat(hi.slice().reverse().map(p => [p.V, p.sink]));
+    s += `<path d="${path(band, A.X, A.Y)}Z" fill="${acc}" fill-opacity=".12"/>`;
+  }
+  s += `<path d="${path(pts.map(p => [p.V, p.sink]), A.X, A.Y)}" fill="none" stroke="${acc}" stroke-width="2.5"/>`;
+  const b = r.best, m = r.minSink;
+  if (b) s += `<line x1="${A.X(Math.floor(vmin))}" y1="${A.Y(Math.floor(vmin) * b.sink / b.V)}" x2="${A.X(b.V * 1.15)}" y2="${A.Y(b.sink * 1.15)}" stroke="#ff7a1a" stroke-dasharray="4 3"/><circle cx="${A.X(b.V)}" cy="${A.Y(b.sink)}" r="5" fill="#ff7a1a"/><text x="${A.X(b.V) + 6}" y="${A.Y(b.sink) + 22}">best glide ${b.V.toFixed(1)} m/s, L/D ${b.LD.toFixed(1)}</text>`;
+  if (m) s += `<circle cx="${A.X(m.V)}" cy="${A.Y(m.sink)}" r="5" fill="${acc}"/><text x="${A.X(m.V) - 4}" y="${A.Y(m.sink) - 9}" text-anchor="middle">min sink ${m.sink.toFixed(2)} m/s</text>`;
+  svg.innerHTML = s;
+}
+function drawLD() {
+  const svg = $('cLD'), pts = flyable(last.res), hi = flyable(last.resHi);
+  if (!pts.length) { svg.innerHTML = ''; return; }
+  const vmax = Math.max(...pts.map(p => p.V)) * 1.05, vmin = Math.min(...pts.map(p => p.V)) * 0.9;
+  const lmax = Math.max(...pts.map(p => p.LD)) * 1.12;
+  const A = axes(svg, [Math.floor(vmin), Math.ceil(vmax)], [0, Math.ceil(lmax)], 'airspeed V (m/s)', 'glide ratio L/D');
+  const acc = getComputedStyle($('drop')).borderTopColor;
+  svg.innerHTML = A.s + `<path d="${path(hi.map(p => [p.V, p.LD]), A.X, A.Y)}" fill="none" stroke="${acc}" stroke-opacity=".45" stroke-dasharray="5 4" stroke-width="2"/>` +
+    `<path d="${path(pts.map(p => [p.V, p.LD]), A.X, A.Y)}" fill="none" stroke="${acc}" stroke-width="2.5"/>` +
+    `<text x="${A.W - 14}" y="22" text-anchor="end">dashed: +30 % parasite drag</text>`;
+}
+function drawSpan() {
+  const svg = $('cSpan'), r = last.res, st = r.stall;
+  if (!st) { svg.innerHTML = ''; return; }
+  const strips = r.lat.strips.map((s, i) => ({ s, cl: st.cls[i], i })).filter(q => q.s.surf === 'wing' && q.s.side > 0).sort((a, b) => a.s.ym - b.s.ym);
+  const half = r.ref.b / 2;
+  const lim = strips.map(q => [q.s.ym / half * 100, GS.clmaxAuto(st.V * q.s.c / r.atm.nu) * (last.c.clmaxScale || 1)]);
+  const A = axes(svg, [0, 100], [0, 1.5], 'position along half span (% from centre)', 'local lift coefficient cₗ');
+  const acc = getComputedStyle($('drop')).borderTopColor;
+  const mid = r.polar.find(p => p.CL >= (r.best ? r.best.CL : 0.4)) || r.polar[0];
+  svg.innerHTML = A.s + `<path d="${path(lim, A.X, A.Y)}" fill="none" stroke="#ff7a1a" stroke-width="2" stroke-dasharray="6 4"/>` +
+    `<path d="${path(strips.map(q => [q.s.ym / half * 100, q.cl]), A.X, A.Y)}" fill="none" stroke="${acc}" stroke-width="2.5"/>` +
+    `<path d="${path(strips.map(q => [q.s.ym / half * 100, mid.cls[q.i]]), A.X, A.Y)}" fill="none" stroke="${acc}" stroke-opacity=".5" stroke-width="1.5"/>` +
+    `<text x="${A.X(3)}" y="${A.Y(1.42)}">solid: near stall, ${st.V.toFixed(1)} m/s · faint: best glide · dashed: limit</text>`;
+}
+function drawBars() {
+  const b = last.res.best; if (!b) { $('bars').innerHTML = ''; return; }
+  const ex = (last.c.extraCDA || 0) / last.res.ref.S;
+  const parts = [['Induced (lift)', b.CDi * 1.05], ['Wing skin + shape', b.CDp * 1.05], ['Body (pod)', b.CDb * 1.05], ['Winglets / fins', b.CDf * 1.05], ['Extra (you set)', ex]];
+  const tot = b.CD;
+  $('bars').innerHTML = parts.map(([n, v]) => `<div><span>${n}</span><i style="width:${(v / tot * 100).toFixed(1)}%"></i><span>${(v / tot * 100).toFixed(0)} %</span></div>`).join('');
+  const r = last.res;
+  $('tbl').innerHTML = `<thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody>` + [
+    ['Total drag coefficient C<sub>D</sub>', fmt(b.CD, 4)], ['Lift slope C<sub>Lα</sub>', fmt(r.CLa, 2) + ' /rad'], ['Aspect ratio', fmt(r.ref.AR, 2)],
+    ['Mean aerodynamic chord', fmt(r.ref.cbar * 1000, 0) + ' mm'], ['Drag at best glide', fmt(b.CD * 0.5 * r.atm.rho * b.V * b.V * r.ref.S, 3) + ' N'],
+    ['Air density used', fmt(r.atm.rho, 3) + ' kg/m³']].map(([a, v]) => `<tr><td>${a}</td><td>${v}</td></tr>`).join('') + '</tbody>';
+}
+function drawTest() {
+  const r = last.res, b = r.best, m = r.minSink; if (!b || !m) { $('testOut').innerHTML = ''; return; }
+  const h = +$('h0').value || 0, u = +$('wind').value || 0;
+  const t1 = h / b.sink, d1 = t1 * (b.V * Math.cos(b.gamma * D2R) - u);
+  const t2 = h / m.sink, d2 = t2 * (m.V * Math.cos(m.gamma * D2R) - u);
+  const t100 = 100 / b.sink;
+  $('testOut').innerHTML = `<table class="stack"><thead><tr><th>From ${h} m</th><th>Time</th><th>Distance over ground</th></tr></thead><tbody>
+  <tr><td>At best glide, ${b.V.toFixed(1)} m/s</td><td>${t1.toFixed(1)} s</td><td>${d1.toFixed(0)} m</td></tr>
+  <tr><td>At minimum sink, ${m.V.toFixed(1)} m/s</td><td>${t2.toFixed(1)} s</td><td>${d2.toFixed(0)} m</td></tr></tbody></table>
+  <p class="note">A 100 m motor climb gives ${(t100).toFixed(0)} s and about ${(t100 * (b.V - u) / 1000).toFixed(2)} km of glide at best-glide speed. Throw at about ${b.V.toFixed(0)} m/s, nose level.</p>`;
+}
+function exportData() {
+  const { res, geo } = last; const b = res.best, st = res.stall, m = res.minSink;
+  const wing = geo.surfaces.find(s => s.name === 'wing');
+  const out = { standard: 'geo-vr-aircraft', v: 1, kind: 'plane', name: name + ' (glide simulator estimate)',
+    note: 'Model estimates from the STL glide test simulator (vortex lattice + NeuralFoil-fitted low-Re drag). Replace with measured glide tests.',
+    figures: {
+      span: { value: +res.ref.b.toFixed(3), unit: 'm', source: 'glidesim', accuracy: 'From the mesh, ±1 %' },
+      massTakeoff: { value: last.c.mass, unit: 'kg', source: 'input' },
+      vStall: { value: st && +st.V.toFixed(2), unit: 'm/s', source: 'glidesim', accuracy: 'First-strip stall at section clmax, ±10 %' },
+      vBestGlide: { value: b && +b.V.toFixed(2), unit: 'm/s', source: 'glidesim', accuracy: '±10 %' },
+      glideRatio: { value: b && +b.LD.toFixed(2), unit: '', source: 'glidesim', accuracy: '±15 % (low-Re drag)' },
+      sinkMin: { value: m && +m.sink.toFixed(3), unit: 'm/s', source: 'glidesim', accuracy: '±15 %' },
+      dragArea: { value: b && +(b.CD * res.ref.S).toFixed(5), unit: 'm2', source: 'glidesim', accuracy: 'CD x S at best glide' }
+    },
+    aero: { S: +res.ref.S.toFixed(5), cbar: +res.ref.cbar.toFixed(4), AR: +res.ref.AR.toFixed(3), CL0: +res.CL0.toFixed(4), CLalpha: +res.CLa.toFixed(4),
+      CLdelta: +res.CLd.toFixed(4), Cm0_quarterMAC: +res.Cm0.toFixed(4), Cmalpha_quarterMAC: +res.Cma.toFixed(4), Cmdelta: +res.Cmd.toFixed(4), e: +res.e.toFixed(3),
+      neutralPoint_mm_behind_rootLE: +((res.xnp - wing.strips[0].s.xle) * 1000).toFixed(1), staticMargin: +res.SM.toFixed(4), altitude_m: last.c.alt },
+    polar: flyable(res, true).filter((p, i) => i % 3 === 0).map(p => ({ CL: +p.CL.toFixed(3), V: +p.V.toFixed(2), sink: +p.sink.toFixed(3), LD: +p.LD.toFixed(2), alpha: +p.alpha.toFixed(2), elevon: +p.delta.toFixed(2) }))
+  };
+  $('jsonOut').textContent = JSON.stringify(out, null, 1);
+  last.csv = 'CL,V_mps,sink_mps,LD,alpha_deg,elevon_deg,CD,CDi,CDp,CDbody,CDfins\n' + flyable(res, true).map(p => [p.CL, p.V, p.sink, p.LD, p.alpha, p.delta, p.CD, p.CDi, p.CDp, p.CDb, p.CDf].map(v => v.toFixed(4)).join(',')).join('\n');
+}
+async function copy(text) { try { await navigator.clipboard.writeText(text); $('cpMsg').textContent = 'Copied.'; } catch (e) { $('cpMsg').textContent = 'Copy was blocked here: open "Show JSON" and select the text.'; } }
+
+// ----- events
+const drop = $('drop');
+drop.onclick = () => $('file').click();
+drop.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } };
+drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('on'); };
+drop.ondragleave = () => drop.classList.remove('on');
+const takeFiles = async (fl) => { const fs = [...fl].filter(f => /\.stl$/i.test(f.name)); if (!fs.length) { msg('No .stl files in that drop.', true); return; } $('scale').value = 100; await loadBuffers(await Promise.all(fs.map(f => f.arrayBuffer())), fs.map(f => f.name).join(' + ')); };
+drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('on'); takeFiles(e.dataTransfer.files); };
+$('file').onchange = (e) => takeFiles(e.target.files);
+$('s100').onclick = () => sample('models/hab-glider-full.json', 'Full-size balloon glider', 1668, 174, 100);
+$('s60').onclick = () => sample('models/hab-glider-test60.json', '60 % PLA test glider', 373, 104, 100);
+$('flipN').onclick = () => { if (frame) { frame.noseSign *= -1; syncFrameInputs(); run(true); } };
+$('flipU').onclick = () => { if (frame) { frame.upSign *= -1; syncFrameInputs(); run(true); } };
+$('cg8').onclick = () => { if (last) { const w = last.geo.surfaces.find(s => s.name === 'wing'); $('cg').value = Math.round((last.res.cgForSM(0.08) - w.strips[0].s.xle) * 1000); run(); } };
+$('cube').onclick = () => { const s = (+$('scale').value || 100) / 100; const isTest = /60/.test(name); $('mass').value = Math.round(FULL.mass * Math.pow(isTest ? 0.6 * s : s, 3)); run(); };
+let tm = null;
+for (const id of ['unit', 'scale', 'span', 'upax', 'mass', 'cg', 'alt', 'dT', 'hinge', 'cmax', 'cy0', 'cy1', 'rough', 'xcda'])
+  $(id).addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => run(), 250); });
+for (const id of ['h0', 'wind']) $(id).addEventListener('input', () => last && drawTest());
+$('cpJSON').onclick = () => copy($('jsonOut').textContent);
+$('cpCSV').onclick = () => last && copy(last.csv);
+const ro = new ResizeObserver(() => { if (last) { drawViews(); drawPolar(); drawLD(); drawSpan(); } });
+ro.observe(document.body);
+sample('models/hab-glider-test60.json', '60 % PLA test glider', 373, 104, 100);
+}
+</script>
+</body>
+</html>
