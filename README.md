@@ -103,6 +103,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 | Folder | What is in it |
 |--------|---------------|
 | [reports/space-physics-audit.md](reports/space-physics-audit.md) | Full math and physics audit of the first seven pages (December 13). The math held up; about 26 wrong statements were found and fixed on the pages. |
+| [reports/math-review-dec14.md](reports/math-review-dec14.md) | Math review of all 24 pages (December 14). 13 statements on 10 pages were wrong or out of date; all fixed on the live pages and in these snapshots. |
 | [reports/audit-notes/](reports/audit-notes/) | The audit's detailed notes, one file per page. |
 | [calculations/](calculations/) | Per-page fix logs and worked-calculation checks, plus [worked-calculations-summary.md](calculations/worked-calculations-summary.md) and the Python script used for the gravity-medium numbers, and [medium_workbook_verify.py](calculations/medium_workbook_verify.py), the sympy checks for the derivation workbook (plus medium_workbook_collisions.py for the collision runs). |
 | [experiments/](experiments/) | Experiment plans and build guides (pages 11 and 12 above). |
@@ -148,6 +149,7 @@ The live pages are private artifacts on claude.ai (the links work only for the p
 | Date | Change |
 |------|--------|
 | 2026-12-16 | Added the STL glide test simulator (row 28) in simulations/glide-sim/ with its model, check scripts and the full-size and 60 % glider meshes. |
+| 2026-12-14 | Math review of all pages ([report](reports/math-review-dec14.md)): 13 fixes on 10 pages (Cavendish G formula factor 2, neutron-star redshift 0.808 vs 0.810, vacuum mismatch 10¹²⁰–10¹²³, proton split 33/37%, grain bounds harmonized to 9.3×10⁻²⁸ m, seismograph crossover, Tajmar, muon rate, circle arc, grain units). Re-snapshotted those 10 pages from the live versions. |
 | 2026-12-14 | Merged PRs 7 to 17. Renumbered the new rows (18 Bell, 19 grain size, 20 vacuum energy, 21 Lagrangian, 22 circle and square) and removed a duplicate experiments row. Re-snapshotted the Bell, grain-size, vacuum energy and Lagrangian pages and the combined and cloud chamber pages from the live versions, so they include their 3D figures. |
 | 2026-12-14 | Added the Bell tests and a preferred now page (row 18) and its check script. Re-snapshotted the combined page, which now links to it (and corrects the Yin 2013 baseline to 15.3 km). Flagged that K5 cannot be triggered by a speed bound alone; a rewording is proposed on the new page. |
 | 2026-12-14 | Added the Grain-size prediction page (row 19) and its check script. Corrects the quadratic grain bound to 9.3×10⁻²⁸ m for a cubic lattice (research-path page used 2.9×10⁻²⁸ m without the lattice factor). |

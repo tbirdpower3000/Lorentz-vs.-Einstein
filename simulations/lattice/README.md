@@ -130,6 +130,8 @@ A smooth-medium reference was computed with the same equation on a very fine rad
 
 ## Run it yourself
 
+To keep long runs apart from page edits, run them from a separate worktree folder: see [../WORKTREES.md](../WORKTREES.md).
+
 ```
 pip install cupy-cuda12x nvidia-cuda-nvrtc-cu12 nvidia-cuda-runtime-cu12 nvidia-cuda-cccl-cu12 numpy scipy matplotlib
 python validate_1d.py                    # about 10 s
