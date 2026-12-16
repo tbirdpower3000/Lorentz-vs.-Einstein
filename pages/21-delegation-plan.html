@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who does what: delegation plan</title>
+<meta name="claude:search" content="A delegation plan for a home physics project on space as a medium: which jobs Claude can do (calculations, simulations on a home GPU, pages, paper searches, code, CAD), which jobs only the researcher can do (builds, flights, licences, lab access, buying, reading, deciding the theory), and the loops where they hand work back and forth. Laid out as three lanes, with a list of decisions waiting now, a GPU budget, a reading plan and a 12-week schedule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#071a22);--ink:light-dark(#10202a,#e6f1f5);--soft:light-dark(#4a5d68,#a9c0ca);
+--deep:light-dark(#0b4f6c,#5fb6d9);--ice:light-dark(#dcf0f7,#0d2c38);--acc:light-dark(#d9480f,#ff8a5c);
+--rule:light-dark(#cfdde3,#1e3e4b);--card:light-dark(#f3f9fb,#0b2430);
+--cl:light-dark(#0b7fab,#4cc3ee);--to:light-dark(#7c3aed,#b79bff);--me:light-dark(#c2410c,#ff9a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:"IBM Plex Mono",monospace;font-size:.92em}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:var(--deep);text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:"IBM Plex Serif",Georgia,serif;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px;margin-top:1.3em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+header{background:#0b4f6c;color:#fff;padding:34px 0 26px}
+:root[data-theme=dark] header{background:#0a3a50}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header{background:#0a3a50}}
+header p{max-width:66ch;font-size:18px;margin:.5em 0 0;color:#e3f3f9}
+header b{color:#ffd2bf}
+.lanes{background:var(--ice);padding:22px 0}
+.lanegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.lanegrid{grid-template-columns:minmax(0,1fr)}}
+.lane{background:var(--bg);border-radius:14px;padding:14px 14px 10px;border-top:6px solid var(--c)}
+.lane h3{margin:0 0 4px;color:var(--c);font-size:21px}
+.lane p{margin:0 0 10px;font-size:14.5px;color:var(--soft)}
+.chip{display:block;padding:7px 10px;margin:0 0 7px;border-radius:8px;background:var(--card);font-size:14.5px;line-height:1.35}
+.chip small{display:block;color:var(--soft);font-size:13px}
+nav.scroll{display:flex;gap:6px;padding:8px 0;white-space:nowrap;border-bottom:1px solid var(--rule)}
+nav.scroll a{flex:none;padding:10px 12px;border-radius:8px;text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav.scroll a:hover{background:var(--ice)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:5}}
+section{padding:32px 0;border-bottom:1px solid var(--rule)}
+section>.wrap>p,li{max-width:74ch}
+.plain{background:var(--ice);border-radius:12px;padding:14px 18px;margin:14px 0;max-width:80ch}
+.plain h3{margin-top:0;font-size:17px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;align-items:start}
+.card{background:var(--card);border-radius:12px;padding:14px 16px}
+.card h3{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
+th{font-size:14px;color:var(--soft);font-weight:600}
+.who{font-weight:600;white-space:nowrap}
+.c{color:var(--cl)}.t{color:var(--to)}.b{color:var(--me)}
+.big{font-family:"IBM Plex Serif",serif;font-size:34px;line-height:1;color:var(--deep)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin:16px 0}
+.stats div{background:var(--card);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--soft)}
+.stats div b{display:block}
+.bar{height:22px;border-radius:6px;background:var(--rule);position:relative;margin:4px 0 10px}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--cl)}
+.bar i.no{background:var(--acc)}
+.bar span{position:absolute;left:8px;top:1px;font-size:13px;color:#fff;font-weight:600;white-space:nowrap}
+.note{font-size:14px;color:var(--soft)}
+.flag{border-left:4px solid var(--acc);padding:6px 12px;margin:12px 0;max-width:80ch;background:var(--card);border-radius:0 8px 8px 0}
+.loop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px}
+.loop span{padding:7px 10px;border-radius:8px;font-size:14px;background:var(--card);border:2px solid var(--c)}
+.loop em{color:var(--soft);font-style:normal}
+footer{padding:26px 0 40px;font-size:14px;color:var(--soft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Who does what in the space work</h1>
+<p>The rule of thumb: <b>Claude takes anything that happens on a screen</b> (math, code, simulations, pages, paper searches, CAD). <b>You take anything that needs hands, money, a signature, a licence, a safety call or a final scientific judgment.</b> The middle lane is where the real science happens: Claude predicts, you measure, you both judge.</p>
+</div></header>
+
+<div class="lanes"><div class="wrap"><div class="lanegrid" id="lanes"></div>
+<p class="note" style="margin:10px 0 0">Each lane lists the jobs for that owner. The full reasons and limits are in the sections below.</p></div></div>
+
+<div class="wrap"><nav class="scroll" aria-label="Sections">
+<a href="#now">Waiting on you now</a><a href="#claude">What Claude does</a><a href="#you">What you do</a><a href="#together">Shared loops</a><a href="#gpu">Your GPU</a><a href="#reading">Your reading</a><a href="#plan">12 weeks</a><a href="#check">Checking Claude</a>
+</nav></div>
+
+<section id="now"><div class="wrap">
+<h2>Decisions waiting on you now</h2>
+<p>These are the items blocking work today. Each one is quick, and most take one tap or one sentence from you.</p>
+<table class="stack"><thead><tr><th>Item</th><th>What you do</th><th>What it unblocks</th></tr></thead><tbody id="nowrows"></tbody></table>
+<p class="note">Status as of Dec 14, 2026, from the project notes and the repo's open pull requests.</p>
+</div></section>
+
+<section id="claude"><div class="wrap">
+<h2>What Claude does well, and where it stops</h2>
+<div class="plain"><h3>The plain idea</h3>Think of Claude as a fast research assistant who never leaves the office. It can derive, code, search, draw and write all day, and it shows its work in scripts you can rerun. It cannot touch anything, buy anything, sign anything, or see the real world except through data you or a public source give it. It can also be wrong while sounding sure, which is why every number goes through a script and a second check.</div>
+<div class="grid2" id="claudecards"></div>
+</div></section>
+
+<section id="you"><div class="wrap">
+<h2>What only you can do</h2>
+<div class="plain"><h3>The plain idea</h3>Some jobs need a person by law (licences, waivers, the person in charge of a flight), by physics (building and measuring real things), or by meaning (deciding what you believe and what would change your mind). Claude can prepare almost all of the paperwork and study material, but the doing and the deciding are yours.</div>
+<div class="grid2" id="youcards"></div>
+<div class="flag"><b>Licence costs, verified Dec 2026.</b> FAA Part 107 knowledge test: $175, paid to PSI when you book (check faa.psiexams.com for the live price); the every-24-month recurrent course (ALC-677) is free online. Ham radio Technician licence (needed for APRS tracking): $15 exam session fee to the volunteer examiners plus the FCC application fee, $35 today. The FCC ordered a rise to $45 on Dec 3, 2026, effective 30 days after it appears in the Federal Register, so expect $45 soon.</div>
+</div></section>
+
+<section id="together"><div class="wrap">
+<h2>The shared loops</h2>
+<p>Most of the project is a loop that passes between you. The colour shows who holds each step.</p>
+<div id="loops"></div>
+<p>The rule inside every loop: <b>the prediction is written down before the measurement</b>. That is what makes a home result count as a test rather than a story.</p>
+</div></section>
+
+<section id="gpu"><div class="wrap">
+<h2>Your RTX 3060: what it can carry</h2>
+<div class="plain"><h3>The plain idea</h3>A lattice simulation chops space into a 3D grid of points, like pixels in a cube. Each point holds a number for the medium's field, and every time step updates each point from its six neighbours. Memory sets how many points fit; memory speed (bandwidth) sets how fast each step runs, because the card spends most of its time fetching numbers, not doing arithmetic.</div>
+<div class="stats">
+<div><b class="big">12.7</b>trillion float32 operations per second (peak)</div>
+<div><b class="big">0.20</b>trillion float64 per second: 1/64 the speed, so keep fields in float32</div>
+<div><b class="big">360</b>GB/s memory bandwidth, the real limit for grid updates</div>
+<div><b class="big">~940³</b>largest cube with 3 float32 fields in 10 usable GB (747³ in float64)</div>
+</div>
+<h3>Memory for three float32 fields (N³ × 4 bytes × 3), against 10 GB usable</h3>
+<div id="membars"></div>
+<p><b>Speed check.</b> One 512³ step must move at least 134 million cells × 12 bytes = 1.6 GB, which takes 4.5 ms at 360 GB/s. The runs already done on your PC measured about 10 ms per step, so the code reaches about 45% of peak bandwidth: normal for a simple CuPy stencil. At that rate a 768³ step takes about 34 ms, and 10,000 steps take about 6 minutes.</p>
+<p class="flag"><b>Honest limit.</b> Bigger grids do not make the physics more real. A lattice tests what <i>this model</i> of a medium does (the solver already matched exact kink energies to 0.1% and the φ⁴ critical speed 0.2600 vs 0.2598). It cannot tell you what the real vacuum does; only experiments and observations can.</p>
+<h3>Simulation queue, in the order Claude suggests</h3>
+<table class="stack"><thead><tr><th>Run</th><th>What it answers</th><th>Size on your card</th><th>Who</th></tr></thead><tbody id="simrows"></tbody></table>
+<p class="note">How a run happens: Claude writes and tests the code in the cloud, then asks to start a session on your PC. You approve it (one prompt). Claude runs it, checks the GPU name before each run, and commits results to the repo. Numbers from <code>gpu_budget.py</code> next to this page; specs are NVIDIA's (3584 cores at 1.777 GHz, 192-bit GDDR6 at 15 Gb/s).</p>
+</div></section>
+
+<section id="reading"><div class="wrap">
+<h2>Your reading: the part that cannot be handed off</h2>
+<div class="plain"><h3>Why this one is yours</h3>Claude can explain any step, but understanding only lands when you work the problems yourself. If you want to judge a medium theory against relativity, you need to be able to check a derivation on paper without Claude. That takes a few hours a week of math, not more pages.</div>
+<table class="stack"><thead><tr><th>Stage</th><th>Read or do</th><th>You can then</th><th>Claude's part</th></tr></thead><tbody id="readrows"></tbody></table>
+<p class="note">Book choices match the reading ladders on the Free-thinker research path page.</p>
+</div></section>
+
+<section id="plan"><div class="wrap">
+<h2>A 12-week split</h2>
+<p>A suggested rhythm, about 5 to 8 hours a week from you. Shift weeks freely: the order matters more than the dates.</p>
+<table class="stack"><thead><tr><th>Weeks</th><th>You</th><th>Claude</th><th>Done when</th></tr></thead><tbody id="planrows"></tbody></table>
+</div></section>
+
+<section id="check"><div class="wrap">
+<h2>How to check Claude's work</h2>
+<div class="grid2">
+<div class="card"><h3>1. Rerun the script</h3>Every number on the pages comes from a Python script in the repo (for example <code>calculations/bell_verify.py</code>). Running one yourself takes a minute and catches copy errors.</div>
+<div class="card"><h3>2. Test a known case</h3>Ask for the same code run on a case with a textbook answer first. The lattice did this (kink energy 9.992 vs exact 10.000) before any new claim.</div>
+<div class="card"><h3>3. Ask for a hostile review</h3>Say "poke holes in this". Two full math reviews already found 26 and then 13 real errors across the pages. Expect more.</div>
+<div class="card"><h3>4. Show a physicist</h3>Claude has no standing with journals or arXiv (new authors need an endorser). A Stony Brook faculty member or a physics forum reading your one-page prediction card is the real outside check.</div>
+</div>
+</div></section>
+
+<footer><div class="wrap">Part of the space project. Index and all pages: the Lorentz vs. Einstein repo. Built Dec 14, 2026. Sources: FAA Part 107 fee via PSI (rotatepilot.com guide, Sept 2026); FCC fee order FCC-26-85 (ARRL news, Dec 4, 2026); ARRL VEC fee page; NVIDIA RTX 3060 specifications; lattice timings from simulations/lattice/README.md.</div></footer>
+
+<script>
+{
+const esc=s=>s;
+const lanes=[
+ {t:'Claude',c:'var(--cl)',p:'On a screen, any hour, shows its work in scripts.',items:[
+  ['Derivations and checks','sympy and Python scripts behind every number'],
+  ['Simulations','written in the cloud, run on your RTX 3060 with your OK'],
+  ['Pages and the repo','new pages, fixes, draft pull requests'],
+  ['Paper searches','arXiv and primary sources, quoted and dated'],
+  ['CAD and print files','glider STLs, assembly sheets, renders'],
+  ['GEO-VR simulator work','balloon drop screens, mission model'],
+  ['Drafts of paperwork','waiver text, emails to labs, data sheets']]},
+ {t:'Together',c:'var(--to)',p:'Claude predicts, you measure, you both judge.',items:[
+  ['Experiment loop','prediction, build, data, analysis'],
+  ['Theory decisions','K5 wording, K7, flow law, grain size'],
+  ['Flight plan','glider tests at 400 ft, then waiver path'],
+  ['Which simulation next','you pick from the queue below'],
+  ['Prediction card','your one-page claim in week 12']]},
+ {t:'You',c:'var(--me)',p:'Hands, money, signatures, safety, judgment.',items:[
+  ['Build and measure','cloud chamber, muon counts, printing, flights'],
+  ['Buy parts','balloon, helium, carbon spars, sensors'],
+  ['Licences and waivers','Part 107, ham Technician, FAA filings'],
+  ['Lab access','Stony Brook courses, Brookhaven programs'],
+  ['Read and work problems','the core books, by hand'],
+  ['Merge pull requests','and set the repo default branch'],
+  ['Safety calls','go or no-go on any build or launch']]}];
+document.getElementById('lanes').innerHTML=lanes.map(l=>`<div class="lane" style="--c:${l.c}"><h3>${l.t}</h3><p>${l.p}</p>${l.items.map(i=>`<span class="chip">${i[0]}<small>${i[1]}</small></span>`).join('')}</div>`).join('');
+
+const now=[
+ ['Your 3D printer model','Reply with the make and model (or bed size).','The glider was cut for a 220×220×250 mm bed. With your bed, Claude re-cuts the 36 parts and slices them.'],
+ ['Repo pull requests 18 and 19','Review and merge on GitHub (18: math review, 13 fixes; 19: balloon glider and rockoon pages).','Keeps the public index matching the live pages.'],
+ ['GEO-VR pull requests 149, 150, 151','Merge in order: 149 (glider model), 150 (mission modules), 151 (Balloon drop screens). They are stacked, so 149 first.','Lets the globe track and terrain work start on top.'],
+ ['Repo default branch','GitHub, Settings, General, Default branch: switch to main. Claude cannot change settings from here.','Visitors see the index, not an old work branch.'],
+ ['Rocket next step','The paper study is done. Say whether a real rocket is in scope (a certified solid motor needs a Tripoli or NAR level certification and an FAA filing 45 days ahead) or park it.','Either closes the rocket thread or starts a certification plan.'],
+ ['K5 rewording','Accept or change the proposed wording on the Bell page. As written, K5 can never fire because the model’s influence is instant.','Makes the preferred-now part testable on paper.'],
+ ['K7 adoption','Say yes or no to adding K7: drop the vacuum part if the leftover energy cannot come within 10× of the measured 5.25×10⁻¹⁰ J/m³ without tuning.','Fixes the vacuum-energy part’s pass/fail rule.'],];
+document.getElementById('nowrows').innerHTML=now.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const cc=[
+ ['Calculations','Every page number comes from a script (22 sympy checks on the Lagrangian workbook alone). Limit: a script checks the math, not whether the model fits nature. That needs data.'],
+ ['Simulations on your GPU','Lattice runs to 512³ already done on your PC (one step about 10 ms). Limit: needs your approval to start a session on your computer, and only tests the model.'],
+ ['Pages and the repo','24+ pages built, each with a plain layer. Draft pull requests to your repo. Limit: cannot merge for you or change GitHub settings, and the repo is public so personal details are stripped.'],
+ ['Literature research','Finds and reads arXiv papers and primary sources, quotes them with dates. Limit: can miss a paper; paywalled journals are often out of reach.'],
+ ['CAD and printing files','36 glider STLs at about 556 g against a 560 g budget. Limit: no printer profile yet, and cold-soak strength at −57 °C needs a real test.'],
+ ['GEO-VR','Glider model, mission modules with 16 checks, Balloon drop screens. Limit: the flight model is a point mass with simple winds, good for planning, not for certification.'],
+ ['Drafting','Waiver applications, emails to Stony Brook, data sheets, checklists. Limit: you send and sign them; Claude does not send outside messages without your OK.']];
+document.getElementById('claudecards').innerHTML=cc.map(c=>`<div class="card"><h3 class="c">${c[0]}</h3>${c[1]}</div>`).join('');
+
+const yc=[
+ ['Hands-on builds','Cloud chamber, muon telescope, glider printing and assembly, cold and drop tests. Physical results are the only thing that can surprise the model.'],
+ ['Flights and the law','The person in charge of a flight must hold the licence. A released glider is a drone above 400 ft: Part 107 plus waivers (107.31, 107.51) and Class A airspace authorization, or an attached shadow-mode flight. Balloons stay exempt from Part 101 if they meet its limits.'],
+ ['Lab access','Write to Stony Brook about PHY 445/515 (non-degree students usually need 24+ credits and a 3.0 GPA) and go to Brookhaven Summer Sundays (free, ID for 16+). Claude drafts the emails.'],
+ ['Buying and safety','Choosing parts and spending money, handling helium, batteries and dry ice, and the go or no-go on every launch.'],
+ ['Reading and practice','Working problems by hand from the core books (see the reading section). This is what lets you catch Claude’s mistakes.'],
+ ['Deciding the theory','Your framework, the kill criteria and what result would make you drop a part. Claude can argue each side; the choice is yours.'],
+ ['Running the repo','Merging pull requests and repo settings. Claude opens them as drafts; nothing goes public in your main branch until you merge.']];
+document.getElementById('youcards').innerHTML=yc.map(c=>`<div class="card"><h3 class="b">${c[0]}</h3>${c[1]}</div>`).join('');
+
+const C='var(--cl)',T='var(--to)',B='var(--me)';
+const loops=[
+ ['Muon time-dilation loop',[[C,'Prediction: rate with and without dilation (simulator muon tab)'],[B,'Build chamber or counter, count 4.6 h per pressure bin'],[B,'Log runs in the logger'],[C,'Fit: rate ± √N, cosⁿθ, pressure slope near −0.15%/hPa'],[T,'Judge: does it match dilation?']]],
+ ['Glider flight loop',[[B,'Printer model'],[C,'Re-cut and slice STLs'],[B,'Print, assemble, 4 g sandbag test of spar box'],[B,'Glide tests at or below 400 ft'],[C,'Update the GEO-VR model from your flight logs'],[T,'Decide on waiver path']]],
+ ['Theory loop',[[C,'Derive and script a result'],[B,'Read the matching chapter, redo one step by hand'],[C,'Hostile review'],[T,'Keep, change or kill the part (K1 to K7)']]],
+ ['Simulation loop',[[T,'Pick a run from the queue'],[C,'Write and test code in the cloud'],[B,'Approve the session on your PC'],[C,'Run, check, commit results'],[T,'Read the result against the model']]]];
+document.getElementById('loops').innerHTML=loops.map(l=>`<h3>${l[0]}</h3><div class="loop">${l[1].map((s,i)=>`${i?'<em>→</em>':''}<span style="--c:${s[0]}">${s[1]}</span>`).join('')}</div>`).join('');
+
+const mem=[[256,0.20],[512,1.61],[768,5.44],[900,8.75],[1024,12.88]];
+document.getElementById('membars').innerHTML=mem.map(m=>{const w=Math.min(100,m[1]/12*100);const ok=m[1]<10;return `<div class="bar" role="img" aria-label="${m[0]} cubed needs ${m[1]} GB"><i class="${ok?'':'no'}" style="width:${w}%"></i><span>${m[0]}³: ${m[1]} GB ${ok?'fits':'does not fit'}</span></div>`}).join('')+'<p class="note">Bar full width = 12 GB card. Leave about 2 GB for the driver, display and CuPy’s memory pool.</p>';
+
+const sims=[
+ ['Fermi GRB 090510 grain fit','Does high-energy light lag as E²? Fits real photon arrival times for a grain-size bound (about 5×10⁻²⁷ m expected).','CPU is enough','Claude runs it; you read the result'],
+ ['Analogue black hole on the lattice','A flowing medium with a horizon: does it give the Hawking-like temperature (1.216×10⁻¹² K per 1/s of flow gradient)?','512³, minutes','Claude codes; you approve the run'],
+ ['Black-hole shadow ray tracing','Shadow size in GR (50.4 µas for Sgr A*) vs the medium (52.7 µas), with a real accretion-disk image.','2D, small','Claude'],
+ ['Glueball lattice','A toy of how a medium could give mass from pure field energy (the proton is about 99% field energy).','Small lattice, hours','Claude; ambitious'],
+ ['3D medium at 768³','Push the moving-clock and contraction tests to faster speeds and thinner walls.','5.4 GB, ~34 ms a step','Claude; you approve']];
+document.getElementById('simrows').innerHTML=sims.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+
+const read=[
+ ['1. Math base','Calculus III (partial derivatives, gradient, divergence) and linear algebra (matrices, eigenvalues). Any free course with problem sets.','Read the wave equation and Lorentz transformation as math, not words.','Sets problems, checks your answers'],
+ ['2. Least action','Feynman Lectures Vol. II, chapter 19 (free online), then Susskind and Hrabovsky, The Theoretical Minimum.','Follow the Lagrangian workbook line by line.','Tutors each step'],
+ ['3. Relativity properly','Susskind and Friedman, Special Relativity and Classical Field Theory.','Derive time dilation and E = γmc² yourself and compare with the medium derivation.','Shows where the medium version matches and differs'],
+ ['4. Fields','David Tong’s free lecture notes on quantum field theory (first chapters).','Read the Einstein-aether and Hořava papers with understanding.','Finds and summarizes the papers'],
+ ['5. Gravity','Sean Carroll, Spacetime and Geometry (chapters 1 to 4).','Judge K1 and K2 claims yourself.','Works the exercises with you']];
+document.getElementById('readrows').innerHTML=read.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+
+const plan=[
+ ['1','Answer the open items above. Merge the PRs. Order cloud chamber parts. Start Calculus III problems.','Re-cut glider for your printer. Draft the Stony Brook and Brookhaven emails. Start the GRB fit.','Nothing left in the "waiting" table'],
+ ['2–3','Build the cloud chamber. First muon counts. Feynman II-19.','Analyse each run in the logger. Analogue black hole run on your PC.','First rate ± √N on the data sheet'],
+ ['4–5','Print the first glider panels and spar box. Sandbag test. Study for Part 107.','Fix any print problems. Update GEO-VR from your measured masses.','Spar box holds 4 g'],
+ ['6–7','Pressure-binned muon runs (4.6 h per bin). Theoretical Minimum, first half.','Pressure-slope fit against −0.15%/hPa. Shadow ray tracing.','A measured pressure slope with error bar'],
+ ['8–9','Take the Part 107 test. Ham Technician exam. Low glide tests at or below 400 ft.','Flight-log analysis, glide ratio vs model L/D 12.','Measured glide ratio'],
+ ['10–11','Special Relativity and Classical Field Theory. Decide K5 and K7 if not done.','Hostile review of all kill criteria. Draft the prediction card.','K1 to K7 settled'],
+ ['12','Write your one-page prediction card in your own words. Send it to one physicist.','Check every number on it.','Card sent']];
+document.getElementById('planrows').innerHTML=plan.map(r=>`<tr><td><b>${r[0]}</b></td><td class="b">${r[1]}</td><td class="c">${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
