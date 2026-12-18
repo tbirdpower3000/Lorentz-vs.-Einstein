@@ -1,0 +1,150 @@
+{
+ "alcubierre": [
+  {
+   "label": "R 100 m, wall 1 m",
+   "R": 100,
+   "wall": 1.0,
+   "E_J": -6.723696227923572e+46,
+   "thin_wall_J": -6.723642024101145e+46,
+   "kg": -7.481120984886665e+29,
+   "Msun": -0.3761398640913996
+  },
+  {
+   "label": "R 100 m, wall = quadratic grain bound 2.9e-28 m",
+   "R": 100,
+   "wall": 2.9e-28,
+   "E_J": -2.31849724969005e+74,
+   "thin_wall_J": -2.31849724969005e+74,
+   "kg": -2.5796760948277943e+57,
+   "Msun": -1.2970235579248005e+27
+  },
+  {
+   "label": "R 100 m, wall 100 Planck lengths (Pfenning-Ford)",
+   "R": 100,
+   "wall": 1.616255e-33,
+   "E_J": -4.16001313165382e+79,
+   "thin_wall_J": -4.16001313165382e+79,
+   "kg": -4.628638844118412e+62,
+   "Msun": -2.3272121775226817e+32
+  }
+ ],
+ "alc_check_ratio": 1.0000080616758347,
+ "observable_universe_baryons_kg": 1.5e+53,
+ "published": {
+  "fell_heisenberg_2021_J": 9.25e+43,
+  "fell_heisenberg_kg": 1.0292013018495972e+27,
+  "fell_heisenberg_MJ": 0.5422185529176596,
+  "fell_heisenberg_frac_sun": 0.0005174674204340029,
+  "fuchs_2024_kg": 4.49e+27,
+  "fuchs_MJ": 2.365486030988394,
+  "fuchs_Msun": 0.00225750658648915,
+  "van_den_broeck_Msun_max": 3,
+  "white_2012_kg": 700
+ },
+ "wormhole": [
+  {
+   "throat_m": 1.0,
+   "kg": 1.346590921500109e+27,
+   "MJ": 0.7094302927091974
+  },
+  {
+   "throat_m": 10.0,
+   "kg": 1.346590921500109e+28,
+   "MJ": 7.094302927091975
+  },
+  {
+   "throat_m": 1000.0,
+   "kg": 1.3465909215001088e+30,
+   "MJ": 709.4302927091974
+  }
+ ],
+ "rockets": [
+  {
+   "name": "Chemical (H2/O2)",
+   "ve": 4412.992499999999,
+   "isp": 449.99999999999994,
+   "dv_massratio10_kms": 10.161290742103322,
+   "log10_massratio_for_0p1c": 2960.232245341568
+  },
+  {
+   "name": "Nuclear thermal (DRACO goal >800 s)",
+   "ve": 8825.984999999999,
+   "isp": 899.9999999999999,
+   "dv_massratio10_kms": 20.322581460859418,
+   "log10_massratio_for_0p1c": 1480.116122670784
+  },
+  {
+   "name": "Hall thruster (SPT-140 on Psyche)",
+   "ve": 17651.969999999998,
+   "isp": 1799.9999999999998,
+   "dv_massratio10_kms": 40.64516273494107,
+   "log10_massratio_for_0p1c": 740.058061335392
+  },
+  {
+   "name": "Fusion drive (DFD study)",
+   "ve": 98066.5,
+   "isp": 10000.0,
+   "dv_massratio10_kms": 225.80641832028567,
+   "log10_massratio_for_0p1c": 133.21045104037054
+  },
+  {
+   "name": "Ideal D-He3 fusion, all energy to exhaust",
+   "ve": 26458922.756590597,
+   "isp": 2698059.251282609,
+   "dv_massratio10_kms": 60098.85909813052,
+   "log10_massratio_for_0p1c": 0.4937269297442029
+  },
+  {
+   "name": "Antimatter pion rocket (assumed ve 0.33c)",
+   "ve": 98931511.14,
+   "isp": 10088206.588386452,
+   "dv_massratio10_kms": 192164.09193923252,
+   "log10_massratio_for_0p1c": 0.13204572078621235
+  },
+  {
+   "name": "Photon rocket (ve = c)",
+   "ve": 299792458.0,
+   "isp": 30570322.995110463,
+   "dv_massratio10_kms": 293855.9736831683,
+   "log10_massratio_for_0p1c": 0.04357508785945008
+  }
+ ],
+ "DHe3_eps": 0.003917591801878737,
+ "starshot": {
+  "F_N": 667.1281903963041,
+  "a": 667128.1903963041,
+  "a_g": 68028.14318817375,
+  "t_s": 89.87551787368176,
+  "d_m": 2694400241.7373986,
+  "KE_J": 1853298442530.6035,
+  "laser_J": 8987551787368.176,
+  "eff": 0.20620726159657599,
+  "focus_m": 1540737088.623197,
+  "d_over_focus": 1.7487735328972416,
+  "years_proxima": 21.232499999999998,
+  "years_alphacen": 21.849999999999998,
+  "m_for_focus_kg": 0.0005718293313504535
+ },
+ "reactionless": {
+  "photon_uN_per_kW": 3.3356409519815204,
+  "emdrive_claim_uN_per_kW": 1200.0,
+  "emdrive_over_photon": 359.7509496,
+  "breakeven_speed_kms": 833.3333333333334,
+  "dresden_limit_uN_per_kW": 1.2
+ },
+ "sail": {
+  "p_absorb": 4.53980733564685e-06,
+  "p_reflect": 9.0796146712937e-06,
+  "acs3_area": 80,
+  "acs3_force_mN": 0.726369173703496
+ },
+ "antimatter": {
+  "J_per_g_pair": 179751035747363.53,
+  "kt_TNT": 42.96152862030677
+ },
+ "grain": {
+  "linear_bound_m": 2e-36,
+  "quadratic_bound_m": 2.9e-28,
+  "PF_wall_m": 1.616255e-33
+ }
+}

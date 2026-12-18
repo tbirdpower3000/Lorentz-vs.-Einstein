@@ -1,0 +1,292 @@
+</head>
+<body>
+<header>
+<div class="wrap hero">
+<div>
+<div class="kicker">Propulsion survey · warp drives to light sails · checked Dec 2026</div>
+<h1>No warp drive design works yet, and a flowing medium doesn't fix its energy problem</h1>
+<p>Every faster-than-light warp design still needs negative energy somewhere. The 2021–2024 "positive energy" papers either go slower than light or count energy for only one kind of observer. A classic warp bubble 200 m across needs <b>−0.38 Sun masses</b> of energy with a 1 m wall, and <b>−4.6 × 10⁶² kg</b> with the wall quantum rules force on it. That is 3 billion times all the ordinary matter in the visible universe. The real road is sails, electric drives and fusion. Thinking of space as a medium adds two real things: a picture where faster-than-light flow is normal, and a preferred "now" that removes the time-travel paradox. It does not remove the need for negative energy.</p>
+<div class="figs">
+<div class="fig hot"><b>−4.6 × 10⁶² kg</b><span>Alcubierre bubble, R = 100 m, wall 100 Planck lengths, at light speed (computed here)</span></div>
+<div class="fig"><b>+2.4 Jupiters</b><span>the 2024 shell that meets every energy condition, but only below light speed and it can't speed up</span></div>
+<div class="fig hot"><b>10²⁹⁶⁰ to 1</b><span>fuel-to-ship mass ratio a chemical rocket needs to reach 10% of light speed</span></div>
+<div class="fig"><b>3.1 to 1</b><span>the same trip with ideal D-He3 fusion exhaust; this is why fusion is the real prize</span></div>
+</div>
+</div>
+<div class="panel">
+<h2>How much energy each warp design needs</h2>
+<p class="sub">Mass-energy in kg, log scale from 1 kg to 10⁶³ kg. Orange: negative energy. Blue: positive. Grey: a reference.</p>
+<div class="ladder">
+<div class="rung"><span>Alcubierre, Planck-thin wall</span><div class="t"><i style="width:99.5%;background:#ffb48a"></i></div><span class="v">−4.6e62</span></div>
+<div class="rung"><span>Alcubierre, wall at grain limit</span><div class="t"><i style="width:91.1%;background:#ffb48a"></i></div><span class="v">−2.6e57</span></div>
+<div class="rung"><span>All ordinary matter we can see</span><div class="t"><i style="width:84.4%;background:#9fb4bf"></i></div><span class="v">~1.5e53</span></div>
+<div class="rung"><span>Van Den Broeck 1999</span><div class="t"><i style="width:48.9%;background:#ffb48a"></i></div><span class="v">&lt; −6e30</span></div>
+<div class="rung"><span>Alcubierre, 1 m wall</span><div class="t"><i style="width:47.4%;background:#ffb48a"></i></div><span class="v">−7.5e29</span></div>
+<div class="rung"><span>Fuchs et al. 2024 shell (slower than light)</span><div class="t"><i style="width:43.9%;background:#7fd3ee"></i></div><span class="v">+4.5e27</span></div>
+<div class="rung"><span>Fell &amp; Heisenberg 2021 (disputed)</span><div class="t"><i style="width:42.9%;background:#7fd3ee"></i></div><span class="v">+1.0e27</span></div>
+<div class="rung"><span>White 2012 (not peer reviewed)</span><div class="t"><i style="width:4.5%;background:#ffb48a"></i></div><span class="v">−700</span></div>
+</div>
+<div class="axis"><span>1</span><span>10²¹</span><span>10⁴²</span><span>10⁶³</span></div>
+</div>
+</div>
+</header>
+
+<div class="wrap"><nav class="scroll" aria-label="Sections">
+<a href="#plain">Plain idea</a><a href="#warp">Warp designs</a><a href="#problems">Three problems</a><a href="#worm">Wormholes</a><a href="#real">The real road</a><a href="#sails">Sails and Starshot</a><a href="#fringe">Fringe claims</a><a href="#medium">The medium view</a><a href="#research">For researchers</a><a href="#run">Run it</a><a href="#sources">Sources</a>
+</nav></div>
+
+<section class="band" id="plain">
+<div class="wrap cols">
+<div>
+<h2>The plain idea</h2>
+<p>A rocket works by throwing stuff backward. The faster it throws, the less fuel it needs. That one rule, the rocket equation, is why chemical rockets can't reach the stars: their exhaust is slow, so the fuel needed grows like a stack of zeros.</p>
+<p>A warp drive tries to cheat differently. Instead of moving the ship through space, it moves a patch of space with the ship sitting still inside it, like a person standing still on an airport walkway. Einstein's equations allow you to write down such a shape. The catch is that the equations then tell you what matter you'd need to make that shape, and the answer includes negative energy: stuff that weighs less than nothing.</p>
+<p>So the question for each idea on this page is the same: what does it need, and has anyone ever seen that thing in nature or in a lab?</p>
+</div>
+<div class="plain">
+<h3>Symbols and labels</h3>
+<p><b>c</b>: light speed, 299,792,458 m/s. <b>v<sub>s</sub></b>: bubble speed; <b>β</b> (beta) = v<sub>s</sub>/c. <b>R</b>: bubble radius. <b>Δ</b> (delta): bubble wall thickness. <b>G</b>: gravity's constant. <b>M☉</b>: one Sun mass, 1.99 × 10³⁰ kg. <b>M<sub>J</sub></b>: one Jupiter mass, 1.90 × 10²⁷ kg. <b>v<sub>e</sub></b>: exhaust speed. <b>I<sub>sp</sub></b>: specific impulse, exhaust speed divided by 9.81 m/s², in seconds. <b>Δv</b>: total speed change a rocket can make. <b>NEC / WEC</b>: null and weak energy conditions, the rules "no observer sees negative energy" in two strengths. <b>Shift</b>: in the math of warp drives, how fast space itself is sliding at each point.</p>
+<p><span class="lbl m">Measured</span> from data or a test. <span class="lbl m">Computed</span> worked out here. <span class="lbl o">Model</span> what a theory or paper claims. <span class="lbl f">Open</span> not settled.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="warp">
+<div class="wrap">
+<h2>Warp designs, 1994 to 2026</h2>
+<p>All of these are solutions written on paper. None has been built, and none has a known way to be built.</p>
+<table class="stack">
+<thead><tr><th>Design</th><th>Speed</th><th>Energy it needs</th><th>Status after review</th></tr></thead>
+<tbody>
+<tr><td>Alcubierre 1994</td><td>Any, including faster than light</td><td><span class="lbl m">Computed</span> −0.38 M☉ × β² for R = 100 m, Δ = 1 m; −4.6 × 10⁶² kg × β² when quantum rules force Δ down to 100 Planck lengths (Pfenning &amp; Ford 1997 got 6.2 × 10⁶² kg, same size)</td><td><span class="lbl o">Model</span> needs negative energy everywhere in the wall</td></tr>
+<tr><td>Van Den Broeck 1999</td><td>Faster than light</td><td>Tiny outside, big inside ("pocket"): under 3 M☉ negative</td><td><span class="lbl o">Model</span> still negative energy</td></tr>
+<tr><td>Natário 2002</td><td>Faster than light</td><td>No space expansion or squeeze at all; the ship "slides"</td><td><span class="lbl o">Model</span> still breaks the energy conditions (Santiago, Schuster &amp; Visser 2022)</td></tr>
+<tr><td>White 2012 (NASA talk)</td><td>Faster than light</td><td>About 700 kg negative, by making the wall thick and oscillating</td><td><span class="lbl f">Open</span> not peer reviewed; no follow-up result</td></tr>
+<tr><td>Lentz 2021</td><td>Faster than light</td><td>Claimed all positive; size scale C·β²R²/Δ, a few tenths of a Sun mass at R = 100 m, Δ = 1 m</td><td><span class="lbl f">Open</span> disputed: positivity only for one observer family; algebra errors reported (Celmaster &amp; Rubin)</td></tr>
+<tr><td>Fell &amp; Heisenberg 2021</td><td>Faster than light (shift 1.26)</td><td>9.25 × 10⁴³ J = 1.0 × 10²⁷ kg = 0.54 M<sub>J</sub>, about 1/1,900 of the Sun's rest energy (the paper says "four orders" smaller; our ratio is three)</td><td><span class="lbl f">Open</span> the paper itself says the weak condition fails in small regions and the setup would likely form a black hole</td></tr>
+<tr><td>Bobrick &amp; Martire 2021</td><td>Slower than light for positive energy</td><td>Cut the Alcubierre negative energy by about 100 times</td><td><span class="lbl o">Model</span> key lesson: "any warp drive requires propulsion"</td></tr>
+<tr><td>Fuchs et al. 2024</td><td>Constant speed, slower than light</td><td>Positive: a shell of 4.49 × 10²⁷ kg (2.365 M<sub>J</sub>) between R = 10 m and 20 m, flat inside</td><td><span class="lbl o">Model</span> meets all energy conditions in the paper; no way to start or stop it; a 2026 check found violations in the shell's transition layer</td></tr>
+</tbody>
+</table>
+<h3>The energy formula we checked</h3>
+<p>For Alcubierre's bubble, the energy density seen by observers who stay put in the bubble's frame is</p>
+<div class="eq">u = −(c⁴ / 8πG) · β² · (ρ² / 4r²) · (df/dr)²</div>
+<p>where f(r) is the bubble shape (1 inside, 0 outside) and ρ is distance from the travel axis. Adding it up over all space gives</p>
+<div class="eq">E = −(c⁴β² / 12G) ∫ r² (df/dr)² dr ≈ −c⁴β²R² / (18 G Δ)</div>
+<p><span class="lbl m">Computed</span> the full integral and the short form agree to 0.001% for R = 100 m, Δ = 1 m. The energy grows as R²/Δ: a thinner wall costs more, which is why the quantum limit on the wall makes the number explode. c⁴/G = 1.2 × 10⁴⁴ newtons, the largest force in physics, sets the scale. That's the "stiffness of space," and it's why bending space by hand is so expensive.</p>
+</div>
+</section>
+
+<section class="band" id="problems">
+<div class="wrap cols">
+<div>
+<h2>Three problems every faster-than-light design meets</h2>
+<h3>1. Negative energy is required</h3>
+<p><span class="lbl o">Model</span> Santiago, Schuster &amp; Visser (Phys. Rev. D 2022) proved that a generic warp drive breaks the null energy condition. The argument is geometric: observers riding at rest in space drift along paths that must spread and then come back together around the bubble, and only negative energy can do that. A 2026 review (Barzegar, Buchert &amp; Vigneron) lists 37 errors in the literature and shows a faster-than-light warp of the common type can't even have a well-behaved past and future. Another 2026 paper (Le) tested eight published shells; none passed all five physical checks.</p>
+<p><span class="lbl m">Measured</span> Negative energy does exist in small amounts: the Casimir effect between two plates (about 1.3 mPa of pull at 1 µm, from our high-voltage page). Quantum rules (Ford–Roman inequalities) limit how much and for how long. Nobody has a way to pile up Sun masses of it.</p>
+<h3>2. Horizons</h3>
+<p><span class="lbl o">Model</span> When the bubble goes faster than light, the people inside can't send a signal to the front wall. That wall acts like a horizon, so the crew can't steer or stop the bubble (Hiscock 1997; Everett &amp; Roman). Finazzi, Liberati &amp; Barceló (2009) found quantum radiation piles up at the front wall without limit, so the bubble destroys itself.</p>
+<h3>3. Time travel</h3>
+<p><span class="lbl o">Model</span> In Einstein's picture there's no single "now." Everett (1996) showed two faster-than-light warp trips can form a loop back into your own past. This is the deepest objection, and it's the one the medium view changes (see below).</p>
+</div>
+<div class="plain">
+<h3>What a researcher should take from 2021–2026</h3>
+<p>The "positive energy warp drive" headlines came from counting energy for only one family of observers (those at rest in the bubble frame). The energy conditions demand it for every observer. Once that's done, every faster-than-light design so far fails.</p>
+<p>The one solid positive-energy result, Fuchs et al. 2024, is honest about its limits: it's a heavy shell (2.4 Jupiter masses) coasting below light speed. It shows that matter can drag space a little, which ordinary spinning planets already do (frame dragging, measured by Gravity Probe B). It isn't a drive yet, because nobody has shown how to speed it up without negative energy or throwing mass out the back.</p>
+<p><b>Bottom line:</b> warp math is a great tool for studying energy rules in gravity, which is a unification question. It isn't a propulsion plan.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="worm">
+<div class="wrap cols">
+<div>
+<h2>Wormholes</h2>
+<p>A wormhole is a tunnel joining two places. Morris &amp; Thorne (1988) showed a tunnel you could pass through needs "exotic" matter at its throat, the same negative-energy problem.</p>
+<p><span class="lbl m">Computed</span> The size of the exotic mass scales as c²b/G, where b is the throat radius. That's about <b>1.3 × 10²⁷ kg, 0.7 Jupiter masses</b> for a 1 m throat, 7 Jupiters for 10 m. This is an order-of-magnitude scale, not an exact design number.</p>
+<p><span class="lbl o">Model</span> Maldacena, Milekhin &amp; Popov (2018) built a four-dimensional wormhole held open by quantum effects of charged massless particles. Maldacena &amp; Milekhin (2020) found "humanly traversable" ones in the Randall–Sundrum extra-dimension model. A 2026 study (Freivogel, Fumagalli &amp; Tomašević) found ordinary low-frequency signals are strongly blocked going through, while charged massless fermions pass almost freely.</p>
+<p><span class="lbl f">Open</span> These wormholes need new physics (extra dimensions or special particles), and there's no known way to make one. Our Greene topology page found the same thing for compact-dimension shortcuts: no usable signal advantage.</p>
+</div>
+<div class="plain">
+<h3>Wormhole vs warp, side by side</h3>
+<table>
+<thead><tr><th></th><th>Warp</th><th>Wormhole</th></tr></thead>
+<tbody>
+<tr><td>Needs negative energy?</td><td>Yes (if faster than light)</td><td>Yes, at the throat</td></tr>
+<tr><td>Scale for 1–100 m</td><td>0.4 M☉ to 10⁶² kg</td><td>~0.7 M<sub>J</sub> per metre of throat</td></tr>
+<tr><td>Time-travel risk</td><td>Yes in Einstein's picture</td><td>Yes in Einstein's picture</td></tr>
+<tr><td>Best current paper result</td><td>Slower-than-light positive shell</td><td>Quantum-held throat in special models</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="real">
+<div class="wrap">
+<h2>The real road: exhaust speed is everything</h2>
+<p>The relativistic rocket equation says the final speed is</p>
+<div class="eq">v / c = tanh( (v<sub>e</sub>/c) · ln(m<sub>start</sub>/m<sub>end</sub>) )</div>
+<p>At low speed this is the familiar Δv = v<sub>e</sub> ln(mass ratio). The last column shows how many zeros the mass ratio needs to reach 10% of light speed.</p>
+<table class="stack">
+<thead><tr><th>Engine</th><th>Exhaust speed</th><th>Δv at mass ratio 10</th><th>Mass ratio for 0.1c</th><th>Status (Dec 2026)</th></tr></thead>
+<tbody>
+<tr><td>Chemical, H₂/O₂</td><td class="n">4.4 km/s (450 s)</td><td class="n">10.2 km/s</td><td class="n">10²⁹⁶⁰</td><td><span class="lbl m">Measured</span> flying today</td></tr>
+<tr><td>Nuclear thermal</td><td class="n">8.8 km/s (900 s)</td><td class="n">20.3 km/s</td><td class="n">10¹⁴⁸⁰</td><td>DARPA/NASA DRACO (goal over 800 s) cancelled June 2025</td></tr>
+<tr><td>Hall thruster (Psyche's SPT-140)</td><td class="n">17.7 km/s (1,800 s)</td><td class="n">40.6 km/s</td><td class="n">10⁷⁴⁰</td><td><span class="lbl m">Measured</span> flying; up to 240 mN per thruster, 1,085 kg of xenon</td></tr>
+<tr><td>Direct Fusion Drive (study)</td><td class="n">98 km/s (10,000 s)</td><td class="n">226 km/s</td><td class="n">10¹³³</td><td><span class="lbl o">Model</span> concept; 2.5–5 N per MW (NASA) or 5–10 (company); 1,000 kg to Pluto in 4 yr</td></tr>
+<tr><td>Ideal D-He3 fusion, all energy to exhaust</td><td class="n">0.088c</td><td class="n">60,100 km/s</td><td class="n">3.1</td><td><span class="lbl m">Computed</span> physics limit; 0.39% of mass becomes energy</td></tr>
+<tr><td>Antimatter pion rocket</td><td class="n">0.33c (assumed)</td><td class="n">192,000 km/s</td><td class="n">1.36</td><td><span class="lbl f">Open</span> 1 g + 1 g gives 1.8 × 10¹⁴ J (43 kilotons); only tiny amounts have ever been made</td></tr>
+<tr><td>Photon rocket</td><td class="n">c</td><td class="n">294,000 km/s</td><td class="n">1.106</td><td><span class="lbl m">Computed</span> the limit, but 3.34 µN per kW is a very weak push</td></tr>
+</tbody>
+</table>
+<p><span class="lbl m">Computed</span> The DFD gap between 10¹³³ and the ideal 3.1 is the whole story: a real fusion engine throws most of its energy away as heat and slow propellant. Getting fusion products out the back directly, at a few percent of light speed, is the single biggest lever in realistic propulsion. Our numbers use the round I<sub>sp</sub> values in the table; the antimatter exhaust speed is an assumption from standard pion-rocket studies.</p>
+</div>
+</section>
+
+<section class="band alt" id="sails">
+<div class="wrap cols">
+<div>
+<h2>Sails: leave the engine at home</h2>
+<p>A sail carries no fuel. Light bounces off it and pushes. Sunlight at Earth's distance gives <b>4.54 µPa</b> if absorbed and <b>9.08 µPa</b> on a perfect mirror. <span class="lbl m">Computed</span> NASA's ACS3 sail (about 80 m², launched 2024) gets at most <b>0.73 mN</b>. <span class="lbl m">Measured</span> Japan's IKAROS measured about 1.1 mN in 2010.</p>
+<h3>Breakthrough Starshot, checked</h3>
+<p>The plan: a 100 GW laser array on the ground pushes a gram-scale sail to 20% of light speed, reaching Alpha Centauri in about 20 years.</p>
+<table>
+<tbody>
+<tr><td>Push on a mirror, 2P/c</td><td class="n">667 N</td></tr>
+<tr><td>Acceleration for 1 g total mass</td><td class="n">6.7 × 10⁵ m/s² (68,000 g)</td></tr>
+<tr><td>Time to 0.2c</td><td class="n">90 s</td></tr>
+<tr><td>Distance needed</td><td class="n">2.7 × 10⁹ m</td></tr>
+<tr><td>Distance the beam stays focused (1 km array, 4 m sail, 1.064 µm light)</td><td class="n">1.5 × 10⁹ m</td></tr>
+<tr><td>Sail energy / laser energy</td><td class="n">1.85 TJ / 9.0 TJ = 21%</td></tr>
+<tr><td>Trip time to Proxima (4.25 ly)</td><td class="n">21 years</td></tr>
+</tbody>
+</table>
+<p><span class="lbl m">Computed</span> With these round numbers, the sail needs 1.75 times more distance than the beam stays focused. It works if the total mass is under 0.57 g or the array is bigger. Published accelerations (10,000 g on Wikipedia, 40,000 g in Scientific American) differ because they assume different masses.</p>
+<p><span class="lbl m">Measured</span> Status: Scientific American reported in Sept 2025 that Starshot is on hold after about $4.5 million of the $100 million pledge was spent; a March 2026 essay by James Benford argues Phase I succeeded and Phase II should follow.</p>
+</div>
+<div class="plain">
+<h3>Why sails are the honest frontier</h3>
+<p>Sails are the only interstellar method on this page where every piece is known physics: light pressure is measured, lasers exist, thin films exist. The problems are engineering ones: a 100 GW laser at under 5 cents a watt (today about $100 a watt), a sail that survives 68,000 g and the heat, and aiming over a million kilometres.</p>
+<p>Magnetic and electric sails push off the solar wind instead of light. They're further from testing and only useful inside the Solar System, so we don't put numbers on them here.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="fringe">
+<div class="wrap">
+<h2>Fringe claims against replications</h2>
+<table class="stack">
+<thead><tr><th>Claim</th><th>What was claimed</th><th>What replication found</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>EmDrive (closed microwave cavity)</td><td>NASA Eagleworks 2016: 1.2 ± 0.1 mN per kW in vacuum, 360 times a photon rocket</td><td>TU Dresden 2021: thrust was a thermal effect warping the balance mounts; true value at least 1,000 times smaller than claimed, so below the photon rocket</td><td><span class="lbl f">Refuted</span></td></tr>
+<tr><td>Mach-effect thruster (Woodward)</td><td>Thrust from changing mass-energy in vibrating capacitors</td><td>TU Dresden 2021: no thrust beyond vibration and cable artifacts</td><td><span class="lbl f">Refuted</span></td></tr>
+<tr><td>Biefeld–Brown / lifters</td><td>Field-driven lift on charged capacitors</td><td>Ion wind in air (our high-voltage page: 0.18 N at 0.6 mA over 6 cm); null in vacuum (Talley 1990; Tajmar 2024, nanonewtons)</td><td><span class="lbl f">Air effect</span></td></tr>
+<tr><td>Ether wind, Greene topology, entangled lattices</td><td>Our own earlier checks</td><td>Momentum conserved; no usable push or signal</td><td><span class="lbl f">No thrust</span></td></tr>
+</tbody>
+</table>
+<h3>A one-line energy test for any "reactionless" drive</h3>
+<p><span class="lbl m">Computed</span> If a device gives a fixed thrust F per watt P, its kinetic energy rises at F·v per second while you supply P. Past the speed v = P/F it gains more energy than you put in. For the EmDrive's 1.2 mN/kW that speed is <b>833 km/s</b>. Earth already moves at 370 km/s against the cosmic microwave background, almost half of it. So a constant thrust-per-power above 1/c = 3.34 µN/kW is a perpetual motion machine, unless it pushes on something (light, a medium, a field) and gives that thing momentum. Use this test on any new claim.</p>
+</div>
+</section>
+
+<section class="band alt" id="medium">
+<div class="wrap cols">
+<div>
+<h2>What the medium view adds, and what it doesn't</h2>
+<p>Our locked hypothesis treats space as a physical medium (Lorentz ether, extended). Here's how each warp problem looks in that picture.</p>
+<h3>Adds: faster-than-light flow is normal</h3>
+<p><span class="lbl o">Model</span> In the medium picture, a warp shift is literally the medium flowing, the way water flows in a river. The "river model" of black holes, which our analogue black hole page uses, already has the medium falling inward faster than light inside every horizon, at speed √(2GM/r). So "the medium flows faster than c" is not the problem. Nothing in the medium has to break a speed limit; the ship sits still in its local patch.</p>
+<h3>Doesn't remove: what makes it flow that way</h3>
+<p><span class="lbl o">Model</span> The medium's flow is set by the energy and matter in it, through the same field equations. The Santiago–Schuster–Visser proof uses only the flow's geometry, so it applies just as well when you call the flow a medium. The only extra freedom is the medium's own stiffness (Einstein-aether c-numbers), and our aether shadow page found those are held below about 6 × 10⁻⁶. That is far too small to replace Sun masses of negative energy.</p>
+<p><span class="lbl o">Model</span> In a water tank you <i>can</i> make a bubble-shaped flow: you use a pump. Our analogue page found the same thing, the lab flow needs an outside push (the external potential). In gravity there is no outside of the medium to push from, so negative energy has to play the pump's role.</p>
+<h3>Doesn't remove: the need to push off something</h3>
+<p><span class="lbl o">Model</span> Bobrick &amp; Martire conclude "any warp drive requires propulsion." Our aether shadow page found the ether wind conserves momentum. Same conclusion: the medium is not free reaction mass.</p>
+</div>
+<div>
+<h3>Adds: no time-travel paradox</h3>
+<p><span class="lbl o">Model</span> This is the medium's biggest gift to the warp question. With a preferred "now" (part 4 of our hypothesis, the Bell page), faster-than-light trips are still ordered by the medium's own clock. Everett's two-trip time loop needs Einstein's freedom to pick any "now," which the medium takes away. So in the medium picture a superluminal bubble is expensive but not a paradox. <span class="lbl f">Open</span> whether quantum fields respect the preferred now strongly enough to stop a loop.</p>
+<h3>Adds: a smallest wall, if there's a grain</h3>
+<p><span class="lbl m">Computed</span> If the medium has a grain size, the bubble wall can't be thinner than it. Our grain page bounds a linear grain below 2 × 10⁻³⁶ m (smaller than the Planck-thin wall, 1.6 × 10⁻³³ m, so no help) and a quadratic grain below 2.9 × 10⁻²⁸ m. A wall at that quadratic limit still needs <b>−2.6 × 10⁵⁷ kg</b>: 17,000 times all the visible matter. A grain lowers the price but not enough.</p>
+<h3>Adds: a lab test for the horizon problem</h3>
+<p><span class="lbl f">Open</span> Our analogue black hole simulation found a grain cuts off the highest-frequency Hawking modes. The runaway at the warp front is made of exactly those modes. Whether a grain tames that runaway is a real, simulatable question (a flowing-fluid version of the warp front, in 1+1 dimensions).</p>
+<div class="plain">
+<h3>Scorecard</h3>
+<p><b>Adds:</b> intuitive flow picture; no time-travel paradox; a minimum wall size; a lab analogue for the horizon.<br><b>Leaves as is:</b> negative energy is still required; still must push on something; still billions of universes' worth of energy at the quantum wall limit.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="research">
+<div class="wrap cols">
+<div>
+<h2>For unification researchers</h2>
+<p>Warp metrics are useful as stress tests of energy conditions: they ask "what matter can bend space this way?" Three questions here link to unification work:</p>
+<p>1. Do the quantum inequalities (limits on negative energy) follow from a medium with a grain? If yes, they'd be a property of the medium, not an added rule. <span class="lbl f">Open</span></p>
+<p>2. Does a preferred foliation (the medium's "now") give a chronology-protection rule for free? Our scorecard says it removes the classical paradox. <span class="lbl f">Open</span> for quantum fields.</p>
+<p>3. The Fuchs shell shows positive matter can drag the medium at constant speed. What is the smallest exhaust needed to start it moving? That's a clean, computable question with the open-source Warp Factory toolkit (Helmerich et al. 2024).</p>
+</div>
+<div>
+<h2>For propulsion researchers</h2>
+<p>Ranked by physics readiness:</p>
+<p><b>1. Electric now:</b> Hall and ion thrusters fly today (Psyche). Gains come from power: nuclear electric or big solar.</p>
+<p><b>2. Beamed sails next:</b> all known physics; problems are laser cost, sail heat, and focusing over 10⁹ m.</p>
+<p><b>3. Fusion exhaust:</b> the 10¹³³ vs 3.1 gap is the prize. Direct-exhaust fusion at a few percent of c is where effort pays most.</p>
+<p><b>4. Antimatter:</b> best possible chemistry, but making and storing grams of it is far beyond anything done so far.</p>
+<p><b>5. Warp and wormholes:</b> no build path. Worth studying for what they teach about gravity's energy rules.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="run">
+<div class="wrap">
+<h2>Run it yourself</h2>
+<p>Every number on this page comes from <code>warp_numbers.py</code> (Python 3, numpy, scipy). It writes <code>warp_results.json</code>. It integrates the Alcubierre energy for any R and Δ, runs the relativistic rocket equation for each engine, works the Starshot beam numbers, and does the reactionless-drive energy test.</p>
+<pre id="cmd">pip install numpy scipy
+python3 warp_numbers.py</pre>
+<button class="copy" id="cp" type="button">Copy commands</button>
+<h3>Checks done</h3>
+<ul class="checks">
+<li><b>✓</b><span>Full Alcubierre integral vs thin-wall formula: ratio 1.000008 at R = 100 m, Δ = 1 m.</span></li>
+<li><b>✓</b><span>Planck-thin wall result 4.6 × 10⁶² kg matches Pfenning &amp; Ford's 6.2 × 10⁶² kg in size (their wall definition differs slightly).</span></li>
+<li><b>✓</b><span>R = 100 m, Δ = 1 m result (0.38 M☉) matches Lentz's scaling "a few tenths of a Sun mass."</span></li>
+<li><b>✓</b><span>Fuchs mass 4.49 × 10²⁷ kg ÷ Jupiter mass = 2.365, same as the paper.</span></li>
+<li><b>✓</b><span>Relativistic rocket reduces to Δv = v<sub>e</sub> ln(R) at low speed (chemical: 10.16 km/s at ratio 10).</span></li>
+<li><b>✓</b><span>Photon thrust per power 1/c = 3.336 µN/kW, same value as our high-voltage page.</span></li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="sources">
+<div class="wrap">
+<h2>Sources (checked Dec 2026)</h2>
+<ul>
+<li>Fuchs et al. 2024, Constant velocity physical warp drive solution, CQG 41 095013: <a href="https://arxiv.org/abs/2405.02709">arXiv:2405.02709</a></li>
+<li>Santiago, Schuster &amp; Visser 2022, Generic warp drives violate the null energy condition, PRD 105 064038: <a href="https://arxiv.org/abs/2105.03079">arXiv:2105.03079</a></li>
+<li>Bobrick &amp; Martire 2021, Introducing physical warp drives: <a href="https://arxiv.org/abs/2102.06824">arXiv:2102.06824</a></li>
+<li>Fell &amp; Heisenberg 2021, Positive energy warp drive from hidden geometric structures: <a href="https://arxiv.org/abs/2104.06488">arXiv:2104.06488</a></li>
+<li>Lentz, Hyper-fast positive energy warp drives: <a href="https://arxiv.org/abs/2201.00652">arXiv:2201.00652</a></li>
+<li>Barzegar, Buchert &amp; Vigneron 2026, General formalism, classification, and demystification of the current warp-drive spacetimes: <a href="https://arxiv.org/abs/2602.16495">arXiv:2602.16495</a></li>
+<li>Le 2026, On the boundary cost of source-consistent warp shells: <a href="https://arxiv.org/abs/2605.25417">arXiv:2605.25417</a></li>
+<li>Alcubierre drive overview, energy history (Pfenning–Ford, Van Den Broeck, White, horizons): <a href="https://en.wikipedia.org/wiki/Alcubierre_drive">Wikipedia</a></li>
+<li>Maldacena &amp; Milekhin 2020, Humanly traversable wormholes: <a href="https://arxiv.org/abs/2008.06618">arXiv:2008.06618</a>; Maldacena, Milekhin &amp; Popov 2018: <a href="https://arxiv.org/abs/1807.04726">arXiv:1807.04726</a>; Freivogel, Fumagalli &amp; Tomašević 2026: <a href="https://arxiv.org/abs/2606.12528">arXiv:2606.12528</a></li>
+<li>EmDrive replication (Tajmar, TU Dresden 2021): <a href="https://phys.org/news/2021-04-comprehensive-emdrive.html">phys.org</a>, <a href="https://en.wikipedia.org/wiki/EmDrive">Wikipedia</a></li>
+<li>Starshot status: <a href="https://www.scientificamerican.com/article/the-quiet-demise-of-breakthrough-starshot-a-billionaires-interstellar/">Scientific American 2025</a>, <a href="https://www.centauri-dreams.org/2026/03/10/starshot-is-a-success-part-ii/">Centauri Dreams Mar 2026</a>, <a href="https://en.wikipedia.org/wiki/Breakthrough_Starshot">Wikipedia</a></li>
+<li>DRACO cancellation: <a href="https://breakingdefense.com/2025/06/darpas-draco-nuclear-propulsion-project-roars-no-more/">Breaking Defense, June 2025</a></li>
+<li>Psyche thrusters: <a href="https://www.jpl.nasa.gov/press-kits/psyche/mission/spacecraft/">JPL</a>, <a href="https://en.wikipedia.org/wiki/SPT-140">SPT-140</a></li>
+<li>Direct Fusion Drive: <a href="https://www.nasa.gov/general/fusion-enabled-pluto-orbiter-and-lander/">NASA NIAC 2017</a>, <a href="https://en.wikipedia.org/wiki/Direct_Fusion_Drive">Wikipedia</a></li>
+<li>ACS3 solar sail: <a href="https://planetary.org/space-missions/acs3">Planetary Society</a></li>
+</ul>
+</div>
+</section>
+
+<footer><div class="wrap">Part of the space-as-a-medium project. Related pages: high-voltage experiments (lifters, EmDrive scorecard), the flowing-ether shadow number (ether wind), the sonic black hole (analogue horizons), the grain-size prediction, Bell tests and a preferred now.</div></footer>
+<script>
+{
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('cmd').textContent);b.textContent='Copied'}catch(e){b.textContent='Select the text to copy'}});
+}
+</script>
+</body>
+</html>
