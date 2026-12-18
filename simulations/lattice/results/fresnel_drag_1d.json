@@ -1,0 +1,125 @@
+{
+ "gpu": "NVIDIA GeForce RTX 3060",
+ "dx": 0.1,
+ "dt": 0.05,
+ "M": 1.0,
+ "omega_glass_frame": 1.25,
+ "u_rest_theory": 0.6,
+ "n_equiv": 1.6666666666666667,
+ "fresnel_coefficient_theory": 0.64,
+ "rows": [
+  {
+   "v": -0.3,
+   "V_medium": 0.3643115069764497,
+   "V_still_index": 0.5987929882584615,
+   "relativistic": 0.3658536585365853,
+   "fresnel_linear": 0.408,
+   "full_drag": 0.3,
+   "n_fit": [
+    396,
+    291
+   ]
+  },
+  {
+   "v": -0.2,
+   "V_medium": 0.4533978868572845,
+   "V_still_index": 0.5983919005916671,
+   "relativistic": 0.45454545454545453,
+   "fresnel_linear": 0.472,
+   "full_drag": 0.39999999999999997,
+   "n_fit": [
+    417,
+    341
+   ]
+  },
+  {
+   "v": -0.1,
+   "V_medium": 0.5308587203665354,
+   "V_still_index": 0.5978356713683035,
+   "relativistic": 0.5319148936170213,
+   "fresnel_linear": 0.536,
+   "full_drag": 0.5,
+   "n_fit": [
+    442,
+    398
+   ]
+  },
+  {
+   "v": -0.05,
+   "V_medium": 0.5659525019362078,
+   "V_still_index": 0.5974708630124014,
+   "relativistic": 0.5670103092783505,
+   "fresnel_linear": 0.568,
+   "full_drag": 0.5499999999999999,
+   "n_fit": [
+    454,
+    432
+   ]
+  },
+  {
+   "v": 0.0,
+   "V_medium": 0.5989045445069775,
+   "V_still_index": 0.5970236523483318,
+   "relativistic": 0.6,
+   "fresnel_linear": 0.6,
+   "full_drag": 0.6,
+   "n_fit": [
+    468,
+    469
+   ]
+  },
+  {
+   "v": 0.05,
+   "V_medium": 0.6299133287326081,
+   "V_still_index": 0.5964649175272028,
+   "relativistic": 0.6310679611650486,
+   "fresnel_linear": 0.632,
+   "full_drag": 0.65,
+   "n_fit": [
+    482,
+    511
+   ]
+  },
+  {
+   "v": 0.1,
+   "V_medium": 0.6591343785108698,
+   "V_still_index": 0.5957507911306194,
+   "relativistic": 0.660377358490566,
+   "fresnel_linear": 0.6639999999999999,
+   "full_drag": 0.7,
+   "n_fit": [
+    498,
+    560
+   ]
+  },
+  {
+   "v": 0.2,
+   "V_medium": 0.712795239493135,
+   "V_still_index": 0.5935353179777595,
+   "relativistic": 0.7142857142857143,
+   "fresnel_linear": 0.728,
+   "full_drag": 0.8,
+   "n_fit": [
+    531,
+    691
+   ]
+  },
+  {
+   "v": 0.3,
+   "V_medium": 0.760862668252439,
+   "V_still_index": 0.5889687186711859,
+   "relativistic": 0.7627118644067796,
+   "fresnel_linear": 0.792,
+   "full_drag": 0.8999999999999999,
+   "n_fit": [
+    567,
+    905
+   ]
+  }
+ ],
+ "u_rest_measured": 0.5989045445069775,
+ "drag_coefficient_medium": 0.6410242861701382,
+ "drag_coefficient_still_index": -0.01035141192113387,
+ "fresnel_from_measured_u": 0.6413133465688898,
+ "seconds": 1081.804875612259
+}
