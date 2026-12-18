@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Warp drives and future propulsion</title>
-<meta name="claude:search" content="A physics-checked survey of future spacecraft propulsion: Alcubierre and later warp drive designs (Natário, Van Den Broeck, Lentz, Bobrick-Martire, Fell-Heisenberg, the 2024 constant-velocity shell) with their energy needs and the energy-condition and horizon problems, traversable wormholes, and the realistic road of chemical, nuclear, electric, fusion, antimatter, solar and laser sails. Also checks EmDrive, Mach-effect and lifter claims against replications, and asks what a flowing-medium (Lorentz ether) picture adds. Log-scale energy ladder, rocket and sail tables, plain-language layer.">
+<meta name="claude:search" content="A physics-checked survey of future spacecraft propulsion: Alcubierre and later warp drive designs (Natário, Van Den Broeck, Lentz, Bobrick-Martire, Fell-Heisenberg, the 2024 constant-velocity shell) with their energy needs and the energy-condition and horizon problems, traversable wormholes, and the realistic road of chemical, nuclear, electric, fusion, antimatter, solar and laser sails. Also checks EmDrive, Mach-effect and lifter claims against replications, and asks what a flowing-medium (Lorentz ether) picture adds. Log-scale energy ladder, a propulsion scorecard calculator with standard units and proposed dimensionless figures (photon multiple, exhaust rapidity, e-folds, medium-coupling number), plain-language layer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -123,7 +123,7 @@ footer a{color:#ffc29e}
 </header>
 
 <div class="wrap"><nav class="scroll" aria-label="Sections">
-<a href="#plain">Plain idea</a><a href="#warp">Warp designs</a><a href="#problems">Three problems</a><a href="#worm">Wormholes</a><a href="#real">The real road</a><a href="#sails">Sails and Starshot</a><a href="#fringe">Fringe claims</a><a href="#medium">The medium view</a><a href="#research">For researchers</a><a href="#run">Run it</a><a href="#sources">Sources</a>
+<a href="#plain">Plain idea</a><a href="#warp">Warp designs</a><a href="#problems">Three problems</a><a href="#worm">Wormholes</a><a href="#real">The real road</a><a href="#sails">Sails and Starshot</a><a href="#fringe">Fringe claims</a><a href="#scorecard">Scorecard</a><a href="#medium">The medium view</a><a href="#research">For researchers</a><a href="#run">Run it</a><a href="#sources">Sources</a>
 </nav></div>
 
 <section class="band" id="plain">
@@ -281,7 +281,67 @@ footer a{color:#ffc29e}
 </div>
 </section>
 
-<section class="band alt" id="medium">
+<section class="band alt" id="scorecard">
+<div class="wrap">
+<h2>Propulsion scorecard: better units for judging any drive</h2>
+<p>Researchers judge engines with a handful of units: thrust per power (mN/kW), exhaust speed or I<sub>sp</sub>, Δv, specific power (W/kg) and mass ratio. They work, but each hides something. I<sub>sp</sub> has Earth's gravity baked in, mass ratios turn into towers of zeros, and N/kW needs a reference before you can tell whether a number is impossible. Below are the standard units, then <b>eight dimensionless figures we propose</b>. Each is a plain ratio, so it reads the same in any unit system, and each has a built-in "impossible" line.</p>
+<div class="cols">
+<div class="plain">
+<h3>The proposed figures, and why each is better</h3>
+<p><b>1. Photon multiple, Π = F·c / P.</b> Thrust times light speed over power. A photon rocket is exactly 1. <i>Why better than N/kW:</i> the impossible line is built in. A sealed box with no exhaust and nothing outside to push on must have Π ≤ 1. An exhaust rocket has Π ≈ 2η/β<sub>e</sub>, so a big Π means slow exhaust: lots of push, lots of fuel.</p>
+<p><b>2. Exhaust rapidity, β<sub>e</sub> = v<sub>e</sub>/c.</b> <i>Why better than I<sub>sp</sub>:</i> no 9.81 m/s² inside, and it is exact at any speed: each e-fold of mass (mass ratio × 2.718) adds rapidity β<sub>e</sub>. It ties to the rapidity on our circle-and-square page.</p>
+<p><b>3. E-folds, N = atanh(Δv/c) / β<sub>e</sub>.</b> Mass ratio = e<sup>N</sup>. <i>Why better than mass ratio:</i> it's a normal-sized number that adds across stages. Chemical to 0.1c is N = 6,816 instead of 10²⁹⁶⁰.</p>
+<p><b>4. Fuel energy fraction, ε</b> = energy released ÷ the fuel's rest energy. <i>Why it helps:</i> it sets a hard ceiling on exhaust speed, β<sub>max</sub> = √(1 − (1 − ε)²) ≈ √(2ε), whatever the engine design. Hydrogen-oxygen: ε = 1.5 × 10⁻¹⁰, ceiling 5.2 km/s. D-He3: ε = 0.0039, ceiling 0.088c.</p>
+</div>
+<div class="plain">
+<h3>&nbsp;</h3>
+<p><b>5. Kinetic efficiency, η<sub>KE</sub> = ½m<sub>end</sub>Δv² ÷ jet energy = x²/(eˣ − 1), with x = Δv/v<sub>e</sub>.</b> <i>Why it helps:</i> it shows the best match between exhaust and mission. It peaks at 0.648 when v<sub>e</sub> = Δv/1.594. Faster exhaust than that wastes energy, slower wastes fuel.</p>
+<p><b>6. Power-limited speed, v<sub>P</sub> = √(2ατ),</b> for specific power α (W/kg of power plant) over burn time τ. <i>Why better than W/kg:</i> it says straight away what speed the power plant can buy. At Kilopower's 6.7 W/kg, one year gives v<sub>P</sub> = 20.5 km/s. A 1 kW/kg fusion plant (assumed goal) would give 251 km/s.</p>
+<p><b>7. Medium-coupling number, M = (Π − 1) / ε<sub>LV</sub>.</b> For a sealed device that claims to push on space itself. ε<sub>LV</sub> = 10⁻¹⁷ is how unevenly light may move through any medium, from 2009 optical cavity tests. If the medium can grab at most that fraction of the device's light momentum, its extra Π is at most about ε<sub>LV</sub>. <i>M &gt; 1 means the claim needs more coupling than experiments allow.</i> <span class="lbl o">Model</span> a proposed order-of-magnitude test, not a theorem.</p>
+<p><b>8. Warp compactness, C = 2G|E| / (c⁴R).</b> <i>Why better than Sun masses:</i> C &gt; 1 means the bubble holds more energy than a black hole its own size would.</p>
+</div>
+</div>
+
+<h3>Score your own device</h3>
+<p>Pick a preset or type your own numbers. Leave exhaust speed at 0 for a device with no exhaust.</p>
+<div class="calc">
+<div class="ctl">
+<label for="pre">Preset</label>
+<select id="pre"></select>
+<label for="fN">Thrust (mN)</label><input id="fN" type="number" step="any" min="0" value="1.2">
+<label for="pW">Input power (kW)</label><input id="pW" type="number" step="any" min="0" value="1">
+<label for="ve">Exhaust speed (km/s, 0 = none)</label><input id="ve" type="number" step="any" min="0" value="0">
+<label for="al">Specific power of power plant (W/kg, optional)</label><input id="al" type="number" step="any" min="0" value="0">
+<label for="tau">Burn time (years)</label><input id="tau" type="number" step="any" min="0" value="1">
+<label for="dv">Mission Δv (km/s)</label><input id="dv" type="number" step="any" min="0" value="5.68">
+<div class="chips"><button type="button" class="copy" data-dv="5.68">LEO to low Mars orbit</button><button type="button" class="copy" data-dv="29979.2458">0.1c</button></div>
+</div>
+<div>
+<p id="verdict" class="verdict"></p>
+<div class="out" id="res"></div>
+</div>
+</div>
+<p class="small">The Mars Δv (5.68 km/s) is our own Hohmann calculation: 3.59 km/s to leave a 300 km Earth orbit, 2.09 km/s to capture into a 300 km Mars orbit, no aerobraking.</p>
+
+<h3>Every technology on this page, scored</h3>
+<div class="scroll"><table id="sct">
+<thead><tr><th>Technology</th><th>mN/kW</th><th>Π</th><th>v<sub>e</sub> km/s</th><th>β<sub>e</sub></th><th>N to Mars</th><th>N to 0.1c</th><th>η<sub>KE</sub> Mars</th><th>Other</th></tr></thead>
+<tbody></tbody>
+</table></div>
+<p class="small">Π for exhaust rockets counts input power where it is known (Hall, ion, DFD) and jet power otherwise (chemical, nuclear thermal, antimatter), so their Π is an upper value. Sails count the light power hitting them, which gives Π = 2 for a perfect mirror.</p>
+<h3>Checking the usual rules of thumb</h3>
+<ul class="checks">
+<li><b>fix</b><span>"Ion engines get about 50 mN/kW": NEXT gives 237 mN at 6.9 kW = <b>34 mN/kW</b>; the SPT-140 Hall thruster gives 280 mN at 4.5 kW = <b>62 mN/kW</b>. Higher exhaust speed means fewer mN per kW, so 30–60 mN/kW is the honest range.</span></li>
+<li><b>✓</b><span>"Chemical about 4.5 km/s": 450 s = 4.41 km/s; the fuel's own energy caps it near 5.2 km/s.</span></li>
+<li><b>fix</b><span>"Ion 20–50 km/s": SPT-140 17.7, NSTAR (Dawn) 30.4, NEXT 40.9 km/s. So 18–41 km/s for flown or qualified hardware.</span></li>
+<li><b>fix</b><span>"Fusion thousands of km/s": that is the physics ceiling (D-He3 0.088c = 26,500 km/s). The best studied engine (DFD) is about 100 km/s.</span></li>
+<li><b>✓</b><span>"LEO to Mars about 6 km/s": 5.68 km/s all-propulsive to low Mars orbit; 3.59 km/s just to leave.</span></li>
+<li><b>✓</b><span>"0.1c is 30,000 km/s": 29,979 km/s.</span></li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="medium">
 <div class="wrap cols">
 <div>
 <h2>What the medium view adds, and what it doesn't</h2>
@@ -309,7 +369,7 @@ footer a{color:#ffc29e}
 </div>
 </section>
 
-<section class="band" id="research">
+<section class="band alt" id="research">
 <div class="wrap cols">
 <div>
 <h2>For unification researchers</h2>
@@ -330,12 +390,13 @@ footer a{color:#ffc29e}
 </div>
 </section>
 
-<section class="band alt" id="run">
+<section class="band" id="run">
 <div class="wrap">
 <h2>Run it yourself</h2>
-<p>Every number on this page comes from <code>warp_numbers.py</code> (Python 3, numpy, scipy). It writes <code>warp_results.json</code>. It integrates the Alcubierre energy for any R and Δ, runs the relativistic rocket equation for each engine, works the Starshot beam numbers, and does the reactionless-drive energy test.</p>
+<p>Every number on this page comes from <code>warp_numbers.py</code> (Python 3, numpy, scipy). It writes <code>warp_results.json</code>. It integrates the Alcubierre energy for any R and Δ, runs the relativistic rocket equation for each engine, works the Starshot beam numbers, and does the reactionless-drive energy test. <code>scorecard.py</code> scores every technology in standard units and the eight proposed figures, and writes <code>scorecard.json</code>, which the calculator above reads.</p>
 <pre id="cmd">pip install numpy scipy
-python3 warp_numbers.py</pre>
+python3 warp_numbers.py
+python3 scorecard.py</pre>
 <button class="copy" id="cp" type="button">Copy commands</button>
 <h3>Checks done</h3>
 <ul class="checks">
@@ -344,12 +405,13 @@ python3 warp_numbers.py</pre>
 <li><b>✓</b><span>R = 100 m, Δ = 1 m result (0.38 M☉) matches Lentz's scaling "a few tenths of a Sun mass."</span></li>
 <li><b>✓</b><span>Fuchs mass 4.49 × 10²⁷ kg ÷ Jupiter mass = 2.365, same as the paper.</span></li>
 <li><b>✓</b><span>Relativistic rocket reduces to Δv = v<sub>e</sub> ln(R) at low speed (chemical: 10.16 km/s at ratio 10).</span></li>
+<li><b>✓</b><span>Calculator (JavaScript) matches scorecard.py for every preset (checked in a browser at 1280 and 390 px).</span></li>
 <li><b>✓</b><span>Photon thrust per power 1/c = 3.336 µN/kW, same value as our high-voltage page.</span></li>
 </ul>
 </div>
 </section>
 
-<section class="band" id="sources">
+<section class="band alt" id="sources">
 <div class="wrap">
 <h2>Sources (checked Dec 2026)</h2>
 <ul>
@@ -379,5 +441,58 @@ const b=document.getElementById('cp');
 b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('cmd').textContent);b.textContent='Copied'}catch(e){b.textContent='Select the text to copy'}});
 }
 </script>
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px;align-items:start;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px}
+@media(max-width:880px){.calc{grid-template-columns:minmax(0,1fr)}}
+.calc input,.calc select{width:100%;min-height:44px;font:16px Inter,sans-serif;padding:6px 10px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.verdict{font-weight:600;font-size:17px;margin:0 0 6px;padding:10px 12px;border-radius:10px;background:var(--ok);color:var(--okt)}
+.verdict.bad{background:var(--no);color:var(--not)}.verdict.mid{background:var(--bd);color:var(--bdt)}
+.out{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.small{font-size:14px;color:var(--soft)}
+#sct td,#sct th{white-space:nowrap}#sct td:first-child{white-space:normal;min-width:12em}
+.checks b{min-width:2.8em}
+</style>
+<script type="application/json" id="scdata">{"eps_LV": 1e-17, "dv_mars_kms": 5.682148890897979, "dv_dep_kms": 3.591198851206262, "dv_arr_kms": 2.090950039691717, "dv_01c_kms": 29979.2458, "etaKE_max": 0.6476102165236389, "x_best": 1.594, "tech": [{"name": "Chemical H2/O2 (RL10 class)", "kind": "exhaust", "note": "Pi counts jet power only; chemical energy limit gives at most ~5 km/s", "label": "Measured", "Pi": 135868.07116571438, "mN_per_kW": 453.2071022470965, "ve_kms": 4.4129925, "isp": 449.99999999999994, "beta_e": 1.4720158503787308e-05, "N_mars": 1.2875954109549015, "N_01c": 6816.186639923788, "log10R_01c": 2960.232245341568, "etaKE_mars": 0.631807532542893, "eta_jet": 1.0, "eps": 1.4909510751118488e-10, "beta_ceiling": 1.7268182858869876e-05}, {"name": "Nuclear thermal (DRACO goal)", "kind": "exhaust", "note": "exhaust set by reactor temperature (~2,700 K), not fuel energy; cancelled 2025", "label": "Model", "Pi": 67934.03560493742, "mN_per_kW": 226.60355119719998, "ve_kms": 8.825985, "isp": 899.9999999999999, "beta_e": 2.9440317007574616e-05, "N_mars": 0.6437977054774507, "N_01c": 3408.093319961894, "log10R_01c": 1480.116122670784, "etaKE_mars": 0.4586443852555557, "eta_jet": 1.0}, {"name": "Hall thruster SPT-140 (Psyche)", "kind": "exhaust", "note": "280 mN at 4.5 kW max (Wikipedia; JPL quotes up to 240 mN)", "label": "Measured", "Pi": 18653.752942222225, "mN_per_kW": 62.222222222222236, "ve_kms": 17.65197, "isp": 1799.9999999999998, "beta_e": 5.888063401514923e-05, "N_mars": 0.32189885273872537, "N_01c": 1704.046659980947, "log10R_01c": 740.058061335392, "etaKE_mars": 0.2728641948864503, "eta_jet": 0.549172454203526}, {"name": "Gridded ion NEXT", "kind": "exhaust", "note": "237 mN at 6.9 kW, Isp 4,170 s", "label": "Measured", "Pi": 10297.219209565217, "mN_per_kW": 34.347826086956516, "ve_kms": 40.8937305, "isp": 4170.0, "beta_e": 0.00013640680213509573, "N_mars": 0.13894914506707567, "N_01c": 735.5597093442937, "log10R_01c": 319.4495228785865, "etaKE_mars": 0.12951919672333753, "eta_jet": 0.7023053641561471}, {"name": "Nuclear electric (Kilopower 10 kWe + ion)", "kind": "exhaust", "note": "10 kWe for 1,500 kg design mass = 6.7 W/kg; KRUSTY 1 kWe tested 2018", "label": "Model", "Pi": 10297.219209565217, "mN_per_kW": 34.347826086956516, "ve_kms": 40.8937305, "isp": 4170.0, "beta_e": 0.00013640680213509573, "N_mars": 0.13894914506707567, "N_01c": 735.5597093442937, "log10R_01c": 319.4495228785865, "etaKE_mars": 0.12951919672333753, "eta_jet": 0.7023053641561471, "alpha": 6.666666666666667, "vP_1yr_kms": 20.51263025552793}, {"name": "Direct Fusion Drive (study)", "kind": "exhaust", "note": "2.5 to 5 N/MW (NASA NIAC); fuel ceiling is D-He3", "label": "Model", "Pi": 749.481145, "mN_per_kW": 2.5, "ve_kms": 98.0665, "isp": 10000.0, "beta_e": 0.0003271146334174958, "N_mars": 0.05794179349297055, "N_01c": 306.7283987965704, "log10R_01c": 133.21045104037054, "etaKE_mars": 0.05627937729363882, "eta_jet": 0.1225831281716382, "eps": 0.003917591801878737, "beta_ceiling": 0.08842983703610137}, {"name": "Fusion electric (assumed 1 kW/kg goal)", "kind": "exhaust", "note": "specific power is an assumption, not a measured value", "label": "Model", "Pi": 5995.848988423085, "mN_per_kW": 19.999999427681015, "ve_kms": 100.0, "isp": 10197.162129779283, "beta_e": 0.00033356409519815205, "N_mars": 0.056821488915783966, "N_01c": 300.7978052058387, "log10R_01c": 130.63482696950499, "etaKE_mars": 0.05522243549343287, "eta_jet": 1.0, "alpha": 1000, "vP_1yr_kms": 251.22738704209777}, {"name": "Antimatter pion rocket", "kind": "exhaust", "note": "exhaust 0.33c assumed; eps = 1 counts annihilation of both halves", "label": "Model", "Pi": 5.89085130912368, "mN_per_kW": 0.0196497648687469, "ve_kms": 98931.51114, "isp": 10088206.588386452, "beta_e": 0.33, "N_mars": 5.743517738789486e-05, "N_01c": 0.3040465082759866, "log10R_01c": 0.13204572078621235, "etaKE_mars": 5.743352799700573e-05, "eta_jet": 1.0, "eps": 1.0, "beta_ceiling": 1.0}, {"name": "Photon rocket", "kind": "photon", "note": "", "label": "Computed", "Pi": 1.0, "mN_per_kW": 0.0033356409519815205, "ve_kms": 299792.458, "isp": 30570322.995110463, "beta_e": 1.0, "N_mars": 1.8953608538005305e-05, "N_01c": 0.10033534773107558, "log10R_01c": 0.04357508785945008, "etaKE_mars": 1.895342891666482e-05, "eta_jet": 1.0, "eps": 1.0, "beta_ceiling": 1.0}, {"name": "Solar sail (ideal mirror)", "kind": "sail", "note": "P counts sunlight hitting the sail; IKAROS ~1.1 mN, ACS3 80 m2 at most 0.73 mN", "label": "Measured", "Pi": 2.0, "mN_per_kW": 0.006671281903963041}, {"name": "Laser sail (Starshot plan)", "kind": "sail", "note": "kinetic efficiency 21% at 1 g, 100 GW (warp_numbers.py)", "label": "Model", "Pi": 2.0, "mN_per_kW": 0.006671281903963041}, {"name": "EmDrive, Eagleworks 2016 claim", "kind": "closed", "note": "Dresden 2021: at least 1,000 times lower", "label": "Refuted", "Pi": 359.7509496, "mN_per_kW": 1.2, "M": 3.587509496e+19}, {"name": "EmDrive, Dresden 2021 limit", "kind": "closed", "note": "upper limit; consistent with zero", "label": "Measured", "Pi": 0.3597509496, "mN_per_kW": 0.0012, "M": -6.402490504e+16}], "warp": [{"name": "Alcubierre R 100 m, wall 1 m", "E_kg": 7.481e+29, "R": 100, "C": 11.111020994655346}, {"name": "Alcubierre R 100 m, Planck-thin wall", "E_kg": 4.629e+62, "R": 100, "C": 6.87513917715006e+33}, {"name": "Fuchs 2024 shell (outer R 20 m)", "E_kg": 4.49e+27, "R": 20, "C": 0.33343459608342807}]}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('scdata').textContent);
+const c=299792458,yr=3.15576e7,eLV=D.eps_LV;
+const $=i=>document.getElementById(i);
+const sup=n=>String(n).replace(/-/g,'⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const f=x=>{if(x==null||!isFinite(x))return '—';const a=Math.abs(x);if(a===0)return '0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));return (x/10**e).toFixed(2)+' × 10'+sup(e)}return a>=100?x.toFixed(0):a>=10?x.toFixed(1):x.toPrecision(3)};
+const PiEx=b=>{if(b>=1)return 1;const g=1/Math.sqrt(1-b*b);return g*b/(g-1)};
+const efolds=(dv,ve)=>Math.atanh(dv/c)/(ve/c);
+const etaKE=(dv,ve)=>{const x=dv/ve;return x<700?x*x/Math.expm1(x):0};
+function calc(){
+ const F=+$('fN').value/1e3,P=+$('pW').value*1e3,ve=+$('ve').value*1e3,al=+$('al').value,tau=+$('tau').value,dv=Math.min(+$('dv').value*1e3,0.999999*c);
+ const Pi=P>0?F*c/P:NaN;const cells=[];let v='',cls='';
+ cells.push(['Thrust per power',f(F/P*1e6)+' mN/kW'],['Photon multiple Π',f(Pi)]);
+ if(ve>0){const b=ve/c,N=efolds(dv,ve),ej=Pi/PiEx(b);
+  cells.push(['Exhaust rapidity β<sub>e</sub>',f(b)],['I<sub>sp</sub>',f(ve/9.80665)+' s'],['E-folds N for this Δv',f(N)],['Mass ratio',N/Math.LN10<5?f(Math.exp(N)):'10'+sup(Math.round(N/Math.LN10))],['Kinetic efficiency η<sub>KE</sub>',f(etaKE(dv,ve))],['Jet efficiency implied',f(ej)]);
+  if(ej>1.0001){v='Impossible as stated: more thrust per watt than its own exhaust can carry (jet efficiency '+f(ej)+').';cls='bad'}
+  else{const x=dv/ve;v=x>3?'Works, but the exhaust is slow for this mission: N = '+f(N)+' e-folds of mass.':x<0.3?'Works, but the exhaust is faster than this mission needs: most energy goes into the exhaust.':'Good match of exhaust speed to mission (best is v_e = Δv/1.59).';cls=x>3||x<0.3?'mid':''}}
+ else{const M=(Pi-1)/eLV;cells.push(['Medium-coupling number M',Pi>1.001?f(M):'≤ 0 (no anomaly)']);
+  if(Pi>1.001){v='No exhaust and Π = '+f(Pi)+' > 1: it must push on something outside. Pushing on the medium would need '+f(M)+' times more coupling than light-speed tests allow.';cls='bad'}
+  else{v='Allowed: Π ≤ 1 is what a sealed box can get by giving off light.';cls=''}}
+ if(al>0){const vp=Math.sqrt(2*al*tau*yr);cells.push(['Power-limited speed v<sub>P</sub>',f(vp/1e3)+' km/s'],['v<sub>P</sub> ÷ mission Δv',f(vp/dv)])}
+ $('verdict').textContent=v;$('verdict').className='verdict '+cls;
+ $('res').innerHTML=cells.map(([k,x])=>`<div>${k}<b>${x}</b></div>`).join('');
+}
+const pres=[{n:'EmDrive claim (Eagleworks 2016)',F:1.2,P:1,ve:0,al:0},{n:'EmDrive Dresden 2021 limit',F:0.0012,P:1,ve:0,al:0},{n:'Photon rocket (flashlight)',F:0.0033356,P:1,ve:0,al:0},{n:'Gridded ion NEXT',F:237,P:6.9,ve:40.89,al:0},{n:'Hall SPT-140',F:280,P:4.5,ve:17.65,al:0},{n:'NEXT on Kilopower (6.7 W/kg)',F:237,P:6.9,ve:40.89,al:6.67},{n:'Direct Fusion Drive (2.5 N/MW)',F:2500,P:1000,ve:98.07,al:0},{n:'Fusion electric (1 kW/kg goal)',F:20000,P:1000,ve:100,al:1000},{n:'Your own device',F:1,P:1,ve:0,al:0}];
+$('pre').innerHTML=pres.map((p,i)=>`<option value="${i}">${p.n}</option>`).join('');
+$('pre').addEventListener('change',e=>{const p=pres[+e.target.value];$('fN').value=p.F;$('pW').value=p.P;$('ve').value=p.ve;$('al').value=p.al;calc()});
+for(const i of['fN','pW','ve','al','tau','dv'])$(i).addEventListener('input',calc);
+for(const b of document.querySelectorAll('[data-dv]'))b.addEventListener('click',()=>{$('dv').value=b.dataset.dv;calc()});
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const other=r=>[r.eps!=null?'ε '+f(r.eps)+', ceiling '+f(r.beta_ceiling)+'c':'',r.vP_1yr_kms!=null?'v<sub>P</sub> 1 yr '+f(r.vP_1yr_kms)+' km/s':'',r.M!=null?'M '+(r.M>0?f(r.M):'≤ 0'):'',r.eta_jet!=null&&r.eta_jet<0.999?'jet eff. '+f(r.eta_jet):''].filter(Boolean).join('; ');
+const rows=D.tech.map(r=>`<tr><td>${esc(r.name)} <span class="small">${esc(r.label)}</span></td><td>${f(r.mN_per_kW)}</td><td>${f(r.Pi)}</td><td>${f(r.ve_kms)}</td><td>${f(r.beta_e)}</td><td>${f(r.N_mars)}</td><td>${f(r.N_01c)}</td><td>${f(r.etaKE_mars)}</td><td>${other(r)}</td></tr>`);
+rows.push(...D.warp.map(w=>`<tr><td>${esc(w.name)} <span class="small">Model</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>compactness C ${f(w.C)}</td></tr>`));
+document.querySelector('#sct tbody').innerHTML=rows.join('');
+calc();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
 </body>
 </html>

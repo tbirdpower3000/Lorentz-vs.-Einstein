@@ -32,7 +32,7 @@
 </header>
 
 <div class="wrap"><nav class="scroll" aria-label="Sections">
-<a href="#plain">Plain idea</a><a href="#warp">Warp designs</a><a href="#problems">Three problems</a><a href="#worm">Wormholes</a><a href="#real">The real road</a><a href="#sails">Sails and Starshot</a><a href="#fringe">Fringe claims</a><a href="#medium">The medium view</a><a href="#research">For researchers</a><a href="#run">Run it</a><a href="#sources">Sources</a>
+<a href="#plain">Plain idea</a><a href="#warp">Warp designs</a><a href="#problems">Three problems</a><a href="#worm">Wormholes</a><a href="#real">The real road</a><a href="#sails">Sails and Starshot</a><a href="#fringe">Fringe claims</a><a href="#scorecard">Scorecard</a><a href="#medium">The medium view</a><a href="#research">For researchers</a><a href="#run">Run it</a><a href="#sources">Sources</a>
 </nav></div>
 
 <section class="band" id="plain">
@@ -190,7 +190,8 @@
 </div>
 </section>
 
-<section class="band alt" id="medium">
+__SCOREPART__
+<section class="band" id="medium">
 <div class="wrap cols">
 <div>
 <h2>What the medium view adds, and what it doesn't</h2>
@@ -218,7 +219,7 @@
 </div>
 </section>
 
-<section class="band" id="research">
+<section class="band alt" id="research">
 <div class="wrap cols">
 <div>
 <h2>For unification researchers</h2>
@@ -239,12 +240,13 @@
 </div>
 </section>
 
-<section class="band alt" id="run">
+<section class="band" id="run">
 <div class="wrap">
 <h2>Run it yourself</h2>
-<p>Every number on this page comes from <code>warp_numbers.py</code> (Python 3, numpy, scipy). It writes <code>warp_results.json</code>. It integrates the Alcubierre energy for any R and Δ, runs the relativistic rocket equation for each engine, works the Starshot beam numbers, and does the reactionless-drive energy test.</p>
+<p>Every number on this page comes from <code>warp_numbers.py</code> (Python 3, numpy, scipy). It writes <code>warp_results.json</code>. It integrates the Alcubierre energy for any R and Δ, runs the relativistic rocket equation for each engine, works the Starshot beam numbers, and does the reactionless-drive energy test. <code>scorecard.py</code> scores every technology in standard units and the eight proposed figures, and writes <code>scorecard.json</code>, which the calculator above reads.</p>
 <pre id="cmd">pip install numpy scipy
-python3 warp_numbers.py</pre>
+python3 warp_numbers.py
+python3 scorecard.py</pre>
 <button class="copy" id="cp" type="button">Copy commands</button>
 <h3>Checks done</h3>
 <ul class="checks">
@@ -253,12 +255,13 @@ python3 warp_numbers.py</pre>
 <li><b>✓</b><span>R = 100 m, Δ = 1 m result (0.38 M☉) matches Lentz's scaling "a few tenths of a Sun mass."</span></li>
 <li><b>✓</b><span>Fuchs mass 4.49 × 10²⁷ kg ÷ Jupiter mass = 2.365, same as the paper.</span></li>
 <li><b>✓</b><span>Relativistic rocket reduces to Δv = v<sub>e</sub> ln(R) at low speed (chemical: 10.16 km/s at ratio 10).</span></li>
+<li><b>✓</b><span>Calculator (JavaScript) matches scorecard.py for every preset (checked in a browser at 1280 and 390 px).</span></li>
 <li><b>✓</b><span>Photon thrust per power 1/c = 3.336 µN/kW, same value as our high-voltage page.</span></li>
 </ul>
 </div>
 </section>
 
-<section class="band" id="sources">
+<section class="band alt" id="sources">
 <div class="wrap">
 <h2>Sources (checked Dec 2026)</h2>
 <ul>
@@ -288,5 +291,6 @@ const b=document.getElementById('cp');
 b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('cmd').textContent);b.textContent='Copied'}catch(e){b.textContent='Select the text to copy'}});
 }
 </script>
+__SCOREJS__
 </body>
 </html>
