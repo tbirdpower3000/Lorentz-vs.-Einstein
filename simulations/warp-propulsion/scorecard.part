@@ -1,0 +1,59 @@
+<section class="band alt" id="scorecard">
+<div class="wrap">
+<h2>Propulsion scorecard: better units for judging any drive</h2>
+<p>Researchers judge engines with a handful of units: thrust per power (mN/kW), exhaust speed or I<sub>sp</sub>, Δv, specific power (W/kg) and mass ratio. They work, but each hides something. I<sub>sp</sub> has Earth's gravity baked in, mass ratios turn into towers of zeros, and N/kW needs a reference before you can tell whether a number is impossible. Below are the standard units, then <b>eight dimensionless figures we propose</b>. Each is a plain ratio, so it reads the same in any unit system, and each has a built-in "impossible" line.</p>
+<div class="cols">
+<div class="plain">
+<h3>The proposed figures, and why each is better</h3>
+<p><b>1. Photon multiple, Π = F·c / P.</b> Thrust times light speed over power. A photon rocket is exactly 1. <i>Why better than N/kW:</i> the impossible line is built in. A sealed box with no exhaust and nothing outside to push on must have Π ≤ 1. An exhaust rocket has Π ≈ 2η/β<sub>e</sub>, so a big Π means slow exhaust: lots of push, lots of fuel.</p>
+<p><b>2. Exhaust rapidity, β<sub>e</sub> = v<sub>e</sub>/c.</b> <i>Why better than I<sub>sp</sub>:</i> no 9.81 m/s² inside, and it is exact at any speed: each e-fold of mass (mass ratio × 2.718) adds rapidity β<sub>e</sub>. It ties to the rapidity on our circle-and-square page.</p>
+<p><b>3. E-folds, N = atanh(Δv/c) / β<sub>e</sub>.</b> Mass ratio = e<sup>N</sup>. <i>Why better than mass ratio:</i> it's a normal-sized number that adds across stages. Chemical to 0.1c is N = 6,816 instead of 10²⁹⁶⁰.</p>
+<p><b>4. Fuel energy fraction, ε</b> = energy released ÷ the fuel's rest energy. <i>Why it helps:</i> it sets a hard ceiling on exhaust speed, β<sub>max</sub> = √(1 − (1 − ε)²) ≈ √(2ε), whatever the engine design. Hydrogen-oxygen: ε = 1.5 × 10⁻¹⁰, ceiling 5.2 km/s. D-He3: ε = 0.0039, ceiling 0.088c.</p>
+</div>
+<div class="plain">
+<h3>&nbsp;</h3>
+<p><b>5. Kinetic efficiency, η<sub>KE</sub> = ½m<sub>end</sub>Δv² ÷ jet energy = x²/(eˣ − 1), with x = Δv/v<sub>e</sub>.</b> <i>Why it helps:</i> it shows the best match between exhaust and mission. It peaks at 0.648 when v<sub>e</sub> = Δv/1.594. Faster exhaust than that wastes energy, slower wastes fuel.</p>
+<p><b>6. Power-limited speed, v<sub>P</sub> = √(2ατ),</b> for specific power α (W/kg of power plant) over burn time τ. <i>Why better than W/kg:</i> it says straight away what speed the power plant can buy. At Kilopower's 6.7 W/kg, one year gives v<sub>P</sub> = 20.5 km/s. A 1 kW/kg fusion plant (assumed goal) would give 251 km/s.</p>
+<p><b>7. Medium-coupling number, M = (Π − 1) / ε<sub>LV</sub>.</b> For a sealed device that claims to push on space itself. ε<sub>LV</sub> = 10⁻¹⁷ is how unevenly light may move through any medium, from 2009 optical cavity tests. If the medium can grab at most that fraction of the device's light momentum, its extra Π is at most about ε<sub>LV</sub>. <i>M &gt; 1 means the claim needs more coupling than experiments allow.</i> <span class="lbl o">Model</span> a proposed order-of-magnitude test, not a theorem.</p>
+<p><b>8. Warp compactness, C = 2G|E| / (c⁴R).</b> <i>Why better than Sun masses:</i> C &gt; 1 means the bubble holds more energy than a black hole its own size would.</p>
+</div>
+</div>
+
+<h3>Score your own device</h3>
+<p>Pick a preset or type your own numbers. Leave exhaust speed at 0 for a device with no exhaust.</p>
+<div class="calc">
+<div class="ctl">
+<label for="pre">Preset</label>
+<select id="pre"></select>
+<label for="fN">Thrust (mN)</label><input id="fN" type="number" step="any" min="0" value="1.2">
+<label for="pW">Input power (kW)</label><input id="pW" type="number" step="any" min="0" value="1">
+<label for="ve">Exhaust speed (km/s, 0 = none)</label><input id="ve" type="number" step="any" min="0" value="0">
+<label for="al">Specific power of power plant (W/kg, optional)</label><input id="al" type="number" step="any" min="0" value="0">
+<label for="tau">Burn time (years)</label><input id="tau" type="number" step="any" min="0" value="1">
+<label for="dv">Mission Δv (km/s)</label><input id="dv" type="number" step="any" min="0" value="5.68">
+<div class="chips"><button type="button" class="copy" data-dv="5.68">LEO to low Mars orbit</button><button type="button" class="copy" data-dv="29979.2458">0.1c</button></div>
+</div>
+<div>
+<p id="verdict" class="verdict"></p>
+<div class="out" id="res"></div>
+</div>
+</div>
+<p class="small">The Mars Δv (5.68 km/s) is our own Hohmann calculation: 3.59 km/s to leave a 300 km Earth orbit, 2.09 km/s to capture into a 300 km Mars orbit, no aerobraking.</p>
+
+<h3>Every technology on this page, scored</h3>
+<div class="scroll"><table id="sct">
+<thead><tr><th>Technology</th><th>mN/kW</th><th>Π</th><th>v<sub>e</sub> km/s</th><th>β<sub>e</sub></th><th>N to Mars</th><th>N to 0.1c</th><th>η<sub>KE</sub> Mars</th><th>Other</th></tr></thead>
+<tbody></tbody>
+</table></div>
+<p class="small">Π for exhaust rockets counts input power where it is known (Hall, ion, DFD) and jet power otherwise (chemical, nuclear thermal, antimatter), so their Π is an upper value. Sails count the light power hitting them, which gives Π = 2 for a perfect mirror.</p>
+<h3>Checking the usual rules of thumb</h3>
+<ul class="checks">
+<li><b>fix</b><span>"Ion engines get about 50 mN/kW": NEXT gives 237 mN at 6.9 kW = <b>34 mN/kW</b>; the SPT-140 Hall thruster gives 280 mN at 4.5 kW = <b>62 mN/kW</b>. Higher exhaust speed means fewer mN per kW, so 30–60 mN/kW is the honest range.</span></li>
+<li><b>✓</b><span>"Chemical about 4.5 km/s": 450 s = 4.41 km/s; the fuel's own energy caps it near 5.2 km/s.</span></li>
+<li><b>fix</b><span>"Ion 20–50 km/s": SPT-140 17.7, NSTAR (Dawn) 30.4, NEXT 40.9 km/s. So 18–41 km/s for flown or qualified hardware.</span></li>
+<li><b>fix</b><span>"Fusion thousands of km/s": that is the physics ceiling (D-He3 0.088c = 26,500 km/s). The best studied engine (DFD) is about 100 km/s.</span></li>
+<li><b>✓</b><span>"LEO to Mars about 6 km/s": 5.68 km/s all-propulsive to low Mars orbit; 3.59 km/s just to leave.</span></li>
+<li><b>✓</b><span>"0.1c is 30,000 km/s": 29,979 km/s.</span></li>
+</ul>
+</div>
+</section>

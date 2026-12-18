@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warp drives and future propulsion</title>
+<meta name="claude:search" content="A physics-checked survey of future spacecraft propulsion: Alcubierre and later warp drive designs (Natário, Van Den Broeck, Lentz, Bobrick-Martire, Fell-Heisenberg, the 2024 constant-velocity shell) with their energy needs and the energy-condition and horizon problems, traversable wormholes, and the realistic road of chemical, nuclear, electric, fusion, antimatter, solar and laser sails. Also checks EmDrive, Mach-effect and lifter claims against replications, and asks what a flowing-medium (Lorentz ether) picture adds. Log-scale energy ladder, a propulsion scorecard calculator with standard units and proposed dimensionless figures (photon multiple, exhaust rapidity, e-folds, medium-coupling number), plain-language layer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1417);--ink:light-dark(#22101c,#f5e9f0);--soft:light-dark(#6a4f60,#c7aebd);
+--field:#0f2a3a;--fieldink:#fbeef5;--alt:light-dark(#ecf4f7,#22101c);--rule:light-dark(#d3e3ea,#2a3d4a);
+--acc:light-dark(#c2410c,#ff9a6a);--card:light-dark(#f6fafc,#0d181d);
+--ok:light-dark(#d7f0df,#16382a);--okt:light-dark(#11552e,#8fe0ae);
+--bd:light-dark(#fdf0c9,#3a2f10);--bdt:light-dark(#6b4d00,#f2cf6b);
+--no:light-dark(#fbdcd6,#45161a);--not:light-dark(#8a1c0e,#ff9c8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:20px}
+a{color:var(--acc);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.6vw,50px)}h2{font-size:clamp(25px,3.2vw,36px)}h3{font-size:20px;margin:1.2em 0 .3em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding-block:clamp(28px,4vw,60px)}
+.alt{background:var(--alt)}
+p{max-width:72ch}
+header{background:var(--field);color:var(--fieldink);padding:clamp(26px,4vw,50px) 0 clamp(24px,3vw,40px)}
+header p{color:#dbeef2;margin:.35em 0}
+header a{color:#ffc29e}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kicker{font-size:15px;color:#b9dbe3;margin-bottom:10px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.fig{background:#17435a;border-radius:12px;padding:12px 14px}
+.fig b{display:block;font:700 clamp(22px,2.6vw,30px)/1.1 "Space Grotesk",sans-serif;color:#fff}
+.fig span{font-size:14px;color:#c8e3ec}
+.fig.hot b{color:#ffb48a}
+.panel{background:#17435a;border-radius:14px;padding:16px}
+.panel h2{font-size:20px;color:#fff;margin:0 0 4px}
+.panel .sub{font-size:14px;color:#c8e3ec;margin:0 0 8px}
+svg text{font-family:Inter,sans-serif}
+#hchart{width:100%;height:340px;display:block}#schart{width:100%;height:300px;display:block;background:var(--card);border:1px solid var(--rule);border-radius:12px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:#dbeef4;margin-top:6px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+nav.scroll{display:flex;gap:18px;padding-block:12px;border-bottom:1px solid var(--rule);white-space:nowrap;font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(16px,2.4vw,32px)}
+.plain{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.plain h3{margin-top:0}
+.eq{background:var(--card);border-radius:10px;padding:10px 14px;font:15.5px/1.7 "Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto;white-space:nowrap;margin:.6em 0}
+.lbl{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:10px;margin-right:6px}
+.lbl.m{background:var(--ok);color:var(--okt)}.lbl.o{background:var(--bd);color:var(--bdt)}.lbl.f{background:var(--no);color:var(--not)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:.6em 0}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--soft)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.checks{list-style:none;padding:0;margin:.4em 0;display:grid;gap:6px}
+.checks li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;align-items:baseline}
+.checks b{font:600 13px Inter,sans-serif;background:var(--ok);color:var(--okt);border-radius:8px;padding:1px 6px;text-align:center}
+.tracer{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:20px;align-items:start}
+@media(max-width:880px){.tracer{grid-template-columns:minmax(0,1fr)}}
+#ray{width:100%;height:380px;display:block;background:var(--card);border-radius:12px;border:1px solid var(--rule)}
+.ctl label{display:block;font-size:14.5px;margin-top:10px}
+.ctl output{font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.out div{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:8px 10px;font-size:13.5px;color:var(--soft)}
+.out b{display:block;font:600 18px "Space Grotesk",sans-serif;color:var(--ink)}
+.bars{display:grid;gap:8px;margin:.6em 0}
+.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14.5px}
+.bar .t{height:20px;background:var(--alt);border-radius:6px;overflow:hidden;border:1px solid var(--rule)}
+.bar .t i{display:block;height:100%;background:var(--acc)}
+.bar .v{font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 4.8em}.bar .t{grid-column:1/-1;grid-row:2}}
+pre{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;font-size:14px}
+.copy{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+footer{background:var(--field);color:#dbeef2;padding:24px 0;font-size:14px}
+footer a{color:#ffc29e}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script><style>
+.ladder{display:grid;gap:9px;margin-top:6px}
+.rung{display:grid;grid-template-columns:12.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px;color:#e6f3f7}
+.rung .t{height:18px;background:#0f2a3a;border-radius:5px;overflow:hidden}
+.rung .t i{display:block;height:100%;border-radius:5px}
+.rung .v{text-align:right;font-variant-numeric:tabular-nums;color:#fff;font-weight:600}
+@media(max-width:600px){.rung{grid-template-columns:minmax(0,1fr) 6em}.rung .t{grid-column:1/-1;grid-row:2}}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:#c8e3ec;margin-left:13.2em;margin-right:7.2em}
+@media(max-width:600px){.axis{margin:0}}
+.ok{color:var(--okt);font-weight:600}.bad{color:var(--not);font-weight:600}
+</style></head>
+<body>
+<header>
+<div class="wrap hero">
+<div>
+<div class="kicker">Propulsion survey · warp drives to light sails · checked Dec 2026</div>
+<h1>No warp drive design works yet, and a flowing medium doesn't fix its energy problem</h1>
+<p>Every faster-than-light warp design still needs negative energy somewhere. The 2021–2024 "positive energy" papers either go slower than light or count energy for only one kind of observer. A classic warp bubble 200 m across needs <b>−0.38 Sun masses</b> of energy with a 1 m wall, and <b>−4.6 × 10⁶² kg</b> with the wall quantum rules force on it. That is 3 billion times all the ordinary matter in the visible universe. The real road is sails, electric drives and fusion. Thinking of space as a medium adds two real things: a picture where faster-than-light flow is normal, and a preferred "now" that removes the time-travel paradox. It does not remove the need for negative energy.</p>
+<div class="figs">
+<div class="fig hot"><b>−4.6 × 10⁶² kg</b><span>Alcubierre bubble, R = 100 m, wall 100 Planck lengths, at light speed (computed here)</span></div>
+<div class="fig"><b>+2.4 Jupiters</b><span>the 2024 shell that meets every energy condition, but only below light speed and it can't speed up</span></div>
+<div class="fig hot"><b>10²⁹⁶⁰ to 1</b><span>fuel-to-ship mass ratio a chemical rocket needs to reach 10% of light speed</span></div>
+<div class="fig"><b>3.1 to 1</b><span>the same trip with ideal D-He3 fusion exhaust; this is why fusion is the real prize</span></div>
+</div>
+</div>
+<div class="panel">
+<h2>How much energy each warp design needs</h2>
+<p class="sub">Mass-energy in kg, log scale from 1 kg to 10⁶³ kg. Orange: negative energy. Blue: positive. Grey: a reference.</p>
+<div class="ladder">
+<div class="rung"><span>Alcubierre, Planck-thin wall</span><div class="t"><i style="width:99.5%;background:#ffb48a"></i></div><span class="v">−4.6e62</span></div>
+<div class="rung"><span>Alcubierre, wall at grain limit</span><div class="t"><i style="width:91.1%;background:#ffb48a"></i></div><span class="v">−2.6e57</span></div>
+<div class="rung"><span>All ordinary matter we can see</span><div class="t"><i style="width:84.4%;background:#9fb4bf"></i></div><span class="v">~1.5e53</span></div>
+<div class="rung"><span>Van Den Broeck 1999</span><div class="t"><i style="width:48.9%;background:#ffb48a"></i></div><span class="v">&lt; −6e30</span></div>
+<div class="rung"><span>Alcubierre, 1 m wall</span><div class="t"><i style="width:47.4%;background:#ffb48a"></i></div><span class="v">−7.5e29</span></div>
+<div class="rung"><span>Fuchs et al. 2024 shell (slower than light)</span><div class="t"><i style="width:43.9%;background:#7fd3ee"></i></div><span class="v">+4.5e27</span></div>
+<div class="rung"><span>Fell &amp; Heisenberg 2021 (disputed)</span><div class="t"><i style="width:42.9%;background:#7fd3ee"></i></div><span class="v">+1.0e27</span></div>
+<div class="rung"><span>White 2012 (not peer reviewed)</span><div class="t"><i style="width:4.5%;background:#ffb48a"></i></div><span class="v">−700</span></div>
+</div>
+<div class="axis"><span>1</span><span>10²¹</span><span>10⁴²</span><span>10⁶³</span></div>
+</div>
+</div>
+</header>
+
+<div class="wrap"><nav class="scroll" aria-label="Sections">
+<a href="#plain">Plain idea</a><a href="#warp">Warp designs</a><a href="#problems">Three problems</a><a href="#worm">Wormholes</a><a href="#real">The real road</a><a href="#sails">Sails and Starshot</a><a href="#fringe">Fringe claims</a><a href="#scorecard">Scorecard</a><a href="#medium">The medium view</a><a href="#research">For researchers</a><a href="#run">Run it</a><a href="#sources">Sources</a>
+</nav></div>
+
+<section class="band" id="plain">
+<div class="wrap cols">
+<div>
+<h2>The plain idea</h2>
+<p>A rocket works by throwing stuff backward. The faster it throws, the less fuel it needs. That one rule, the rocket equation, is why chemical rockets can't reach the stars: their exhaust is slow, so the fuel needed grows like a stack of zeros.</p>
+<p>A warp drive tries to cheat differently. Instead of moving the ship through space, it moves a patch of space with the ship sitting still inside it, like a person standing still on an airport walkway. Einstein's equations allow you to write down such a shape. The catch is that the equations then tell you what matter you'd need to make that shape, and the answer includes negative energy: stuff that weighs less than nothing.</p>
+<p>So the question for each idea on this page is the same: what does it need, and has anyone ever seen that thing in nature or in a lab?</p>
+</div>
+<div class="plain">
+<h3>Symbols and labels</h3>
+<p><b>c</b>: light speed, 299,792,458 m/s. <b>v<sub>s</sub></b>: bubble speed; <b>β</b> (beta) = v<sub>s</sub>/c. <b>R</b>: bubble radius. <b>Δ</b> (delta): bubble wall thickness. <b>G</b>: gravity's constant. <b>M☉</b>: one Sun mass, 1.99 × 10³⁰ kg. <b>M<sub>J</sub></b>: one Jupiter mass, 1.90 × 10²⁷ kg. <b>v<sub>e</sub></b>: exhaust speed. <b>I<sub>sp</sub></b>: specific impulse, exhaust speed divided by 9.81 m/s², in seconds. <b>Δv</b>: total speed change a rocket can make. <b>NEC / WEC</b>: null and weak energy conditions, the rules "no observer sees negative energy" in two strengths. <b>Shift</b>: in the math of warp drives, how fast space itself is sliding at each point.</p>
+<p><span class="lbl m">Measured</span> from data or a test. <span class="lbl m">Computed</span> worked out here. <span class="lbl o">Model</span> what a theory or paper claims. <span class="lbl f">Open</span> not settled.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="warp">
+<div class="wrap">
+<h2>Warp designs, 1994 to 2026</h2>
+<p>All of these are solutions written on paper. None has been built, and none has a known way to be built.</p>
+<table class="stack">
+<thead><tr><th>Design</th><th>Speed</th><th>Energy it needs</th><th>Status after review</th></tr></thead>
+<tbody>
+<tr><td>Alcubierre 1994</td><td>Any, including faster than light</td><td><span class="lbl m">Computed</span> −0.38 M☉ × β² for R = 100 m, Δ = 1 m; −4.6 × 10⁶² kg × β² when quantum rules force Δ down to 100 Planck lengths (Pfenning &amp; Ford 1997 got 6.2 × 10⁶² kg, same size)</td><td><span class="lbl o">Model</span> needs negative energy everywhere in the wall</td></tr>
+<tr><td>Van Den Broeck 1999</td><td>Faster than light</td><td>Tiny outside, big inside ("pocket"): under 3 M☉ negative</td><td><span class="lbl o">Model</span> still negative energy</td></tr>
+<tr><td>Natário 2002</td><td>Faster than light</td><td>No space expansion or squeeze at all; the ship "slides"</td><td><span class="lbl o">Model</span> still breaks the energy conditions (Santiago, Schuster &amp; Visser 2022)</td></tr>
+<tr><td>White 2012 (NASA talk)</td><td>Faster than light</td><td>About 700 kg negative, by making the wall thick and oscillating</td><td><span class="lbl f">Open</span> not peer reviewed; no follow-up result</td></tr>
+<tr><td>Lentz 2021</td><td>Faster than light</td><td>Claimed all positive; size scale C·β²R²/Δ, a few tenths of a Sun mass at R = 100 m, Δ = 1 m</td><td><span class="lbl f">Open</span> disputed: positivity only for one observer family; algebra errors reported (Celmaster &amp; Rubin)</td></tr>
+<tr><td>Fell &amp; Heisenberg 2021</td><td>Faster than light (shift 1.26)</td><td>9.25 × 10⁴³ J = 1.0 × 10²⁷ kg = 0.54 M<sub>J</sub>, about 1/1,900 of the Sun's rest energy (the paper says "four orders" smaller; our ratio is three)</td><td><span class="lbl f">Open</span> the paper itself says the weak condition fails in small regions and the setup would likely form a black hole</td></tr>
+<tr><td>Bobrick &amp; Martire 2021</td><td>Slower than light for positive energy</td><td>Cut the Alcubierre negative energy by about 100 times</td><td><span class="lbl o">Model</span> key lesson: "any warp drive requires propulsion"</td></tr>
+<tr><td>Fuchs et al. 2024</td><td>Constant speed, slower than light</td><td>Positive: a shell of 4.49 × 10²⁷ kg (2.365 M<sub>J</sub>) between R = 10 m and 20 m, flat inside</td><td><span class="lbl o">Model</span> meets all energy conditions in the paper; no way to start or stop it; a 2026 check found violations in the shell's transition layer</td></tr>
+</tbody>
+</table>
+<h3>The energy formula we checked</h3>
+<p>For Alcubierre's bubble, the energy density seen by observers who stay put in the bubble's frame is</p>
+<div class="eq">u = −(c⁴ / 8πG) · β² · (ρ² / 4r²) · (df/dr)²</div>
+<p>where f(r) is the bubble shape (1 inside, 0 outside) and ρ is distance from the travel axis. Adding it up over all space gives</p>
+<div class="eq">E = −(c⁴β² / 12G) ∫ r² (df/dr)² dr ≈ −c⁴β²R² / (18 G Δ)</div>
+<p><span class="lbl m">Computed</span> the full integral and the short form agree to 0.001% for R = 100 m, Δ = 1 m. The energy grows as R²/Δ: a thinner wall costs more, which is why the quantum limit on the wall makes the number explode. c⁴/G = 1.2 × 10⁴⁴ newtons, the largest force in physics, sets the scale. That's the "stiffness of space," and it's why bending space by hand is so expensive.</p>
+</div>
+</section>
+
+<section class="band" id="problems">
+<div class="wrap cols">
+<div>
+<h2>Three problems every faster-than-light design meets</h2>
+<h3>1. Negative energy is required</h3>
+<p><span class="lbl o">Model</span> Santiago, Schuster &amp; Visser (Phys. Rev. D 2022) proved that a generic warp drive breaks the null energy condition. The argument is geometric: observers riding at rest in space drift along paths that must spread and then come back together around the bubble, and only negative energy can do that. A 2026 review (Barzegar, Buchert &amp; Vigneron) lists 37 errors in the literature and shows a faster-than-light warp of the common type can't even have a well-behaved past and future. Another 2026 paper (Le) tested eight published shells; none passed all five physical checks.</p>
+<p><span class="lbl m">Measured</span> Negative energy does exist in small amounts: the Casimir effect between two plates (about 1.3 mPa of pull at 1 µm, from our high-voltage page). Quantum rules (Ford–Roman inequalities) limit how much and for how long. Nobody has a way to pile up Sun masses of it.</p>
+<h3>2. Horizons</h3>
+<p><span class="lbl o">Model</span> When the bubble goes faster than light, the people inside can't send a signal to the front wall. That wall acts like a horizon, so the crew can't steer or stop the bubble (Hiscock 1997; Everett &amp; Roman). Finazzi, Liberati &amp; Barceló (2009) found quantum radiation piles up at the front wall without limit, so the bubble destroys itself.</p>
+<h3>3. Time travel</h3>
+<p><span class="lbl o">Model</span> In Einstein's picture there's no single "now." Everett (1996) showed two faster-than-light warp trips can form a loop back into your own past. This is the deepest objection, and it's the one the medium view changes (see below).</p>
+</div>
+<div class="plain">
+<h3>What a researcher should take from 2021–2026</h3>
+<p>The "positive energy warp drive" headlines came from counting energy for only one family of observers (those at rest in the bubble frame). The energy conditions demand it for every observer. Once that's done, every faster-than-light design so far fails.</p>
+<p>The one solid positive-energy result, Fuchs et al. 2024, is honest about its limits: it's a heavy shell (2.4 Jupiter masses) coasting below light speed. It shows that matter can drag space a little, which ordinary spinning planets already do (frame dragging, measured by Gravity Probe B). It isn't a drive yet, because nobody has shown how to speed it up without negative energy or throwing mass out the back.</p>
+<p><b>Bottom line:</b> warp math is a great tool for studying energy rules in gravity, which is a unification question. It isn't a propulsion plan.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="worm">
+<div class="wrap cols">
+<div>
+<h2>Wormholes</h2>
+<p>A wormhole is a tunnel joining two places. Morris &amp; Thorne (1988) showed a tunnel you could pass through needs "exotic" matter at its throat, the same negative-energy problem.</p>
+<p><span class="lbl m">Computed</span> The size of the exotic mass scales as c²b/G, where b is the throat radius. That's about <b>1.3 × 10²⁷ kg, 0.7 Jupiter masses</b> for a 1 m throat, 7 Jupiters for 10 m. This is an order-of-magnitude scale, not an exact design number.</p>
+<p><span class="lbl o">Model</span> Maldacena, Milekhin &amp; Popov (2018) built a four-dimensional wormhole held open by quantum effects of charged massless particles. Maldacena &amp; Milekhin (2020) found "humanly traversable" ones in the Randall–Sundrum extra-dimension model. A 2026 study (Freivogel, Fumagalli &amp; Tomašević) found ordinary low-frequency signals are strongly blocked going through, while charged massless fermions pass almost freely.</p>
+<p><span class="lbl f">Open</span> These wormholes need new physics (extra dimensions or special particles), and there's no known way to make one. Our Greene topology page found the same thing for compact-dimension shortcuts: no usable signal advantage.</p>
+</div>
+<div class="plain">
+<h3>Wormhole vs warp, side by side</h3>
+<table>
+<thead><tr><th></th><th>Warp</th><th>Wormhole</th></tr></thead>
+<tbody>
+<tr><td>Needs negative energy?</td><td>Yes (if faster than light)</td><td>Yes, at the throat</td></tr>
+<tr><td>Scale for 1–100 m</td><td>0.4 M☉ to 10⁶² kg</td><td>~0.7 M<sub>J</sub> per metre of throat</td></tr>
+<tr><td>Time-travel risk</td><td>Yes in Einstein's picture</td><td>Yes in Einstein's picture</td></tr>
+<tr><td>Best current paper result</td><td>Slower-than-light positive shell</td><td>Quantum-held throat in special models</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="real">
+<div class="wrap">
+<h2>The real road: exhaust speed is everything</h2>
+<p>The relativistic rocket equation says the final speed is</p>
+<div class="eq">v / c = tanh( (v<sub>e</sub>/c) · ln(m<sub>start</sub>/m<sub>end</sub>) )</div>
+<p>At low speed this is the familiar Δv = v<sub>e</sub> ln(mass ratio). The last column shows how many zeros the mass ratio needs to reach 10% of light speed.</p>
+<table class="stack">
+<thead><tr><th>Engine</th><th>Exhaust speed</th><th>Δv at mass ratio 10</th><th>Mass ratio for 0.1c</th><th>Status (Dec 2026)</th></tr></thead>
+<tbody>
+<tr><td>Chemical, H₂/O₂</td><td class="n">4.4 km/s (450 s)</td><td class="n">10.2 km/s</td><td class="n">10²⁹⁶⁰</td><td><span class="lbl m">Measured</span> flying today</td></tr>
+<tr><td>Nuclear thermal</td><td class="n">8.8 km/s (900 s)</td><td class="n">20.3 km/s</td><td class="n">10¹⁴⁸⁰</td><td>DARPA/NASA DRACO (goal over 800 s) cancelled June 2025</td></tr>
+<tr><td>Hall thruster (Psyche's SPT-140)</td><td class="n">17.7 km/s (1,800 s)</td><td class="n">40.6 km/s</td><td class="n">10⁷⁴⁰</td><td><span class="lbl m">Measured</span> flying; up to 240 mN per thruster, 1,085 kg of xenon</td></tr>
+<tr><td>Direct Fusion Drive (study)</td><td class="n">98 km/s (10,000 s)</td><td class="n">226 km/s</td><td class="n">10¹³³</td><td><span class="lbl o">Model</span> concept; 2.5–5 N per MW (NASA) or 5–10 (company); 1,000 kg to Pluto in 4 yr</td></tr>
+<tr><td>Ideal D-He3 fusion, all energy to exhaust</td><td class="n">0.088c</td><td class="n">60,100 km/s</td><td class="n">3.1</td><td><span class="lbl m">Computed</span> physics limit; 0.39% of mass becomes energy</td></tr>
+<tr><td>Antimatter pion rocket</td><td class="n">0.33c (assumed)</td><td class="n">192,000 km/s</td><td class="n">1.36</td><td><span class="lbl f">Open</span> 1 g + 1 g gives 1.8 × 10¹⁴ J (43 kilotons); only tiny amounts have ever been made</td></tr>
+<tr><td>Photon rocket</td><td class="n">c</td><td class="n">294,000 km/s</td><td class="n">1.106</td><td><span class="lbl m">Computed</span> the limit, but 3.34 µN per kW is a very weak push</td></tr>
+</tbody>
+</table>
+<p><span class="lbl m">Computed</span> The DFD gap between 10¹³³ and the ideal 3.1 is the whole story: a real fusion engine throws most of its energy away as heat and slow propellant. Getting fusion products out the back directly, at a few percent of light speed, is the single biggest lever in realistic propulsion. Our numbers use the round I<sub>sp</sub> values in the table; the antimatter exhaust speed is an assumption from standard pion-rocket studies.</p>
+</div>
+</section>
+
+<section class="band alt" id="sails">
+<div class="wrap cols">
+<div>
+<h2>Sails: leave the engine at home</h2>
+<p>A sail carries no fuel. Light bounces off it and pushes. Sunlight at Earth's distance gives <b>4.54 µPa</b> if absorbed and <b>9.08 µPa</b> on a perfect mirror. <span class="lbl m">Computed</span> NASA's ACS3 sail (about 80 m², launched 2024) gets at most <b>0.73 mN</b>. <span class="lbl m">Measured</span> Japan's IKAROS measured about 1.1 mN in 2010.</p>
+<h3>Breakthrough Starshot, checked</h3>
+<p>The plan: a 100 GW laser array on the ground pushes a gram-scale sail to 20% of light speed, reaching Alpha Centauri in about 20 years.</p>
+<table>
+<tbody>
+<tr><td>Push on a mirror, 2P/c</td><td class="n">667 N</td></tr>
+<tr><td>Acceleration for 1 g total mass</td><td class="n">6.7 × 10⁵ m/s² (68,000 g)</td></tr>
+<tr><td>Time to 0.2c</td><td class="n">90 s</td></tr>
+<tr><td>Distance needed</td><td class="n">2.7 × 10⁹ m</td></tr>
+<tr><td>Distance the beam stays focused (1 km array, 4 m sail, 1.064 µm light)</td><td class="n">1.5 × 10⁹ m</td></tr>
+<tr><td>Sail energy / laser energy</td><td class="n">1.85 TJ / 9.0 TJ = 21%</td></tr>
+<tr><td>Trip time to Proxima (4.25 ly)</td><td class="n">21 years</td></tr>
+</tbody>
+</table>
+<p><span class="lbl m">Computed</span> With these round numbers, the sail needs 1.75 times more distance than the beam stays focused. It works if the total mass is under 0.57 g or the array is bigger. Published accelerations (10,000 g on Wikipedia, 40,000 g in Scientific American) differ because they assume different masses.</p>
+<p><span class="lbl m">Measured</span> Status: Scientific American reported in Sept 2025 that Starshot is on hold after about $4.5 million of the $100 million pledge was spent; a March 2026 essay by James Benford argues Phase I succeeded and Phase II should follow.</p>
+</div>
+<div class="plain">
+<h3>Why sails are the honest frontier</h3>
+<p>Sails are the only interstellar method on this page where every piece is known physics: light pressure is measured, lasers exist, thin films exist. The problems are engineering ones: a 100 GW laser at under 5 cents a watt (today about $100 a watt), a sail that survives 68,000 g and the heat, and aiming over a million kilometres.</p>
+<p>Magnetic and electric sails push off the solar wind instead of light. They're further from testing and only useful inside the Solar System, so we don't put numbers on them here.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="fringe">
+<div class="wrap">
+<h2>Fringe claims against replications</h2>
+<table class="stack">
+<thead><tr><th>Claim</th><th>What was claimed</th><th>What replication found</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>EmDrive (closed microwave cavity)</td><td>NASA Eagleworks 2016: 1.2 ± 0.1 mN per kW in vacuum, 360 times a photon rocket</td><td>TU Dresden 2021: thrust was a thermal effect warping the balance mounts; true value at least 1,000 times smaller than claimed, so below the photon rocket</td><td><span class="lbl f">Refuted</span></td></tr>
+<tr><td>Mach-effect thruster (Woodward)</td><td>Thrust from changing mass-energy in vibrating capacitors</td><td>TU Dresden 2021: no thrust beyond vibration and cable artifacts</td><td><span class="lbl f">Refuted</span></td></tr>
+<tr><td>Biefeld–Brown / lifters</td><td>Field-driven lift on charged capacitors</td><td>Ion wind in air (our high-voltage page: 0.18 N at 0.6 mA over 6 cm); null in vacuum (Talley 1990; Tajmar 2024, nanonewtons)</td><td><span class="lbl f">Air effect</span></td></tr>
+<tr><td>Ether wind, Greene topology, entangled lattices</td><td>Our own earlier checks</td><td>Momentum conserved; no usable push or signal</td><td><span class="lbl f">No thrust</span></td></tr>
+</tbody>
+</table>
+<h3>A one-line energy test for any "reactionless" drive</h3>
+<p><span class="lbl m">Computed</span> If a device gives a fixed thrust F per watt P, its kinetic energy rises at F·v per second while you supply P. Past the speed v = P/F it gains more energy than you put in. For the EmDrive's 1.2 mN/kW that speed is <b>833 km/s</b>. Earth already moves at 370 km/s against the cosmic microwave background, almost half of it. So a constant thrust-per-power above 1/c = 3.34 µN/kW is a perpetual motion machine, unless it pushes on something (light, a medium, a field) and gives that thing momentum. Use this test on any new claim.</p>
+</div>
+</section>
+
+<section class="band alt" id="scorecard">
+<div class="wrap">
+<h2>Propulsion scorecard: better units for judging any drive</h2>
+<p>Researchers judge engines with a handful of units: thrust per power (mN/kW), exhaust speed or I<sub>sp</sub>, Δv, specific power (W/kg) and mass ratio. They work, but each hides something. I<sub>sp</sub> has Earth's gravity baked in, mass ratios turn into towers of zeros, and N/kW needs a reference before you can tell whether a number is impossible. Below are the standard units, then <b>eight dimensionless figures we propose</b>. Each is a plain ratio, so it reads the same in any unit system, and each has a built-in "impossible" line.</p>
+<div class="cols">
+<div class="plain">
+<h3>The proposed figures, and why each is better</h3>
+<p><b>1. Photon multiple, Π = F·c / P.</b> Thrust times light speed over power. A photon rocket is exactly 1. <i>Why better than N/kW:</i> the impossible line is built in. A sealed box with no exhaust and nothing outside to push on must have Π ≤ 1. An exhaust rocket has Π ≈ 2η/β<sub>e</sub>, so a big Π means slow exhaust: lots of push, lots of fuel.</p>
+<p><b>2. Exhaust rapidity, β<sub>e</sub> = v<sub>e</sub>/c.</b> <i>Why better than I<sub>sp</sub>:</i> no 9.81 m/s² inside, and it is exact at any speed: each e-fold of mass (mass ratio × 2.718) adds rapidity β<sub>e</sub>. It ties to the rapidity on our circle-and-square page.</p>
+<p><b>3. E-folds, N = atanh(Δv/c) / β<sub>e</sub>.</b> Mass ratio = e<sup>N</sup>. <i>Why better than mass ratio:</i> it's a normal-sized number that adds across stages. Chemical to 0.1c is N = 6,816 instead of 10²⁹⁶⁰.</p>
+<p><b>4. Fuel energy fraction, ε</b> = energy released ÷ the fuel's rest energy. <i>Why it helps:</i> it sets a hard ceiling on exhaust speed, β<sub>max</sub> = √(1 − (1 − ε)²) ≈ √(2ε), whatever the engine design. Hydrogen-oxygen: ε = 1.5 × 10⁻¹⁰, ceiling 5.2 km/s. D-He3: ε = 0.0039, ceiling 0.088c.</p>
+</div>
+<div class="plain">
+<h3>&nbsp;</h3>
+<p><b>5. Kinetic efficiency, η<sub>KE</sub> = ½m<sub>end</sub>Δv² ÷ jet energy = x²/(eˣ − 1), with x = Δv/v<sub>e</sub>.</b> <i>Why it helps:</i> it shows the best match between exhaust and mission. It peaks at 0.648 when v<sub>e</sub> = Δv/1.594. Faster exhaust than that wastes energy, slower wastes fuel.</p>
+<p><b>6. Power-limited speed, v<sub>P</sub> = √(2ατ),</b> for specific power α (W/kg of power plant) over burn time τ. <i>Why better than W/kg:</i> it says straight away what speed the power plant can buy. At Kilopower's 6.7 W/kg, one year gives v<sub>P</sub> = 20.5 km/s. A 1 kW/kg fusion plant (assumed goal) would give 251 km/s.</p>
+<p><b>7. Medium-coupling number, M = (Π − 1) / ε<sub>LV</sub>.</b> For a sealed device that claims to push on space itself. ε<sub>LV</sub> = 10⁻¹⁷ is how unevenly light may move through any medium, from 2009 optical cavity tests. If the medium can grab at most that fraction of the device's light momentum, its extra Π is at most about ε<sub>LV</sub>. <i>M &gt; 1 means the claim needs more coupling than experiments allow.</i> <span class="lbl o">Model</span> a proposed order-of-magnitude test, not a theorem.</p>
+<p><b>8. Warp compactness, C = 2G|E| / (c⁴R).</b> <i>Why better than Sun masses:</i> C &gt; 1 means the bubble holds more energy than a black hole its own size would.</p>
+</div>
+</div>
+
+<h3>Score your own device</h3>
+<p>Pick a preset or type your own numbers. Leave exhaust speed at 0 for a device with no exhaust.</p>
+<div class="calc">
+<div class="ctl">
+<label for="pre">Preset</label>
+<select id="pre"></select>
+<label for="fN">Thrust (mN)</label><input id="fN" type="number" step="any" min="0" value="1.2">
+<label for="pW">Input power (kW)</label><input id="pW" type="number" step="any" min="0" value="1">
+<label for="ve">Exhaust speed (km/s, 0 = none)</label><input id="ve" type="number" step="any" min="0" value="0">
+<label for="al">Specific power of power plant (W/kg, optional)</label><input id="al" type="number" step="any" min="0" value="0">
+<label for="tau">Burn time (years)</label><input id="tau" type="number" step="any" min="0" value="1">
+<label for="dv">Mission Δv (km/s)</label><input id="dv" type="number" step="any" min="0" value="5.68">
+<div class="chips"><button type="button" class="copy" data-dv="5.68">LEO to low Mars orbit</button><button type="button" class="copy" data-dv="29979.2458">0.1c</button></div>
+</div>
+<div>
+<p id="verdict" class="verdict"></p>
+<div class="out" id="res"></div>
+</div>
+</div>
+<p class="small">The Mars Δv (5.68 km/s) is our own Hohmann calculation: 3.59 km/s to leave a 300 km Earth orbit, 2.09 km/s to capture into a 300 km Mars orbit, no aerobraking.</p>
+
+<h3>Every technology on this page, scored</h3>
+<div class="scroll"><table id="sct">
+<thead><tr><th>Technology</th><th>mN/kW</th><th>Π</th><th>v<sub>e</sub> km/s</th><th>β<sub>e</sub></th><th>N to Mars</th><th>N to 0.1c</th><th>η<sub>KE</sub> Mars</th><th>Other</th></tr></thead>
+<tbody></tbody>
+</table></div>
+<p class="small">Π for exhaust rockets counts input power where it is known (Hall, ion, DFD) and jet power otherwise (chemical, nuclear thermal, antimatter), so their Π is an upper value. Sails count the light power hitting them, which gives Π = 2 for a perfect mirror.</p>
+<h3>Checking the usual rules of thumb</h3>
+<ul class="checks">
+<li><b>fix</b><span>"Ion engines get about 50 mN/kW": NEXT gives 237 mN at 6.9 kW = <b>34 mN/kW</b>; the SPT-140 Hall thruster gives 280 mN at 4.5 kW = <b>62 mN/kW</b>. Higher exhaust speed means fewer mN per kW, so 30–60 mN/kW is the honest range.</span></li>
+<li><b>✓</b><span>"Chemical about 4.5 km/s": 450 s = 4.41 km/s; the fuel's own energy caps it near 5.2 km/s.</span></li>
+<li><b>fix</b><span>"Ion 20–50 km/s": SPT-140 17.7, NSTAR (Dawn) 30.4, NEXT 40.9 km/s. So 18–41 km/s for flown or qualified hardware.</span></li>
+<li><b>fix</b><span>"Fusion thousands of km/s": that is the physics ceiling (D-He3 0.088c = 26,500 km/s). The best studied engine (DFD) is about 100 km/s.</span></li>
+<li><b>✓</b><span>"LEO to Mars about 6 km/s": 5.68 km/s all-propulsive to low Mars orbit; 3.59 km/s just to leave.</span></li>
+<li><b>✓</b><span>"0.1c is 30,000 km/s": 29,979 km/s.</span></li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="medium">
+<div class="wrap cols">
+<div>
+<h2>What the medium view adds, and what it doesn't</h2>
+<p>Our locked hypothesis treats space as a physical medium (Lorentz ether, extended). Here's how each warp problem looks in that picture.</p>
+<h3>Adds: faster-than-light flow is normal</h3>
+<p><span class="lbl o">Model</span> In the medium picture, a warp shift is literally the medium flowing, the way water flows in a river. The "river model" of black holes, which our analogue black hole page uses, already has the medium falling inward faster than light inside every horizon, at speed √(2GM/r). So "the medium flows faster than c" is not the problem. Nothing in the medium has to break a speed limit; the ship sits still in its local patch.</p>
+<h3>Doesn't remove: what makes it flow that way</h3>
+<p><span class="lbl o">Model</span> The medium's flow is set by the energy and matter in it, through the same field equations. The Santiago–Schuster–Visser proof uses only the flow's geometry, so it applies just as well when you call the flow a medium. The only extra freedom is the medium's own stiffness (Einstein-aether c-numbers), and our aether shadow page found those are held below about 6 × 10⁻⁶. That is far too small to replace Sun masses of negative energy.</p>
+<p><span class="lbl o">Model</span> In a water tank you <i>can</i> make a bubble-shaped flow: you use a pump. Our analogue page found the same thing, the lab flow needs an outside push (the external potential). In gravity there is no outside of the medium to push from, so negative energy has to play the pump's role.</p>
+<h3>Doesn't remove: the need to push off something</h3>
+<p><span class="lbl o">Model</span> Bobrick &amp; Martire conclude "any warp drive requires propulsion." Our aether shadow page found the ether wind conserves momentum. Same conclusion: the medium is not free reaction mass.</p>
+</div>
+<div>
+<h3>Adds: no time-travel paradox</h3>
+<p><span class="lbl o">Model</span> This is the medium's biggest gift to the warp question. With a preferred "now" (part 4 of our hypothesis, the Bell page), faster-than-light trips are still ordered by the medium's own clock. Everett's two-trip time loop needs Einstein's freedom to pick any "now," which the medium takes away. So in the medium picture a superluminal bubble is expensive but not a paradox. <span class="lbl f">Open</span> whether quantum fields respect the preferred now strongly enough to stop a loop.</p>
+<h3>Adds: a smallest wall, if there's a grain</h3>
+<p><span class="lbl m">Computed</span> If the medium has a grain size, the bubble wall can't be thinner than it. Our grain page bounds a linear grain below 2 × 10⁻³⁶ m (smaller than the Planck-thin wall, 1.6 × 10⁻³³ m, so no help) and a quadratic grain below 2.9 × 10⁻²⁸ m. A wall at that quadratic limit still needs <b>−2.6 × 10⁵⁷ kg</b>: 17,000 times all the visible matter. A grain lowers the price but not enough.</p>
+<h3>Adds: a lab test for the horizon problem</h3>
+<p><span class="lbl f">Open</span> Our analogue black hole simulation found a grain cuts off the highest-frequency Hawking modes. The runaway at the warp front is made of exactly those modes. Whether a grain tames that runaway is a real, simulatable question (a flowing-fluid version of the warp front, in 1+1 dimensions).</p>
+<div class="plain">
+<h3>Scorecard</h3>
+<p><b>Adds:</b> intuitive flow picture; no time-travel paradox; a minimum wall size; a lab analogue for the horizon.<br><b>Leaves as is:</b> negative energy is still required; still must push on something; still billions of universes' worth of energy at the quantum wall limit.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="research">
+<div class="wrap cols">
+<div>
+<h2>For unification researchers</h2>
+<p>Warp metrics are useful as stress tests of energy conditions: they ask "what matter can bend space this way?" Three questions here link to unification work:</p>
+<p>1. Do the quantum inequalities (limits on negative energy) follow from a medium with a grain? If yes, they'd be a property of the medium, not an added rule. <span class="lbl f">Open</span></p>
+<p>2. Does a preferred foliation (the medium's "now") give a chronology-protection rule for free? Our scorecard says it removes the classical paradox. <span class="lbl f">Open</span> for quantum fields.</p>
+<p>3. The Fuchs shell shows positive matter can drag the medium at constant speed. What is the smallest exhaust needed to start it moving? That's a clean, computable question with the open-source Warp Factory toolkit (Helmerich et al. 2024).</p>
+</div>
+<div>
+<h2>For propulsion researchers</h2>
+<p>Ranked by physics readiness:</p>
+<p><b>1. Electric now:</b> Hall and ion thrusters fly today (Psyche). Gains come from power: nuclear electric or big solar.</p>
+<p><b>2. Beamed sails next:</b> all known physics; problems are laser cost, sail heat, and focusing over 10⁹ m.</p>
+<p><b>3. Fusion exhaust:</b> the 10¹³³ vs 3.1 gap is the prize. Direct-exhaust fusion at a few percent of c is where effort pays most.</p>
+<p><b>4. Antimatter:</b> best possible chemistry, but making and storing grams of it is far beyond anything done so far.</p>
+<p><b>5. Warp and wormholes:</b> no build path. Worth studying for what they teach about gravity's energy rules.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="run">
+<div class="wrap">
+<h2>Run it yourself</h2>
+<p>Every number on this page comes from <code>warp_numbers.py</code> (Python 3, numpy, scipy). It writes <code>warp_results.json</code>. It integrates the Alcubierre energy for any R and Δ, runs the relativistic rocket equation for each engine, works the Starshot beam numbers, and does the reactionless-drive energy test. <code>scorecard.py</code> scores every technology in standard units and the eight proposed figures, and writes <code>scorecard.json</code>, which the calculator above reads.</p>
+<pre id="cmd">pip install numpy scipy
+python3 warp_numbers.py
+python3 scorecard.py</pre>
+<button class="copy" id="cp" type="button">Copy commands</button>
+<h3>Checks done</h3>
+<ul class="checks">
+<li><b>✓</b><span>Full Alcubierre integral vs thin-wall formula: ratio 1.000008 at R = 100 m, Δ = 1 m.</span></li>
+<li><b>✓</b><span>Planck-thin wall result 4.6 × 10⁶² kg matches Pfenning &amp; Ford's 6.2 × 10⁶² kg in size (their wall definition differs slightly).</span></li>
+<li><b>✓</b><span>R = 100 m, Δ = 1 m result (0.38 M☉) matches Lentz's scaling "a few tenths of a Sun mass."</span></li>
+<li><b>✓</b><span>Fuchs mass 4.49 × 10²⁷ kg ÷ Jupiter mass = 2.365, same as the paper.</span></li>
+<li><b>✓</b><span>Relativistic rocket reduces to Δv = v<sub>e</sub> ln(R) at low speed (chemical: 10.16 km/s at ratio 10).</span></li>
+<li><b>✓</b><span>Calculator (JavaScript) matches scorecard.py for every preset (checked in a browser at 1280 and 390 px).</span></li>
+<li><b>✓</b><span>Photon thrust per power 1/c = 3.336 µN/kW, same value as our high-voltage page.</span></li>
+</ul>
+</div>
+</section>
+
+<section class="band alt" id="sources">
+<div class="wrap">
+<h2>Sources (checked Dec 2026)</h2>
+<ul>
+<li>Fuchs et al. 2024, Constant velocity physical warp drive solution, CQG 41 095013: <a href="https://arxiv.org/abs/2405.02709">arXiv:2405.02709</a></li>
+<li>Santiago, Schuster &amp; Visser 2022, Generic warp drives violate the null energy condition, PRD 105 064038: <a href="https://arxiv.org/abs/2105.03079">arXiv:2105.03079</a></li>
+<li>Bobrick &amp; Martire 2021, Introducing physical warp drives: <a href="https://arxiv.org/abs/2102.06824">arXiv:2102.06824</a></li>
+<li>Fell &amp; Heisenberg 2021, Positive energy warp drive from hidden geometric structures: <a href="https://arxiv.org/abs/2104.06488">arXiv:2104.06488</a></li>
+<li>Lentz, Hyper-fast positive energy warp drives: <a href="https://arxiv.org/abs/2201.00652">arXiv:2201.00652</a></li>
+<li>Barzegar, Buchert &amp; Vigneron 2026, General formalism, classification, and demystification of the current warp-drive spacetimes: <a href="https://arxiv.org/abs/2602.16495">arXiv:2602.16495</a></li>
+<li>Le 2026, On the boundary cost of source-consistent warp shells: <a href="https://arxiv.org/abs/2605.25417">arXiv:2605.25417</a></li>
+<li>Alcubierre drive overview, energy history (Pfenning–Ford, Van Den Broeck, White, horizons): <a href="https://en.wikipedia.org/wiki/Alcubierre_drive">Wikipedia</a></li>
+<li>Maldacena &amp; Milekhin 2020, Humanly traversable wormholes: <a href="https://arxiv.org/abs/2008.06618">arXiv:2008.06618</a>; Maldacena, Milekhin &amp; Popov 2018: <a href="https://arxiv.org/abs/1807.04726">arXiv:1807.04726</a>; Freivogel, Fumagalli &amp; Tomašević 2026: <a href="https://arxiv.org/abs/2606.12528">arXiv:2606.12528</a></li>
+<li>EmDrive replication (Tajmar, TU Dresden 2021): <a href="https://phys.org/news/2021-04-comprehensive-emdrive.html">phys.org</a>, <a href="https://en.wikipedia.org/wiki/EmDrive">Wikipedia</a></li>
+<li>Starshot status: <a href="https://www.scientificamerican.com/article/the-quiet-demise-of-breakthrough-starshot-a-billionaires-interstellar/">Scientific American 2025</a>, <a href="https://www.centauri-dreams.org/2026/03/10/starshot-is-a-success-part-ii/">Centauri Dreams Mar 2026</a>, <a href="https://en.wikipedia.org/wiki/Breakthrough_Starshot">Wikipedia</a></li>
+<li>DRACO cancellation: <a href="https://breakingdefense.com/2025/06/darpas-draco-nuclear-propulsion-project-roars-no-more/">Breaking Defense, June 2025</a></li>
+<li>Psyche thrusters: <a href="https://www.jpl.nasa.gov/press-kits/psyche/mission/spacecraft/">JPL</a>, <a href="https://en.wikipedia.org/wiki/SPT-140">SPT-140</a></li>
+<li>Direct Fusion Drive: <a href="https://www.nasa.gov/general/fusion-enabled-pluto-orbiter-and-lander/">NASA NIAC 2017</a>, <a href="https://en.wikipedia.org/wiki/Direct_Fusion_Drive">Wikipedia</a></li>
+<li>ACS3 solar sail: <a href="https://planetary.org/space-missions/acs3">Planetary Society</a></li>
+</ul>
+</div>
+</section>
+
+<footer><div class="wrap">Part of the space-as-a-medium project. Related pages: high-voltage experiments (lifters, EmDrive scorecard), the flowing-ether shadow number (ether wind), the sonic black hole (analogue horizons), the grain-size prediction, Bell tests and a preferred now.</div></footer>
+<script>
+{
+const b=document.getElementById('cp');
+b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('cmd').textContent);b.textContent='Copied'}catch(e){b.textContent='Select the text to copy'}});
+}
+</script>
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px;align-items:start;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px}
+@media(max-width:880px){.calc{grid-template-columns:minmax(0,1fr)}}
+.calc input,.calc select{width:100%;min-height:44px;font:16px Inter,sans-serif;padding:6px 10px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.verdict{font-weight:600;font-size:17px;margin:0 0 6px;padding:10px 12px;border-radius:10px;background:var(--ok);color:var(--okt)}
+.verdict.bad{background:var(--no);color:var(--not)}.verdict.mid{background:var(--bd);color:var(--bdt)}
+.out{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.small{font-size:14px;color:var(--soft)}
+#sct td,#sct th{white-space:nowrap}#sct td:first-child{white-space:normal;min-width:12em}
+.checks b{min-width:2.8em}
+</style>
+<script type="application/json" id="scdata">{"eps_LV": 1e-17, "dv_mars_kms": 5.682148890897979, "dv_dep_kms": 3.591198851206262, "dv_arr_kms": 2.090950039691717, "dv_01c_kms": 29979.2458, "etaKE_max": 0.6476102165236389, "x_best": 1.594, "tech": [{"name": "Chemical H2/O2 (RL10 class)", "kind": "exhaust", "note": "Pi counts jet power only; chemical energy limit gives at most ~5 km/s", "label": "Measured", "Pi": 135868.07116571438, "mN_per_kW": 453.2071022470965, "ve_kms": 4.4129925, "isp": 449.99999999999994, "beta_e": 1.4720158503787308e-05, "N_mars": 1.2875954109549015, "N_01c": 6816.186639923788, "log10R_01c": 2960.232245341568, "etaKE_mars": 0.631807532542893, "eta_jet": 1.0, "eps": 1.4909510751118488e-10, "beta_ceiling": 1.7268182858869876e-05}, {"name": "Nuclear thermal (DRACO goal)", "kind": "exhaust", "note": "exhaust set by reactor temperature (~2,700 K), not fuel energy; cancelled 2025", "label": "Model", "Pi": 67934.03560493742, "mN_per_kW": 226.60355119719998, "ve_kms": 8.825985, "isp": 899.9999999999999, "beta_e": 2.9440317007574616e-05, "N_mars": 0.6437977054774507, "N_01c": 3408.093319961894, "log10R_01c": 1480.116122670784, "etaKE_mars": 0.4586443852555557, "eta_jet": 1.0}, {"name": "Hall thruster SPT-140 (Psyche)", "kind": "exhaust", "note": "280 mN at 4.5 kW max (Wikipedia; JPL quotes up to 240 mN)", "label": "Measured", "Pi": 18653.752942222225, "mN_per_kW": 62.222222222222236, "ve_kms": 17.65197, "isp": 1799.9999999999998, "beta_e": 5.888063401514923e-05, "N_mars": 0.32189885273872537, "N_01c": 1704.046659980947, "log10R_01c": 740.058061335392, "etaKE_mars": 0.2728641948864503, "eta_jet": 0.549172454203526}, {"name": "Gridded ion NEXT", "kind": "exhaust", "note": "237 mN at 6.9 kW, Isp 4,170 s", "label": "Measured", "Pi": 10297.219209565217, "mN_per_kW": 34.347826086956516, "ve_kms": 40.8937305, "isp": 4170.0, "beta_e": 0.00013640680213509573, "N_mars": 0.13894914506707567, "N_01c": 735.5597093442937, "log10R_01c": 319.4495228785865, "etaKE_mars": 0.12951919672333753, "eta_jet": 0.7023053641561471}, {"name": "Nuclear electric (Kilopower 10 kWe + ion)", "kind": "exhaust", "note": "10 kWe for 1,500 kg design mass = 6.7 W/kg; KRUSTY 1 kWe tested 2018", "label": "Model", "Pi": 10297.219209565217, "mN_per_kW": 34.347826086956516, "ve_kms": 40.8937305, "isp": 4170.0, "beta_e": 0.00013640680213509573, "N_mars": 0.13894914506707567, "N_01c": 735.5597093442937, "log10R_01c": 319.4495228785865, "etaKE_mars": 0.12951919672333753, "eta_jet": 0.7023053641561471, "alpha": 6.666666666666667, "vP_1yr_kms": 20.51263025552793}, {"name": "Direct Fusion Drive (study)", "kind": "exhaust", "note": "2.5 to 5 N/MW (NASA NIAC); fuel ceiling is D-He3", "label": "Model", "Pi": 749.481145, "mN_per_kW": 2.5, "ve_kms": 98.0665, "isp": 10000.0, "beta_e": 0.0003271146334174958, "N_mars": 0.05794179349297055, "N_01c": 306.7283987965704, "log10R_01c": 133.21045104037054, "etaKE_mars": 0.05627937729363882, "eta_jet": 0.1225831281716382, "eps": 0.003917591801878737, "beta_ceiling": 0.08842983703610137}, {"name": "Fusion electric (assumed 1 kW/kg goal)", "kind": "exhaust", "note": "specific power is an assumption, not a measured value", "label": "Model", "Pi": 5995.848988423085, "mN_per_kW": 19.999999427681015, "ve_kms": 100.0, "isp": 10197.162129779283, "beta_e": 0.00033356409519815205, "N_mars": 0.056821488915783966, "N_01c": 300.7978052058387, "log10R_01c": 130.63482696950499, "etaKE_mars": 0.05522243549343287, "eta_jet": 1.0, "alpha": 1000, "vP_1yr_kms": 251.22738704209777}, {"name": "Antimatter pion rocket", "kind": "exhaust", "note": "exhaust 0.33c assumed; eps = 1 counts annihilation of both halves", "label": "Model", "Pi": 5.89085130912368, "mN_per_kW": 0.0196497648687469, "ve_kms": 98931.51114, "isp": 10088206.588386452, "beta_e": 0.33, "N_mars": 5.743517738789486e-05, "N_01c": 0.3040465082759866, "log10R_01c": 0.13204572078621235, "etaKE_mars": 5.743352799700573e-05, "eta_jet": 1.0, "eps": 1.0, "beta_ceiling": 1.0}, {"name": "Photon rocket", "kind": "photon", "note": "", "label": "Computed", "Pi": 1.0, "mN_per_kW": 0.0033356409519815205, "ve_kms": 299792.458, "isp": 30570322.995110463, "beta_e": 1.0, "N_mars": 1.8953608538005305e-05, "N_01c": 0.10033534773107558, "log10R_01c": 0.04357508785945008, "etaKE_mars": 1.895342891666482e-05, "eta_jet": 1.0, "eps": 1.0, "beta_ceiling": 1.0}, {"name": "Solar sail (ideal mirror)", "kind": "sail", "note": "P counts sunlight hitting the sail; IKAROS ~1.1 mN, ACS3 80 m2 at most 0.73 mN", "label": "Measured", "Pi": 2.0, "mN_per_kW": 0.006671281903963041}, {"name": "Laser sail (Starshot plan)", "kind": "sail", "note": "kinetic efficiency 21% at 1 g, 100 GW (warp_numbers.py)", "label": "Model", "Pi": 2.0, "mN_per_kW": 0.006671281903963041}, {"name": "EmDrive, Eagleworks 2016 claim", "kind": "closed", "note": "Dresden 2021: at least 1,000 times lower", "label": "Refuted", "Pi": 359.7509496, "mN_per_kW": 1.2, "M": 3.587509496e+19}, {"name": "EmDrive, Dresden 2021 limit", "kind": "closed", "note": "upper limit; consistent with zero", "label": "Measured", "Pi": 0.3597509496, "mN_per_kW": 0.0012, "M": -6.402490504e+16}], "warp": [{"name": "Alcubierre R 100 m, wall 1 m", "E_kg": 7.481e+29, "R": 100, "C": 11.111020994655346}, {"name": "Alcubierre R 100 m, Planck-thin wall", "E_kg": 4.629e+62, "R": 100, "C": 6.87513917715006e+33}, {"name": "Fuchs 2024 shell (outer R 20 m)", "E_kg": 4.49e+27, "R": 20, "C": 0.33343459608342807}]}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('scdata').textContent);
+const c=299792458,yr=3.15576e7,eLV=D.eps_LV;
+const $=i=>document.getElementById(i);
+const sup=n=>String(n).replace(/-/g,'⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const f=x=>{if(x==null||!isFinite(x))return '—';const a=Math.abs(x);if(a===0)return '0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));return (x/10**e).toFixed(2)+' × 10'+sup(e)}return a>=100?x.toFixed(0):a>=10?x.toFixed(1):x.toPrecision(3)};
+const PiEx=b=>{if(b>=1)return 1;const g=1/Math.sqrt(1-b*b);return g*b/(g-1)};
+const efolds=(dv,ve)=>Math.atanh(dv/c)/(ve/c);
+const etaKE=(dv,ve)=>{const x=dv/ve;return x<700?x*x/Math.expm1(x):0};
+function calc(){
+ const F=+$('fN').value/1e3,P=+$('pW').value*1e3,ve=+$('ve').value*1e3,al=+$('al').value,tau=+$('tau').value,dv=Math.min(+$('dv').value*1e3,0.999999*c);
+ const Pi=P>0?F*c/P:NaN;const cells=[];let v='',cls='';
+ cells.push(['Thrust per power',f(F/P*1e6)+' mN/kW'],['Photon multiple Π',f(Pi)]);
+ if(ve>0){const b=ve/c,N=efolds(dv,ve),ej=Pi/PiEx(b);
+  cells.push(['Exhaust rapidity β<sub>e</sub>',f(b)],['I<sub>sp</sub>',f(ve/9.80665)+' s'],['E-folds N for this Δv',f(N)],['Mass ratio',N/Math.LN10<5?f(Math.exp(N)):'10'+sup(Math.round(N/Math.LN10))],['Kinetic efficiency η<sub>KE</sub>',f(etaKE(dv,ve))],['Jet efficiency implied',f(ej)]);
+  if(ej>1.0001){v='Impossible as stated: more thrust per watt than its own exhaust can carry (jet efficiency '+f(ej)+').';cls='bad'}
+  else{const x=dv/ve;v=x>3?'Works, but the exhaust is slow for this mission: N = '+f(N)+' e-folds of mass.':x<0.3?'Works, but the exhaust is faster than this mission needs: most energy goes into the exhaust.':'Good match of exhaust speed to mission (best is v_e = Δv/1.59).';cls=x>3||x<0.3?'mid':''}}
+ else{const M=(Pi-1)/eLV;cells.push(['Medium-coupling number M',Pi>1.001?f(M):'≤ 0 (no anomaly)']);
+  if(Pi>1.001){v='No exhaust and Π = '+f(Pi)+' > 1: it must push on something outside. Pushing on the medium would need '+f(M)+' times more coupling than light-speed tests allow.';cls='bad'}
+  else{v='Allowed: Π ≤ 1 is what a sealed box can get by giving off light.';cls=''}}
+ if(al>0){const vp=Math.sqrt(2*al*tau*yr);cells.push(['Power-limited speed v<sub>P</sub>',f(vp/1e3)+' km/s'],['v<sub>P</sub> ÷ mission Δv',f(vp/dv)])}
+ $('verdict').textContent=v;$('verdict').className='verdict '+cls;
+ $('res').innerHTML=cells.map(([k,x])=>`<div>${k}<b>${x}</b></div>`).join('');
+}
+const pres=[{n:'EmDrive claim (Eagleworks 2016)',F:1.2,P:1,ve:0,al:0},{n:'EmDrive Dresden 2021 limit',F:0.0012,P:1,ve:0,al:0},{n:'Photon rocket (flashlight)',F:0.0033356,P:1,ve:0,al:0},{n:'Gridded ion NEXT',F:237,P:6.9,ve:40.89,al:0},{n:'Hall SPT-140',F:280,P:4.5,ve:17.65,al:0},{n:'NEXT on Kilopower (6.7 W/kg)',F:237,P:6.9,ve:40.89,al:6.67},{n:'Direct Fusion Drive (2.5 N/MW)',F:2500,P:1000,ve:98.07,al:0},{n:'Fusion electric (1 kW/kg goal)',F:20000,P:1000,ve:100,al:1000},{n:'Your own device',F:1,P:1,ve:0,al:0}];
+$('pre').innerHTML=pres.map((p,i)=>`<option value="${i}">${p.n}</option>`).join('');
+$('pre').addEventListener('change',e=>{const p=pres[+e.target.value];$('fN').value=p.F;$('pW').value=p.P;$('ve').value=p.ve;$('al').value=p.al;calc()});
+for(const i of['fN','pW','ve','al','tau','dv'])$(i).addEventListener('input',calc);
+for(const b of document.querySelectorAll('[data-dv]'))b.addEventListener('click',()=>{$('dv').value=b.dataset.dv;calc()});
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const other=r=>[r.eps!=null?'ε '+f(r.eps)+', ceiling '+f(r.beta_ceiling)+'c':'',r.vP_1yr_kms!=null?'v<sub>P</sub> 1 yr '+f(r.vP_1yr_kms)+' km/s':'',r.M!=null?'M '+(r.M>0?f(r.M):'≤ 0'):'',r.eta_jet!=null&&r.eta_jet<0.999?'jet eff. '+f(r.eta_jet):''].filter(Boolean).join('; ');
+const rows=D.tech.map(r=>`<tr><td>${esc(r.name)} <span class="small">${esc(r.label)}</span></td><td>${f(r.mN_per_kW)}</td><td>${f(r.Pi)}</td><td>${f(r.ve_kms)}</td><td>${f(r.beta_e)}</td><td>${f(r.N_mars)}</td><td>${f(r.N_01c)}</td><td>${f(r.etaKE_mars)}</td><td>${other(r)}</td></tr>`);
+rows.push(...D.warp.map(w=>`<tr><td>${esc(w.name)} <span class="small">Model</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>compactness C ${f(w.C)}</td></tr>`));
+document.querySelector('#sct tbody').innerHTML=rows.join('');
+calc();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+</body>
+</html>
