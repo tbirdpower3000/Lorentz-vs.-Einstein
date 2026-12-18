@@ -119,14 +119,46 @@ A smooth-medium reference was computed with the same equation on a very fine rad
 
 ![Annihilation in 3D](results/annihilation_3d_compare.png)
 
+## Step 6. Does a spinning body drag the medium around it? (frame dragging, 192³)
+
+Gravity Probe B watched gyroscopes orbiting the spinning Earth and found them turned by **37.2 ± 7.2 milliarcseconds a year**, against 39.2 from general relativity (the Lense–Thirring effect, Ω = 2GJ/c²r³ in the plane of a spinning body). Any medium theory of gravity has to give this. The project's gravity page says a medium in which gravity is only a change of index n(x) (a scalar) gives zero, and fails. This step tests that on the lattice. [`frame_dragging_3d.py`](frame_dragging_3d.py)
+
+**How.** Units c = 1, grain a = 1/3, 192³ cells.
+1. *The spinning body is made of the medium's own field:* a two-component (complex) Klein–Gordon wave held on a ring of radius 6, circulating with winding +6 or −6. Its energy E and angular momentum J are measured from the evolving field and time-averaged.
+2. *The medium's response* is computed from those measured averages: the index n = 1 + 2G·(energy potential), and, in the flowing version, a swirl u of the medium with ∇²u = −16πG·(momentum density), the coefficient linear general relativity uses.
+3. *The gyroscope* is a standing wave cos 3θ held on a second ring of radius 16. It is evolved on the GPU in the medium (n and u enter its wave equation the way a moving refractive medium does) and the angle of its pattern is tracked for 400 time units. The cos 3θ pattern is used because the cubic grain itself splits cos 4θ from sin 4θ, which would fake a turn.
+
+| | Measured |
+|---|---|
+| Spinning body: E, J, J/E against m/ω (theory) | 1.532, ±4.497, 2.94 against 3.02 (the ring is not a pure mode) |
+| Energy density of spin + against spin − | identical to 2.6 × 10⁻³ of its peak (the grain); its momentum density reverses |
+| Energy and J drift over the source run | 1.5 × 10⁻³, 2.4 × 10⁻³ |
+| G chosen so the swirl at the probe is 0.01 c | G = 0.285, n − 1 = 0.057 at the probe |
+
+| Gyroscope turn rate | Ω (rad per time unit) | ÷ linear GR for this body |
+|---|---|---|
+| No gravity (control) | 1.4 × 10⁻¹² | 0.000 |
+| Still scalar medium (index only) | 1.4 × 10⁻¹⁰ | 0.000 |
+| Flowing medium, spin + | +6.813 × 10⁻⁴ | **+1.006** |
+| Flowing medium, spin − | −6.813 × 10⁻⁴ | **−1.006** |
+
+* **The still scalar medium fails GP-B.** The index it makes depends only on where the energy is, and that is the same whichever way the body spins, so it cannot know which way to turn a gyroscope. The measured turn is zero to 2 parts in 10⁷ of the needed rate. GP-B saw 37 mas/yr; this medium gives 0. *measured (simulation)*
+* **A medium that flows, pushed by moving matter, passes.** The gyroscope turns at 1.006 times the GR rate for this body, and reverses exactly when the spin reverses. Against the point-body formula 2GJ/r³ the ratio is 1.085; that 8% is the ring's size (a ring of radius 6 seen from 16 drags 5.8% more than a point with the same J, computed separately) plus the probe's own width. *measured (simulation), checked against the formula*
+* **Be clear what passes.** The flowing medium passes because its flow law was given the GR coefficient (16πG). What the lattice shows on its own is that a wave in a swirling medium is carried round at the swirl rate, and that an index alone carries nothing. The coefficient itself has to come from the theory; a medium flow law with any other number would miss GP-B by the same factor. *derived*
+* **What this asks of the medium.** Frame dragging needs the medium to carry a direction, not just a density: at least a flow (vector) field set by momentum. That is enough for the steady drag tested here. Gravitational waves with two polarizations (seen by LIGO) need more, a tensor (spin 2), which this test does not check. *derived*
+* **Scaled to the real world**, the passing flow law gives Earth's GR value, 39.2 mas/yr for GP-B, inside the measured 37.2 ± 7.2. For the rotating-mercury page's bench rotor (20 cm radius, 2400 rpm, J = 855 kg m²/s) it gives a drag of 5 × 10⁻²² rad/s at the centre, 3 × 10⁻⁶ mas/yr: about 10⁷ times too small for any gyroscope that exists. The still scalar medium gives 0 for both. *derived*
+
+![Frame dragging on the lattice](results/frame_dragging_3d.png)
+
 ## What to take from this
 
 1. **Contraction, slower clocks and E = γmc² come out of a medium of springs and weights in 3D, not only in the 1D workbook.** The 3D clock is not an exact solution, and it still ticks slower by γ to under 1%. *measured (simulation)*
 2. **A grain gives matter a top speed below c**, 1 − v_max ≈ m a/2, different along an axis and a diagonal. Light has no such gap. This is a sharper signature than the light delay the grain page uses: it grows with mass, and it breaks rotation symmetry. *derived, checked by simulation*
 3. **The grain breaks things gradually and in a fixed order**: first the speed circle bends by (ka)⁴, then very fast objects stop contracting when they are about two grains thin, then they stop speeding up. *measured (simulation)*
 4. **Annihilation in φ⁴ produces massive ripples, not light**, as the workbook warned (Step 2c), and a grain makes it radiate more, and unevenly by direction. A model where annihilation makes photons needs a second, massless field coupled to the first.
+5. **A medium whose only gravity is an index fails Gravity Probe B**: it cannot turn a gyroscope at all. A medium that flows when matter moves through it, with the right strength, turns the gyroscope at the GR rate. So the medium needs a flow (at least a vector field), and the right flow strength is an input, not yet an output. *measured (simulation)*
 
-**What this does not show.** These are the workbook's toy equations, with one real scalar field. They do not contain electromagnetism, spin, quantum mechanics or gravity, and nothing here measures the real vacuum. The grain sizes used (a = 0.075 to 0.2 ℓ) are enormous compared with any grain the real world could have. They were chosen so the effects are big enough to see; the formulas in Step 2 say how they shrink.
+**What this does not show.** These are the workbook's toy equations, with one real scalar field. They do not contain electromagnetism, spin or quantum mechanics; gravity enters only in Step 6, as a weak index and flow added by hand, and nothing here measures the real vacuum. The grain sizes used (a = 0.075 to 0.2 ℓ) are enormous compared with any grain the real world could have. They were chosen so the effects are big enough to see; the formulas in Step 2 say how they shrink.
 
 ## Run it yourself
 
@@ -140,6 +172,7 @@ python annihilation_3d.py 256 0.2        # about 1 min;  python annihilation_3d.
 python bubble_radial.py                  # smooth reference, CPU, seconds
 python annihilation_3d.py compare        # the comparison plot
 python grain_speed_cap.py                # no GPU
+python frame_dragging_3d.py              # about 25 min, 192³
 ```
 
 Needs an NVIDIA card with about 6 GB free for the 512³ runs. Consumer GeForce cards run float64 at 1/64 speed, so the fields are float32 and only the sums are float64. Every run prints its energy drift; all were below 2 × 10⁻³ (most below 10⁻⁴).
@@ -149,4 +182,5 @@ Needs an NVIDIA card with about 6 GB free for the 512³ runs. Consumer GeForce c
 - D. K. Campbell, J. F. Schonfeld, C. A. Wingate, "Resonance structure in kink-antikink interactions in φ⁴ theory", Physica D 9, 1 (1983).
 - P. Anninos, S. Oliveira, R. A. Matzner, "Fractal structure in the scalar λ(φ² − 1)² theory", Phys. Rev. D 44, 1147 (1991).
 - I. L. Bogolyubsky, V. G. Makhankov, JETP Lett. 24, 12 (1976); M. Gleiser, Phys. Rev. D 49, 2978 (1994); E. J. Copeland, M. Gleiser, H.-R. Müller, Phys. Rev. D 52, 1920 (1995).
+- C. W. F. Everitt et al., "Gravity Probe B: final results of a space experiment to test general relativity", Phys. Rev. Lett. 106, 221101 (2011).
 - Review of the kink-collision literature: T. I. Belova and A. E. Kudryavtsev, Phys. Usp. 40, 359 (1997); "Four decades of kink interactions in nonlinear Klein-Gordon models", [arXiv:1909.03128](https://arxiv.org/abs/1909.03128).
