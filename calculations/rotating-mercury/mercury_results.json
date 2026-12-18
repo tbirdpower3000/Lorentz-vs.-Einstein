@@ -1,0 +1,111 @@
+{
+ "check_shell": {
+  "numeric": 9.901547025491555e-23,
+  "analytic": 9.901547025491553e-23
+ },
+ "check_gpb": {
+  "predicted_mas_yr": 40.94017568750821,
+  "GR_quoted": 39.2,
+  "measured": "37.2 +/- 7.2"
+ },
+ "rotors": {
+  "bench": {
+   "R": 0.2,
+   "h": 0.1,
+   "rpm": 2400,
+   "omega": 251.32741228718345,
+   "rim_speed": 50.26548245743669,
+   "mass_kg": 170.07325989473708,
+   "J": 854.881446171798,
+   "rim_pressure_MPa": 17.097628923435952,
+   "KE_J": 107427.57083934154,
+   "KE_g_TNT": 25.675805649938226,
+   "Omega_LT_centre": 4.956748577364977e-22,
+   "Omega_LT_1cm_above": 3.525145890584924e-22,
+   "ratio_to_earth_rotation": 6.797408676858466e-18,
+   "potential_GM_c2R": 6.314956427348946e-25,
+   "swirl_speed_at_rim": 9.913497154729954e-23,
+   "gyro_turn_per_year_mas": 3.226457812557308e-06
+  },
+  "big": {
+   "R": 1.0,
+   "h": 1.0,
+   "rpm": 2865,
+   "omega": 300.02209841782525,
+   "rim_speed": 300.02209841782525,
+   "mass_kg": 42518.31497368426,
+   "J": 6378217.039797396,
+   "rim_pressure_MPa": 609.1197273006513,
+   "KE_J": 956803030.2221723,
+   "KE_g_TNT": 228681.41257700103,
+   "Omega_LT_centre": 2.3418871197065118e-20,
+   "Omega_LT_1cm_above": 1.5365979354621097e-20,
+   "ratio_to_earth_rotation": 3.2115334435983414e-16,
+   "potential_GM_c2R": 3.157478213674473e-23,
+   "swirl_speed_at_rim": 2.3418871197065118e-20,
+   "gyro_turn_per_year_mas": 0.00015243863745700007
+  },
+  "LZT_mirror": {
+   "R": 3.0,
+   "h": 0.0015,
+   "rpm": 7.0588235294117645,
+   "omega": 0.7391982714328924,
+   "rim_speed": 2.2175948142986774,
+   "mass_kg": 573.9972521447376,
+   "J": 1909.3399946667905,
+   "rim_pressure_MPa": 0.033278256987656483,
+   "KE_J": 705.6904118176898,
+   "KE_g_TNT": 0.16866405636178053,
+   "Omega_LT_centre": 4.200162198268708e-25,
+   "Omega_LT_1cm_above": 4.171176804095363e-25,
+   "ratio_to_earth_rotation": 5.759868293723712e-21,
+   "potential_GM_c2R": 1.4208651961535128e-25,
+   "swirl_speed_at_rim": 1.2600486594806125e-24,
+   "gyro_turn_per_year_mas": 2.7339789232997672e-09
+  }
+ },
+ "k_geom_h_eq_R": 7.766444154901873,
+ "R_needed_1e-12_v100": 128111255.1895432,
+ "R_needed_1e-12_v300": 42703751.72984773,
+ "R_needed_GPB_level_v300": 243838.42237743057,
+ "earth_drag_surface_eq": 1.6828256328193445e-14,
+ "counter_rotating_centre": 0.0,
+ "em": {
+  "faraday_emf_V": 5.026548245743669,
+  "Rm": 13.138417378730153,
+  "Hartmann": 5214.359259166953,
+  "Reynolds": 88927194.71620238,
+  "magnetic_braking_time_s": 0.013013461538461538,
+  "barnett_equiv_field_T": 1.4289547009159846e-09,
+  "barnett_magnetisation_T": 4.058231350601396e-14,
+  "london_moment_T": 2.8579094018319692e-09,
+  "stewart_tolman_emf_V": 5.715818803663939e-11,
+  "photon_rocket_uN_per_kW": 3.3356409519815204
+ },
+ "liquid_mirror": {
+  "LZT_focal_m": 8.973643138394127,
+  "LZT_f_if_8p5rpm": 6.188645308024349,
+  "LZT_period_for_f9": 8.512473699752485,
+  "ILMT_period_s_for_f8": 8.025637170356163,
+  "home_turntable_33rpm_focal_m": 0.40249715656062385,
+  "home_45rpm": 0.22080475234802927
+ },
+ "bucket_earth_rotation_dh_1m_wide_m": 2.905595693600427e-11,
+ "Hg_exhaust_1kV_m_s": 31016.37268019859,
+ "Hg_thrust_per_kW_beam_mN": 64.48207276271336,
+ "Xe_exhaust_1kV_m_s": 38338.03251316742,
+ "Xe_thrust_per_kW_beam_mN": 52.1675179683018,
+ "safety": {
+  "sat_mg_m3_20C": 13.991306838517245,
+  "x_over_TLV": 559.6522735406897,
+  "x_over_OSHA_ceiling": 139.91306838517244
+ },
+ "planet": {
+  "GR_arcsec_cy": 42.980761741718375,
+  "sun_LT_mas_cy": 1.019837848530456,
+  "spin_period_d": 58.646,
+  "orbit_d": 87.969,
+  "solar_day_d": 175.93800000000005,
+  "spin_rate": 1.2400172589167274e-06
+ }
+}
