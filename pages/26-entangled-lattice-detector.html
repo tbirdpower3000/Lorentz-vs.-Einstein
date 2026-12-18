@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entangled lattice as a medium detector</title>
+<meta name="claude:search" content="A sizing study for using a fine-grained lattice of entangled atoms or photons as a detector of a physical medium in space: a preferred-frame sidereal signal, a grain or dispersion signal, and leftover quantum non-equilibrium. It compares standard-quantum-limit and Heisenberg scaling with current optical clocks, GHZ states, spin squeezing and cluster states, checks the no-signalling theorem numerically, and has a calculator for how many atoms a detector needs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#08181c);--ink:light-dark(#0f2226,#e6f3f4);--soft:light-dark(#4b6468,#a9c3c6);
+--field:#0b3036;--fieldink:#ecf7f8;--alt:light-dark(#eef6f6,#0f2328);--rule:light-dark(#cfe2e3,#24444a);
+--acc:light-dark(#c63d1b,#ff8a63);--card:light-dark(#f7fbfb,#0d1f23);
+--ok:light-dark(#d7f0df,#16382a);--okt:light-dark(#11552e,#8fe0ae);
+--bd:light-dark(#fdf0c9,#3a2f10);--bdt:light-dark(#6b4d00,#f2cf6b);
+--no:light-dark(#fbdcd6,#45161a);--not:light-dark(#8a1c0e,#ff9c8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:20px}
+a{color:var(--acc);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(25px,3.2vw,36px)}h3{font-size:20px;margin:1.2em 0 .3em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding-block:clamp(28px,4vw,60px)}.alt{background:var(--alt)}
+p{max-width:72ch}
+header{background:var(--field);color:var(--fieldink);padding:clamp(26px,4vw,50px) 0 clamp(24px,3vw,40px)}
+header p{color:#cfe6e8;margin:.35em 0}header a{color:#ffb197}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kicker{font-size:15px;color:#9fd0d4;margin-bottom:10px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.fig{background:#124149;border-radius:12px;padding:12px 14px}
+.fig b{display:block;font:700 clamp(22px,2.6vw,30px)/1.1 "Space Grotesk",sans-serif;color:#fff}
+.fig span{font-size:14px;color:#bfe0e3}.fig.hot b{color:#ff9f80}
+.panel{background:#124149;border-radius:14px;padding:16px}
+.panel h2{font-size:20px;color:#fff;margin:0 0 4px}.panel .sub{font-size:14px;color:#bfe0e3;margin:0 0 8px}
+svg text{font-family:Inter,sans-serif}
+#chart{width:100%;height:clamp(340px,52vw,480px);display:block}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:#d5ecee;margin-top:6px}
+.key i{display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:4px}
+nav.scroll{display:flex;gap:18px;padding-block:12px;border-bottom:1px solid var(--rule);white-space:nowrap;font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(16px,2.4vw,32px)}
+.plain{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.plain h3{margin-top:0}
+.eq{font-family:"Space Grotesk",sans-serif;font-size:19px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;margin:.6em 0;overflow-x:auto;max-width:72ch}
+.lbl{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:1px 7px;margin-right:2px}
+.lbl.m{background:var(--ok);color:var(--okt)}.lbl.o{background:var(--bd);color:var(--bdt)}.lbl.f{background:var(--no);color:var(--not)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:grid;gap:8px;margin:.8em 0;max-width:780px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:10px;align-items:center;font-size:14.5px}
+.bar .t{background:var(--alt);border-radius:6px;height:22px;position:relative;overflow:hidden}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:6px}
+.bar .t i.g{background:#2f8f9a}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr)}}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:1em 0}
+.calc label{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
+.calc input,.calc select{width:100%;font-size:16px;padding:10px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);min-height:44px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.out div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.out b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif}
+.out span{font-size:14px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft)}
+.verdict{border-left:4px solid var(--acc);padding:4px 0 4px 14px;max-width:72ch}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+<div class="wrap hero">
+<div>
+<div class="kicker">Detector study · Can a fine-grained entangled lattice feel the medium?</div>
+<h1>An entangled lattice can sense the medium better, but only by a few times, and it can never send a signal</h1>
+<p>Your sand analogy is right about one thing: grind a cube into fine grains and the surface grows enormously. In an entangled lattice, the "surface" is the number of linked pairs, and it is the pairs that give the sensing power. When every pair is linked (a GHZ state), N atoms measure as well as N² separate ones would. That is <b>Heisenberg scaling</b>. Noise from the real world takes most of that back. The best gain ever measured is <b>8.4× in precision</b>, which covers <b>0.9 of the 9.6 powers of ten</b> between today's best preferred-frame test and the project's ε ≈ 10⁻³⁰ benchmark.</p>
+<div class="figs">
+<div class="fig"><b>N² vs N</b><span>sensing power with all pairs linked (GHZ) vs unlinked atoms, checked exactly up to 12 qubits</span></div>
+<div class="fig hot"><b>8.1×10¹⁰</b><span>atoms in one perfect GHZ state needed for ε = 10⁻³⁰ in a year. The record is 120 qubits.</span></div>
+<div class="fig"><b>7×10⁻¹⁶</b><span>largest change in Bob's results from Alice's choices over 200 settings: rounding error. No signal.</span></div>
+<div class="fig hot"><b>10⁻²⁰ m</b><span>smallest grain lab atoms can see today, against 1.8×10⁻³⁶ m already ruled out by cosmic rays</span></div>
+</div>
+</div>
+<div class="panel">
+<h2>How precision improves with lattice size</h2>
+<p class="sub">Smallest frequency shift a strontium-frequency detector can see in one year (1 s Ramsey time), against number of atoms N, log scale. Lower is better. Dots: today's records. Dashed lines: targets.</p>
+<svg id="chart" role="img" aria-label="Log-log chart of sensitivity against atom number for unentangled, best squeezing and Heisenberg scaling, with target lines"></svg>
+<div class="key"><span><i style="background:#9fd0d4"></i>unentangled, √N</span><span><i style="background:#ffd27a"></i>best squeezing ever measured (×8.4)</span><span><i style="background:#ff8a63"></i>perfect GHZ, N (no noise)</span></div>
+</div>
+</div>
+</header>
+
+<div class="wrap"><nav class="scroll" aria-label="Sections">
+<a href="#plain">Plain idea</a><a href="#pairs">Pairs are the surface</a><a href="#nosignal">No signal, checked</a><a href="#noise">What noise does</a><a href="#systems">Real systems</a><a href="#frame">Preferred-frame size</a><a href="#calc">Calculator</a><a href="#grain">Grain</a><a href="#valentini">Non-equilibrium</a><a href="#verdict">Verdict</a><a href="#sources">Sources</a>
+</nav></div>
+
+<section class="band" id="plain">
+<div class="wrap cols">
+<div>
+<h2>The plain idea</h2>
+<p>Every precision sensor counts something noisy: atoms that land in state "up" or "down", like coin flips. Flip N fair coins and the fraction of heads wobbles by about 1/√N. That wobble is the <b>standard quantum limit</b> (SQL). It is why a clock with a million atoms is a thousand times steadier than a clock with one.</p>
+<p>Entanglement links the coins so their wobbles cancel. In the best case, a GHZ state, all N atoms act as one giant atom that turns N times faster, so the wobble falls as 1/N. That is the <b>Heisenberg limit</b>. With a million atoms, it is another thousand times better than the SQL.</p>
+<p>A medium that space is made of would show up as a tiny shift in a clock or interferometer: a wobble with the 23 h 56 min sidereal day as the lab turns through the "medium wind", a speed change that depends on energy (grain), or broken quantum statistics (non-equilibrium). The lattice question is how small a shift it can see, and at what size.</p>
+</div>
+<div class="plain">
+<h3>Symbols on this page</h3>
+<p><b>N</b>: number of atoms or photons (nodes) in the lattice. <b>δ</b> (delta): the smallest fractional frequency shift you can see. <b>f₀</b>: clock frequency (strontium: 429 THz). <b>T</b>: Ramsey time, how long the atoms "listen" per shot. <b>T<sub>c</sub></b>: one full cycle including loading. <b>τ</b> (tau): total measuring time. <b>F</b>: Fisher information, the sensing power; δ ∝ 1/√F. <b>γ</b> (gamma): dephasing rate, how fast noise scrambles each atom. <b>ε</b> (epsilon): coupling of matter to motion through the medium. <b>ℓ</b>: grain size of the medium. <b>GHZ</b>: "all up + all down" state. <b>Cluster state</b>: lattice where each node is linked only to its neighbours.</p>
+<p><span class="lbl m">Measured</span> an experiment found it. <span class="lbl m">Computed</span> this page's script found it. <span class="lbl o">Model</span> a theory predicts it. <span class="lbl f">Open</span> nobody knows yet.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="pairs">
+<div class="wrap">
+<h2>Pairs are the surface area, and the boundary sets the entanglement</h2>
+<div class="cols">
+<div>
+<p>The sand numbers: a 1 cm cube cut into 1 µm grains makes 10¹² grains and exactly <b>10,000×</b> the surface area. N nodes have N(N−1)/2 pairs: 4,950 for 100 nodes, about 5×10¹¹ for a million.</p>
+<p>The pairs are where the sensing power lives. For a phase that turns all atoms together, the sensing power is the spread of the total spin, and it splits exactly into a "self" part and a "pairs" part:</p>
+<div class="eq">F = N + Σ<sub>i≠j</sub> ⟨z<sub>i</sub> z<sub>j</sub>⟩</div>
+<p>For 12 qubits in a GHZ state the script finds the self part = 12 and the pairs part = 132, one for each of the 132 ordered pairs. Total 144 = N². <span class="lbl m">Computed</span></p>
+<p>A <b>cluster-state lattice</b> (each node linked only to neighbours), the kind used for quantum computing, scores F = N, exactly like unlinked atoms, at N = 4, 8 and 12. Its pairs are linked in a way a uniform signal can't use. <b>A cluster lattice is a computer, not a sensor.</b> For sensing you want GHZ or squeezed states. <span class="lbl m">Computed</span></p>
+</div>
+<div>
+<h3>The area law, computed</h3>
+<p>How much a region of a lattice is entangled with the rest, in bits. A region of a cluster lattice is set by its <i>boundary</i>, like the sand's surface. A random state follows its <i>volume</i>.</p>
+<div class="scroll"><table class="stack" id="t2d"><thead><tr><th>Region of a 4×4 lattice</th><th>Sites</th><th>Bonds cut</th><th>Cluster (bits)</th><th>Random (bits)</th></tr></thead><tbody></tbody></table></div>
+<p class="note">The cluster value is never more than the bonds cut. A 1D chain: any middle block holds 2 bits (two cut bonds), however long. GHZ: always 1 bit. Area laws: Eisert, Cramer &amp; Plenio 2010.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="nosignal">
+<div class="wrap cols">
+<div>
+<h2>No signal, at any size: checked</h2>
+<p>Take an 8-qubit lattice. Alice holds 4 nodes and measures them in any bases she likes. Bob holds the other 4. The script tried 200 random sets of bases for GHZ, cluster and random states and compared Bob's local state each time.</p>
+<p>Largest change Bob could ever detect (trace distance): GHZ 6.9×10⁻¹⁶, cluster 6.7×10⁻¹⁶, random 6.9×10⁻¹⁶. That is floating-point rounding. Yet when Alice gets a <i>particular</i> result, Bob's matching state differs by trace distance 1.00, the maximum. <span class="lbl m">Computed</span></p>
+<p>So the correlations are fully nonlocal, and still nothing gets through. Bob only sees them after comparing notes over an ordinary channel. This is the no-signalling theorem (Ghirardi, Rimini &amp; Weber 1980), and it holds for any N because the sum over Alice's results always gives back the same Bob state. More grain adds sensing power, never a channel.</p>
+</div>
+<div class="plain">
+<h3>The one loophole in your picture</h3>
+<p>No-signalling assumes the Born rule: outcome probabilities = |ψ|². In the pilot-wave (Bohm–Valentini) version of your preferred-"now" picture, that rule is only a balance state. If some particles were out of balance, Alice's choice <i>would</i> shift Bob's results instantly. The <a href="https://claude.ai/artifact/J8NDmk5TGShwWNEp94X6TA">Settling to the Born rule</a> page simulated this: a 34× signal over noise for unbalanced particles, zero for balanced ones. <span class="lbl o">Model</span></p>
+<p>That makes an entangled lattice a <b>detector of non-equilibrium</b>, not a transmitter. See <a href="#valentini">the numbers below</a>.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="noise">
+<div class="wrap cols">
+<div>
+<h2>What noise does to the N² gain</h2>
+<p>A GHZ state turns N times faster, but it also loses its coherence N times faster: one flipped atom spoils the whole "giant atom". With independent dephasing at rate γ per atom, the best sensing power per second is</p>
+<div class="eq">GHZ: F/τ = max<sub>t</sub> N² t e<sup>−2Nγt</sup> = N/(2eγ)<br>unlinked: F/τ = max<sub>t</sub> N t e<sup>−2γt</sup> = N/(2eγ)</div>
+<p>The same. The script's numeric search gives a ratio of 1.000 at N = 1, 2, 4, 9, 20 and 100. The GHZ just uses N times shorter shots. <span class="lbl m">Computed</span> This is Huelga et al. (1997). The best possible entangled state then wins by only a fixed factor of about √e ≈ 1.65, and for any local noise the gain is capped at a constant, not N (Escher 2011; Demkowicz-Dobrzański 2012).</p>
+<p>The 2024 JILA/NIST tweezer clock saw exactly this: GHZ states of up to 9 atoms worked, and up to 4 beat the SQL, but fixed-size GHZ states "fail to improve" precision at the best dark time (Cao et al. 2024). <span class="lbl m">Measured</span></p>
+</div>
+<div>
+<h3>Where entanglement still helps</h3>
+<p>Optical clocks are often limited by the laser, not the atoms. When the atoms are cleaner than the laser, squeezing pays off at short shots, and that is where the measured gains below come from.</p>
+<p>It also helps against <b>common-mode noise</b>: two entangled ions in a "decoherence-free" pair share the same magnetic noise, and it cancels. That is how the first entangled-ion Lorentz test worked (Pruttivarasin et al. 2015). That experiment is the entangled-lattice detector in its smallest form, with N = 2.</p>
+<div class="bars" id="gainbars"></div>
+<p class="note">Bars: measured precision gain over the SQL, as an amplitude factor (log length). Full bar = 10×.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="systems">
+<div class="wrap">
+<h2>Real entangled systems today</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>System</th><th>Size</th><th>Entanglement result</th><th>Use for a medium detector</th></tr></thead><tbody id="tsys"></tbody></table></div>
+<p class="note">Numbers checked against the papers' abstracts or tables, Dec 2026. The 120-qubit GHZ is from arXiv 2510.09520 (IBM, 2025).</p>
+</div>
+</section>
+
+<section class="band alt" id="frame">
+<div class="wrap cols">
+<div>
+<h2>Sizing a preferred-frame (sidereal) detector</h2>
+<p>If matter couples to motion through the medium with strength ε, an atom's levels shift as the Earth turns through the "medium wind", a wobble repeating every 23 h 56 min. The precision formulas, with a Ramsey shot of length T repeated every T<sub>c</sub> for a total time τ:</p>
+<div class="eq">δ<sub>SQL</sub> = 1 / (2π f₀ T √(N τ/T<sub>c</sub>))<br>δ<sub>Heisenberg</sub> = 1 / (2π f₀ T N √(τ/T<sub>c</sub>))</div>
+<p><b>Check against a real clock.</b> JILA's two squeezed strontium ensembles compared at 1.25×10⁻¹⁵/√τ (Robinson et al. 2024). With about 8,500 atoms and a 1 s cycle, the formula matches if T = 3.2 ms. That is a realistic Ramsey time for that setup. <span class="lbl m">Computed</span></p>
+<p><b>Targets.</b> Electron Lorentz-violation coefficients: 2×10⁻¹⁹ from the entangled Ca⁺ pair (2015), 3.9×10⁻²¹ from Yb⁺ (2022, best on c<sub>XY</sub>). The project benchmark from neutron-spin tests is ε ≈ 10⁻³⁰. <span class="lbl m">Measured</span></p>
+</div>
+<div>
+<h3>Atoms needed, one year of data (T = 1 s, T<sub>c</sub> = 1.5 s)</h3>
+<div class="scroll"><table class="stack" id="tsize"><thead><tr><th>Target δ</th><th>Unentangled</th><th>Best squeezing</th><th>Perfect GHZ</th></tr></thead><tbody></tbody></table></div>
+<p class="note">The squeezing gain was measured with 5×10⁵ atoms, so that column only means something at large N.</p>
+<p>For ε = 10⁻³⁰: about 6.5×10²¹ unentangled atoms (roughly a gram of strontium in one coherent clock), 9.2×10¹⁹ with the best squeezing ever seen, or one perfect GHZ state of 8.1×10¹⁰ atoms. The largest GHZ ever made has 120 qubits at 56% fidelity. <span class="lbl m">Computed</span></p>
+<p class="note"><b>Two honest limits.</b> (1) This is the statistical floor only. Daily temperature and magnetic cycles leak into a sidereal search and set a systematic floor, already ~10⁻¹⁸–10⁻²¹ in the best experiments. (2) Strontium's clock states have J = 0, so they are blind to this kind of shift at first order. You need an anisotropic state, as Yb⁺ ²F₇/₂ or Ca⁺ D₅/₂ provide. The formula sets the scale; the atom has to be chosen to feel the signal.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="calc">
+<div class="wrap">
+<h2>Calculator: size your own lattice detector</h2>
+<p>Same formulas as the script. Change the lattice and see how far it reaches.</p>
+<div class="calc">
+<div><label for="cN">Atoms N</label><input id="cN" type="number" value="100000" min="1"></div>
+<div><label for="cT">Ramsey time T (s)</label><input id="cT" type="number" value="1" min="0.0001" step="any"></div>
+<div><label for="cTc">Cycle time T<sub>c</sub> (s)</label><input id="cTc" type="number" value="1.5" min="0.0001" step="any"></div>
+<div><label for="cTau">Measuring time</label><select id="cTau"><option value="86400">1 day</option><option value="2629800">1 month</option><option value="31557600" selected>1 year</option><option value="315576000">10 years</option></select></div>
+<div><label for="cG">Entanglement gain (dB)</label><input id="cG" type="number" value="18.5" min="0" max="60" step="0.1"></div>
+</div>
+<div class="out" id="cout"></div>
+<p class="note">18.5 dB is the best gain ever measured (Hosten et al. 2016, microwave rotations; 10.5 dB as a clock). Squeezed optical clocks reach about 2 dB today. Heisenberg assumes no noise at all.</p>
+</div>
+</section>
+
+<section class="band alt" id="grain">
+<div class="wrap cols">
+<div>
+<h2>Grain: lab lattices lose to the sky</h2>
+<p>From the <a href="https://claude.ai/artifact/Hn1YEKSAKnA2c341r2pmYx">Grain-size prediction</a> page: a grain of size ℓ makes waves of wavenumber k slow by a fraction A(kℓ)²/8, where A runs from 1 (along a lattice axis) to 1/3 (diagonal). As the Earth turns, a lab sees a sidereal wobble of up to (kℓ)²/12.</p>
+<div class="eq">ℓ<sub>max</sub> = √(12 δ) / k</div>
+<p>An electron in an atom has k ≈ 1/a₀ = 1.9×10¹⁰ m⁻¹. At δ = 3.9×10⁻²¹ that reaches <b>ℓ ≈ 1.1×10⁻²⁰ m</b>. Even at δ = 10⁻³⁰ it reaches only 1.8×10⁻²⁵ m, and nucleons (k ≈ 1.3×10¹⁵ m⁻¹) reach 2.7×10⁻³⁰ m. <span class="lbl m">Computed</span></p>
+<p>Ultra-high-energy cosmic rays already rule out a matter-felt grain above 1.8×10⁻³⁶ m. They carry 10²⁰ eV, so their k is 5×10²⁶ m⁻¹, and the effect grows as k². A light-only grain (bound 9.3×10⁻²⁸ m) doesn't touch atoms at all.</p>
+</div>
+<div class="plain">
+<h3>Why the analogy breaks here</h3>
+<p>Finer sand shows more surface. But a grain signal depends on how hard each piece hits the grain, its energy, not on how many pieces you have. Atoms in a lab move at electron-volt energies. A cosmic ray proton has 10²⁰ eV. Adding nodes buys √N or N; the sky buys (10¹⁹)². For grain, the best lattice is the universe with a cosmic-ray detector watching it.</p>
+<p>At the Planck length, an atomic electron's shift would be 7.8×10⁻⁵¹ of its energy. <span class="lbl m">Computed</span></p>
+</div>
+</div>
+</section>
+
+<section class="band" id="valentini">
+<div class="wrap cols">
+<div>
+<h2>Non-equilibrium: where a lattice is the right tool</h2>
+<p>If some particles are out of quantum balance by a fraction ε, Alice's setting changes Bob's statistics by an amount ∝ ε. Spotting a change of ε in a 50/50 outcome at 5σ takes</p>
+<div class="eq">M = (5 × 0.5 / ε)² trials &nbsp;→&nbsp; ε = 1/√M scale</div>
+<p>For ε = 10⁻⁶ that is 6.2×10¹² trials. Each lattice node is one more reader, so trials grow with N × rate × time:</p>
+<div class="scroll"><table class="stack" id="tval"><thead><tr><th>Source</th><th>ε at 5σ, 1 day</th><th>ε at 5σ, 1 year</th></tr></thead><tbody></tbody></table></div>
+<p class="note">The time-domain rate comes from Yoshikawa et al. 2016: 1.2 million cluster modes in 100 ms.</p>
+</div>
+<div class="plain">
+<h3>The catch: the source, not the detector</h3>
+<p>Particles made in a lab settle into balance almost at once: an electron in a 1 nm box settles in about 4×10⁻¹⁵ s (Born-rule page). So a lab lattice fed by lab photons will read ε = 0. <span class="lbl o">Model</span></p>
+<p>A real search needs particles that were never stirred: relic photons, neutrinos or dark-matter particles from the early universe, which Valentini proposed. The lattice is the readout. With 1,000 parallel lines it could reach ε ≈ 4×10⁻⁹ in a year. Whether any unstirred particles exist is <span class="lbl f">Open</span>.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="verdict">
+<div class="wrap cols">
+<div>
+<h2>Verdict for a researcher</h2>
+<p class="verdict"><b>Preferred frame:</b> entanglement is worth having but cannot close the gap. The gap is 9.6 powers of ten; the best measured squeezing covers 0.9 and squeezed optical clocks 0.1. The big wins come from long coherence (T), anisotropic atoms and many atoms, not from the entanglement itself.</p>
+<p class="verdict"><b>Grain:</b> lab lattices are hopeless, 16 orders short. Cosmic rays and gamma-ray bursts stay the tools.</p>
+<p class="verdict"><b>Non-equilibrium:</b> this is where a large entangled lattice is the natural instrument, reaching ε ~ 10⁻⁷–10⁻⁹ in a year. The bottleneck is finding an unstirred source.</p>
+<p class="verdict"><b>Signalling and propulsion:</b> no-signalling holds for every N in standard quantum theory. A lattice can feel the medium; it can't push on it or talk through it, unless the Born rule fails somewhere.</p>
+</div>
+<div class="plain">
+<h3>Next steps that would be real science</h3>
+<p>1. Run the GHZ-with-dephasing model on a home GPU (RTX 3060 class) at N = 20–30 with correlated (common-mode) noise, where entanglement does keep a gain.</p>
+<p>2. Pick the atom: compute the sidereal sensitivity factor for Yb⁺ ²F₇/₂ vs Ca⁺ D₅/₂ chains and size an N-ion GHZ chain in a decoherence-free subspace.</p>
+<p>3. Add a sidereal-fit tool to the cloud-chamber logger style: feed clock-comparison data, fit 23 h 56 min harmonics.</p>
+<p>Related: <a href="https://claude.ai/artifact/27hwK9c6sE9hQPJu7trBn9">Bell tests and a preferred now</a> · <a href="https://claude.ai/artifact/J8NDmk5TGShwWNEp94X6TA">Settling to the Born rule</a> · <a href="https://claude.ai/artifact/Hn1YEKSAKnA2c341r2pmYx">Grain-size prediction</a></p>
+</div>
+</div>
+</section>
+
+<section class="band" id="sources">
+<div class="wrap">
+<h2>Sources</h2>
+<p>Script: <code>lattice_detector.py</code> (numpy). It writes results.json and asserts the area law, F = N² for GHZ, F = N for cluster, no-signalling to 10⁻¹², the dephasing ratio, and the Robinson calibration. Every number marked Computed comes from it.</p>
+<ul id="src"></ul>
+</div>
+</section>
+
+<script>
+{
+const R = {"sand": {"area_ratio": 9999.999999999998, "grains": 1000000000000.0}, "pairs": {"10": 45, "1000": 499500, "10000": 49995000, "1000000": 499999500000}, "area_1d": [{"block": 1, "cluster": 1.0, "ghz": 1.0, "random": 1.0}, {"block": 2, "cluster": 2.0, "ghz": 1.0, "random": 1.999}, {"block": 3, "cluster": 2.0, "ghz": 1.0, "random": 2.988}, {"block": 4, "cluster": 2.0, "ghz": 1.0, "random": 3.956}, {"block": 5, "cluster": 2.0, "ghz": 1.0, "random": 4.831}, {"block": 6, "cluster": 2.0, "ghz": 1.0, "random": 5.28}], "area_2d": [{"region": "1x1 corner", "size": 1, "boundary_bonds": 2, "cluster": 1.0, "random": 1.0, "volume_max": 1}, {"region": "2x2 corner", "size": 4, "boundary_bonds": 4, "cluster": 3.0, "random": 3.997, "volume_max": 4}, {"region": "1x1 centre", "size": 1, "boundary_bonds": 4, "cluster": 1.0, "random": 1.0, "volume_max": 1}, {"region": "2x2 centre", "size": 4, "boundary_bonds": 8, "cluster": 4.0, "random": 3.997, "volume_max": 4}, {"region": "2x4 half", "size": 8, "boundary_bonds": 4, "cluster": 4.0, "random": 7.281, "volume_max": 8}, {"region": "3x3 corner", "size": 9, "boundary_bonds": 6, "cluster": 5.0, "random": 6.819, "volume_max": 7}], "qfi": [{"N": 4, "product": 4.0, "ghz": 16.0, "cluster_1d": 4.0, "random": 3.605}, {"N": 8, "product": 8.0, "ghz": 64.0, "cluster_1d": 8.0, "random": 8.883}, {"N": 12, "product": 12.0, "ghz": 144.0, "cluster_1d": 12.0, "random": 12.183}], "ghz_pairs": {"N": 12, "diag": 12.000000000000002, "offdiag": 132.00000000000003, "ordered_pairs": 132}, "no_signal": {"N": 8, "alice_qubits": 4, "settings": 200, "max_trace_distance": {"GHZ": 6.93889390390723e-16, "cluster": 6.684172656078641e-16, "random": 6.89366148328682e-16}, "ghz_conditional_trace_distance": 1.0}, "dephasing": {"rows": [{"N": 1, "ghz_F": 0.18393972058162708, "prod_F": 0.18393972058162708, "ratio": 1.0, "ghz_tbest": 0.500003336, "prod_tbest": 0.500003336}, {"N": 2, "ghz_F": 0.3678794411632378, "prod_F": 0.36787944116325416, "ratio": 0.9999999999999555, "ghz_tbest": 0.25000166966666665, "prod_tbest": 0.500003336}, {"N": 4, "ghz_F": 0.7357588819347743, "prod_F": 0.7357588823265083, "ratio": 0.9999999994675783, "ghz_tbest": 0.12499583666666667, "prod_tbest": 0.500003336}, {"N": 9, "ghz_F": 1.6554574834645057, "prod_F": 1.6554574852346435, "ratio": 0.9999999989307259, "ghz_tbest": 0.05555815133333333, "prod_tbest": 0.500003336}, {"N": 20, "ghz_F": 3.678794409686921, "prod_F": 3.6787944116325413, "ratio": 0.9999999994711256, "ghz_tbest": 0.02499917, "prod_tbest": 0.500003336}, {"N": 100, "ghz_F": 18.393972048757696, "prod_F": 18.39397205816271, "ratio": 0.9999999994886904, "ghz_tbest": 0.004999836666666667, "prod_tbest": 0.500003336}], "analytic": "both = N/(2 e gamma)", "optimal_state_gain_max": 1.6487212707001282}, "sizing": {"T_fit_robinson": 0.003217455928205175, "G_best": 8.413951416451951, "G_clock": 1.2589254117941673, "f0": 429228004229873.0, "tau_s": 31557600.0, "rows": [{"scenario": "today (Robinson-like: T fitted, Tc 1 s)", "target": "Ca+ entangled pair (2015)", "delta": 2.2e-19, "N_sql": 8695.401162811408, "N_best_squeeze": 122.82580608027466, "N_heisenberg": 93.24913491722809}, {"scenario": "today (Robinson-like: T fitted, Tc 1 s)", "target": "Yb+ best (2022)", "delta": 3.9e-21, "N_sql": 27669784.10782854, "N_best_squeeze": 390846.0890391383, "N_heisenberg": 5260.20761071543}, {"scenario": "today (Robinson-like: T fitted, Tc 1 s)", "target": "midway", "delta": 1e-25, "N_sql": 4.208574162800719e+16, "N_best_squeeze": 594476901428529.4, "N_heisenberg": 205148096.8179018}, {"scenario": "today (Robinson-like: T fitted, Tc 1 s)", "target": "project benchmark eps", "delta": 1e-30, "N_sql": 4.20857416280072e+26, "N_best_squeeze": 5.944769014285294e+24, "N_heisenberg": 20514809681790.176}, {"scenario": "good laser (T 1 s, Tc 1.5 s)", "target": "Ca+ entangled pair (2015)", "delta": 2.2e-19, "N_sql": 0.13502248468164169, "N_best_squeeze": 0.0019072432898106957, "N_heisenberg": 0.3674540579196829}, {"scenario": "good laser (T 1 s, Tc 1.5 s)", "target": "Yb+ best (2022)", "delta": 3.9e-21, "N_sql": 429.65734770489524, "N_best_squeeze": 6.069071349561979, "N_heisenberg": 20.728177626238523}, {"scenario": "good laser (T 1 s, Tc 1.5 s)", "target": "midway", "delta": 1e-25, "N_sql": 653508825859.1458, "N_best_squeeze": 9231057522.683767, "N_heisenberg": 808398.9274233023}, {"scenario": "good laser (T 1 s, Tc 1.5 s)", "target": "project benchmark eps", "delta": 1e-30, "N_sql": 6.535088258591456e+21, "N_best_squeeze": 9.231057522683766e+19, "N_heisenberg": 80839892742.33023}, {"scenario": "future (T 30 s, Tc 31 s)", "target": "Ca+ entangled pair (2015)", "delta": 2.2e-19, "N_sql": 0.0031005163149117718, "N_best_squeeze": 4.3795957025282634e-05, "N_heisenberg": 0.055682280080037776}, {"scenario": "future (T 30 s, Tc 31 s)", "target": "Yb+ best (2022)", "delta": 3.9e-21, "N_sql": 9.86620576211241, "N_best_squeeze": 0.13936386061957132, "N_heisenberg": 3.1410516968226436}, {"scenario": "future (T 30 s, Tc 31 s)", "target": "midway", "delta": 1e-25, "N_sql": 15006498964.17297, "N_best_squeeze": 211972432.00236785, "N_heisenberg": 122501.01617608308}, {"scenario": "future (T 30 s, Tc 31 s)", "target": "project benchmark eps", "delta": 1e-30, "N_sql": 1.500649896417297e+20, "N_best_squeeze": 2.1197243200236795e+18, "N_heisenberg": 12250101617.60831}], "check_robinson_model": 1.25e-15, "sql_1e5_goodlaser": 2.556381868694788e-22, "hl_1e5_goodlaser": 8.083989274233024e-25}, "decades": {"gap_to_eps": 9.5910646070265, "best_squeeze": 0.925, "clock_squeeze": 0.10000000000000002}, "grain": {"rows": [{"sens": "Yb+ today 3.9e-21", "electron_l": 1.1447853406306728e-20, "nucleon_l": 1.7075341100752262e-25}, {"sens": "benchmark 1e-30", "electron_l": 1.8331236309831743e-25, "nucleon_l": 2.7342428460555838e-30}], "k_e": 18897261246.2577, "k_n": 1266932679419849.0, "lP": 1.616255e-35, "matter_bound_uhecr": 1.8e-36, "light_bound_lhaaso": 9.3e-28, "electron_at_lP": 7.773851689571191e-51, "uhecr_k": 5.0677307176793955e+26}, "valentini": {"rows": [{"source": "photon-pair source 1e6/s", "day": 8.505172717997147e-06, "year": 4.4502870563333434e-07}, {"source": "time-domain cluster 1.2e7 modes/s", "day": 2.4552318791199567e-06, "year": 1.2846872149725816e-07}, {"source": "1000 parallel cluster lines", "day": 7.764124921874269e-08, "year": 4.062537680211727e-09}], "M_for_1e6": 6250000000000.0, "relax_time_electron_1nm": 3.8e-15}};
+const $ = id => document.getElementById(id);
+const sci = (v, d = 1) => { if (v === 0) return '0'; const e = Math.floor(Math.log10(Math.abs(v))); const m = v / 10 ** e; const sup = String(e).replace(/-/g,'⁻').replace(/\d/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]); return (m.toFixed(d) === '1.0' ? '' : m.toFixed(d) + '×') + '10' + sup; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$('t2d').querySelector('tbody').innerHTML = R.area_2d.map(r => `<tr><td>${esc(r.region)}</td><td class="n">${r.size}</td><td class="n">${r.boundary_bonds}</td><td class="n">${r.cluster.toFixed(1)}</td><td class="n">${r.random.toFixed(2)}</td></tr>`).join('');
+
+const gains = [['Hosten 2016, 5×10⁵ Rb, microwave', 18.5], ['Hosten 2016, as a clock', 10.5], ['Greve 2022, 700-atom interferometer', 1.7], ['Robinson 2024, squeezed Sr clocks', 2.0]];
+$('gainbars').innerHTML = gains.map(([n, db]) => { const f = 10 ** (db / 20); return `<div class="bar"><span>${n}: <b>${f.toFixed(1)}×</b> (${db} dB)</span><div class="t"><i class="g" style="width:${Math.log10(f) * 100}%"></i></div></div>`; }).join('');
+
+const sys = [
+ ['Optical lattice clock (JILA Sr, 2024)', 'dilute ensemble', 'unentangled; systematic uncertainty 8.1×10⁻¹⁹', 'the frequency standard every target is measured against'],
+ ['Squeezed Sr clocks (Robinson 2024)', '~10⁴ atoms', '2.0 dB below projection noise in a clock comparison at 10⁻¹⁷', 'squeezing works in real clocks, small gain'],
+ ['GHZ tweezer clock (Cao 2024)', 'up to 9 atoms', 'GHZ up to 9; below SQL with up to 4', 'shows the dephasing limit directly'],
+ ['Spin squeezing record (Hosten 2016)', '5×10⁵ Rb', '20.1 dB squeezing; 18.5 dB metrological gain; ≥680 atoms entangled', 'best gain ever: ×8.4 in precision'],
+ ['Entangled matter-wave interferometer (Greve 2022)', '~700 atoms', '1.7 dB directly below SQL', 'gravity / acceleration sensing'],
+ ['Entangled Ca⁺ pair (Pruttivarasin 2015)', '2 ions', 'decoherence-free pair; electron Lorentz test ~10⁻¹⁸–10⁻¹⁹', 'the first entangled preferred-frame detector'],
+ ['Yb⁺ single ion (Sanner 2019; Dreissen 2022)', '1 ion', 'no entanglement; electron c coefficients 3.9×10⁻²¹ (best)', 'current best preferred-frame bound for electrons'],
+ ['Superconducting GHZ (IBM 2025)', '120 qubits', 'fidelity 0.56', 'the largest GHZ: nowhere near the 10¹⁰ needed'],
+ ['Time-domain cluster state (Yoshikawa 2016)', '1.2×10⁶ modes', 'nullifier squeezing −4.3 dB (−3 dB needed)', 'a non-equilibrium readout; not a phase sensor'],
+];
+$('tsys').innerHTML = sys.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('');
+
+const good = R.sizing.rows.filter(r => r.scenario.startsWith('good'));
+$('tsize').querySelector('tbody').innerHTML = good.map(r => `<tr><td>${sci(r.delta)} <span class="note">${esc(r.target.replace('eps','ε'))}</span></td><td class="n">${r.N_sql < 1 ? '1' : sci(r.N_sql)}</td><td class="n">${r.N_best_squeeze < 1 ? '1' : sci(r.N_best_squeeze)}</td><td class="n">${r.N_heisenberg < 1 ? '1' : sci(r.N_heisenberg)}</td></tr>`).join('');
+
+$('tval').querySelector('tbody').innerHTML = R.valentini.rows.map(r => `<tr><td>${esc(r.source)}</td><td class="n">${sci(r.day)}</td><td class="n">${sci(r.year)}</td></tr>`).join('');
+
+const src = [
+ ['Cao et al., Multi-qubit gates and Schrödinger cat states in an optical clock, Nature 634, 315 (2024)', 'https://arxiv.org/abs/2402.16289'],
+ ['IBM team, Big cats: entanglement in 120 qubits and beyond (2025)', 'https://arxiv.org/abs/2510.09520'],
+ ['Dreissen et al., Improved bounds on Lorentz violation from composite-pulse Ramsey spectroscopy, Nat. Commun. 13, 7314 (2022)', 'https://arxiv.org/abs/2206.00570'],
+ ['Sanner et al., Optical clock comparison test of Lorentz symmetry, Nature 567, 204 (2019)', 'https://arxiv.org/abs/1809.10742'],
+ ['Pruttivarasin et al., Michelson–Morley analogue for electrons using trapped ions, Nature 517, 592 (2015)', 'https://doi.org/10.1038/nature14091'],
+ ['Aeppli et al., Clock with 8×10⁻¹⁹ systematic uncertainty, PRL (2024)', 'https://arxiv.org/abs/2403.10664'],
+ ['Robinson et al., Direct comparison of two spin-squeezed optical clock ensembles at the 10⁻¹⁷ level, Nat. Phys. (2024)', 'https://arxiv.org/abs/2211.08621'],
+ ['Hosten et al., Measurement noise 100 times lower than the quantum-projection limit, Nature 529, 505 (2016)', 'https://doi.org/10.1038/nature16176'],
+ ['Greve et al., Entanglement-enhanced matter-wave interferometry in a high-finesse cavity, Nature (2022)', 'https://arxiv.org/abs/2110.14027'],
+ ['Yoshikawa et al., Generation of one-million-mode continuous-variable cluster state, APL Photonics 1, 060801 (2016)', 'https://arxiv.org/abs/1606.06688'],
+ ['Huelga et al., Improvement of frequency standards with quantum entanglement, PRL 79, 3865 (1997)', 'https://doi.org/10.1103/PhysRevLett.79.3865'],
+ ['Escher, de Matos Filho & Davidovich, General framework for estimating the ultimate precision limit in noisy quantum-enhanced metrology, Nat. Phys. 7, 406 (2011)', 'https://doi.org/10.1038/nphys1958'],
+ ['Demkowicz-Dobrzański, Kołodyński & Guţă, The elusive Heisenberg limit in quantum-enhanced metrology, Nat. Commun. 3, 1063 (2012)', 'https://doi.org/10.1038/ncomms2067'],
+ ['Eisert, Cramer & Plenio, Area laws for the entanglement entropy, Rev. Mod. Phys. 82, 277 (2010)', 'https://doi.org/10.1103/RevModPhys.82.277'],
+];
+$('src').innerHTML = src.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('');
+
+/* calculator */
+const f0 = R.sizing.f0;
+function calc() {
+  const N = Math.max(1, +$('cN').value || 1), T = Math.max(1e-6, +$('cT').value || 1), Tc = Math.max(T, +$('cTc').value || T), tau = +$('cTau').value, G = 10 ** ((+$('cG').value || 0) / 20);
+  const sql = 1 / (2 * Math.PI * f0 * T * Math.sqrt(N * tau / Tc)), hl = 1 / (2 * Math.PI * f0 * T * N * Math.sqrt(tau / Tc)), sq = sql / G;
+  const gap = Math.log10(sq / 1e-30);
+  $('cout').innerHTML = [[sci(sql), 'unentangled (SQL) δ'], [sci(sq), 'with your entanglement gain'], [sci(hl), 'perfect GHZ, no noise'], [gap > 0 ? gap.toFixed(1) + ' decades' : 'reached', 'still to go to ε = 10⁻³⁰ (with gain)']].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+}
+['cN','cT','cTc','cTau','cG'].forEach(i => $(i).addEventListener('input', calc));
+calc();
+
+/* hero chart */
+const svg = $('chart');
+function draw() {
+  const W = svg.clientWidth, H = svg.clientHeight, m = {l: 58, r: 12, t: 12, b: 40};
+  const x0 = 0, x1 = 22, y0 = -36, y1 = -18;
+  const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r), Y = v => m.t + (y1 - v) / (y1 - y0) * (H - m.t - m.b);
+  const T = 1, Tc = 1.5, tau = R.sizing.tau_s, G = R.sizing.G_best;
+  const sql = n => 1 / (2 * Math.PI * f0 * T * Math.sqrt(n * tau / Tc)), hl = n => sql(n) / Math.sqrt(n);
+  const line = (fn, col, dash) => { let d = ''; for (let i = 0; i <= 120; i++) { const lx = x0 + (x1 - x0) * i / 120, ly = Math.log10(fn(10 ** lx)); if (ly < y0) break; d += (i ? 'L' : 'M') + X(lx).toFixed(1) + ' ' + Y(ly).toFixed(1); } return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" ${dash ? 'stroke-dasharray="6 5"' : ''}/>`; };
+  let s = '';
+  for (let v = y0; v <= y1; v += 3) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2c5a61"/><text x="${m.l - 6}" y="${Y(v) + 4}" fill="#bfe0e3" font-size="12" text-anchor="end">10${String(v).replace('-','⁻').replace(/\d/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c])}</text>`;
+  for (let v = 0; v <= 22; v += 4) s += `<text x="${X(v)}" y="${H - m.b + 18}" fill="#bfe0e3" font-size="12" text-anchor="middle">10${String(v).replace(/\d/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c])}</text>`;
+  s += `<text x="${(m.l + W - m.r) / 2}" y="${H - 4}" fill="#bfe0e3" font-size="12.5" text-anchor="middle">atoms N</text>`;
+  const tg = [[3.9e-21, 'Yb⁺ best bound 2022'], [1e-25, '10⁻²⁵'], [1e-30, 'project benchmark ε = 10⁻³⁰']];
+  tg.forEach(([v, l]) => { const y = Y(Math.log10(v)); s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}" stroke="#ecf7f8" stroke-dasharray="3 4" opacity=".7"/><text x="${m.l + 6}" y="${y - 5}" fill="#ecf7f8" font-size="12">${l}</text>`; });
+  s += line(sql, '#9fd0d4') + line(n => sql(n) / G, '#ffd27a') + line(hl, '#ff8a63');
+  const dots = [[120, 'GHZ record 120'], [5e5, 'squeezing record 5×10⁵'], [R.sizing.rows.find(r => r.scenario.startsWith('good') && r.target.startsWith('project')).N_sql, '≈1 g of Sr, unentangled']];
+  dots.forEach(([n, l], i) => { const lx = Math.log10(n), fn = i === 0 ? hl : i === 1 ? (k => sql(k) / G) : sql; const y = Y(Math.log10(fn(n))); s += `<circle cx="${X(lx)}" cy="${y}" r="5" fill="#fff"/><text x="${X(lx) + (lx > 15 ? -8 : 8)}" y="${y + (i === 1 ? 16 : -8)}" fill="#fff" font-size="12" text-anchor="${lx > 15 ? 'end' : 'start'}">${l}</text>`; });
+  svg.innerHTML = s;
+}
+const ro = new ResizeObserver(draw); ro.observe(svg);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
