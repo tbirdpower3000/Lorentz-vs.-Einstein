@@ -39,8 +39,10 @@ import plotstyle as ps
 import matplotlib.pyplot as plt
 
 OUT = os.path.join(os.path.dirname(__file__), 'results')
-N = 192
-DX = 1.0 / 3.0
+_args = [a for a in sys.argv[1:] if not a.startswith('--')]
+N = int(_args[0]) if _args else 192
+DX = float(_args[1]) if len(_args) > 1 else 1.0 / 3.0
+TAG = '' if N == 192 else '_%d' % N
 L = N * DX
 DT = 0.1
 M2_FAR, WELL, TUBE = 4.0, 2.5, 1.2          # mass^2 far away, well depth, well tube width
@@ -244,7 +246,7 @@ def main():
         p['ratio_to_LT_point_formula'] = p['Omega'] / Om_LT
         p['ratio_to_GR_for_this_body'] = p['Omega'] / Om_u
     R['seconds'] = time.time() - t0
-    with open(os.path.join(OUT, 'frame_dragging_3d.json'), 'w') as f:
+    with open(os.path.join(OUT, 'frame_dragging_3d%s.json' % TAG), 'w') as f:
         json.dump(R, f, indent=1)
     plot(R)
 
@@ -273,11 +275,11 @@ def plot(R):
     ax.set_ylim(-1.35, 1.35)
     ax.set_ylabel('measured turn rate ÷ GR prediction')
     ax.set_title('Pass needs ±1   (GP-B measured 0.95 ± 0.18)')
-    fig.savefig(os.path.join(OUT, 'frame_dragging_3d.png'))
+    fig.savefig(os.path.join(OUT, 'frame_dragging_3d%s.png' % TAG))
 
 
 if __name__ == '__main__':
     if sys.argv[-1] == '--plot-only':
-        plot(json.load(open(os.path.join(OUT, 'frame_dragging_3d.json'))))
+        plot(json.load(open(os.path.join(OUT, 'frame_dragging_3d%s.json' % TAG))))
     else:
         main()

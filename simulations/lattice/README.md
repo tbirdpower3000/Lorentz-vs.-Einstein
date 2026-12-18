@@ -148,6 +148,8 @@ Gravity Probe B watched gyroscopes orbiting the spinning Earth and found them tu
 * **What this asks of the medium.** Frame dragging needs the medium to carry a direction, not just a density: at least a flow (vector) field set by momentum. That is enough for the steady drag tested here. Gravitational waves with two polarizations (seen by LIGO) need more, a tensor (spin 2), which this test does not check. *derived*
 * **Scaled to the real world**, the passing flow law gives Earth's GR value, 39.2 mas/yr for GP-B, inside the measured 37.2 ± 7.2. For the rotating-mercury page's bench rotor (20 cm radius, 2400 rpm, J = 855 kg m²/s) it gives a drag of 5 × 10⁻²² rad/s at the centre, 3 × 10⁻⁶ mas/yr: about 10⁷ times too small for any gyroscope that exists. The still scalar medium gives 0 for both. *derived*
 
+**Finer grain check (256³, a = 1/4, same box, 55 min on the RTX 3060):** still scalar medium 5 × 10⁻⁸ of the GR rate (zero); flowing medium +1.008 / −1.008 (192³ gave 1.006); the body's J 4.530 (192³: 4.497); energy drift 7 × 10⁻⁴. The result holds. Run with `python frame_dragging_3d.py 256 0.25`. *measured (simulation)*
+
 ![Frame dragging on the lattice](results/frame_dragging_3d.png)
 
 ## What to take from this
@@ -172,7 +174,8 @@ python annihilation_3d.py 256 0.2        # about 1 min;  python annihilation_3d.
 python bubble_radial.py                  # smooth reference, CPU, seconds
 python annihilation_3d.py compare        # the comparison plot
 python grain_speed_cap.py                # no GPU
-python frame_dragging_3d.py              # about 25 min, 192³
+python frame_dragging_3d.py              # about 25 min, 192³;  python frame_dragging_3d.py 256 0.25 (about 55 min)
+python frame_dragging_viz_data.py 256 0.25   # fields for the 3D page, a few minutes
 ```
 
 Needs an NVIDIA card with about 6 GB free for the 512³ runs. Consumer GeForce cards run float64 at 1/64 speed, so the fields are float32 and only the sums are float64. Every run prints its energy drift; all were below 2 × 10⁻³ (most below 10⁻⁴).
