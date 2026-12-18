@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rotating mercury and space</title>
-<meta name="claude:search" content="A worked physics check of spinning liquid mercury and space: how much a lab mercury rotor drags space (frame dragging, about 5e-22 rad/s, ten million times below the Gravity Probe B signal), Tajmar's spinning-ring anomalies and their nulls, Newton's bucket and Mach, electromagnetic effects of a spinning conductor, mercury ion thrusters and liquid-mirror telescopes, the Die Glocke legend, mercury vapour safety, and planet Mercury's 43 arcsecond perihelion shift. Includes a rotor calculator.">
+<meta name="claude:search" content="A worked physics check of spinning liquid mercury and space: how much a lab mercury rotor drags space (frame dragging, about 5e-22 rad/s, ten million times below the Gravity Probe B signal), Tajmar's spinning-ring anomalies and their nulls, Newton's bucket and Mach, electromagnetic effects of a spinning conductor, mercury ion thrusters and liquid-mirror telescopes, the Die Glocke legend, mercury vapour safety, and planet Mercury's 43 arcsecond perihelion shift. Deeper sections: why relativity makes mercury liquid, mercury spins and clocks as preferred-frame and fine-structure-constant detectors, the mercury EDM, ion engines and the Deep Space Atomic Clock, and mercury superconductivity. Includes a rotor calculator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -104,7 +104,7 @@ footer{background:var(--field);color:#d5dbe1;padding:24px 0;font-size:14px}foote
 </header>
 
 <div class="wrap"><nav class="scroll" aria-label="Sections">
-<a href="#plain">Plain idea</a><a href="#drag">Frame dragging</a><a href="#calc">Rotor calculator</a><a href="#claims">Lab claims</a><a href="#bucket">Bucket and medium</a><a href="#em">Electric side</a><a href="#legends">Legends</a><a href="#uses">Real uses</a><a href="#home">Home test</a><a href="#planet">Planet Mercury</a><a href="#research">For researchers</a><a href="#safety">Safety</a><a href="#sources">Sources</a>
+<a href="#plain">Plain idea</a><a href="#drag">Frame dragging</a><a href="#calc">Rotor calculator</a><a href="#claims">Lab claims</a><a href="#bucket">Bucket and medium</a><a href="#em">Electric side</a><a href="#legends">Legends</a><a href="#uses">Real uses</a><a href="#home">Home test</a><a href="#planet">Planet Mercury</a><a href="#research">For researchers</a><a href="#safety">Safety</a><a href="#relativity">Why it's liquid</a><a href="#detector">Ether detector</a><a href="#ion">Ion engines and clocks</a><a href="#super">Superconductivity</a><a href="#sources">Sources</a>
 </nav></div>
 
 <section class="band" id="plain">
@@ -287,14 +287,14 @@ footer{background:var(--field);color:#d5dbe1;padding:24px 0;font-size:14px}foote
 <ul>
 <li>Frame dragging is the "magnetic" half of gravity. It's tested at the 20 % (GP-B) to under 1 % (laser ranging, disputed) level, only with planet-sized sources.</li>
 <li>Any theory that predicts a lab-scale gravity coupling to spin above G/c² (like the Tajmar-type 3 × 10⁻⁸) is already ruled out by ring-laser nulls.</li>
-<li>The open, useful lab question is the reverse: quantum systems (atom interferometers, superfluids) sensing Earth's frame dragging, not lab masses making it.</li>
+<li>The open, useful lab question is the reverse: quantum systems (atom interferometers, superfluids) sensing Earth's frame dragging, not lab masses making it.</li><li>Mercury's real role is as a probe: <sup>199</sup>Hg spins bound preferred-frame couplings to 4 × 10⁻³¹, the Hg EDM bounds new CP violation, and Hg⁺ clocks bound drift in α (section 11).</li>
 </ul>
 </div>
 <div class="plain">
 <h3>For propulsion research</h3>
 <ul>
 <li>Rotating mass gives no net thrust in GR or in the medium model: momentum is conserved, and the gravitomagnetic force acts only sideways on moving things.</li>
-<li>Mercury's genuine propulsion record is as ion-engine propellant (SERT, 1964 to 1981).</li>
+<li>Mercury's genuine propulsion record is as ion-engine propellant (SERT, 1964 to 1981) and as the clock for self-navigating spacecraft (DSAC, 2019 to 2021). See section 12.</li>
 <li>Liquid-metal MHD works when there's something outside to push: seawater, propellant or the solar wind.</li>
 </ul>
 </div>
@@ -311,6 +311,84 @@ footer{background:var(--field);color:#d5dbe1;padding:24px 0;font-size:14px}foote
 <div class="plain">
 <h3>Safer stand-ins</h3>
 <p>Water for anything about shape or rotation. Galinstan (a gallium–indium–tin alloy, liquid at room temperature, much less toxic, conducts 3.5 × 10⁶ S/m) for anything electromagnetic, used in real MHD labs. Galinstan attacks aluminium, so keep it in glass, plastic or steel.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="relativity">
+<div class="wrap cols">
+<div>
+<h2>10. Going deeper: mercury is liquid because of relativity</h2>
+<p><span class="lbl m">Observed</span> Mercury melts at 234.3 K (−38.8 °C). Its neighbours in the periodic table, gold and thallium, are solid metals.</p>
+<p><span class="lbl m">Model</span> Calvo and colleagues (2013) simulated bulk mercury with and without relativistic quantum mechanics. Without relativity it melts at about <b>355 K</b> (82 °C), so it would be a solid on your desk. With relativity: about <b>250 K</b>. Relativity lowers the melting point by about 105 K and lands within 16 K of the measured value.</p>
+<p><b>Why.</b> Mercury's nucleus has 80 protons. The innermost electrons orbit it at roughly Zα ≈ <b>0.58 c</b>, more than half light speed. At that speed γ = 1.23, so (in the simple Bohr picture) their orbits shrink by about 19 %. The outer 6s electrons, which a metal normally shares to bind atoms together, get pulled in and held tight. With its outer pair locked close, mercury behaves almost like a noble gas, and its atoms barely bond. The same effect makes gold yellow instead of silver.</p>
+</div>
+<div class="plain">
+<h3>Why this matters for your project</h3>
+<p>Your core question is how bodies near light speed interact with space. Every mercury atom contains electrons doing just that, and you can see the result in a thermometer.</p>
+<ul>
+<li>Observed: liquid mercury. Relativistic quantum mechanics (the Dirac equation) predicts it.</li>
+<li>Lorentz ether theory uses the same Dirac equation, so it predicts the same 250 K. Liquid mercury doesn't choose between the two pictures. It shows that the γ factor is physical, down inside matter.</li>
+<li>Numbers to remember: β ≈ 0.58, γ ≈ 1.23, about 19 % orbit shrink, about 105 K lower melting point.</li>
+</ul>
+<p style="font-size:14px;color:var(--soft)">Honest limit: the 0.58 c figure is the Bohr estimate Zα for 1s electrons. The 6s contraction itself comes out of full Dirac calculations, not this one-line formula.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="detector">
+<div class="wrap">
+<h2>11. Mercury as an ether detector: its real job in fundamental physics</h2>
+<p>Spinning mercury can't sense the medium (section 1). Mercury used as a precise spin or clock is one of the best instruments physics has for exactly that question. <sup>199</sup>Hg has nuclear spin ½, so it holds its spin direction for minutes. That makes it a near-perfect compass needle for any hidden direction in space.</p>
+<table class="stack">
+<thead><tr><th>Experiment</th><th>What it asks</th><th>Result</th><th>In plain terms</th></tr></thead>
+<tbody>
+<tr><td>Hg/Cs comagnetometer, Peck et al. 2012</td><td>Does a nuclear spin feel a fixed direction in space as Earth turns (a sidereal signal)?</td><td class="n">neutron b̃<sub>⊥</sub> &lt; 3.7 × 10⁻³¹ GeV</td><td>Any push from a preferred frame on a neutron's spin is less than 4 × 10⁻³¹ of the neutron's mass energy. This is one of the measurements behind your hypothesis's sidereal test (&lt; ~10⁻³⁰).</td></tr>
+<tr><td><sup>199</sup>Hg EDM, Graner et al. 2016</td><td>Is the atom's charge slightly lopsided along its spin? That would break time-reversal symmetry.</td><td class="n">|d| &lt; 7.4 × 10⁻³⁰ e·cm (95 %)</td><td>Blow the atom up to the size of Earth and the allowed charge offset is still only 3 × 10⁻¹⁵ m, about one proton width. It also gives θ<sub>QCD</sub> &lt; 1.5 × 10⁻¹⁰ (the "strong CP problem").</td></tr>
+<tr><td>Al⁺/Hg⁺ optical clocks, Rosenband et al. 2008</td><td>Is the fine-structure constant α (the strength of electromagnetism) drifting?</td><td class="n">α̇/α = (1.4 ± 1.7) × 10⁻¹⁷ per year</td><td>Zero within error. If α drifted at that limit for the whole age of the universe (13.8 billion years, simple straight line), the total change would be under 2.4 × 10⁻⁷.</td></tr>
+</tbody></table>
+<div class="cols">
+<div class="box"><b>For your medium.</b> If space were a medium whose properties slowly changed, or that had a "wind" direction, mercury spins and mercury clocks are where it would show. These three results say any such effect is below 10⁻¹⁷ per year in α, and below 4 × 10⁻³¹ of the neutron mass in spin coupling. Your hypothesis keeps its preferred frame only if matter couples to it this weakly or not at all.</div>
+<div class="box"><b>For unification.</b> Grand unified and string-inspired theories often predict slowly varying constants or new CP violation. The mercury EDM limit and the θ<sub>QCD</sub> bound are part of why physicists propose the axion, a dark-matter candidate. These are live, unsolved problems, and mercury is a working tool on them.</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="ion">
+<div class="wrap cols">
+<div>
+<h2>12. Mercury in propulsion and navigation, in depth</h2>
+<h3>How a mercury ion engine works</h3>
+<p>Kaufman's electron-bombardment thruster (NASA Lewis, about 1960) boils liquid mercury into vapour, knocks one electron off each atom with electrons from a hot cathode (it takes 10.44 eV per atom), and pulls the ions out through grids held at about a kilovolt. A second cathode adds the electrons back to the beam so the spacecraft doesn't charge up.</p>
+<div class="eq">v = √(2qV/m) &nbsp;→&nbsp; Hg⁺ at 1 kV: 31.0 km/s (I<sub>sp</sub> 3,160 s) &nbsp;·&nbsp; Xe⁺: 38.3 km/s (3,910 s)</div>
+<p><b>Worked example.</b> To give a 1,000 kg craft 5 km/s, a mercury ion engine burns <b>149 kg</b> of mercury. A good chemical rocket (I<sub>sp</sub> 450 s) burns <b>678 kg</b>. That's the whole case for electric propulsion, and mercury was its first working propellant (SERT II ran 18,000 hours in orbit).</p>
+<p>The catch is thrust: tens of millinewtons per kilowatt. Ion engines win on fuel, not on force.</p>
+</div>
+<div>
+<h3>Mercury clocks for deep-space navigation</h3>
+<p><span class="lbl m">Observed</span> NASA's Deep Space Atomic Clock used trapped mercury ions. It launched on June 25, 2019 and ran until September 18, 2021. It drifted by less than 4 ns over 20 days (about 2 × 10⁻¹⁵), with an estimated drift of 3 × 10⁻¹⁶ per day, about ten times better than GPS satellite clocks.</p>
+<p>Why it matters for propulsion: 4 ns of clock error is 1.2 m of range error at light speed. A craft with its own clock can measure its distance from one-way radio signals and steer itself, instead of waiting minutes to hours for Earth to work it out. A follow-on clock (DSAC-2) is planned for the VERITAS Venus mission.</p>
+<div class="bars" style="display:grid;gap:8px;margin-top:14px">
+<div style="font-size:14px;color:var(--soft)">Propellant needed for Δv = 5 km/s, 1,000 kg craft</div>
+<div style="display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14.5px"><span>Chemical, 450 s</span><div style="height:20px;background:var(--card);border:1px solid var(--rule);border-radius:6px;overflow:hidden"><i style="display:block;height:100%;width:67.8%;background:#8d99a6"></i></div><span>678 kg</span></div>
+<div style="display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14.5px"><span>Mercury ion, 1 kV</span><div style="height:20px;background:var(--card);border:1px solid var(--rule);border-radius:6px;overflow:hidden"><i style="display:block;height:100%;width:14.9%;background:var(--acc)"></i></div><span>149 kg</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="super">
+<div class="wrap cols">
+<div>
+<h2>13. Mercury and superconductivity</h2>
+<p><span class="lbl m">Observed</span> In 1911 Heike Kamerlingh Onnes cooled mercury below about 4.2 K and its electrical resistance vanished: the first superconductor. The transition is at 4.15 K.</p>
+<p>In 1950, two groups (Maxwell at the National Bureau of Standards; Reynolds and colleagues at Rutgers) measured mercury samples made of different isotopes and found the transition temperature shifts with nuclear mass, T<sub>c</sub> ∝ M<sup>−½</sup>. Heavier nuclei vibrate more slowly, so this proved the lattice vibrations (phonons) glue the electron pairs together. That clue led to the BCS theory of 1957.</p>
+<div class="eq">T<sub>c</sub> ∝ M<sup>−½</sup>: &nbsp;<sup>198</sup>Hg ≈ 4.18 K, &nbsp;<sup>204</sup>Hg ≈ 4.12 K</div>
+</div>
+<div class="plain">
+<h3>The tie to space and the medium</h3>
+<p>A superconductor is a quantum state that fills a whole piece of metal with one wavefunction. That's why people tried spinning superconductors to "grab" gravity (section 3), and why those tests failed: the London moment (B = 2mₑω/e) is fully explained by electromagnetism.</p>
+<p>The deeper link is the Higgs mechanism. Inside a superconductor the photon effectively gains mass, which is why magnetic fields are pushed out (the Meissner effect). The Higgs field does the same for the W and Z particles throughout space. It's the closest real analogy to "space as a medium that gives things mass", and it started with a tube of frozen mercury.</p>
 </div>
 </div>
 </section>
@@ -332,6 +410,7 @@ python3 mercury_numbers.py</pre>
 <li>Everitt et al., <a href="https://arxiv.org/abs/1105.3456">Gravity Probe B final results</a>, PRL 106, 221101 (2011).</li>
 <li>Iorio, <a href="https://arxiv.org/html/2503.07264v1">Will LAGEOS and LARES 2 succeed in accurately measuring frame-dragging?</a> (2025), on the claimed 0.2 % test.</li>
 <li>Tajmar et al., <a href="https://arxiv.org/pdf/0806.2271">Anomalous fiber optic gyroscope signals above spinning rings at low temperature</a> (2008), with the Graham et al. lead-disc null quoted there.</li>
+<li>Calvo et al., Angew. Chem. 2013, relativistic melting of mercury: <a href="https://www.nature.com/articles/nchem.1722">Nature Chemistry highlight</a>, <a href="https://www.scientificamerican.com/blog/the-curious-wavefunction/what-does-mercury-being-liquid-at-room-temperature-have-to-do-with-einsteins-theory-of-relativity/">Scientific American</a>.</li><li>Peck et al., <a href="https://arxiv.org/abs/1205.5022">New limits on local Lorentz invariance in mercury and cesium</a> (2012). Graner et al., <a href="https://arxiv.org/abs/1601.04339">Reduced limit on the permanent EDM of <sup>199</sup>Hg</a> (2016).</li><li>Rosenband et al., <a href="https://nist.gov/publications/frequency-ratio-al-and-hg-single-ion-optical-clocks-metrology-17th-decimal-place">Frequency ratio of Al⁺ and Hg⁺ single-ion optical clocks</a> (Science 2008).</li><li>Deep Space Atomic Clock: <a href="https://physicsworld.com/a/trapped-ion-clock-passes-orbital-test/">Physics World</a>, <a href="https://www.jpl.nasa.gov/news/working-overtime-nasas-deep-space-atomic-clock-completes-mission">JPL</a>. <a href="https://en.wikipedia.org/wiki/Mercury_(element)">Mercury (element)</a> for basic properties.</li>
 <li>Gallerati, Modanese, Ummarino, <a href="https://arxiv.org/pdf/2206.07574">Interaction between macroscopic quantum systems and gravity</a> (2022), on the 2011 acoustic-noise reinterpretation.</li>
 <li><a href="https://en.wikipedia.org/wiki/SERT-1">SERT-1</a>; NASA, <a href="https://www.nasa.gov/centers-and-facilities/glenn/nasas-sert-ii-a-genuine-space-success-story/">SERT II: a genuine space success story</a>.</li>
 <li>UBC, <a href="https://www.astro.ubc.ca/LMT/lzt">The Large Zenith Telescope</a>; <a href="https://en.wikipedia.org/wiki/Liquid-mirror_telescope">Liquid-mirror telescope</a>.</li>

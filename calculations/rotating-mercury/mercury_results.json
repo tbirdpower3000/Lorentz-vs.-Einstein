@@ -107,5 +107,50 @@
   "orbit_d": 87.969,
   "solar_day_d": 175.93800000000005,
   "spin_rate": 1.2400172589167274e-06
+ },
+ "deep": {
+  "vp_check_20C_Pa": 0.17974126390290562,
+  "relativity": {
+   "beta_1s": 0.5837882059005531,
+   "gamma": 1.2316696967716982,
+   "radius_shrink_pct": 18.80940136620415,
+   "melt_nonrel_K": 355,
+   "melt_rel_K": 250,
+   "melt_exp_K": 234.32,
+   "shift_K": 105
+  },
+  "ion_eV_Hg": 10.437855970821635,
+  "rocket": {
+   "Isp_Hg_1kV_s": 3162.789808976418,
+   "Isp_Xe_1kV_s": 3909.3913327351765,
+   "prop_frac_Hg": 0.14888258070491955,
+   "prop_frac_chem": 0.6779401929227817
+  },
+  "edm": {
+   "limit_e_cm": 7.4e-30,
+   "sep_m": 7.4e-32,
+   "earth_scaled_sep_m": 3.1430266666666666e-15,
+   "theta_QCD": 1.5e-10
+  },
+  "alpha": {
+   "bound_per_yr": 1.7e-17,
+   "central": 1.4e-17,
+   "over_universe": 2.346e-07
+  },
+  "sidereal": {
+   "b_perp_n_GeV": 3.7e-31,
+   "frac_of_mn": 3.937971625317964e-31,
+   "b_perp_p_GeV": 4e-30
+  },
+  "dsac": {
+   "frac_20d": 2.314814814814815e-15,
+   "range_error_m": 1.1991698320000002,
+   "drift_per_day": 3e-16
+  },
+  "sc": {
+   "Tc": 4.15,
+   "Tc_198": 4.177054490567692,
+   "Tc_204": 4.115168780637953
+  }
  }
 }

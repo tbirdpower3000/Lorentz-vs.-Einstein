@@ -107,3 +107,33 @@ out['planet']=dict(GR_arcsec_cy=per_orbit*orbits/ARCSEC,
   spin_rate=2*math.pi/(58.646*86400))
 json.dump(out,open('mercury_results.json','w'),indent=1)
 print(json.dumps(out,indent=1))
+
+# ================= DEEPER (Dec 18, part 2) =================
+deep={}
+# vapour pressure from Wikipedia table (1 Pa @315 K, 10 Pa @350 K), Clausius-Clapeyron
+LR=math.log(10)/(1/315-1/350)
+deep['vp_check_20C_Pa']=math.exp(-LR*(1/293.15-1/315))
+# relativity inside the atom: 1s electron speed ~ Z alpha c (Bohr estimate)
+Z=80; alpha=1/137.035999
+b=Z*alpha; gam=1/math.sqrt(1-b*b)
+deep['relativity']=dict(beta_1s=b, gamma=gam, radius_shrink_pct=(1-1/gam)*100,
+   melt_nonrel_K=355, melt_rel_K=250, melt_exp_K=234.32, shift_K=105)
+# ionisation energy kJ/mol -> eV
+deep['ion_eV_Hg']=1007.1e3/6.02214076e23/e
+# rocket: 1000 kg, dv 5 km/s, Hg ion 1 kV vs chemical Isp 450 s
+vHg=math.sqrt(2*e*1000/(200.59*amu)); vch=450*g
+deep['rocket']=dict(Isp_Hg_1kV_s=vHg/g, Isp_Xe_1kV_s=math.sqrt(2*e*1000/(131.29*amu))/g,
+   prop_frac_Hg=1-math.exp(-5000/vHg), prop_frac_chem=1-math.exp(-5000/vch))
+# EDM picture: separation 7.4e-30 e.cm; scale Hg atom (r~1.5e-10 m) up to Earth radius
+sep=7.4e-32; deep['edm']=dict(limit_e_cm=7.4e-30, sep_m=sep, earth_scaled_sep_m=sep*6.371e6/1.5e-10, theta_QCD=1.5e-10)
+# alpha drift bound extrapolated linearly over 13.8 Gyr
+deep['alpha']=dict(bound_per_yr=1.7e-17, central=1.4e-17, over_universe=1.7e-17*13.8e9)
+# Hg/Cs comagnetometer: neutron preferred-frame spin coupling vs neutron mass
+deep['sidereal']=dict(b_perp_n_GeV=3.7e-31, frac_of_mn=3.7e-31/0.93957, b_perp_p_GeV=4e-30)
+# DSAC: 4 ns in 20 days -> fractional; distance error at c
+deep['dsac']=dict(frac_20d=4e-9/(20*86400), range_error_m=4e-9*c, drift_per_day=3e-16)
+# superconductivity isotope effect Tc ~ M^-1/2, Tc(natural ~200.59)=4.15 K
+deep['sc']=dict(Tc=4.15, Tc_198=4.15*math.sqrt(200.59/198), Tc_204=4.15*math.sqrt(200.59/204))
+out['deep']=deep
+json.dump(out,open('mercury_results.json','w'),indent=1)
+print(json.dumps(deep,indent=1))
