@@ -175,7 +175,7 @@ Step 6 gave the flowing medium the flow law ∇²u = −16πG × (momentum densi
 
 **What this means for the medium.** Frame dragging is not a separate law. It is Fresnel drag of the gravitational index, and it comes out right if the gravity part of the medium obeys the same Lorentz-invariant springs as everything else. A medium whose index stays at rest while matter moves through it gives no drag, fails Gravity Probe B, and would also show a preferred frame. Physicists measure that last thing with the parameter α₁: in the parametrized post-Newtonian framework the frame-dragging rate is GR × (1 + γ + α₁/4)/2, and binary pulsars give α₁ = (−0.4 +3.7/−3.1) × 10⁻⁵ (Shao & Wex 2012). So the medium's drag must be Fresnel-exact to about 1 part in 10⁵. *derived, with measured bounds*
 
-**Not shown here.** This fixes the steady (gravitomagnetic) part only. Gravitational waves with two tensor polarizations, as LIGO/Virgo see, are the next test. The drag was measured in 1D at a strong index (n = 1.67); the weak-index step 1 − 1/n² ≈ 2(n − 1) is algebra, not simulation.
+**Not shown here.** This fixes the steady (gravitomagnetic) part only. A separate test of gravitational-wave shapes (PR #35) found that this flowing medium, whose flow law acts instantly, makes no plus/cross waves at all and fails there: the waves LIGO/Virgo see need a spin-2 (tensor) field on top of the index and the flow. The drag was measured in 1D at a strong index (n = 1.67); the weak-index step 1 − 1/n² ≈ 2(n − 1) is algebra, not simulation.
 
 ![Fresnel drag in the lattice medium](results/fresnel_drag_1d.png)
 
