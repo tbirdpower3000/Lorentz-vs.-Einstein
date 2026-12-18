@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waves and particles in the medium</title>
+<meta name="claude:search" content="Wave-particle duality studied as a physics research page: the double slit, which-path marking, de Broglie-Bohm pilot waves with a simulated two-slit trajectory plot, a moving clock in a Lorentz medium that produces the de Broglie wavelength (checked by a sine-Gordon simulation), walking oil droplets as a tabletop pilot-wave analogue with a build spec, gravity bending matter waves, and the 172,000 amu matter-wave record as a test of a grainy medium. Plain-language layer, sliders, home experiments, notes for unification and propulsion researchers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0b1a);--ink:light-dark(#16142e,#eeedf8);--soft:light-dark(#545172,#b9b6d6);
+--field:#15123a;--fieldink:#f3f1ff;--alt:light-dark(#f1f0fa,#141331);--rule:light-dark(#dcdaf0,#2c2a52);
+--acc:light-dark(#d92d2d,#ff7a6e);--card:light-dark(#f8f7fd,#121128);
+--ok:light-dark(#d7f0df,#16382a);--okt:light-dark(#11552e,#8fe0ae);
+--bd:light-dark(#fdf0c9,#3a2f10);--bdt:light-dark(#6b4d00,#f2cf6b);
+--no:light-dark(#fbdcd6,#45161a);--not:light-dark(#8a1c0e,#ff9c8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:20px}
+a{color:var(--acc);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(25px,3.2vw,36px)}h3{font-size:20px;margin:1.2em 0 .3em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding-block:clamp(28px,4vw,60px)}
+.alt{background:var(--alt)}
+p,li{max-width:74ch}
+header{background:var(--field);color:var(--fieldink);padding:clamp(26px,4vw,50px) 0 clamp(24px,3vw,40px)}
+header p{color:#dcd9f5;margin:.35em 0}
+header a{color:#ffb3aa}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kicker{font-size:15px;color:#bdb8ea;margin-bottom:10px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.fig{background:#231f55;border-radius:12px;padding:12px 14px}
+.fig b{display:block;font:700 clamp(21px,2.5vw,29px)/1.1 "Space Grotesk",sans-serif;color:#fff}
+.fig span{font-size:14px;color:#cfcaf2}
+.fig.hot b{color:#ff8f84}
+.panel{background:#1d1a4b;border-radius:14px;padding:14px 14px 10px}
+.panel h2{font-size:19px;color:#fff;margin:0 0 4px}
+.panel .sub{font-size:14px;color:#cfcaf2;margin:0 0 6px}
+#bohm{width:100%;height:400px;display:block}
+svg text{font-family:Inter,sans-serif}
+nav.scroll{display:flex;gap:18px;padding-block:12px;border-bottom:1px solid var(--rule);white-space:nowrap;font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(16px,2.4vw,32px)}
+.plain{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.plain h3{margin-top:0}
+.eq{font-family:"Space Grotesk",Inter,sans-serif;font-size:19px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;margin:10px 0;overflow-x:auto;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:1px 8px;margin-right:6px;white-space:nowrap}
+.t-ob{background:var(--ok);color:var(--okt)}.t-mod{background:var(--bd);color:var(--bdt)}.t-op{background:var(--no);color:var(--not)}.t-sim{background:#dfe6ff;color:#22307a}
+:root[data-theme=dark] .t-sim{background:#1f2a5c;color:#b9c6ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .t-sim{background:#1f2a5c;color:#b9c6ff}}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--soft)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:14.5px;color:var(--soft)}
+.warn{border-left:4px solid var(--acc);padding:6px 12px;background:var(--card);border-radius:0 10px 10px 0;margin:12px 0}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:8px 0}
+.ctl label{font-weight:600}
+input[type=range]{width:min(100%,320px);height:44px;accent-color:var(--acc)}
+.out{font:700 20px/1.2 "Space Grotesk",sans-serif}
+#fringe,#clk{width:100%;height:190px;display:block;background:var(--card);border:1px solid var(--rule);border-radius:12px}
+.bars .r{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 7.5em;gap:10px;align-items:center;margin:6px 0;font-size:14.5px}
+.bars .t{background:var(--alt);border-radius:6px;height:16px;overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.bars .v{font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:600px){.bars .r{grid-template-columns:minmax(0,1fr) 6.5em}.bars .t{grid-column:1/-1;order:3}}
+ol.steps li{margin:6px 0}
+footer{background:var(--field);color:#cfcaf2;padding:26px 0;font-size:14.5px}
+footer a{color:#ffb3aa}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.stack td.n{white-space:normal}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+<div class="wrap hero">
+<div>
+<div class="kicker">Waves and particles · Built on the medium hypothesis v2</div>
+<h1>A particle that is a ticking clock in a Lorentz medium carries a wave of length h/p, with nothing added</h1>
+<p>Waves and particles are one object if a particle is a small oscillation of the medium. Its internal tick, seen from the lab, spreads into a phase wave whose length is exactly the de Broglie wavelength <b>λ = h/p</b>. The simulation reproduces this to 1 part in 10,000. The same picture explains the double slit through pilot waves. Walking oil droplets show it on a tabletop. The droplets also show where it breaks: they have no Lorentz symmetry and no entanglement.</p>
+<div class="figs">
+<div class="fig hot"><b>k = γωv/c²</b><span>moving clock's wave number, simulated to within 0.01% (4 runs)</span></div>
+<div class="fig"><b>0 of 20,000</b><span>pilot-wave paths that cross the centre line (the screen still shows fringes)</span></div>
+<div class="fig"><b>172,000 amu</b><span>largest object seen as a wave (sodium clusters of 7,000+ atoms, Nature, Jan 2026)</span></div>
+<div class="fig hot"><b>4.75 mm</b><span>droplet bath wave at 80 Hz, from the wave formula; the measured value is also 4.75 mm</span></div>
+</div>
+</div>
+<div class="panel">
+<h2>Pilot-wave paths through two slits</h2>
+<p class="sub">Each line is one particle, steered by its wave (de Broglie-Bohm). The slits are on the left and the screen is on the right. Red is the pattern the paths build up, and white is the wave's |ψ|².</p>
+<svg id="bohm" role="img" aria-label="Sixty simulated particle paths leave two slits, bend into bands and build an interference pattern on the screen"></svg>
+</div>
+</div>
+</header>
+
+<div class="wrap"><nav class="scroll" aria-label="Sections">
+<a href="#plain">Plain idea</a><a href="#slit">Double slit</a><a href="#which">Which path</a><a href="#pilot">Pilot waves</a><a href="#clock">Clock makes the wave</a><a href="#drops">Walking droplets</a><a href="#gravity">Gravity bends matter waves</a><a href="#limits">Big molecules and the grain</a><a href="#home">Home builds</a><a href="#unify">For unification</a><a href="#propulsion">For propulsion</a><a href="#ledger">Tested vs open</a><a href="#sources">Sources</a>
+</nav></div>
+
+<section class="band" id="plain">
+<div class="wrap cols">
+<div>
+<h2>The plain idea</h2>
+<p>Throw sand at a wall with two slits and you get two piles. Send water waves through and you get stripes: bright where crests meet crests, dark where a crest meets a trough. Electrons, atoms and even 7,000-atom metal clusters do something odd. Each one lands as a single dot, like sand. After thousands of dots, though, the dots make stripes, like a wave.</p>
+<p>Your medium hypothesis gives a concrete way to read this. A particle is a knot or a throbbing lump in the medium (the workbook's soliton, the lattice's oscillon). Something that throbs makes ripples around it. The lump goes through one slit. Its ripples go through both, and they steer it. That is de Broglie's 1927 pilot-wave picture, which Bohm finished in 1952.</p>
+<p>This page works out what that picture gets right, where it has been tested, and where it breaks.</p>
+</div>
+<div class="plain">
+<h3>Symbols used on this page</h3>
+<ul>
+<li><b>λ</b> (lambda): wavelength, the distance from one crest to the next.</li>
+<li><b>h</b>: Planck's constant, 6.626 × 10⁻³⁴ J·s. <b>ħ</b> = h/2π.</li>
+<li><b>p</b>: momentum, mass × speed (times γ when fast).</li>
+<li><b>γ</b> (gamma): the Lorentz factor 1/√(1 − v²/c²). It is 1 at rest and grows near light speed.</li>
+<li><b>ω</b> (omega): how fast something ticks, in radians per second. <b>k</b>: wave number, 2π/λ.</li>
+<li><b>ψ</b> (psi): the wave. <b>|ψ|²</b> tells how likely a dot is to land at a given place.</li>
+<li><b>V</b>: fringe visibility, from 1 (sharp stripes) to 0 (no stripes). <b>D</b>: how well the path is known, from 0 to 1.</li>
+<li><b>amu</b>: atomic mass unit, about one proton's mass.</li>
+</ul>
+<p class="note">Tags: <span class="tag t-ob">observed</span>measured in a lab. <span class="tag t-sim">simulated</span>from this page's script. <span class="tag t-mod">model</span>follows from the medium picture. <span class="tag t-op">open</span>not settled.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="slit">
+<div class="wrap">
+<h2>1. The double slit: one dot at a time, stripes in the end</h2>
+<p><span class="tag t-ob">observed</span>In 1989 Tonomura's team sent electrons through an electron biprism one at a time. Each arrived as one dot, and after tens of thousands of dots the stripes appeared. The same has since been done with neutrons, atoms, C₆₀ buckyballs (Arndt 1999) and now sodium clusters. Interference is not a crowd effect. Each particle carries it.</p>
+<div class="eq">stripe spacing on the screen: Δy = λ L / d &nbsp;&nbsp; (L = distance to screen, d = slit separation)</div>
+<table class="stack"><thead><tr><th>Setup</th><th>λ</th><th>d</th><th>L</th><th>Stripe spacing</th></tr></thead><tbody>
+<tr><td>Red laser pointer, two slits</td><td class="n">650 nm</td><td class="n">0.25 mm</td><td class="n">3 m</td><td class="n"><b>7.8 mm</b></td></tr>
+<tr><td>Red laser pointer, narrow slits</td><td class="n">650 nm</td><td class="n">0.10 mm</td><td class="n">2 m</td><td class="n"><b>13.0 mm</b></td></tr>
+<tr><td>Single human hair (70 µm), central dark-to-dark gap</td><td class="n">650 nm</td><td class="n">70 µm</td><td class="n">3 m</td><td class="n"><b>55.7 mm</b></td></tr>
+</tbody></table>
+<p><b>How "one at a time" works with light.</b> A 5 mW red pointer sends out 1.6 × 10¹⁶ photons per second. That is one every 18 nm of beam, so millions of photons are in flight at once. To have fewer than one photon in a 3 m path, the rate must drop below c/3 m = 1.0 × 10⁸ per second, which is 3.1 × 10⁻¹¹ W. That takes an attenuation of <b>optical density 8.2</b>, meaning the light is cut by a factor of 160 million. Stripes still appear, but only a photon counter or a months-long photographic exposure (G. I. Taylor, 1909) can record them.</p>
+</div>
+</section>
+
+<section class="band" id="which">
+<div class="wrap cols">
+<div>
+<h2>2. Which path? Knowing kills the stripes</h2>
+<p><span class="tag t-ob">observed</span>Mark which slit each particle used, and the stripes fade. Making the marks partly readable leaves the stripes partly visible. The exact trade-off is Englert's 1996 relation, confirmed with atoms (Dürr, Nonn &amp; Rempe 1998) and photons:</p>
+<div class="eq">V² + D² ≤ 1 &nbsp;&nbsp; (equal when the marker is a clean, pure state)</div>
+<p><b>It is not just a kick.</b> Heisenberg's version says that looking with light sharp enough to tell the slits apart (wavelength below d) gives a recoil angle of about λ/d. That is the same size as the stripe angle, so the stripes smear out. Rempe's group marked the path in the atom's internal state with no measurable kick, and the stripes still vanished. What removes them is that the path information exists somewhere, not that something was bumped. A "quantum eraser" (Kim et al. 1999; Walborn et al. 2002) shows the stripes can be recovered by sorting the data afterwards, but never sent as a signal.</p>
+<p><b>Medium reading</b> <span class="tag t-mod">model</span>: in pilot-wave terms, the marker becomes part of the wave. Once the two branches differ in the marker as well as in position, they no longer overlap, so they cannot steer the particle into stripes.</p>
+</div>
+<div>
+<div class="plain">
+<h3>Try it: dial in path knowledge</h3>
+<div class="ctl"><label for="dk">Path knowledge D</label><input id="dk" type="range" min="0" max="1" step="0.01" value="0.5"><span class="out" id="dko">D = 0.50 · V = 0.87</span></div>
+<svg id="fringe" role="img" aria-label="Screen pattern for the chosen path knowledge"></svg>
+<p class="note">Two slits 0.25 mm apart, red light, screen 3 m away; 6 cm of screen shown. The pattern is (1 − V) × two separate humps + V × striped pattern. This is exact for a pure marker.</p>
+</div>
+<p class="note"><span class="tag t-ob">observed</span>Kocsis et al. (Science 2011) used weak measurements to map the <i>average</i> paths of single photons through two slits. The maps look like the Bohm paths in the hero chart. Mahler et al. (2016) showed that these paths are nonlocal: where one photon goes depends on a measurement made on its entangled partner. These are average flow lines, not tracks of individual photons.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="pilot">
+<div class="wrap">
+<h2>3. Pilot waves: one particle, steered by its wave</h2>
+<p>De Broglie-Bohm theory keeps the ordinary wave equation (Schrödinger's) and adds one rule. The particle has a real position, and it moves along the flow of its wave:</p>
+<div class="eq">dx/dt = (ħ/m) · Im( ∂ψ/∂x ÷ ψ )</div>
+<p>Plainly, the particle moves wherever the wave's phase pushes it, like a cork in a current. If the starting positions are spread like |ψ|², they stay spread like |ψ|² forever. This is "quantum equilibrium" (the <a href="https://claude.ai/artifact/J8NDmk5TGShwWNEp94X6TA">Settling to the Born rule</a> page shows systems relaxing into it). So the theory predicts the same dots as standard quantum mechanics.</p>
+<table class="stack"><thead><tr><th>Check (script, ħ = m = 1, slits 10 apart)</th><th>Result</th><th>Expected</th></tr></thead><tbody>
+<tr><td>20,000 particles: landing pattern vs |ψ|² (largest gap between the two cumulative curves)</td><td class="n">0.0064</td><td class="n">≈ 0.0071 (sampling noise, 1/√N)</td></tr>
+<tr><td>Paths that cross the centre line</td><td class="n">0</td><td class="n">0 (the flow is mirror-symmetric, so no path can cross)</td></tr>
+<tr><td>Stripe spacing at t = 40, two Gaussian slits</td><td class="n">25.15</td><td class="n">2πt/d = 25.13 in the far field</td></tr>
+</tbody></table>
+<p><span class="tag t-sim">simulated</span>The result shows something surprising: <b>no particle crosses the middle</b>. A dot on the upper half of the screen came through the upper slit, even though the wave went through both. Experiments cannot check this, because the theory predicts the same dot pattern as standard QM. That is the trade-off.</p>
+<div class="warn"><b>Where this ties to your other pages.</b> With two or more particles, the wave lives in "configuration space" (one axis per particle coordinate), not in ordinary space. Moving one particle can then change another's speed instantly. That is why the <a href="https://claude.ai/artifact/27hwK9c6sE9hQPJu7trBn9">Bell tests and a preferred now</a> page needs one real "now", and why hypothesis v2 part 4 gives that job to the khronon. Pilot waves are the part of quantum theory that <i>needs</i> a preferred frame, so they fit the Lorentz-ether picture well.</div>
+</div>
+</section>
+
+<section class="band" id="clock">
+<div class="wrap cols">
+<div>
+<h2>4. The clock makes the wave: de Broglie's 1924 argument, run in the medium</h2>
+<p>De Broglie's starting point is Lorentz's own mathematics. Give a particle an internal tick at rate ω₀ with ħω₀ = mc². For the electron that is the Compton rate, 1.24 × 10²⁰ ticks per second. In its own rest frame the tick happens everywhere in step: cos(ω₀t′). Lorentz's transformation for a moving body gives t′ = γ(t − vx/c²). So in the lab:</p>
+<div class="eq">cos(ω₀t′) = cos(γω₀t − γω₀v x / c²) → k = γω₀v/c² = γmv/ħ = p/ħ → λ = h/p</div>
+<p>The wave is a <b>result of the clock plus the Lorentz rule</b>, not an extra assumption. The same step also gives the slowed clock (γω₀ falls to ω₀/γ at the particle) and the phase speed c²/v. In a Lorentz ether the medium is what enforces this. Its wave equation is the same in every frame, and that is enough.</p>
+<p><span class="tag t-sim">simulated</span>To test it, a sine-Gordon "breather" (the workbook's clock) was launched at speed v in the script and evolved by the medium's own rule. The script then fitted the wave pattern across the moving lump:</p>
+<table class="stack"><thead><tr><th>Tick ω</th><th>Speed v</th><th>k fitted</th><th>k = γωv</th><th>Gap</th><th>λ fitted vs h_eff/p</th></tr></thead><tbody id="sgrows"></tbody></table>
+<p class="note">Units c = 1. The breather's rest energy is E₀ = 16√(1 − ω²), and ħ_eff = E₀/ω plays the role of Planck's constant for this toy medium. With it, λ = 2πħ_eff/p, where p = E₀γv, matches the fitted wavelength in all four runs.</p>
+</div>
+<div>
+<div class="plain">
+<h3>Try it: speed up the clock</h3>
+<div class="ctl"><label for="vv">Speed v / c</label><input id="vv" type="range" min="0.05" max="0.95" step="0.01" value="0.6"><span class="out" id="vvo"></span></div>
+<svg id="clk" role="img" aria-label="A moving lump with its internal tick spread into a wave across it"></svg>
+<p class="note">Red curve: the lump's field at one instant (moving breather, tick ω = 0.9). Dotted: its phase wave, the de Broglie wave, which continues beyond the lump. Grey: the same clock at rest. Faster means shorter waves (λ ∝ 1/γv) and a thinner lump (∝ 1/γ).</p>
+</div>
+<div class="warn"><b>What this does and does not show.</b> <span class="tag t-mod">model</span>The phase wave and λ = h/p follow exactly for any clock in a Lorentz-symmetric medium. Dagan &amp; Bush (2020) built a full "hydrodynamic quantum field theory" on this idea: a particle shaken at twice the Compton rate in a Klein-Gordon field, with a guidance rule. Its simulated particles move with p = ħk. <span class="tag t-op">open</span>No one has derived the Born rule, spin or entanglement from such a model. The next GPU step is listed in section 9.</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="drops">
+<div class="wrap">
+<h2>5. Walking droplets: a pilot wave you can see</h2>
+<p>Put a tray of silicone oil on a shaker. Just below the shaking strength where the surface would ripple on its own (the Faraday threshold), a 0.7 mm drop of the same oil can bounce forever on a thin air film. Each bounce launches a small standing wave. The drop lands on the slope of the waves it made before, gets pushed, and starts to "walk" at about 7 mm/s. The bath's ripples remember where the drop has been. That memory sets how wave-like the motion is.</p>
+<div class="eq">Faraday waves at half the drive: (2π f/2)² = (g k + σk³/ρ) tanh(k h)</div>
+<p><span class="tag t-sim">simulated</span>With 20 cSt oil (ρ = 950 kg/m³, σ = 0.0206 N/m), a depth of 7.4 mm and f = 80 Hz, the formula gives <b>λ_F = 4.75 mm</b>. Pucci et al. measured 4.75 mm. The plate moves only <b>0.16 mm</b> up and down to reach 4.2 g, and the drop bounces every 25 ms.</p>
+<table class="stack"><thead><tr><th>Drive f</th><th>Wave λ_F</th><th>Plate stroke (±) at 4 g</th></tr></thead><tbody id="ftab"></tbody></table>
+<h3>What the droplets reproduce, and what failed</h3>
+<table class="stack"><thead><tr><th>Quantum effect</th><th>Droplet result</th><th>Status</th></tr></thead><tbody>
+<tr><td>Quantised orbits</td><td>Orbits only at certain radii set by λ_F (Couder 2005; Fort et al. 2010)</td><td><span class="tag t-ob">observed</span></td></tr>
+<tr><td>Tunnelling</td><td>Drops cross a submerged barrier unpredictably (Eddi et al. 2009)</td><td><span class="tag t-ob">observed</span></td></tr>
+<tr><td>Zeeman-like splitting</td><td>Orbit levels split in a rotating bath (Eddi et al. 2012)</td><td><span class="tag t-ob">observed</span></td></tr>
+<tr><td>Corral statistics</td><td>Wave-like probability pattern in a circular corral (Harris et al. 2013)</td><td><span class="tag t-ob">observed</span></td></tr>
+<tr><td>Single and double slit</td><td>Couder &amp; Fort (2006) reported stripes from 75 runs. Three teams in 2015 could not repeat it. Pucci et al. (JFM 2018, 171 to 266 runs) found the pattern is "dominated by a wall effect". Ellegaard &amp; Levinsen (2020, up to 557 runs) found the randomness "an artifact of lack of control" and quantum-like shapes only by coincidence.</td><td><span class="tag t-op">disputed</span></td></tr>
+<tr><td>Bell violation</td><td>Papatryfonos et al. (2022 to 23) got CHSH S = 2.49 ± 0.04 in a <i>simulation</i> of two cavities joined by the bath. The authors say the bath link "could not strictly rule out signalling".</td><td><span class="tag t-op">simulation only</span></td></tr>
+</tbody></table>
+<div class="cols">
+<div class="warn"><b>Break 1: the bath is not a Lorentz medium.</b> The droplet's wave is always λ_F, whatever its speed. A quantum particle's wave is h/p, which shrinks as it speeds up. Section 4 shows the missing piece: λ = h/p needs a medium whose laws look the same to a moving observer. Oil does not have that symmetry, and Lorentz's ether does.</div>
+<div class="warn"><b>Break 2: one bath, one wave.</b> Two droplets share one wave in ordinary 2D space. Quantum entanglement needs a wave in configuration space, one axis per particle coordinate. Waves in a shared real medium can only link the drops at the medium's wave speed. That is why droplet "Bell tests" so far are static and simulated.</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="gravity">
+<div class="wrap cols">
+<div>
+<h2>6. Gravity bends matter waves the way it bends light</h2>
+<p><span class="tag t-ob">observed</span>In 1975 Colella, Overhauser and Werner split slow neutrons (λ = 1.445 Å, 2,740 m/s) in a silicon-crystal interferometer and tilted it. The upper path is a little higher in Earth's field, so neutrons move slower there and their waves get longer. The stripes shifted as predicted. This was the first experiment where gravity and quantum mechanics both mattered.</p>
+<div class="eq">phase shift = 2π g m² λ A sinα / h² &nbsp;→ 57 rad for A = 10 cm² (illustrative area)</div>
+<p><span class="tag t-mod">model</span><b>One refraction rule for every wave.</b> In a weak gravity field, the medium changes the wave number of any wave by</p>
+<div class="eq">Δk / k = −Φ (1/v² + 1/c²) &nbsp;&nbsp; (Φ = g × height)</div>
+<p>For light (v = c) this gives 2gh/c², which is the workbook's index n = 1 + 2GM/(rc²). For slow matter, the g/v² term dominates. So one medium refracts light and matter by the same rule, and only the wave speed differs.</p>
+</div>
+<div>
+<div class="bars" aria-label="Fractional wave number change per metre of height">
+<h3>How strongly gravity refracts each wave (per metre of height)</h3>
+<div class="r"><span>Sodium cluster, 160 m/s</span><div class="t"><i style="width:97%"></i></div><span class="v">3.8 × 10⁻⁴</span></div>
+<div class="r"><span>Slow neutron, 2,740 m/s</span><div class="t"><i style="width:79%"></i></div><span class="v">1.3 × 10⁻⁶</span></div>
+<div class="r"><span>Light</span><div class="t"><i style="width:10%"></i></div><span class="v">2.2 × 10⁻¹⁶</span></div>
+<p class="note">Log scale from 10⁻¹⁷ to 10⁻³. Slow, heavy waves are the most sensitive to gravity. That is why atom interferometers make some of the best gravimeters.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="limits">
+<div class="wrap">
+<h2>7. How big can a wave be? Big molecules as a test of the medium</h2>
+<table class="stack"><thead><tr><th>Object</th><th>Mass</th><th>de Broglie λ</th><th>Year</th></tr></thead><tbody>
+<tr><td>Electron at 50 kV</td><td class="n">1/1836 amu</td><td class="n">5.4 pm</td><td class="n">1989</td></tr>
+<tr><td>Neutron (COW)</td><td class="n">1.0 amu</td><td class="n">145 pm</td><td class="n">1975</td></tr>
+<tr><td>C₆₀ buckyball at 220 m/s</td><td class="n">720 amu</td><td class="n">2.5 pm</td><td class="n">1999</td></tr>
+<tr><td>Oligoporphyrin molecules</td><td class="n">&gt; 25,000 amu</td><td class="n">—</td><td class="n">2019</td></tr>
+<tr><td><b>Sodium cluster, 7,000+ atoms, ~8 nm, 160 m/s</b></td><td class="n"><b>172,000 amu</b></td><td class="n"><b>14.5 fm</b> (paper: 10 to 22)</td><td class="n">2026</td></tr>
+<tr><td>Baseball at 40 m/s</td><td class="n">8.7 × 10²⁵ amu</td><td class="n">1.1 × 10⁻³⁴ m</td><td class="n">—</td></tr>
+</tbody></table>
+<p><span class="tag t-ob">observed</span>Pedalino et al. (Nature, published 21 Jan 2026) sent sodium clusters through three gratings of ultraviolet light, each 133 nm apart and separated by 0.983 m. Stripes appeared at 172 kDa (visibility 0.10 ± 0.01). The cluster's wave is <b>550,000 times smaller than the cluster itself</b>, and it still interferes. The "macroscopicity" score is μ = 15.5. That means any extra rule that would collapse an electron's wave within 10<sup>15.5</sup> s (about 100 million years) is ruled out.</p>
+<div class="cols">
+<div class="plain"><h3>Can it see the grain?</h3><p><span class="tag t-sim">simulated</span>No. With the matter-felt grain limit from the <a href="https://claude.ai/artifact/Hn1YEKSAKnA2c341r2pmYx">Grain-size prediction</a> page (1.8 × 10⁻³⁶ m), the grain's fractional change in a 14.5 fm wave is (kl)²/8 = 7.6 × 10⁻⁴⁴. Over this interferometer that is a phase of <b>6 × 10⁻²⁹ rad</b>. Even a full Planck-length grain gives only 5 × 10⁻²⁷ rad. Gamma-ray bursts and cosmic rays stay the better grain tests.</p></div>
+<div class="plain"><h3>What it does test</h3><p><span class="tag t-mod">model</span>A real medium could, in principle, rub against a moving superposition and blur it, much as gas collisions do. The 2026 result caps any such "medium friction" on matter at the μ = 15.5 level. Hypothesis v2 part 6 (matter sees only the metric) predicts <b>zero</b> extra blurring, so the model passes. Bigger particles push the cap higher. The next goal for these experiments is μ ≈ 20 and beyond.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="home">
+<div class="wrap cols">
+<div>
+<h2>8. Home builds</h2>
+<h3>A. Laser double slit and hair gauge (one evening)</h3>
+<ol class="steps">
+<li>Red laser pointer (650 nm, class 2, under 1 mW to 5 mW). Never look into the beam or let it bounce toward eyes.</li>
+<li>Make slits: two razor blades taped edge to edge on a slide smoked with a candle, or buy a slit slide. Aim for 0.1 to 0.25 mm spacing.</li>
+<li>Shine onto a wall 2 to 3 m away and measure the stripe spacing with a ruler. Find λ = Δy·d/L. With d = 0.25 mm at 3 m, expect 7.8 mm.</li>
+<li>Tape a hair in the beam instead. The central dark-to-dark gap is 2λL/a. Measure it and solve for the hair's thickness a (70 µm gives 55.7 mm at 3 m).</li>
+<li>Which path: put perpendicular polarizer strips over each slit. The stripes vanish. Add a third polarizer at 45° in front of the wall, and the stripes come back. This is an eraser done with ordinary light, so it shows the wave optics but not single quanta.</li>
+</ol>
+<h3>B. Walking-droplet bath (a weekend, then tuning)</h3>
+<table class="stack"><thead><tr><th>Part</th><th>Spec</th><th>Why</th></tr></thead><tbody>
+<tr><td>Oil</td><td>20 cSt silicone oil, about 150 mL (16 cm tray, 7.4 mm deep = 149 mL)</td><td>Matches the published setups</td></tr>
+<tr><td>Tray</td><td>16 to 18 cm round acrylic or aluminium dish, flat bottom, with a lid</td><td>The lid blocks air currents, which steer the drops</td></tr>
+<tr><td>Shaker</td><td>Budget: a 10 to 12 inch subwoofer with the tray on a stiff, light platform. Lab grade: electrodynamic shaker with an air bearing (Harris &amp; Bush 2015)</td><td>The air bearing cut the shake's unevenness from about 10% to 0.1%</td></tr>
+<tr><td>Drive</td><td>Sine generator (phone app or DDS module) into a 50 to 100 W audio amplifier, 80 Hz</td><td>0.16 mm stroke at 4.2 g</td></tr>
+<tr><td>Sensor</td><td>ADXL345 accelerometer (±16 g, up to 3,200 samples/s) on an Arduino, glued to the tray</td><td>The Faraday threshold must be held to better than 1%</td></tr>
+<tr><td>Levelling</td><td>Adjustable feet and a machinist's level</td><td>A tilted tray drifts the drops</td></tr>
+<tr><td>Camera</td><td>Phone slow-motion (240 fps) from above, LED ring light</td><td>Track paths, and count bounces at 40 per second</td></tr>
+</tbody></table>
+<p><b>Running it.</b> Raise the shaking until the surface just ripples on its own. That is γ_F, about 4.2 g at 80 Hz. Back off to 90 to 99% of that. Touch the surface with a toothpick and pull it up quickly to pinch off a drop. Memory grows as 1/(1 − γ/γ_F): 10× at 90%, 100× at 99% and 500× at 99.8%. Measure γ_F again at the start of each session, because the oil's viscosity changes with temperature.</p>
+<p><b>First measurements:</b> walking speed against γ/γ_F, then orbits in a rotating tray (put the tray on a turntable, then measure orbit radii and compare them with λ_F), then a submerged barrier for tunnelling. The slit experiment is the hardest. The published fights over it are a good lesson in controlling variables.</p>
+</div>
+<div>
+<div class="plain">
+<h3>What these builds can and cannot show</h3>
+<p><b>Can:</b> measure λ from stripes, and show that path marking removes the stripes (classical-wave version). See a particle steered by its own wave, with quantised orbits.</p>
+<p><b>Cannot:</b> show single quanta. That needs a photon counter and optical density 8 or more. Test the ether. Test entanglement, because droplets are local.</p>
+<p class="note">Prices were not checked for this page. The muon-counter page has a checked parts list if you want to add a photon counter later.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="unify">
+<div class="wrap cols">
+<div>
+<h2>9. For unification researchers</h2>
+<ol class="steps">
+<li><b>The wave-particle link is relativistic.</b> λ = h/p comes from a clock plus Lorentz symmetry. A medium unification has to keep that symmetry for matter, which is v2 part 6, the Lorentz protection rule. A medium without it, like the oil bath, gets λ wrong.</li>
+<li><b>Pilot waves need a preferred "now".</b> Many-particle guidance is instantaneous. This is the strongest physics reason in the project for a khronon-type frame (v2 part 4). It also predicts that no experiment can see the frame while quantum equilibrium holds.</li>
+<li><b>Gravity refracts all waves by one rule</b>, Δk/k = −Φ(1/v² + 1/c²). Light bending and the COW neutron shift are the same medium effect.</li>
+<li><b>Next simulation (RTX 3060, about 10 minutes):</b> launch the lattice page's 3D oscillon at 0.5c and 0.8c and fit its phase wave, as in section 4. Prediction: k = γωv. On the grain (a = 0.15) k should fall short of that at high speed, by the same amount the oscillon's speed does. This would be the first 3D check that the medium's particles carry de Broglie waves.</li>
+<li><span class="tag t-op">open</span>Two linked droplets cannot violate Bell inequalities if they are separated by more than the bath's wave speed allows. A medium that gives quantum correlations needs the configuration-space wave, or an equivalent nonlocal ingredient. No real-space medium model yet supplies it.</li>
+</ol>
+</div>
+<div id="propulsion">
+<h2>10. For propulsion researchers</h2>
+<ol class="steps">
+<li><b>The pilot wave carries no extra push.</b> In Bohm's theory the total momentum is the same as in ordinary QM, so steering particles with their own waves gives no net thrust. Droplets walk because the shaker feeds them energy, and the push comes from the tray, through the oil.</li>
+<li><b>Light itself pushes</b>: 3.3 nN per watt (1/c), or 3.3 µN for 1 kW. That is the only "wave" propulsion in this list that works, and it powers laser sails (see the warp and propulsion page).</li>
+<li><b>Where matter waves do help: navigation.</b> Slow, heavy waves are the most gravity-sensitive (section 6). Atom-interferometer accelerometers and gyros are being built for GPS-free navigation.</li>
+<li><span class="tag t-op">open</span>Only quantum non-equilibrium (Valentini) would let pilot waves be steered for signalling or for some extra effect. The Born-rule page found that an electron in a 1 nm box relaxes back to normal in about 4 × 10⁻¹⁵ s, so such matter would have to have stayed isolated since the early universe.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band" id="ledger">
+<div class="wrap">
+<h2>Tested vs open</h2>
+<table class="stack"><thead><tr><th>Claim</th><th>Status</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>Single particles build interference one dot at a time</td><td><span class="tag t-ob">observed</span></td><td>Tonomura 1989; Arndt 1999; Pedalino 2026 (172 kDa)</td></tr>
+<tr><td>Path knowledge and fringe visibility trade off as V² + D² ≤ 1</td><td><span class="tag t-ob">observed</span></td><td>Englert 1996; Dürr et al. 1998</td></tr>
+<tr><td>Gravity shifts matter-wave phase as predicted</td><td><span class="tag t-ob">observed</span></td><td>Colella, Overhauser &amp; Werner 1975</td></tr>
+<tr><td>Bohm paths reproduce |ψ|² and never cross the symmetry line</td><td><span class="tag t-sim">simulated</span></td><td>This page's script (20,000 paths)</td></tr>
+<tr><td>A moving clock in a Lorentz medium carries λ = h_eff/p</td><td><span class="tag t-sim">simulated</span></td><td>Sine-Gordon breather, fit to within 0.01%</td></tr>
+<tr><td>The medium's particles are such clocks (oscillons) in 3D</td><td><span class="tag t-mod">model</span></td><td>Lattice page: ticks slow by γ to 1%. The phase wave has not been measured in 3D yet.</td></tr>
+<tr><td>Droplets show slit interference</td><td><span class="tag t-op">disputed</span></td><td>Pucci 2018 and Ellegaard &amp; Levinsen 2020 found against it</td></tr>
+<tr><td>A real-space medium can give Bell violations without signalling</td><td><span class="tag t-op">open</span></td><td>Droplet Bell test is a static simulation, and signalling is not ruled out</td></tr>
+<tr><td>Matter-wave experiments can see a Planck grain</td><td><span class="tag t-op">no</span></td><td>Phase ≤ 5 × 10⁻²⁷ rad</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section class="band alt" id="sources">
+<div class="wrap">
+<h2>Run it yourself and sources</h2>
+<p><b>Script:</b> <code>wave_particle_numbers.py</code> (numpy and scipy, about 30 s). It computes every number on this page and saves <code>wave_particle_results.json</code>. The repo copy is in <code>simulations/waves-and-particles/</code>.</p>
+<ul>
+<li>Pedalino, Ramírez-Galindo, Ferstl, Hornberger, Arndt, Gerlich, "Probing quantum mechanics with nanoparticle matter-wave interferometry", Nature 649, 866 (2026). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12823444/">open copy</a>, <a href="https://www.univie.ac.at/en/news/detail/metal-clumps-in-quantum-state-vienna-research-team-breaks-records">Vienna press release</a></li>
+<li>Fein et al., "Quantum superposition of molecules beyond 25 kDa", Nat. Phys. 15, 1242 (2019).</li>
+<li>Pucci, Harris, Faria, Bush, "Walking droplets interacting with single and double slits", J. Fluid Mech. 835, 1136 (2018). <a href="https://thales.mit.edu/bush/wp-content/uploads/2017/12/Pucci-Slits-2017.pdf">pdf</a></li>
+<li>Ellegaard &amp; Levinsen, "Interaction of wave-driven particles with slit structures" (2020). <a href="https://arxiv.org/abs/2005.12335">arXiv:2005.12335</a></li>
+<li>Harris &amp; Bush, "Generating uniaxial vibration with an electrodynamic shaker and external air bearing", J. Sound Vib. 334, 255 (2015). <a href="https://thales.mit.edu/bush/wp-content/uploads/2015/01/Harris-Shaker.pdf">pdf</a></li>
+<li>Papatryfonos et al., "A platform for investigating Bell correlations in pilot-wave hydrodynamics". <a href="https://arxiv.org/abs/2208.08940">arXiv:2208.08940</a></li>
+<li>Dagan &amp; Bush, "Hydrodynamic quantum field theory: the free particle", C. R. Mécanique 348, 555 (2020). <a href="https://comptes-rendus.academie-sciences.fr/mecanique/item/10.5802/crmeca.34.pdf">pdf</a></li>
+<li>Colella, Overhauser, Werner, "Observation of gravitationally induced quantum interference", PRL 34, 1472 (1975).</li>
+<li>Kocsis et al., Science 332, 1170 (2011); Mahler et al., Sci. Adv. 2, e1501466 (2016). <a href="https://www.physics.utoronto.ca/~aephraim/surreal/surreal.html">overview</a></li>
+<li>Tonomura et al., Am. J. Phys. 57, 117 (1989); Arndt et al., Nature 401, 680 (1999); Englert, PRL 77, 2154 (1996); Dürr, Nonn, Rempe, Nature 395, 33 (1998).</li>
+<li>de Broglie, thesis (1924); Bohm, Phys. Rev. 85, 166 (1952). <a href="https://en.wikipedia.org/wiki/Hydrodynamic_quantum_analogs">Hydrodynamic quantum analogs overview</a></li>
+</ul>
+<p class="note">Sources were checked in Dec 2026. Related project pages: <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">How objects interact with space</a> · <a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">Deriving the medium</a> · <a href="https://claude.ai/artifact/27hwK9c6sE9hQPJu7trBn9">Bell tests and a preferred now</a> · <a href="https://claude.ai/artifact/J8NDmk5TGShwWNEp94X6TA">Settling to the Born rule</a> · <a href="https://claude.ai/artifact/Hn1YEKSAKnA2c341r2pmYx">Grain-size prediction</a> · <a href="https://claude.ai/artifact/N2raY6gq99tkHYM9goA4vb">Upgrading the medium</a></p>
+</div>
+</section>
+<footer><div class="wrap">Waves and particles in the medium · Lorentz vs. Einstein project · numbers from wave_particle_numbers.py</div></footer>
+
+<script>
+{
+const D = __DATA__;
+const NS = 'http://www.w3.org/2000/svg';
+const el = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+
+// tables
+document.getElementById('sgrows').innerHTML = D.sg.map(r =>
+  `<tr><td class="n">${r.w}</td><td class="n">${r.v}c</td><td class="n">${r.k_fit.toFixed(5)}</td><td class="n">${r.k_pred_gamma_w_v.toFixed(5)}</td><td class="n">${(r.rel_err*100).toFixed(3)}%</td><td class="n">${r.lambda_fit.toFixed(3)} vs ${r.h_over_p_with_hbar_eff.toFixed(3)}</td></tr>`).join('');
+document.getElementById('ftab').innerHTML = D.ft.map(r =>
+  `<tr><td class="n">${r.f_Hz} Hz</td><td class="n">${r.lambdaF_mm.toFixed(2)} mm</td><td class="n">${r.amp_mm_at_4g.toFixed(3)} mm</td></tr>`).join('');
+
+// hero: Bohm trajectories
+const sv = document.getElementById('bohm');
+function drawBohm() {
+  const W = sv.clientWidth, H = sv.clientHeight; sv.innerHTML = '';
+  sv.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const P = D.bohm, tmax = P.t[P.t.length-1], ys = 46, sw = Math.min(90, W*0.22);
+  const x0 = 26, x1 = W - sw - 12;
+  const X = t => x0 + (x1-x0)*t/tmax, Y = y => H/2 - y*(H/2-10)/ys;
+  sv.append(el('rect',{x:x0-6,y:0,width:6,height:H,fill:'#5d57a8'}));
+  for (const c of [-5,5]) sv.append(el('rect',{x:x0-6,y:Y(c)-6,width:6,height:12,fill:'#1d1a4b'}));
+  for (const tr of P.x) {
+    let d = ''; tr.forEach((y,i) => { d += (i?'L':'M') + X(P.t[i]).toFixed(1) + ' ' + Y(y).toFixed(1); });
+    sv.append(el('path',{d,fill:'none',stroke:'#bdb8ea','stroke-width':1,'stroke-opacity':.75}));
+  }
+  sv.append(el('line',{x1:x0,x2:x1,y1:H/2,y2:H/2,stroke:'#ff8f84','stroke-dasharray':'4 5','stroke-width':1}));
+  const sx = x1 + 10, m = Math.max(...P.screen_psi2);
+  let dh = '', dp = '';
+  P.screen_x.forEach((y,i) => { if (Math.abs(y) > ys) return;
+    const yy = Y(y), bw = (sw-6)*P.screen_hist[i]/m;
+    dh += `M${sx} ${yy.toFixed(1)}h${bw.toFixed(1)}`;
+    dp += (dp?'L':'M') + (sx + (sw-6)*P.screen_psi2[i]/m).toFixed(1) + ' ' + yy.toFixed(1); });
+  sv.append(el('path',{d:dh,stroke:'#ff6b5e','stroke-width':2}));
+  sv.append(el('path',{d:dp,fill:'none',stroke:'#ffffff','stroke-width':1.6}));
+  const lab = (x,y,t,a) => { const e = el('text',{x,y,fill:'#dcd9f5','font-size':12,'text-anchor':a||'start'}); e.textContent = t; sv.append(e); };
+  lab(x0+4, 14, 'two slits'); lab(x1+10, 14, 'screen'); lab((x0+x1)/2, H/2-6, 'no path crosses this line', 'middle');
+}
+const roB = new ResizeObserver(drawBohm); roB.observe(sv);
+
+// which-path fringes
+const fs = document.getElementById('fringe'), dk = document.getElementById('dk'), dko = document.getElementById('dko');
+function drawFringe() {
+  const D_ = +dk.value, V = Math.sqrt(Math.max(0, 1 - D_*D_));
+  dko.textContent = `D = ${D_.toFixed(2)} · V = ${V.toFixed(2)}`;
+  const W = fs.clientWidth, H = fs.clientHeight; fs.innerHTML = ''; fs.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const lam = 650e-9, d = 0.25e-3, L = 3, a = 0.06e-3; let p = '';
+  for (let i = 0; i <= 400; i++) {
+    const y = -0.03 + 0.06*i/400, th = y/L, b = Math.PI*a*th/lam, env = b ? (Math.sin(b)/b)**2 : 1;
+    const I = env*(1 + V*Math.cos(2*Math.PI*d*th/lam));
+    p += (i?'L':'M') + (10 + (W-20)*i/400).toFixed(1) + ' ' + (H - 14 - (H-30)*I/2).toFixed(1);
+  }
+  fs.append(el('path',{d:p,fill:'none',style:'stroke:var(--acc)','stroke-width':2}));
+  const t = el('text',{x:W/2,y:H-2,'text-anchor':'middle','font-size':12,style:'fill:var(--soft)'}); t.textContent = '6 cm of screen, 3 m away'; fs.append(t);
+}
+dk.addEventListener('input', drawFringe);
+const roF = new ResizeObserver(drawFringe); roF.observe(fs);
+
+// moving clock
+const cs = document.getElementById('clk'), vv = document.getElementById('vv'), vvo = document.getElementById('vvo');
+function breather(x, t, w, v) { const g = 1/Math.sqrt(1-v*v), q = Math.sqrt(1-w*w);
+  return 4*Math.atan(q/w*Math.sin(w*g*(t - v*x))/Math.cosh(q*g*(x - v*t))); }
+function drawClock() {
+  const v = +vv.value, w = 0.9, g = 1/Math.sqrt(1-v*v), k = g*w*v;
+  vvo.textContent = `γ = ${g.toFixed(2)} · λ = ${(2*Math.PI/k).toFixed(1)}`;
+  const W = cs.clientWidth, H = cs.clientHeight; cs.innerHTML = ''; cs.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const xs = 30, X = x => W/2 + x*(W/2-8)/xs, Y = f => H/2 - f*(H/2-12)/2.2;
+  const path = (f, col, wd) => { let p = ''; for (let i = 0; i <= 600; i++) { const x = -xs + 2*xs*i/600; p += (i?'L':'M') + X(x).toFixed(1) + ' ' + Y(f(x)).toFixed(1); } cs.append(el('path',{d:p,fill:'none',style:'stroke:'+col,'stroke-width':wd})); };
+  cs.append(el('line',{x1:0,x2:W,y1:H/2,y2:H/2,style:'stroke:var(--rule)'}));
+  path(x => breather(x, Math.PI/(2*w), w, 0), '#9a97b8', 1.4);
+  path(x => 0.9*Math.sin(w*g*(7.3 - v*(x + v*7.3))), 'var(--acc);stroke-dasharray:3 4;opacity:.55', 1.2);
+  path(x => breather(x + v*7.3, 7.3, w, v), 'var(--acc)', 2);
+}
+vv.addEventListener('input', drawClock);
+const roC = new ResizeObserver(drawClock); roC.observe(cs);
+}
+</script>
+</body>
+</html>
