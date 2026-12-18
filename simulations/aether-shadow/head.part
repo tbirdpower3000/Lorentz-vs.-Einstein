@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The flowing-ether shadow number</title>
+<meta name="claude:search" content="Einstein-aether theory (a dynamical preferred frame, the modern flowing ether) checked against current limits: GW170817 forces c13 to zero, which gives alpha1 = -4 c14, and pulsars cap c14 near 6e-6. The page computes the largest allowed change to the Sgr A* black hole shadow (about 3e-6 micro-arcseconds, 700,000 times below the Event Horizon Telescope error), the aether-wind push on a satellite (about 3e-12 m/s2, and no net thrust because momentum is conserved), and the allowed speed of the extra spin-0 gravity wave (up to about 640 times light). Interactive c14 and c2 sliders, plain-language layer, notes for unification and propulsion researchers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
