@@ -24,26 +24,26 @@ This project is written with an AI assistant (Claude, by Anthropic). It follows 
 
 **Research question.** How do material objects interact with space, especially at speeds approaching the speed of light (c) and near large masses? Is space better described as a physical medium (a Lorentz-type aether) or as a geometry with no preferred frame (Einstein)?
 
-**Working hypothesis (sentence locked December 13, 2026; six parts revised to v2 on December 18, 2026).**
+**Working hypothesis (sentence locked December 13, 2026; six parts now at v3, January 1, 2027).**
 
 > Space is a physical medium, described by Lorentz ether theory extended with modern quantum-field and gravitational additions.
 
 Motion effects (shorter rulers, slower clocks) and gravity effects (clocks running at different rates at different heights, light bending) are read as physical responses of matter and clocks to that medium. The medium has measurable properties: an energy density, a tension (about −5×10⁻¹⁰ Pa) and an effective refractive index near mass.
 
-### The model's six parts (v2, locked December 18, 2026)
+### The model's six parts (v3, locked January 1, 2027)
 
-Revised from published research; reasons, costs and numbers are on **Upgrading the medium from research** ([open](https://claude.ai/artifact/N2raY6gq99tkHYM9goA4vb)). Dark energy was left open on purpose.
+Version 3 changes parts 1 and 2 to remove three contradictions inside v2: see **Where the ether theories contradict** ([open](https://claude.ai/artifact/5eFWvARZqNgNCHEyKbcYBq)). Earlier reasons, costs and numbers are on **Upgrading the medium from research** ([open](https://claude.ai/artifact/N2raY6gq99tkHYM9goA4vb)). Dark energy was left open on purpose.
 
 | # | Part | In plain words | Status |
 |---|------|----------------|--------|
-| 1 | Quantum fields make the medium and its G | Particles are ripples in the medium's fields, and those fields induce gravity (Sakharov, Jacobson). G is set by the medium's grain and particle list; for the Standard Model the grain is near 2.6×10⁻³⁶ m. | *open* |
-| 2 | Gravity is a Lorentz river | The medium flows inward at the escape speed and twists around spinning bodies (frame dragging) through a flat background. Its shear waves are the two-shape (+, ×) gravitational waves, self-coupled into GR. The index n(r) = e^(2GM/rc²) stays as an exact shortcut for static light paths. | *testable* |
+| 1 | Quantum fields make the medium | Particles are ripples in the medium's fields. Gravity's strength G is a measured input. Whether the medium's fields could produce it (Sakharov) is an open question, because a grain that does so at rest in the medium would also leak into matter. | *open* |
+| 2 | Gravity is a stretch-and-squeeze (spin-2) field | Its waves are the two-shape (+, ×) gravitational waves, and its self-coupling builds up to GR. The river (flow plus twist) and the index n(r) = e^(2GM/rc²) are maps of this field, not motions of the medium. | *same predictions as GR* |
 | 3 | Vacuum energy cancels; dark energy open | A self-sustained medium at rest has zero vacuum energy (Volovik). Whether the leftover is a constant Λ or evolves (DESI + DES hint at about 3σ) is left open. | *open* |
 | 4 | One field sets "now" and the rest frame | A time field (khronon): its level surfaces are the preferred "now" for quantum mechanics, its normal is the ether frame; causal-order structure lives here. Bounds: c₁₄ ≤ 1.8×10⁻⁵, \|β′\| ≲ 10⁻¹⁵, α₂ ≲ 10⁻⁷. | *testable* |
 | 5 | The CMB frame as candidate rest frame | The Sun moves at 369.82 km/s relative to the cosmic microwave background, the natural candidate for the khronon frame. The CMB alone does not prove a medium exists. | CMB motion *measured* |
 | 6 | Matter sees only the metric | The grain lives in the gravity sector below about 10¹¹ GeV, or has no rest frame, so particles keep Lorentz symmetry to better than 10⁻²⁰. Without this rule particle speeds would differ by 0.04–0.6 %. | *required rule* |
 
-Previous parts (December 13): quantum fields as medium; gravity as index n(r); a frame with effects (Einstein-aether/SME); a preferred "now" for QM; CMB frame candidate; set and geometry structure.
+Version 2 (December 18) had the fields produce G and the medium literally flow into mass. Previous parts (December 13): quantum fields as medium; gravity as index n(r); a frame with effects (Einstein-aether/SME); a preferred "now" for QM; CMB frame candidate; set and geometry structure.
 
 ### Assumptions
 
@@ -56,7 +56,7 @@ Previous parts (December 13): quantum fields as medium; gravity as index n(r); a
 | Prediction | What the medium says | Where it stands |
 |-----------|----------------------|-----------------|
 | **Direction signal** | If the medium's rest frame has physical effects, lab experiments should show a small change that repeats every sidereal day (23 h 56 min). | *Null so far.* Coupling must be below about 10⁻³⁰. A null at higher precision weakens the "dynamical medium" version. |
-| **Strong gravity (black-hole shadow)** | The v2 river medium gives the general-relativity shadow, **50.4 µas** for Sgr A*, with the ether correction below 3×10⁻⁶ µas. The older scalar-only medium predicted **52.7 µas** (+4.6%) and no horizon. | *Open.* Today's errors are about 10%; about 1.5% precision would rule the scalar-only version in or out, if mass and distance are known to 0.5%. |
+| **Strong gravity (black-hole shadow)** | The v3 model gives the general-relativity shadow, **50.4 µas** for Sgr A*, with the ether correction below 3×10⁻⁶ µas. The older scalar-only medium predicted **52.7 µas** (+4.6%) and no horizon. | *Open.* Today's errors are about 10%; about 1.5% precision would rule the scalar-only version in or out, if mass and distance are known to 0.5%. |
 | **Energy-dependent light speed** | A grainy medium would make high-energy photons arrive late. | *Linear version ruled out* by gamma-ray burst GRB 090510 up to the Planck energy. A quadratic effect is still allowed. |
 
 ### Kill criteria
