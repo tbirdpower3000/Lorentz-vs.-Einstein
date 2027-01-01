@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gold and the quantum fields</title>
+<meta name="claude:search" content="Study page on using gold to disturb quantum fields, and the real experiments that have probed them. A tappable energy scale places thirteen experiments from the Lamb shift to gold collisions at Brookhaven. Covers whether gold can mimic a top quark, a slider for the Casimir pull between gold surfaces, what it means for a space-as-a-medium model, and a bench experiment with two gold wires.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17130b);--ink:light-dark(#1d1710,#f4ecdb);--soft:light-dark(#645a48,#bfb299);--rule:light-dark(#ddd4c0,#40372a);--card:light-dark(#f6f1e4,#221c12);--gold:#e2b13c;--link:light-dark(#8a2f12,#f2a07c);--panel:#1d1710}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .45em;text-wrap:balance;font-weight:800}
+h1{font-size:clamp(32px,4.4vw,52px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:20px;font-weight:700}
+p,li{max-width:70ch}p{margin:.55em 0}li{margin:.35em 0}a{color:var(--link);text-underline-offset:2px}
+:focus-visible{outline:3px solid #c8502a;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding-block:clamp(32px,4.5vw,62px)}.alt{background:var(--card)}
+header{background:var(--gold);color:#1d1710;padding-block:clamp(26px,4vw,50px)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(22px,3.4vw,50px);align-items:start}
+@media(max-width:960px){.hero{grid-template-columns:minmax(0,1fr)}}
+.chart{background:var(--panel);color:#f4ecdb;border-radius:14px;padding:16px clamp(12px,2vw,22px) 18px}
+.ax,.row{display:grid;grid-template-columns:minmax(0,13.5em) minmax(0,1fr);gap:12px;align-items:center}
+.row{width:100%;border:0;background:none;color:inherit;font:inherit;font-size:15px;line-height:1.2;text-align:left;min-height:34px;padding:0 6px;border-radius:7px;cursor:pointer}
+.row:hover{background:#2d2519}.row[aria-pressed=true]{background:#4a3a18}
+.tr{position:relative;height:18px;background:repeating-linear-gradient(90deg,#4b4130 0 1px,transparent 1px 15%)}
+.tr:before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:#4b4130}
+.tr i{position:absolute;top:2px;height:14px;min-width:14px;border-radius:7px;border:2px solid #cdbf9f;background:var(--panel);transform:translateX(-7px)}
+.tr i.g{background:var(--gold);border-color:var(--gold)}
+.ax{font-size:13px;color:#cdbf9f;padding:0 6px 4px}.ax div{position:relative;height:18px}.ax div span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ax div span:first-child{transform:none}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:#cdbf9f;margin:8px 6px}.key i{display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid #cdbf9f;margin-right:7px;vertical-align:-2px}.key i.g{background:var(--gold);border-color:var(--gold)}
+#say{border-top:1px solid #4b4130;margin:10px 6px 0;padding-top:12px;min-height:11.5em}#say h3{margin-bottom:.25em}#say a{color:#f2c965}
+@media(max-width:600px){.row,.ax{grid-template-columns:minmax(0,1fr);gap:2px}.row{padding:6px}.ax>b{display:none}}
+nav{display:flex;gap:22px;overflow-x:auto;white-space:nowrap;padding-block:13px;font-size:15px}nav a{flex:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(20px,3.4vw,48px);margin-top:22px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px 30px;margin:22px 0}.nums b{display:block;font-size:34px;line-height:1.05;font-weight:800}.nums span{font-size:15px;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:14px 0}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule)}th{color:var(--soft);font-weight:600}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:700}.stack td[data-l]:before{content:attr(data-l) ": ";color:var(--soft)}}
+.tool{background:var(--panel);color:#f4ecdb;border-radius:14px;padding:20px clamp(14px,2.4vw,28px)}
+.tool input{width:100%;height:44px;accent-color:var(--gold)}.tool output{font-weight:800;font-size:24px}
+.bar{height:22px;border-radius:5px;background:var(--gold);margin:4px 0 12px;min-width:3px}.bar.o{background:#8d7f63}
+.st{display:flex;align-items:flex-end;gap:0;height:190px;border-bottom:2px solid var(--ink);margin:14px 0 4px;max-width:560px}.st div{flex:1;background:var(--gold);color:#1d1710;font-weight:700;font-size:14px;padding:6px 4px;text-align:center}
+.small{font-size:14.5px;color:var(--soft)}footer{background:var(--gold);color:#1d1710;padding:22px 0;font-size:14.5px}
+</style></head><body>
+<header><div class="wrap hero"><div>
+<h1>Gold can't pretend to be a top quark, but it has been shaking quantum fields since 1909</h1>
+<p>A quantum field is something that fills all of space. Particles are ripples in it. To probe a field you have to disturb it, or listen closely enough to hear it stir by itself.</p>
+<p>Gold is good at both. It is heavy, carries 79 positive charges in each nucleus, never rusts, and beats into very thin, smooth sheets. Six of the thirteen experiments in this chart used it.</p>
+<p><b>For the medium model:</b> these experiments show that empty space has structure. Every one also matches ordinary quantum field theory, so none of them can tell the medium apart from Einstein's version.</p>
+</div><div class="chart">
+<div class="ax"><b>Tap an experiment</b><div id="ax"></div></div>
+<div id="rows" role="group" aria-label="Experiments by energy"></div>
+<div class="key"><span><i class="g"></i>used gold</span><span><i></i>other ways</span><span>Scale: energy involved, in electron-volts. Each gridline is 1,000 times the last.</span></div>
+<div id="say" aria-live="polite"></div>
+</div></div></header>
+<div class="wrap"><nav aria-label="Sections"><a href="#top">Gold and the top quark</a><a href="#rhic">Gold on gold</a><a href="#casimir">Gold and empty space</a><a href="#medium">What it means for the medium</a><a href="#bench">Try it: two gold wires</a><a href="#sources">Sources</a></nav></div>
+
+<section class="band alt" id="top"><div class="wrap"><h2>Can you stimulate gold so it acts like a top quark?</h2>
+<p>No. The two weigh nearly the same, and that is the only thing they share. A gold nucleus is a crowd of 197 protons and neutrons. A top quark is a single point-like ripple. It is like a bus that happens to weigh as much as a boulder.</p>
+<p>Gold isn't even the best match. It is 6.3% heavier than the top quark. Rhenium-185 is closer, within 0.2%.</p>
+<table class="stack"><thead><tr><th></th><th>Gold nucleus</th><th>Top quark</th></tr></thead><tbody>
+<tr><td>Mass</td><td data-l="Gold">183.5 GeV (whole atom)</td><td data-l="Top">172.6 GeV</td></tr>
+<tr><td>Where the mass comes from</td><td data-l="Gold">About 99% is the strong force's energy inside protons and neutrons</td><td data-l="Top">Its grip on the Higgs field, the strongest known: 0.99 on a scale where the electron is 0.000003</td></tr>
+<tr><td>Electric charge</td><td data-l="Gold">+79</td><td data-l="Top">+2/3</td></tr>
+<tr><td>Size</td><td data-l="Gold">12.8 femtometers across (a femtometer is 10⁻¹⁵ m)</td><td data-l="Top">No size ever detected</td></tr>
+<tr><td>Lifetime</td><td data-l="Gold">Stable</td><td data-l="Top">4.6 × 10⁻²⁵ seconds. Light needs 92 top lifetimes just to cross a gold nucleus</td></tr>
+</tbody></table>
+<p>Stimulating gold with light, heat or a magnet moves its outer electrons by a few electron-volts. Making a top quark takes 172.6 billion. A green photon falls short by a factor of 75 billion.</p>
+<div class="two"><div><h3>What does imitate particles</h3><p>Materials can copy a particle's <em>equation</em>. In graphene, electrons move as if they had no mass. In a superconductor, paired electrons form a background that gives other ripples a mass, and the background itself can ring. That ringing is called a Higgs mode, and it has been measured.</p><p>This helps in a real way. You can watch how mass appears, on a table, at energies trillions of times lower. It can't tell you the real top quark's mass or how it decays.</p></div>
+<div><h3>The closest link to the top quark</h3><p>Some theorists proposed that the Higgs is made of paired top quarks, the way a superconductor is made of paired electrons. Volovik, whose vacuum idea this project already uses, worked out a matching rule from superfluid helium: the squares of the two partner masses add up to (2 × top mass)². With today's masses the Higgs would need a partner near 322 GeV. None has been confirmed.</p></div>
+<div><h3>Gold's own imitation act</h3><p>In 2020 a team put magnetic islands on superconducting gold wires. They saw signals expected from Majorana states, which are ripples that are their own antiparticle. The authors call it a signature, not proof. It imitates a different particle, and only as a pattern of electrons.</p></div></div>
+</div></section>
+
+<section class="band" id="rhic"><div class="wrap"><h2>Gold on gold: melting the vacuum at Brookhaven</h2>
+<p>From 2000 to early 2026, Brookhaven's collider (RHIC) smashed gold nuclei together at 99.996% of light speed. At that speed each nucleus is flattened from 12.8 femtometers thick to 0.12. Where they hit, protons and neutrons melt into a soup of loose quarks and gluons.</p>
+<div class="nums"><div><b>3.4 trillion K</b><span>early temperature read from electron pairs, ±0.55. That is 220,000 times the Sun's core</span></div><div><b>9 × 10²¹ /s</b><span>how fast the soup swirls, uncertain by a factor of 2. The fastest-spinning fluid known</span></div><div><b>6.3 microjoules</b><span>total energy of one head-on hit, squeezed into a space the size of a nucleus</span></div><div><b>2 × 10¹⁵ tesla</b><span>my estimate of the magnetic field as two nuclei graze. It lasts about 2 × 10⁻²⁵ s</span></div></div>
+<div class="two"><div><h3>What it showed</h3><ul>
+<li><b>The vacuum can melt.</b> Cold empty space traps quarks inside protons. Above about 1.8 trillion K it stops doing so. Theory gave that temperature, and the later-stage reading of 2.0 ± 0.24 trillion K agrees.</li>
+<li><b>The melt is a liquid.</b> Many expected a gas. It flows with almost no friction.</li>
+<li><b>Light makes matter.</b> When two gold nuclei miss each other narrowly, their fields act as beams of light. STAR saw that light turn into electrons and positrons, in the pattern quantum electrodynamics predicts: a 16.8 ± 2.5% ripple against 16.5% calculated.</li></ul></div>
+<div><h3>What it did not show</h3><ul>
+<li><b>No top quarks.</b> A top and its antiparticle need 345 GeV. RHIC gave each colliding pair of nucleons 200. CERN's lead collisions, at 5,020, did make them: about 6,800 pairs by the measured rate, give or take a third. Only 32 events passed the final selection, some of them background.</li>
+<li><b>No magnetic sorting of charge.</b> A predicted effect of the huge field on the vacuum did not appear as expected in the 2021 ruthenium and zirconium test.</li>
+<li><b>"Particles from the vacuum" was not gold.</b> The February 2026 headline result, where strange quark pairs kept the spin link they had in the vacuum, came from proton collisions.</li></ul></div></div>
+<p><b>RHIC is now closed.</b> Its last beams ran on February 6, 2026, and its final gold data is still being analyzed. Brookhaven is rebuilding the tunnel as the Electron-Ion Collider, which will fire electrons into nuclei.</p>
+</div></section>
+
+<section class="band alt" id="casimir"><div class="wrap"><h2>Gold and empty space: two plates pulled together by nothing</h2>
+<div class="two"><div><p>Put two gold surfaces very close together in a vacuum and they attract, with no charge and no magnet. This is the Casimir force. Each surface changes which electromagnetic ripples can exist near it, and the energy drops as the gap closes.</p>
+<p>A gold-coated ball and plate measured this in 2000 down to a gap of 62 nanometers. It agreed with theory to about 1% of the largest force.</p>
+<p>Gold is not a perfect mirror, so the real pull is weaker than the textbook formula. At 62 nanometers it is 43% of it.</p>
+<p><b>An open puzzle lives here.</b> Theorists have two ways to describe gold's slow electrons. The one that looks more realistic, because it includes electrical resistance, disagrees with precise measurements. The one that ignores resistance fits. Nobody has a generally accepted reason.</p>
+<p class="small">The force is real but it is no engine. Once the gap closes, you must put the energy back to open it again.</p></div>
+<div class="tool"><label for="gap">Gap between a gold ball (0.19 mm wide) and a gold plate</label><input id="gap" type="range" min="0" max="100" value="18"><p><output id="gv" for="gap"></output></p>
+<div>Textbook perfect mirror: <b id="f0"></b></div><div class="bar o" id="b0"></div>
+<div>Real gold, resistance ignored: <b id="f1"></b></div><div class="bar" id="b1"></div>
+<div>Real gold, resistance included: <b id="f2"></b></div><div class="bar" id="b2"></div>
+<p class="small" style="color:#cdbf9f">Bars compare the three at this gap. 1 piconewton is about the weight of a ten-thousandth of a microgram. Calculated at 300 K from gold's measured optical properties, treating the ball as nearly flat, which is good while the gap is far smaller than the ball.</p></div></div>
+</div></section>
+
+<section class="band" id="medium"><div class="wrap"><h2>What this means for the medium model</h2>
+<p>Version 3 says space is a physical medium made of quantum fields, and that matter can't feel its motion through it. Here is how the evidence lines up.</p>
+<table class="stack"><thead><tr><th>Question</th><th>What was observed</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>Does empty space have structure?</td><td>It pulls gold plates together, shifts hydrogen's energy levels, and changes state when heated to trillions of degrees.</td><td><b>Fits part 1.</b> Ordinary quantum field theory says the same.</td></tr>
+<tr><td>Is the quark soup the medium itself?</td><td>It has a temperature, a flow and its own rest frame, and it is gone in about 10⁻²³ s.</td><td><b>No.</b> It is hot stuff in the medium, like steam in a pot.</td></tr>
+<tr><td>Does our motion through the medium show up?</td><td>The electron's magnetism matches theory to about 1 part in 10¹².</td><td><b>Supports part 6.</b> See the sum below.</td></tr>
+<tr><td>Could gold disturb gravity?</td><td>One RHIC hit holds 39.4 TeV. Its gravitational size is 10⁻⁴⁹ m, far below the Planck length of 1.6 × 10⁻³⁵ m.</td><td><b>No.</b> There is no gravity or propulsion effect to find here.</td></tr>
+</tbody></table>
+<h3>The sum that rules out a medium matter can feel</h3>
+<p>We move at 370 km/s against the cosmic background light. Suppose the vacuum's push on an electron changed by the simplest amount, speed squared over light speed squared. That is 1.5 × 10⁻⁶. The vacuum adds 0.00116 to the electron's magnetism, so the change would be 1.8 × 10⁻⁹. Theory and experiment agree about 1,800 times more tightly than that.</p>
+<p class="small">This assumes that simple form on purpose. It tests an unshielded medium, not version 3, which predicts no change at all.</p>
+<p><b>What would break version 3:</b> any of these readings drifting once per star-day (23 h 56 min) as the Earth turns. That would mean matter feels the medium after all. <b>What can't help it:</b> gold results that match standard theory, however dramatic. Version 3's own tests are still the two gravity numbers, c₁₄ and c₂.</p>
+</div></section>
+
+<section class="band alt" id="bench"><div class="wrap"><h2>Try it: see quantum steps in two touching gold wires</h2>
+<div class="two"><div><p>This is the gold experiment you can do at home. Touch two gold wires and slowly pull them apart. Just before they separate, the bridge between them is a few atoms wide, close to the size of the electron's own wave (0.52 nanometers). Current can then only change in steps.</p>
+<p>Each step is one electron channel closing, and its size depends only on the electron's charge and Planck's constant. A student team in Sofia measured Planck's constant this way, 1.3% from the true value with a spread of about 7%, for under $30 plus an oscilloscope.</p>
+<ul><li>Two pieces of 24-karat gold wire, 0.5 mm thick and 15 mm long. Together that is 0.11 grams.</li><li>Two springs wound from 1.5 mm copper wire, to hold the gold and let it sway gently.</li><li>A TL071 amplifier chip with a 47 kΩ feedback resistor, two 9 V batteries, two AA batteries, and a divider giving about 97 mV.</li><li>A digital oscilloscope taking at least 10 million samples a second. A Raspberry Pi with an ordinary converter chip is too slow, because steps often last only microseconds.</li></ul></div>
+<div><h3>What you should see</h3><div class="st" aria-hidden="true"><div style="height:100%">5</div><div style="height:80%">4</div><div style="height:60%">3</div><div style="height:40%">2</div><div style="height:20%">1</div><div style="height:0;padding:0;background:none"></div></div>
+<p class="small">Channels open as the wires part. With the parts listed, each step is 354 mV: 354, 709, 1,063, 1,417 and 1,772 mV. The Sofia team's most common reading was 360.</p>
+<p><b>The math.</b> One channel conducts 2e²/h = 77.5 microsiemens, a resistance of 12,906 Ω. Step voltage = 97.3 mV × 47,000 Ω ÷ 12,906 Ω = 354 mV.</p>
+<p><b>Pass:</b> record 50 or more break events and plot every level. Peaks should pile up near whole multiples of 354 mV. <b>Honest limit:</b> single traces are messy, and choosing which step is "1" or "2" by eye can fool you, so trust the pile-up.</p>
+<p>It probes the electron field inside gold. It does not test the medium.</p></div></div>
+</div></section>
+
+<section class="band" id="sources"><div class="wrap"><h2>Sources and checks</h2>
+<p>Checked January 1, 2027. Every calculated number comes from one script, <code>gold_numbers.py</code>. The collision field is a point-charge estimate. The Casimir curves use a standard fit to gold's optical data.</p>
+<ul>
+<li>Brookhaven: <a href="https://www.bnl.gov/newsroom/news.php?a=122794">RHIC's final collisions</a>, <a href="https://www.bnl.gov/newsroom/news.php?a=122738">quark pairs from the vacuum</a>, <a href="https://www.bnl.gov/newsroom/news.php?a=112068">the perfect, swirling liquid</a>, <a href="https://www.bnl.gov/newsroom/news.php?a=119062">the charge-sorting test</a></li>
+<li>STAR papers: <a href="https://arxiv.org/abs/2402.01998">temperature</a>, <a href="https://arxiv.org/abs/1701.06657">swirl</a>, <a href="https://arxiv.org/abs/1910.12400">light into matter</a></li>
+<li>Top quarks: <a href="https://arxiv.org/abs/2411.10186">seen in lead collisions</a> (ATLAS), masses from the Particle Data Group 2026</li>
+<li>Imitators: <a href="https://arxiv.org/abs/1906.09401">Higgs mode in superconductors</a>, <a href="https://arxiv.org/abs/1302.2360">helium to top quark pairing</a>, <a href="https://arxiv.org/abs/1911.03802">Majorana signature on gold</a></li>
+<li>Gold and the vacuum: <a href="https://arxiv.org/abs/quant-ph/0005088">Casimir force with gold</a>, <a href="https://arxiv.org/abs/2104.03857">the resistance puzzle</a></li>
+<li>Bench: <a href="https://arxiv.org/abs/1501.05850">Planck's constant from touching gold wires</a></li>
+</ul></div></section>
+<footer><div class="wrap">Part of a study of space as a physical medium. Observations and model claims are kept apart on purpose.</div></footer>
+<script>{
+const P=[
+["Hydrogen's shifted level",4.4e-6,0,0,"1947","Listen","Two energy levels in hydrogen should have matched. They differed by about 1,057 MHz, because the electron is jostled by the restless electromagnetic field. This result launched modern quantum electrodynamics.","https://hyperphysics.gsu.edu/hbase/quantum/lamb.html"],
+["Shaking a mirror fast",2.3e-5,0,0,"2011","Shake","A superconducting circuit acted as a mirror whose position flickered about 11 billion times a second. Real microwave photons came out of empty space, in linked pairs.","https://arxiv.org/abs/1105.4714"],
+["Weighing electron magnetism",6.1e-4,0,0,"2023","Listen","One trapped electron was measured to 0.13 parts per trillion. The fields around it strengthen its magnetism by about 0.1%, as predicted to about 1 part in a trillion. The muon version finished in 2025 at 127 parts per billion and agrees with the updated prediction.","https://arxiv.org/abs/2209.13084"],
+["Recording empty space",.28,0,0,"2015","Listen","Laser pulses a few femtoseconds long picked up the electric field of a vacuum directly, in the infrared. The field averages zero but never sits still.","https://kops.uni-konstanz.de/entities/publication/2bda5f4c-e300-48ae-92ee-b896356b3df4"],
+["Squeezing the vacuum (LIGO)",1.17,0,0,"2023","Tame","LIGO feeds in a specially shaped vacuum that is quieter in the way that matters. That lowers quantum noise, so the detectors hear more distant black holes. It is a working use of vacuum fluctuations.","https://link.aps.org/doi/10.1103/PhysRevX.13.041021"],
+["Gold surfaces attracting",.2,3.2,1,"2000","Squeeze","A gold ball and plate, 62 to 350 nanometers apart, were pulled together by the changed vacuum between them. Use the slider further down.","https://arxiv.org/abs/quant-ph/0005088"],
+["X-rays through a laser",116,0,0,"2026","Collide","Does light bounce off light at low energy? A test at the European XFEL, posted in October 2026, saw nothing. Its limit is still 70,000 times the predicted rate, so the answer is open.","https://arxiv.org/abs/2610.39867"],
+["Laser into gold: antimatter",1.02e6,2e7,1,"2009","Hit","Intense laser pulses on millimeter-thick gold made dense bursts of positrons, which are anti-electrons. Gold's 79 charges help turn gamma rays into matter and antimatter. The minimum cost is 1.02 million electron-volts a pair.","https://physics.aps.org/story/v23/st8"],
+["Gold foil",7.7e6,0,1,"1909","Hit","Alpha particles fired at gold foil sometimes bounced back. Rutherford worked out that the atom has a tiny charged core. The fastest alphas came within about 30 femtometers of it, over four times the nucleus's radius, so they felt only its electric field.","https://history.aip.org/exhibits/rutherford/sections/alpha-particles-atom.html"],
+["Light into matter, near gold",4e8,2.6e9,1,"2021","Collide","Two gold nuclei rush past each other without touching. Their fields collide as light and make electron pairs. The angles show the light was polarized, as quantum electrodynamics predicts. CERN then saw light scatter off light with lead: 59 events, 8.2 sigma.","https://arxiv.org/abs/1910.12400"],
+["Gold on gold",2e11,0,1,"2000 to 2026","Melt","Head-on gold collisions melt protons into a liquid of quarks and gluons at trillions of degrees. Energy shown is per pair of colliding nucleons.","https://www.bnl.gov/newsroom/news.php?a=122794"],
+["Ringing the Higgs field",1.3e13,0,0,"2012","Hit","Proton collisions at CERN hit the Higgs field hard enough to make it ring, seen as a 125 GeV particle. That proved the field that gives the top quark its mass is there. Energy shown is today's 13 TeV collisions.","https://arxiv.org/abs/1207.7214"]];
+P.push(["Gold film and linked photons",1.5,0,1,"2002","Pass through","Entangled photons were turned into electron ripples on a gold film full of tiny holes, then back into light. The link survived: 97% visibility. A quantum connection can ride through a crowd of electrons in metal.","https://arxiv.org/abs/quant-ph/0203057"]);
+P.sort((a,b)=>a[1]-b[1]);
+const lo=-6,hi=14,x=v=>(Math.log10(v)-lo)/(hi-lo)*100,$=i=>document.getElementById(i);
+$('ax').innerHTML=[[-6,'millionth'],[0,'1'],[6,'million'],[12,'trillion']].map(([e,t])=>`<span style="left:${(e-lo)/(hi-lo)*100}%">${t}</span>`).join('');
+$('rows').innerHTML=P.map((p,i)=>`<button class="row" id="p${i}" aria-pressed="false"><span>${p[0]}</span><span class="tr"><i class="${p[3]?'g':''}" style="left:${x(p[1])}%;width:${p[2]?`calc(${x(p[2])-x(p[1])}% + 14px)`:'14px'}"></i></span></button>`).join('');
+let moved=0;const pick=i=>{P.forEach((_,j)=>$('p'+j).setAttribute('aria-pressed',j==i));const p=P[i];$('say').innerHTML=`<h3>${p[0]}, ${p[4]}</h3><p>${p[6]} <a href="${p[7]}">Source</a></p>`;if(innerWidth<961&&moved)$('p'+i).after($('say'));moved=1};
+P.forEach((_,i)=>$('p'+i).addEventListener('click',()=>pick(i)));pick(P.findIndex(p=>p[0]=='Gold on gold'));
+const C=[[62, 1092.8332, 471.831, 480.7977], [80, 508.6968, 245.7129, 251.6983], [100, 260.4528, 137.6487, 141.7834], [150, 77.1712, 46.9317, 48.9728], [200, 32.5566, 21.4339, 22.6449], [300, 9.6464, 6.8862, 7.4545], [500, 2.0836, 1.5623, 1.7765], [1000, 0.2605, 0.1906, 0.2463], [2000, 0.0326, 0.0227, 0.037]];
+const at=(z,k)=>{let i=0;while(i<C.length-2&&C[i+1][0]<z)i++;const a=C[i],b=C[i+1],t=Math.log(z/a[0])/Math.log(b[0]/a[0]);return Math.exp(Math.log(a[k])+t*Math.log(b[k]/a[k]))};
+const draw=()=>{const z=62*Math.pow(1000/62,$('gap').value/100),f=[1,3,2].map(k=>at(z,k)),m=Math.max(...f);$('gv').textContent=Math.round(z)+' nanometers';f.forEach((v,i)=>{$('f'+i).textContent=(v>=10?Math.round(v):v.toFixed(2))+' piconewtons';$('b'+i).style.width=v/m*100+'%'})};
+$('gap').addEventListener('input',draw);draw();
+}</script></body></html>
