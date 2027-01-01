@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the ether theories contradict</title>
+<meta name="claude:search" content="Contradiction map for a space-as-a-medium physics project. A 10 by 10 grid compares every pair of ether and medium ideas (Lorentz ether, still index medium, river model, spin-2 waves, khronon, pilot waves, Sakharov gravity, Volovik vacuum, light-only grain, shielded matter). Tap a square to read why the two clash, strain or fit, then see the worked math, the three clashes inside the locked model and a proposed repair.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1220);--ink:light-dark(#17202e,#eaf0f8);--soft:light-dark(#566274,#a9b6c8);--rule:light-dark(#d5dce6,#2b3850);--card:light-dark(#f3f5f9,#151f33);--acc:light-dark(#b3261e,#ff8f80);--field:#13233f;
+--clash:#e5483a;--strain:#f0b429;--gr:#6fa8dc;--fit:#35507c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(31px,4.3vw,50px)}h2{font-size:clamp(25px,3vw,35px)}h3{font-size:20px}
+p{max-width:70ch;margin:.5em 0}a{color:var(--acc);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #ffb48a;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding-block:clamp(30px,4vw,58px)}.alt{background:var(--card)}
+header{background:var(--field);color:#f2f6fc;padding:clamp(26px,4vw,50px) 0}
+header p{color:#d5e1f2}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(22px,3vw,46px);align-items:start}
+@media(max-width:920px){.hero{grid-template-columns:minmax(0,1fr)}}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin-top:20px}
+.nums b{display:block;font:700 34px/1 "Space Grotesk",sans-serif}.nums span{font-size:14.5px;color:#c9d7ea}
+#grid{display:grid;grid-template-columns:minmax(0,9.5em) repeat(10,minmax(0,1fr));gap:3px;font-size:13.5px}
+#grid .h{display:flex;align-items:center;justify-content:center;font-weight:600;color:#c9d7ea;min-height:24px}
+#grid .n{display:flex;align-items:center;color:#f2f6fc;line-height:1.15;padding-right:6px}
+#grid button{border:0;border-radius:5px;aspect-ratio:1;min-height:26px;width:100%;padding:0;font:700 15px Inter,sans-serif;color:#13233f;cursor:pointer;background:var(--fit)}
+#grid button.clash{background:var(--clash);color:#fff}#grid button.strain{background:var(--strain)}#grid button.gr{background:var(--gr)}#grid button.fit{color:#9db4d6}
+#grid button[aria-pressed=true]{outline:3px solid #fff;outline-offset:1px}
+#grid .d{border-radius:5px;background:#1b2f52}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:12px 0;color:#d5e1f2}.key i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:4px;margin-right:7px;font:700 13px Inter;color:#13233f;vertical-align:-4px}
+#say{background:#203a63;border-radius:12px;padding:14px 18px;min-height:10.5em}#say p{color:#e6eefa;margin:.3em 0 0}#say h3{margin:0 0 .2em}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}.pick select{width:100%;min-height:44px;font:16px Inter,sans-serif;border-radius:8px;border:1px solid #4a6797;background:#1b2f52;color:#fff;padding:0 8px}
+.pick label{font-size:14px;color:#c9d7ea}
+@media(max-width:600px){#grid{grid-template-columns:minmax(0,6.6em) repeat(10,minmax(0,1fr));gap:2px;font-size:13px}#grid button{min-height:24px;font-size:13px}}
+nav{display:flex;gap:20px;overflow-x:auto;white-space:nowrap;padding-block:13px;font-size:15px}nav a{flex:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(18px,3vw,40px)}
+.eq{font:17px/1.7 "Cambria Math","STIX Two Math",Georgia,serif;background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:10px 14px;overflow-x:auto;white-space:nowrap;margin:.7em 0}
+.clash3{display:grid;gap:clamp(28px,4vw,50px)}.clash3 article{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(14px,3vw,44px);border-top:3px solid var(--ink);padding-top:18px}
+@media(max-width:820px){.clash3 article{grid-template-columns:minmax(0,1fr)}}
+.big{font:700 clamp(36px,5vw,58px)/1 "Space Grotesk",sans-serif;color:var(--acc)}.small{font-size:14.5px;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule)}th{color:var(--soft);font-weight:600}
+@media(max-width:600px){table{font-size:14.5px}.stack thead{display:none}.stack tr{display:block;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:600}}
+li{margin:.35em 0;max-width:70ch}footer{background:var(--field);color:#d5e1f2;padding:24px 0;font-size:14.5px}footer a,header a{color:#ffc29e}
+</style></head><body>
+<header><div class="wrap hero"><div>
+<h1>The ether ideas do two different jobs, and three pairs collide inside the model</h1>
+<p>Some of the ideas explain why nobody can detect the medium. Others say how to detect it. Each can hold up alone, but no single theory can contain them all. This grid checks every pair.</p>
+<div class="nums"><div><b>12</b><span>of 45 pairs contradict each other</span></div><div><b>3</b><span>of those sit inside the locked model (v2)</span></div><div><b>10</b><span>pairs work only with an extra rule nobody has written</span></div><div><b>5</b><span>of the 10 ideas is the most that fit together with no clash</span></div></div>
+</div><div>
+<div id="grid" role="group" aria-label="Grid of idea pairs"></div>
+<div class="key"><span><i style="background:var(--clash);color:#fff">×</i>contradict</span><span><i style="background:var(--strain)">~</i>needs a missing rule</span><span><i style="background:var(--gr)">=</i>fits, but becomes Einstein</span><span><i style="background:var(--fit);color:#9db4d6">·</i>fits</span></div>
+<div class="pick"><label for="pa">First idea<select id="pa"></select></label><label for="pb">Second idea<select id="pb"></select></label></div>
+<div id="say" aria-live="polite"></div>
+</div></div></header>
+<div class="wrap"><nav aria-label="Sections"><a href="#jobs">Two jobs</a><a href="#inside">Three clashes in the model</a><a href="#prediction">The stranded prediction</a><a href="#false">Not really contradictions</a><a href="#repair">A repair</a><a href="#pages">Page mismatches</a><a href="#sources">Checks and sources</a></nav></div>
+
+<section class="band alt" id="jobs"><div class="wrap"><h2>Why they seem to prove two different things</h2>
+<p>They do. Lorentz needed the medium to be perfectly hidden, because every experiment came back empty. A theory that can win against Einstein's needs the medium to show up somewhere. One number can't be both exactly zero and not zero.</p>
+<div class="two"><div><h3>Job 1: hide the medium</h3><ul><li><b>Lorentz's ether.</b> Rulers shrink and clocks slow by just enough to hide the motion.</li><li><b>River and stretch waves.</b> Together they give the same predictions as Einstein's gravity.</li><li><b>Shielded matter.</b> Nothing made of atoms can feel the grain.</li></ul><p>These pass every test so far. They can't beat relativity, because they predict the same numbers.</p></div>
+<div><h3>Job 2: show the medium</h3><ul><li><b>A "now" field</b> with stiffness shifts pulsar and Moon orbits.</li><li><b>A grain that light feels</b> makes high-energy light arrive late.</li><li><b>A still medium</b> makes a black hole's shadow 4.6% bigger.</li></ul><p>These can be tested. The still medium has already failed, and the other two are squeezed hard.</p></div></div>
+<p>Pilot waves do both jobs. Their "now" is hidden while matter is in quantum balance, and would show if matter were ever out of balance. No such matter has been found.</p></div></section>
+
+<section class="band" id="inside"><div class="wrap"><h2>The three contradictions inside the locked model</h2>
+<p>The model (v2, December 18) uses seven of the ten ideas. Of its 21 pairs, three contradict each other.</p>
+<div class="clash3">
+<article><div><h3>The river and the "now" field can't be one medium</h3><div class="big">11.2 km/s or 0</div><p class="small">how fast the medium falls past your feet, in the river picture and in the ether-field solution for a star or planet</p></div>
+<div><p>Part 2 says space falls into mass at the escape speed. Part 4 says one field carries the medium's rest frame. If they are the same medium, the river's flow has to obey the field's own equation. Putting it in leaves this over:</p>
+<div class="eq">leftover = (9/4) · c₂ · √r<sub>s</sub> / r<sup>5/2</sup></div>
+<p class="small">c₂ is the field's resistance to being squeezed. r<sub>s</sub> is the black-hole radius of the mass, 2GM/c². r is the distance from its centre. The shear stiffness c₁₃ is set to 0, as the 2017 neutron-star merger requires.</p>
+<p>The leftover is zero only if c₂ = 0. But the field's own wave needs c₂ above zero to have any speed at all. With every stiffness set to zero the field does nothing, and the model is general relativity again. Published solutions of the ether field agree: outside a star it sits still, and around a black hole its inflow falls off as 1/r², not as the river's 1/√r.</p></div></article>
+<article><div><h3>The river would pile up its own grains</h3><div class="big">3× clock error</div><p class="small">ground clocks against GPS clocks, if grains are never destroyed. The measured difference is 4.5 parts in 10¹⁰.</p></div>
+<div><p>Part 3 cancels the vacuum's energy by counting grains: the number of them never changes. Part 2 pours space into every mass. On Earth that is 5.7×10¹⁸ cubic metres a second, enough to fill the whole planet every 190 seconds. The grains have to go somewhere.</p>
+<div class="eq">n · v · r² = constant, v = √(2GM/r)  ⇒  n ∝ r<sup>−3/2</sup></div>
+<p class="small">n is the number of grains per cubic metre and v is the inflow speed.</p>
+<p>So the medium would be 8.5 times denser at the ground than at GPS height. Matt Visser showed in 1997 that a real fluid with this flow gives Einstein's geometry multiplied by an extra factor that follows the density. Light paths don't notice that factor, but clocks would. The alternative is that grains vanish inside matter, and then the count isn't conserved and the vacuum argument goes.</p>
+<p class="small">This takes the river literally, with matter's clocks following the fluid's own geometry. Read as a way to draw Einstein's gravity, the river has no such problem.</p></div></article>
+<article><div><h3>The grain that makes gravity is a grain matter feels</h3><div class="big">4×10¹⁶ too much</div><p class="small">size of the leak into ordinary matter, compared with what experiments allow</p></div>
+<div><p>Part 1 gets the strength of gravity from matter's quantum waves, stopped at the grain. Part 6 says matter never notices the grain. If it didn't, nothing would stop the waves, and part 1 would give no answer.</p>
+<div class="eq">leak ≈ α / 6π = 3.9×10⁻⁴   against a limit near 10⁻²⁰</div>
+<p class="small">α is the strength of electromagnetism, 1/137. The leak is a difference in top speed between kinds of particle. This is an order-of-magnitude estimate from Collins and colleagues, and it doesn't depend on the grain's size.</p>
+<p>Sakharov's sum would be safe with a cutoff that picks no rest frame. But a grain sitting in the medium's rest frame does pick one. So the model can have any two of these three: a grain that makes G, a grain at rest in the medium, and shielded matter. Shielded matter is the one experiments insist on. Collins and colleagues also say that no working way to build a frame-free cutoff is known.</p></div></article>
+</div></div></section>
+
+<section class="band alt" id="prediction"><div class="wrap"><h2>The one prediction that could beat Einstein isn't made by the model</h2>
+<p>The project's single prediction that relativity doesn't share is that high-energy light from a burst arrives late. It contradicts four other ideas in the grid.</p>
+<table class="stack"><thead><tr><th>Question</th><th>The late-light prediction says</th><th>The other idea says</th></tr></thead><tbody>
+<tr><td>How big is the grain?</td><td>About 5×10⁻²⁸ m, for a 1.5 second delay</td><td>2.6×10⁻³⁶ m if the grain makes G. The delay is then 4×10⁻¹⁷ seconds, which nobody can measure.</td></tr>
+<tr><td>Crystal or liquid?</td><td>Crystal. Fast waves lag.</td><td>Liquid, for the vacuum to cancel. In a superfluid fast waves lead, and the limit is 2×10⁻³¹ m, about 2,300 times smaller than this grain.</td></tr>
+<tr><td>Does matter feel it?</td><td>No, only light</td><td>Electrons constantly swap photons, so they pick it up: the same 4-in-10,000 leak.</td></tr>
+<tr><td>Is the rest frame hidden?</td><td>No</td><td>Yes, says Lorentz</td></tr></tbody></table>
+<p>It is still worth testing, because the data allow it. But a yes would support a different medium from the one in v2, and a no wouldn't count against v2.</p></div></section>
+
+<section class="band" id="false"><div class="wrap"><h2>Four that look like contradictions and aren't</h2>
+<div class="two"><div><h3>Lorentz against Einstein</h3><p>They disagree about what is real, not about any number. No experiment can choose, so this is a choice of picture.</p></div>
+<div><h3>Settled vacuum against unsettled matter</h3><p>One page needs the medium in balance and another needs matter out of balance. They are different balances. The first is about pressure, the second about quantum statistics.</p></div>
+<div><h3>Gravity as an index against gravity as a river</h3><p>As theories they clash. As maps of weak gravity around a still mass they give the same light bending and clock rates. Use one or the other, and never add them.</p></div>
+<div><h3>Constant against changing dark energy</h3><p>These can't both be true, but the model takes no side. Current data lean toward changing at about 3σ, which isn't enough to decide.</p></div></div></div></section>
+
+<section class="band alt" id="repair"><div class="wrap"><h2>Can they be brought together? Five of them can</h2>
+<p>The largest group inside the model with no contradiction, while keeping matter shielded, is this one. Getting there takes two changes.</p>
+<div class="two"><div><h3>Keep</h3><ul><li><b>Stretch-and-squeeze waves</b> as gravity itself</li><li><b>The "now" field</b> as the medium's rest frame</li><li><b>Pilot waves</b> using that "now"</li><li><b>The self-cancelling vacuum</b></li><li><b>Shielded matter</b></li></ul></div>
+<div><h3>Change</h3><ul><li><b>The river becomes a map.</b> It stays as a picture of Einstein's gravity, the way the index already did, and stops being the medium's real motion. This removes two clashes.</li><li><b>G becomes a measured input.</b> Sakharov's idea moves to open questions until someone finds a grain with no rest frame. This removes the third.</li></ul></div></div>
+<p><b>What it costs.</b> Space no longer literally flows, and the medium no longer explains gravity's strength. <b>What it gains.</b> The model can be wrong in a measurable way again, through two numbers: c₁₄ (pulsar orbits hold it to about 1.8×10⁻⁵) and c₂ (helium from the Big Bang holds it to about 0.095). If both turn out to be zero, the result is general relativity.</p>
+<h3>Four gaps would still be open</h3><ul>
+<li><b>Liquid or jelly.</b> The vacuum needs a liquid. A plain liquid has no sideways stiffness, so it can't carry gravitational waves. Certain quantum liquids do have a spin-2 ripple (seen in 2024), so a route exists.</li>
+<li><b>What carries the quantum link.</b> The "now" field gives the order of events, but its waves can't be the link. Experiments need more than 13,800 times light speed, which would take c₁₄ below about 4×10⁻¹⁰. Even then, any finite speed would allow messages faster than light, and none are seen.</li>
+<li><b>What shields matter.</b> Hořava's method works only if the frame appears at about 10¹¹ GeV or below. No one knows why it should.</li>
+<li><b>How the rule is worded.</b> Pilot-wave particles use the "now", so "matter sees only the metric" is true of averages, not of single particles.</li></ul>
+<p class="small">This repair is a proposal. The locked model hasn't been changed.</p></div></section>
+
+<section class="band" id="pages"><div class="wrap"><h2>Where the project's pages disagree with each other</h2>
+<table class="stack"><thead><tr><th>Item</th><th>What the pages say</th><th>Which to use</th></tr></thead><tbody>
+<tr><td>Limit on α₂, the ether-wind twist</td><td>2×10⁻⁹ on the comparison and Lagrangian pages. 10⁻⁷ on the shadow, wave-shape and upgrades pages.</td><td>10⁻⁷ for the ether field. The tighter one comes from lone pulsars and needs star corrections that haven't been worked out for this case. If it applied, one corner of the allowed range would shrink 50 times.</td></tr>
+<tr><td>Limit on c₁₄</td><td>2.5×10⁻⁵, 1.8×10⁻⁵ and 6.2×10⁻⁶</td><td>1.8×10⁻⁵ (2026, 90%). The other two come from older data or a conversion made here.</td></tr>
+<tr><td>Black-hole shadow of 52.7 µas</td><td>The grain page still offers it as a way to tell the model from relativity.</td><td>Retired. The locked model predicts 50.4, the same as relativity.</td></tr>
+<tr><td>Frame dragging "with nothing borrowed"</td><td>The GPU run gets 1.007 times Einstein's value from a thickened medium that drags light.</td><td>It belongs to the retired index medium. In the river the index is 1, so this drag is zero and the twist comes from Einstein's equations.</td></tr>
+<tr><td>Allowed leak into matter</td><td>10⁻¹⁸ on the comparison page, 10⁻²⁰ on the upgrades page</td><td>10⁻²⁰, the figure in Collins and colleagues. The conclusion is the same with either.</td></tr></tbody></table></div></section>
+
+<section class="band alt" id="sources"><div class="wrap"><h2>Checks and sources</h2>
+<p>The script <code>contradiction_checks.py</code> puts the river's flow into the full ether-field equation (after confirming that the river solves Einstein's equations in empty space), works out every number here and searches all 1,023 groups of ideas for clashes. The verdict on each pair is a judgement, made from those numbers and the project's earlier pages. "Fits" means no contradiction was found, not that the pair is true.</p>
+<ul>
+<li>Visser 1997, <a href="https://arxiv.org/abs/gr-qc/9712010">Acoustic black holes</a>: a fluid can match Einstein's river only up to an extra factor.</li>
+<li>Collins and colleagues 2004, <a href="https://arxiv.org/abs/gr-qc/0403053">Lorentz invariance and quantum gravity</a>: the leak into matter.</li>
+<li>Visser 2002, <a href="https://arxiv.org/abs/gr-qc/0204062">Sakharov's induced gravity</a>: G from quantum fields with a cutoff.</li>
+<li>Berglund, Bhattacharyya and Mattingly 2012, <a href="https://arxiv.org/abs/1202.4497">Mechanics of universal horizons</a>: the 1/r² ether flow.</li>
+<li>Eling and Jacobson 2006, <a href="https://arxiv.org/abs/gr-qc/0603058">Static aether and stars</a>: the ether at rest outside a star.</li>
+<li>Vaglio and colleagues 2026, <a href="https://arxiv.org/abs/2605.01436">PSR J1738+0333</a>: the c₁₄ limit.</li>
+<li>Project pages: <a href="https://claude.ai/artifact/N2raY6gq99tkHYM9goA4vb">Upgrading the medium</a>, <a href="https://claude.ai/artifact/Tm7kgVaVB1H85eNWRRebc4">Competing theories</a>, <a href="https://claude.ai/artifact/EFPFDEgGyeUNEMCMeF4E5U">Gravitational-wave shapes</a>, <a href="https://claude.ai/artifact/27hwK9c6sE9hQPJu7trBn9">Bell tests and a preferred now</a>, <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">the big picture</a>. The grain, vacuum and flowing-ether pages are linked from the big picture.</li></ul></div></section>
+<footer><div class="wrap">Part of the space project. Lorentz's ether theory is the working framework, kept open to challenge. January 1, 2027.</div></footer>
+<script>{
+const D={"ideas": [{"id": "L", "n": "Lorentz's hidden ether", "d": "A real rest frame that no experiment can see."}, {"id": "I", "n": "Still medium, thicker near mass", "d": "Gravity is an index, n = e^(2GM/rc²). Nothing flows."}, {"id": "R", "n": "River", "d": "Space flows into mass at the escape speed, and twists."}, {"id": "W", "n": "Stretch-and-squeeze waves", "d": "A spin-2 field. It carries gravitational waves."}, {"id": "K", "n": "A 'now' field", "d": "The khronon or ether field: a rest frame with its own stiffness and equations."}, {"id": "P", "n": "Pilot waves", "d": "Entangled particles steer each other instantly on one shared 'now'."}, {"id": "G", "n": "Grain makes G", "d": "Sakharov: the fields, cut off at the grain, produce gravity's strength."}, {"id": "V", "n": "Self-cancelling vacuum", "d": "Volovik: a liquid with a fixed count of grains settles to zero energy."}, {"id": "F", "n": "Grain that only light feels", "d": "High-energy light arrives late. The one prediction relativity doesn't make."}, {"id": "M", "n": "Matter is shielded", "d": "Matter sees only the smooth metric, never the grain or the frame."}], "pairs": {"L-I": {"v": "fit", "s": "Both keep the medium still, so they can share one picture. (The still medium then fails on its own: no frame dragging.)"}, "L-R": {"v": "fit", "s": "Near any point the river looks like Lorentz's ether, drifting past. Lorentz contraction hides the drift."}, "L-W": {"v": "gr", "s": "They fit, but together they are general relativity in different words."}, "L-K": {"v": "clash", "s": "Lorentz's frame can't be detected. A 'now' field with any stiffness c₁₄ shifts orbits by α₁ = −4c₁₄. The stiffness is either zero or it isn't."}, "L-P": {"v": "fit", "s": "Pilot waves need one true 'now' and Lorentz already has one. John Bell pointed this out."}, "L-G": {"v": "clash", "s": "The ether has a rest frame, so its grain has one too. Quantum loops then show that frame at about 4 parts in 10,000. Lorentz says it shows at zero."}, "L-V": {"v": "fit", "s": "Counting grains needs a rest frame, and Lorentz supplies it."}, "L-F": {"v": "clash", "s": "Late light would make the hidden frame visible. That is the point of the prediction, and it ends Lorentz's claim."}, "L-M": {"v": "fit", "s": "Shielded matter is why the frame stays hidden. This is the same idea twice."}, "I-R": {"v": "clash", "s": "Two complete explanations of one thing. Space at your feet is either still or falling at 11.2 km/s. Add both and starlight bends 3.50 arcseconds at the Sun; 1.75 is measured."}, "I-W": {"v": "clash", "s": "If the index is a real field it makes swelling waves. Detectors favour stretch-and-squeeze over that by about 5×10¹⁴ to 1."}, "I-K": {"v": "strain", "s": "They agree for weak gravity around a still mass. Nothing yet makes them agree for spin or strong gravity."}, "I-P": {"v": "fit", "s": "They don't touch. One is about gravity, the other about quantum links."}, "I-G": {"v": "clash", "s": "Sakharov's sum produces Einstein's curvature term, which gives a 50.35 µas shadow for Sgr A*. The still medium gives 52.68."}, "I-V": {"v": "strain", "s": "One needs the medium to thicken near mass, the other settles at one fixed density. No law yet says how it does both."}, "I-F": {"v": "fit", "s": "They don't touch at today's precision."}, "I-M": {"v": "fit", "s": "Matter can follow the index's metric as well as any other."}, "R-W": {"v": "gr", "s": "They fit, and the result is exactly general relativity. Every test passes, and none can favour the river."}, "R-K": {"v": "clash", "s": "The 'now' field has its own equation, and the river's flow doesn't solve it unless the field's squeeze stiffness c₂ is exactly zero."}, "R-P": {"v": "fit", "s": "The river's slices can serve as the shared 'now'."}, "R-G": {"v": "gr", "s": "Sakharov's sum gives Einstein's equations, and the river is one way to draw their solutions."}, "R-V": {"v": "clash", "s": "Grains that are never destroyed pile up as they flow in. Clocks on the ground and on GPS satellites would then differ by a factor of about 3. The measured difference is 4 parts in 10¹⁰."}, "R-F": {"v": "strain", "s": "The prediction uses a crystal grain with fixed directions in the sky. A crystal doesn't flow."}, "R-M": {"v": "fit", "s": "The river is a metric, and matter follows it."}, "W-K": {"v": "fit", "s": "Einstein-aether and Hořava gravity already hold both. This is the best-tested pair here."}, "W-P": {"v": "strain", "s": "Einstein's equations don't pick a 'now'. Something else has to, which is the job of the 'now' field."}, "W-G": {"v": "fit", "s": "Sakharov's sum produces the curvature term that these waves come from."}, "W-V": {"v": "strain", "s": "A plain liquid has no sideways stiffness, so it can't carry these waves. It needs hidden inner order, as seen in some quantum liquids."}, "W-F": {"v": "fit", "s": "They don't touch. Both live with the 2017 neutron-star merger, where light and gravity arrived 1.7 s apart."}, "W-M": {"v": "fit", "s": "Matter follows the metric that the waves ripple."}, "K-P": {"v": "strain", "s": "The field can set the shared 'now', but its waves can't carry the quantum link. Any finite speed would allow messages faster than light."}, "K-G": {"v": "strain", "s": "Two scales. Hořava's shielding needs the frame to appear near 10¹¹ GeV. Sakharov's grain sits at 7.5×10¹⁹ GeV, 750 million times higher."}, "K-V": {"v": "fit", "s": "Both need a rest frame and can share one."}, "K-F": {"v": "fit", "s": "Both make the frame visible, in different places."}, "K-M": {"v": "strain", "s": "It works only at the very bottom of Hořava's allowed window."}, "P-G": {"v": "fit", "s": "They don't touch."}, "P-V": {"v": "fit", "s": "Both say 'equilibrium', but they mean different things: one is about statistics, the other about pressure."}, "P-F": {"v": "fit", "s": "They don't touch."}, "P-M": {"v": "strain", "s": "Pilot-wave particles do use the 'now', so matter isn't blind to it. Only the averages hide it. The rule needs rewording."}, "G-V": {"v": "fit", "s": "They need each other. The grain that makes G also makes 10¹²⁵ times too much vacuum energy, and the liquid cancels it."}, "G-F": {"v": "clash", "s": "Two grain sizes. G needs 2.6×10⁻³⁶ m. Visible late light needs about 5×10⁻²⁸ m, 200 million times bigger."}, "G-M": {"v": "clash", "s": "Sakharov gets G by stopping matter's quantum waves at the grain. So matter does feel it, and a grain with a rest frame leaks into matter about 4×10¹⁶ times more than tests allow."}, "V-F": {"v": "clash", "s": "The vacuum idea needs a liquid, where short waves run fast and arrive early. The prediction needs a crystal, where they arrive late."}, "V-M": {"v": "strain", "s": "A counted grain picks a rest frame, and something must stop that frame from leaking into matter."}, "F-M": {"v": "clash", "s": "If light feels the grain, electrons do too, because electrons are always swapping photons. The leak is about 4 parts in 10,000 whatever the grain size."}}, "v2": ["R", "W", "K", "P", "G", "V", "M"]};
+const SH={L:"Hidden ether",I:"Still medium",R:"River",W:"Stretch waves",K:"'Now' field",P:"Pilot waves",G:"Grain makes G",V:"Vacuum cancels",F:"Light-only grain",M:"Shielded matter"};
+const ids=D.ideas.map(i=>i.id),by=Object.fromEntries(D.ideas.map(i=>[i.id,i])),pair=(a,b)=>D.pairs[a+'-'+b]||D.pairs[b+'-'+a];
+const MARK={clash:'×',strain:'~',gr:'=',fit:'·'},WORD={clash:'They contradict',strain:'They need a missing rule',gr:'They fit, and become Einstein’s theory',fit:'They fit'};
+const grid=document.getElementById('grid'),say=document.getElementById('say'),pa=document.getElementById('pa'),pb=document.getElementById('pb');
+let h='<div></div>'+ids.map((x,i)=>`<div class="h" title="${SH[x]}">${i+1}</div>`).join('');
+ids.forEach((a,i)=>{h+=`<div class="n">${i+1} ${SH[a]}</div>`;ids.forEach((b,j)=>{const p=pair(a,b);h+=a===b?'<div class="d"></div>':`<button type="button" class="${p.v}" data-a="${a}" data-b="${b}" aria-label="${SH[a]} and ${SH[b]}: ${WORD[p.v]}">${MARK[p.v]}</button>`})});
+grid.innerHTML=h;
+for(const s of[pa,pb])s.innerHTML=ids.map((x,i)=>`<option value="${x}">${i+1} ${SH[x]}</option>`).join('');
+const show=(a,b)=>{pa.value=a;pb.value=b;for(const q of grid.querySelectorAll('button'))q.setAttribute('aria-pressed',q.dataset.a===a&&q.dataset.b===b);
+ const p=pair(a,b);say.innerHTML=p?`<h3>${SH[a]} and ${SH[b]}</h3><p><b>${WORD[p.v]}.</b> ${p.s}</p><p class="small" style="color:#b9cbe4">${by[a].n}: ${by[a].d} ${by[b].n}: ${by[b].d}</p>`:`<h3>${by[a].n}</h3><p>${by[a].d}</p><p>Pick a different second idea to compare.</p>`};
+grid.addEventListener('click',e=>{const q=e.target.closest('button');if(q)show(q.dataset.a,q.dataset.b)});
+for(const s of[pa,pb])s.addEventListener('change',()=>show(pa.value,pb.value));
+show('R','K');
+}</script></body></html>
