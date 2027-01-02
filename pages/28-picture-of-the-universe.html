@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A picture of the universe</title>
+<meta name="claude:search" content="A layered, visual picture of the universe built from a physics project's checked findings: six layers from the grain of space to the cosmos, each marked observed, model or open. A turnable 3D stack lets you pull out each layer, with a scale ladder from the Planck length to the Hubble radius and a table of tests that could break the picture. Plain-language explainer on the space-as-a-medium (Lorentz ether) view.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080b16;--bg2:#0e1326;--ink:#e6eaf5;--mute:#a3acc6;--line:#252c4a;--obs:#8cc8ff;--mod:#cdb0ff;--open:#ff9384;--gold:#ffd071}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.01em}
+h2{font-size:clamp(25px,3.2vw,34px);margin-bottom:10px}
+h3{font-size:19px;margin:0 0 6px}
+a{color:var(--obs)}a:hover{color:#fff}
+p{margin:0 0 12px;max-width:70ch}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:64px}
+header{padding:28px 0 8px}
+.lead{font-size:18px;color:#cfd6ea;max-width:62ch;margin-top:10px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font-size:14.5px;color:var(--mute)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.o{color:var(--obs)}.m{color:var(--mod)}.x{color:var(--open)}
+.hero{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:start;margin:18px 0 8px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+#uchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+#uchips button{font:500 14px Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer}
+#uchips button[aria-pressed=true]{border-color:var(--gold);background:#2a2412}
+#uchips button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#upanel{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+#upanel h3{font-size:22px}
+#upanel ul{margin:8px 0 10px;padding-left:18px}#upanel li{margin:4px 0}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:22px 0}
+.nums div{background:var(--bg2);padding:14px 16px}
+.nums b{display:block;font:600 clamp(24px,3vw,32px)/1.1 Literata,serif;color:var(--gold)}
+.nums span{font-size:14px;color:var(--mute)}
+section{padding:34px 0;border-top:1px solid var(--line)}
+.story{font-size:17.5px}
+.layer{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 18px}
+.layer>.n{font:600 52px/1 Literata,serif;color:#2f3863}
+@media(max-width:600px){.layer{grid-template-columns:minmax(0,1fr)}.layer>.n{font-size:34px;margin-bottom:4px}}
+.plain{background:#111733;border-left:3px solid var(--gold);padding:10px 14px;border-radius:0 10px 10px 0;max-width:76ch;margin:8px 0 14px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:6px 0 10px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols>div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px}
+.cols h4{margin:0 0 6px;font:600 14px Inter,sans-serif}
+.cols ul{margin:0;padding-left:17px}.cols li{margin:5px 0}
+.cols>.co{border-top:3px solid var(--obs)}.cols>.cm{border-top:3px solid var(--mod)}.cols>.cx{border-top:3px solid var(--open)}
+.co h4{color:var(--obs)}.cm h4{color:var(--mod)}.cx h4{color:var(--open)}
+.more{font-size:14.5px;color:var(--mute)}
+.fx{font-family:Literata,serif;font-size:17px;background:#0b1020;border:1px solid var(--line);border-radius:8px;padding:6px 10px;display:inline-block;margin:2px 0 10px}
+/* scale ladder */
+.lad{display:grid;gap:4px;margin-top:12px}
+.lr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:10px;align-items:center;font-size:14.5px}
+.lr .t{position:relative;height:22px;background:linear-gradient(90deg,#1a1630,#132042 45%,#0f2a3a);border-radius:6px}
+.lr .t i{position:absolute;top:3px;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:2px solid #fff}
+.lr .t i.o{background:var(--obs)}.lr .t i.m{background:var(--mod)}.lr .t i.x{background:var(--open)}
+.lr small{color:var(--mute)}
+.axis{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:10px;font-size:12.5px;color:var(--mute)}
+.ax{position:relative;height:18px}.ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}.lad+p{margin-top:12px}
+@media(max-width:600px){.lr,.axis{grid-template-columns:minmax(0,1fr)}.axis div:first-child{display:none}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:13.5px}
+.box2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.box2{grid-template-columns:minmax(0,1fr)}}
+.box2>div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.box2 ul{padding-left:18px;margin:6px 0}.box2 li{margin:5px 0}
+footer{padding:26px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px}
+.f3{background:transparent!important;border:0!important;padding:0!important;margin:0!important}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+/*f3-css*/
+/* Fig3 3D figures: a dark "space" panel with HTML labels over the canvas (same look as the planetary atlas) */
+.f3{margin:18px 0 22px;padding:14px;border:1px solid var(--line,#2a3157);border-radius:14px;background:rgba(127,140,180,.06)}
+.f3>h3{margin:0 0 4px;font-size:1.06em}
+.f3>p{margin:4px 0 10px}
+.g3d{position:relative;border-radius:12px;overflow:hidden;background:#04060c;border:1px solid var(--line,#2a3157)}
+.g3d canvas{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab;background:#04060c;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.g3d canvas:active{cursor:grabbing}.g3d canvas:focus-visible{outline:3px solid #7fb0ff;outline-offset:-3px}
+.g3l{position:absolute;inset:0;pointer-events:none;overflow:hidden;font:500 12.5px/1.15 Inter,system-ui,sans-serif;color:#e9eef8;-webkit-user-select:none;user-select:none}
+.g3l>i{position:absolute;left:0;top:0;font-style:normal;white-space:nowrap}
+.g3l>i>span{position:absolute;transform:translate(-50%,-50%);padding:0 2px;text-shadow:0 0 2px #03050a,0 0 5px #03050a,0 0 9px #03050a,0 1px 2px #03050a}
+.g3l>i.l>span{transform:translate(0,-50%)}.g3l>i.r>span{transform:translate(-100%,-50%)}
+.g3l sub{font-size:.72em}
+.g3l .b>span{color:#9cc4ff;font-weight:600}.g3l .d>span{color:#ff8b97;font-weight:600}.g3l .w>span{color:#fff;font-weight:600}.g3l .t>span{color:#5ff0d6;font-weight:600}.g3l .a>span{color:#ffd071;font-weight:600}.g3l .g>span{color:#9be89b;font-weight:600}.g3l .m>span{color:#d7b4ff;font-weight:600}.g3l .s>span{color:#aab6cc}
+.g3l>b{position:absolute;font-weight:500;color:#aab6cc;white-space:nowrap;text-shadow:0 0 4px #03050a,0 0 8px #03050a}
+.g3l>b.n{left:50%;bottom:8px;transform:translateX(-50%)}.g3l>b.tr{right:10px;top:9px}.g3l>b.tl{left:10px;top:9px}
+.g3h{font-size:.8em;opacity:.72;margin:5px 2px 0}
+.f3c{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0 4px;font-size:.93em}
+.f3c label{display:flex;align-items:center;gap:6px}.f3c input[type=range]{width:min(220px,44vw)}
+.f3c button{font:inherit;padding:4px 10px;border-radius:8px;border:1px solid var(--line,#2a3157);background:transparent;color:inherit;cursor:pointer}
+.f3c button[aria-pressed=true]{background:rgba(127,176,255,.18);border-color:#7fb0ff}
+.f3o{font-variant-numeric:tabular-nums;font-size:.93em;margin:6px 0 0}
+.f3o b{font-weight:650}
+.f3n{font-size:.78em;opacity:.65;margin:8px 0 0}
+@media(max-width:600px){.g3l{font-size:11.5px}.f3{padding:10px}}
+/*/f3-css*/
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="w">
+<h1>A picture of the universe, layer by layer</h1>
+<p class="lead">Everything this project has checked so far, stacked into one picture. Space is treated as a physical medium, and the universe is six layers of it, from the grain of space up to the whole cosmos. Every piece is marked by how sure we are.</p>
+<div class="key"><span><span class="tag o">Observed</span> measured, any theory must match it</span><span><span class="tag m">Model</span> how the medium picture explains it</span><span><span class="tag x">Open</span> not settled, a test could break it</span></div>
+</header>
+
+<div class="w">
+<div class="hero">
+<div><!--HERO-->
+<div class="f3" data-f3="u3"><div id="u3"></div></div><!--/f3fig-->
+
+<div id="uchips" role="group" aria-label="Pull out a layer">
+<button type="button" id="c0" data-i="0">1 Grain</button><button type="button" id="c1" data-i="1">2 Hidden now</button><button type="button" id="c2" data-i="2">3 Fields</button><button type="button" id="c3" data-i="3">4 Motion</button><button type="button" id="c4" data-i="4">5 Gravity</button><button type="button" id="c5" data-i="5">6 Cosmos</button><button type="button" id="call" data-i="-1" aria-pressed="true">Whole stack</button>
+</div></div>
+<aside id="upanel" aria-live="polite">
+<h3>The whole stack</h3>
+<p>Read it from the bottom up. The bottom layers are small and fast, the top ones huge and slow. One rule runs through all of them: every signal the medium carries moves at c, the speed of light.</p>
+<p>Tap a layer to pull it out of the stack. Its summary appears here, and the full story with numbers is further down the page.</p>
+<p class="more">Bottom to top: grain (open), hidden "now" (model), fields (observed), motion (observed), gravity (model), cosmos (observed + open).</p>
+</aside>
+</div>
+
+<div class="nums">
+<div><b>0.99999999c</b><span>fastest protons at the LHC (γ = 7,247), still 2.9 m/s short of light</span></div>
+<div><b>2.73 &gt; 2</b><span>Bell score Weihs 1998: no local hidden setup can pass 2. Quantum max 2.83</span></div>
+<div><b>370 km/s</b><span>our speed through the CMB, the best candidate for the medium's rest frame</span></div>
+<div><b>1.8×10⁻³⁶ m</b><span>largest grain that matter could feel: 0.11 Planck lengths</span></div>
+<div><b>5.25×10⁻¹⁰ J/m³</b><span>dark-energy density. Naive vacuum math is 10⁵⁴ too big</span></div>
+</div>
+
+<section id="story"><h2>The picture in one paragraph</h2>
+<p class="story">Space is a medium, like an ocean with no shore. Everything we call a particle is a ripple or a knot in the fields that make up that ocean. The ocean carries every signal at one speed, c. Because matter is held together by those signals, moving matter shrinks and its clocks slow, and nothing made of the medium can outrun its own signals. Mass makes the medium denser and pulls it into a slow inward flow, and light bending and clocks running slow near Earth are what we see of it. On the largest scale, the medium has a rest frame we can measure (the CMB glow), and the whole thing is stretching. Underneath, the medium may keep one hidden "now" that ties entangled particles together without ever letting anyone send a message. At the very bottom it may be grainy, and we have already ruled out a grain big enough for matter to feel.</p>
+<p class="more">What the paragraph does and doesn't claim: layers 3, 4 and 6 rest on measurements. In layers 4 and 5 the medium story gives the same numbers as relativity, so there it is a different explanation, not a new prediction. The parts that could prove it right or wrong are the grain, the hidden "now", the strong-gravity shadow and the vacuum energy.</p>
+</section>
+
+<section id="l1"><div class="layer"><div class="n">1</div><div>
+<h2>The grain: smooth all the way down, or pixels?</h2>
+<p class="plain">Zoom far enough into a photo and you see pixels. If space has pixels, high-energy light (short waves) would feel them more than low-energy light, the way a fine sieve slows sand more than water. After billions of years of travel, the high-energy photons from a cosmic explosion would arrive a little late.</p>
+<div class="fx">delay ∝ E² · l²    (l = grain size, E = photon energy)</div>
+<div class="cols">
+<div class="co"><h4>Observed</h4><ul><li>Photons of very different energies from gamma-ray bursts GRB 090510 (Fermi) and GRB 221009A (LHAASO) arrive together after billions of years.</li><li>Ultra-high-energy cosmic-ray protons reach us normally.</li></ul></div>
+<div class="cm"><h4>Model</h4><ul><li>A cubic grain of size l, at rest in the CMB frame. Symmetry kills a linear effect, so the delay grows as E².</li><li>Matter feels the grain too, with a strength set by (l / Planck length)².</li></ul></div>
+<div class="cx"><h4>Open</h4><ul><li>A grain that only light feels must be smaller than 9.3×10⁻²⁸ m.</li><li>A grain that matter feels must be under 1.8×10⁻³⁶ m (0.11 Planck lengths). A Planck-size grain felt by matter is ruled out by 28 to 83 times.</li><li>A light-only grain of 5×10⁻²⁸ m would make 5 TeV photons arrive 1.5 s after 0.3 TeV ones, which a future burst could test.</li></ul></div>
+</div>
+<p class="more">Detail: <a href="https://claude.ai/artifact/Hn1YEKSAKnA2c341r2pmYx">Grain-size prediction</a> · <a href="https://claude.ai/artifact/JJ7cdpC3Eo9ehD35kBvsD7">The medium as a Lagrangian</a> (step 9)</p>
+</div></div></section>
+
+<section id="l2"><div class="layer"><div class="n">2</div><div>
+<h2>The hidden "now": correlations without messages</h2>
+<p class="plain">Two entangled particles act like a pair of coins that always land matching, even far apart. Each person alone sees only random flips. The match shows up only when they compare notes over an ordinary phone line, so nothing usable travels faster than light. In the medium picture, the medium keeps one real "now" that links them, but it is hidden from us.</p>
+<div class="fx">CHSH score S: local hidden setup ≤ 2 · quantum ≤ 2√2 = 2.83</div>
+<div class="cols">
+<div class="co"><h4>Observed</h4><ul><li>S = 2.73 ± 0.02 (Weihs 1998). Loophole-free tests in 2015 (Hensen, Giustina, Shalm). Storz 2023 got S = 2.0747 ± 0.0033 with 30 m of separation.</li><li>Yin 2013, 15.3 km apart: any hidden influence would have to be more than 13,800 times faster than light, in frames moving slowly relative to Earth.</li><li>"Observing" needs no person. Anything that leaves a record counts. A dust grain held in two places 10 µm apart loses that state in about 10⁻³¹ s in air, and in about 1 s from the CMB alone.</li></ul></div>
+<div class="cm"><h4>Model</h4><ul><li>Bohm's version: particles have real positions, guided by the wave in the medium's "now". The usual quantum odds (the Born rule) are the settled state, like heat spreading evenly.</li><li>Our simulation: an unsettled state relaxes with time ∝ M<sup>−1.24</sup> (M = number of modes; published M<sup>−1</sup>). An unsettled state could send an instant signal, 34 times above the noise in the simulation.</li></ul></div>
+<div class="cx"><h4>Open</h4><ul><li>Does a preferred "now" exist? Today's Bell tests come out the same either way.</li><li>Over 15.3 km, the CMB frame's "now" differs from Earth's by 63 ns. That frame lies just outside what Yin 2013 tested.</li><li>A finite-speed "now" would allow signalling (Bancal 2012), so the model needs it to be instant. Kill criterion K5 as written can't fire, and the rewording is waiting for your decision.</li><li>Entangled lattices: N atoms measure fields or time up to √N better (1,000× for a million atoms), but they never give a signal channel.</li></ul></div>
+</div>
+<p class="more">Detail: <a href="https://claude.ai/artifact/27hwK9c6sE9hQPJu7trBn9">Bell tests and a preferred now</a> · <a href="https://claude.ai/artifact/J8NDmk5TGShwWNEp94X6TA">Settling to the Born rule</a> · <a href="https://claude.ai/artifact/UGLWzKJup2Zenva3qZkka3">Entangled lattice as a medium detector</a></p>
+</div></div></section>
+
+<section id="l3"><div class="layer"><div class="n">3</div><div>
+<h2>Quantum fields: what the medium is made of</h2>
+<p class="plain">Think of one ocean that holds every kind of wave at once. Each field fills all of space, and a particle is a ripple or a knot in one of them. Most of your weight isn't "stuff". It is energy of the fields trapped inside protons.</p>
+<div class="fx">E = mc²  →  m = E / c² = E · μ₀ε₀</div>
+<div class="cols">
+<div class="co"><h4>Observed</h4><ul><li>The proton weighs 938 MeV. Its three quarks' own masses add up to only about 1% of that. The other 99% is field energy from gluons and quark motion.</li><li>The vacuum has measurable effects: the Casimir force and the Lamb shift.</li><li>Dark energy fills space at 5.25×10⁻¹⁰ J/m³.</li></ul></div>
+<div class="cm"><h4>Model</h4><ul><li>The fields of quantum field theory <em>are</em> the medium. A particle is a stable knot, like the sine-Gordon kink in our workbook: it shrinks by 1/γ when it moves, which matched to 3 decimals in the simulation.</li><li>A medium at rest cancels its own vacuum energy (Volovik). This works, because ε − μn = −P = 0 in equilibrium.</li></ul></div>
+<div class="cx"><h4>Open</h4><ul><li>The leftover. A naive electroweak vacuum gives 2.5×10⁴⁵ J/m³, which is 4.7×10⁵⁴ times too big. After the cancellation, the settled light comes out 40,000× too small. Relaxation (Klinkhamer–Volovik) gets 0.36× but behaves like matter, not dark energy.</li><li>This is unification issue no. 1 for any medium theory.</li></ul></div>
+</div>
+<p class="more">Detail: <a href="https://claude.ai/artifact/VaW41goK9arD6o4ePRe9m3">Vacuum energy test</a> · <a href="https://claude.ai/artifact/2oSfDZWDY99q6r4HCVCo9Q">Seismograph of the forces</a> (inside the proton) · <a href="https://claude.ai/artifact/3WkokEdfNhUvRHipR5YvAF">Deriving the medium</a></p>
+</div></div></section>
+
+<section id="l4"><div class="layer"><div class="n">4</div><div>
+<h2>Matter in motion: why nothing outruns light</h2>
+<p class="plain">Matter is a pattern held together by forces that travel through the medium at c. Speed up, and those signals have to chase each other forward and back, so the pattern squeezes shorter and its internal clock ticks slower. At c the signals could never catch up. It's like a boat that can't outrun its own bow wave.</p>
+<div class="fx">γ = 1/√(1 − v²/c²) · length × 1/γ · clock × 1/γ · energy = γmc²</div>
+<div class="cols">
+<div class="co"><h4>Observed</h4><ul><li>LHC protons at 6.8 TeV: γ = 7,247, speed 0.9999999905c. That is 2.9 m/s slower than light. More energy makes them heavier, not faster.</li><li>Muons made 15 km up at γ = 10: 10.1% reach the ground. Without slowed clocks it would be 1 in 9 billion.</li><li>Energy per unit of rest energy: 2.29 at 0.9c, 7.09 at 0.99c, 22.4 at 0.999c.</li></ul></div>
+<div class="cm"><h4>Model</h4><ul><li>Lorentz's explanation: rods shrink by 1/γ (0.44 at 0.9c) and clocks slow, because they are built from signals moving at c.</li><li>A light clock moving through the medium: its light climbs at only c/γ, so each tick takes γ times longer.</li></ul></div>
+<div class="cx"><h4>Open</h4><ul><li>Here the medium view and relativity predict the same numbers, so this layer is a matter of interpretation until the medium's frame shows up.</li><li>Searches for the frame: light-speed differences by direction below ~10⁻¹⁸; neutron spin effects below 8.4×10⁻³⁴ GeV.</li><li>The real loophole is the medium itself. Space can stretch faster than c (layer 6). Warp-drive math uses that, but it needs negative energy.</li></ul></div>
+</div>
+<p class="more">Detail: <a href="https://claude.ai/artifact/HxEbqhKbtRmZW5GnVhWNib">Near-light bodies and space</a> · <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">How objects interact with space</a> (light clocks)</p>
+</div></div></section>
+
+<section id="l5"><div class="layer"><div class="n">5</div><div>
+<h2>Gravity: the medium gets denser and flows inward</h2>
+<p class="plain">Light bends in a glass of water where the water gets denser toward the bottom. Mass does the same to the medium: near it, light slows and bends, and clocks tick slower. The medium also flows inward toward the mass like a river into a drain. At a black hole's edge, that flow reaches the speed of light.</p>
+<div class="fx">index n = e<sup>2GM/rc²</sup> · inflow v = √(2GM/r)</div>
+<div class="cols">
+<div class="co"><h4>Observed</h4><ul><li>GPS clocks: +45.7 µs/day from altitude, −7.2 from speed, so +38.5 µs/day net.</li><li>Starlight grazing the Sun bends by 1.75″. Gravity Probe B measured frame dragging of 37.2 ± 7.2 mas/yr.</li><li>Gravitational waves travel at c to within 3 parts in 10¹⁵ (GW170817) and show only 2 polarizations.</li></ul></div>
+<div class="cm"><h4>Model</h4><ul><li>An index alone (the e<sup>2u</sup> form) passes every first-order solar-system test (PPN γ = β = 1).</li><li>Adding inward flow v = √(2GM/r) reproduces the black-hole geometry exactly (Painlevé–Gullstrand form).</li><li>To get frame dragging and the right waves, the medium also has to shear (spin-2). At that point it is GR on a flat background, a different explanation of the same physics.</li></ul></div>
+<div class="cx"><h4>Open</h4><ul><li>The strong field. If the medium only changes its density with no flow, a black hole's shadow comes out 4.6% wider than GR predicts.</li><li>Sgr A*: EHT ring 51.8 ± 2.3 µas. GR predicts 50.3 (Keck mass and distance) or 53.3 (GRAVITY). The density-only medium predicts 52.7 or 55.7. The uncertainty in mass and distance (6%) is bigger than the difference between the theories, so this test needs better mass and distance figures first.</li><li>With the flow included (Einstein-aether at today's limits), the shadow differs from GR by at most 3×10⁻⁶ µas, about 700,000 times too small for the EHT to see.</li></ul></div>
+</div>
+<p class="more">Detail: <a href="https://claude.ai/artifact/WQyHzycXzAYnuDoAKF82zB">Gravity as a medium</a> · <a href="https://claude.ai/artifact/1RVrbSfdqdmAgD1gwggEc4">A sonic black hole, simulated</a> (the flow picture tested in a fluid) · <a href="https://claude.ai/artifact/Hric72i27mGktWTY8bG7Fd">The flowing-ether shadow number</a></p>
+</div></div></section>
+
+<section id="l6"><div class="layer"><div class="n">6</div><div>
+<h2>The cosmos: a rest frame, and a medium that stretches</h2>
+<p class="plain">The leftover glow of the Big Bang (the CMB) fills space. Move through it and it looks slightly warmer ahead and cooler behind, like rain hitting your windshield harder when you drive. That tells us how fast we move relative to the glow. Meanwhile the whole medium is stretching, so far-away galaxies drift apart faster than light can cross the gap, even though nothing passes light locally.</p>
+<div class="fx">β<sub>CMB</sub> = 370 km/s ÷ c = 0.00123 · Hubble radius c/H₀ = 14.5 billion light-years</div>
+<div class="cols">
+<div class="co"><h4>Observed</h4><ul><li>We move at 369.82 km/s relative to the CMB (Planck).</li><li>Galaxies beyond 14.5 billion light-years recede faster than c (with H₀ = 67.4).</li><li>Dark energy is 68.5% of everything: 5.25×10⁻¹⁰ J/m³, which acts as a tension of −5.25×10⁻¹⁰ Pa.</li><li>DESI DR2 with DES hints that dark energy is weakening with time (w₀ = −0.82 ± 0.05, about 3σ).</li></ul></div>
+<div class="cm"><h4>Model</h4><ul><li>The CMB frame is the leading candidate for the medium's rest frame and its "now".</li><li>Expansion is the medium itself stretching. The frame can be dynamical (Einstein-aether).</li><li>A closed (compact) universe would also single out one frame (Greene et al. 2022–23).</li></ul></div>
+<div class="cx"><h4>Open</h4><ul><li>Is the CMB frame the medium's frame? At our speed the predicted lab signal is below ~10⁻³⁰, far under today's limits.</li><li>Is dark energy constant? If DESI's hint holds up, the leftover in layer 3 has to change with time too.</li></ul></div>
+</div>
+<p class="more">Detail: <a href="https://claude.ai/artifact/Tm7kgVaVB1H85eNWRRebc4">Competing theories of space</a> · <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">How objects interact with space</a></p>
+</div></div></section>
+
+<section id="scale"><h2>Where we've looked: from the grain to the horizon</h2>
+<p>Each dot sits on a log scale of size, from 10⁻³⁶ m on the left to 10²⁷ m on the right. Each step of the scale is a factor of 10. The color says how sure we are.</p>
+<div class="axis"><div></div><div class="ax"><span style="left:0;transform:none">10⁻³⁶ m</span><span style="left:28.6%">10⁻¹⁸ m</span><span style="left:57.1%">1 m</span><span style="left:85.7%">10¹⁸ m</span></div></div>
+<div class="lad" id="lad">
+<div class="lr"><div>Grain matter could feel <small>&lt; 1.8×10⁻³⁶ m</small></div><div class="t"><i class="x" style="left:0.4%"></i></div></div>
+<div class="lr"><div>Planck length <small>1.6×10⁻³⁵ m</small></div><div class="t"><i class="m" style="left:1.9%"></i></div></div>
+<div class="lr"><div>Grain only light feels <small>&lt; 9.3×10⁻²⁸ m</small></div><div class="t"><i class="x" style="left:14.2%"></i></div></div>
+<div class="lr"><div>LHC collisions probe <small>~10⁻²⁰ m</small></div><div class="t"><i class="o" style="left:25.4%"></i></div></div>
+<div class="lr"><div>Proton charge radius <small>0.84×10⁻¹⁵ m</small></div><div class="t"><i class="o" style="left:33.2%"></i></div></div>
+<div class="lr"><div>Atom <small>10⁻¹⁰ m</small></div><div class="t"><i class="o" style="left:41.3%"></i></div></div>
+<div class="lr"><div>Dust grain, decoheres in 10⁻³¹ s <small>10⁻⁵ m</small></div><div class="t"><i class="o" style="left:49.2%"></i></div></div>
+<div class="lr"><div>You <small>~1.7 m</small></div><div class="t"><i class="o" style="left:57.5%"></i></div></div>
+<div class="lr"><div>Bell test baseline <small>15.3 km</small></div><div class="t"><i class="o" style="left:63.8%"></i></div></div>
+<div class="lr"><div>GPS orbit <small>2.66×10⁷ m</small></div><div class="t"><i class="o" style="left:68.9%"></i></div></div>
+<div class="lr"><div>Sgr A* shadow <small>~6.6×10¹⁰ m across</small></div><div class="t"><i class="x" style="left:74.3%"></i></div></div>
+<div class="lr"><div>Gamma-ray burst path <small>~10²⁶ m</small></div><div class="t"><i class="o" style="left:98.4%"></i></div></div>
+<div class="lr"><div>Hubble radius <small>1.37×10²⁶ m</small></div><div class="t"><i class="o" style="left:98.6%"></i></div></div>
+</div>
+<p class="more">Notice the gap. Between the LHC (10⁻²⁰ m) and the Planck length (10⁻³⁵ m) there are 15 powers of ten that no experiment reaches directly. Gamma-ray bursts get in only because their light crosses the whole universe and adds up tiny effects. That's why the grain tests use the largest distances to probe the smallest sizes.</p>
+</section>
+
+<section id="break"><h2>Tests that could break the picture</h2>
+<p>Any one of these could kill or reshape a layer. The status column shows where each test stands today.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Layer</th><th>Test</th><th>The medium picture says</th><th>Measured so far</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Photon arrival time vs energy (gamma-ray bursts)</td><td>Delay grows as E², zero at linear order</td><td>No delay seen: light-only grain &lt; 9.3×10⁻²⁸ m</td><td><span class="tag x">open</span></td></tr>
+<tr><td>1</td><td>Ultra-high-energy protons</td><td>Grain felt by matter shifts their threshold</td><td>Matter-felt grain &lt; 1.8×10⁻³⁶ m</td><td><span class="tag x">Planck grain out</span></td></tr>
+<tr><td>2</td><td>Relic unsettled particles (Born-rule deviations)</td><td>Possible from the early universe</td><td>None found yet</td><td><span class="tag x">open</span></td></tr>
+<tr><td>2</td><td>Bell timing in the CMB frame</td><td>The "now" must act instantly, or signals leak</td><td>&gt; 13,800c in frames near Earth's</td><td><span class="tag m">consistent</span></td></tr>
+<tr><td>3</td><td>Vacuum energy without tuning</td><td>Should give 5.25×10⁻¹⁰ J/m³</td><td>Best attempt 0.36×, with the wrong behavior</td><td><span class="tag x">fails today</span></td></tr>
+<tr><td>4–6</td><td>Lab signs of a preferred frame (sidereal signal)</td><td>Below ~10⁻³⁰</td><td>Light &lt; 10⁻¹⁸, neutron &lt; 8.4×10⁻³⁴ GeV</td><td><span class="tag m">safe, untestable now</span></td></tr>
+<tr><td>5</td><td>Gravitational-wave polarizations</td><td>Density-only medium adds a "breathing" mode</td><td>Only the 2 GR modes seen</td><td><span class="tag x">density-only medium out</span></td></tr>
+<tr><td>5</td><td>Black-hole shadow size</td><td>Density-only medium: 4.6% wider than GR</td><td>Sgr A* 51.8 ± 2.3 µas, mass/distance ±6%</td><td><span class="tag x">open</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="research"><h2>For a researcher: what the picture opens and closes</h2>
+<div class="box2">
+<div><h3>Unification issues it exposes</h3><ul>
+<li><b>The vacuum leftover.</b> A medium cancels its own vacuum energy at rest, but nothing yet produces the small leftover we measure.</li>
+<li><b>One medium, all forces.</b> If gravity is the index and flow of the same medium the fields live in, it must couple to every kind of energy equally. The Nordtvedt test needs η = 0, and the exponential index gives exactly that.</li>
+<li><b>The "now" vs Lorentz symmetry.</b> A preferred foliation (Hořava, Einstein-aether) is allowed only if its effects stay below 10⁻¹⁵ in gravitational waves. No quantum-gravity theory that uses one is confirmed.</li>
+</ul></div>
+<div><h3>What it says about propulsion</h3><ul>
+<li><b>No pushing on the medium for free.</b> Every layer conserves momentum where you are. Fields that carry momentum away still count as exhaust.</li>
+<li><b>Light as exhaust works but costs a lot.</b> A photon rocket needs a mass ratio of 4.36 to reach 0.9c and 14.1 to reach 0.99c, one way.</li>
+<li><b>Feeling the medium beats pushing it.</b> Entangled-atom sensors gain up to √N. That's the best tool to find the frame or the grain.</li>
+<li><b>Moving the medium itself</b> (warp ideas) is the one route past c, and it needs negative energy in amounts nobody knows how to make.</li>
+</ul></div>
+</div>
+</section>
+</div>
+
+<footer><div class="w">
+<p><b>How the numbers were made.</b> Every figure on this page comes from <code>universe_numbers.py</code> (in the project files and the repo) or from an earlier project page that shows its own work. Constants are CODATA 2018. H₀ = 67.4 km/s/Mpc and Ω<sub>Λ</sub> = 0.685 come from Planck 2018. LHC energy is 6.8 TeV per proton (Run 3).</p>
+<p><b>Sources:</b> Schlosshauer, Phys. Rep. 831 (2019), Table 1 (decoherence times); Weihs et al. PRL 81 (1998); Hensen et al. Nature 526 (2015); Storz et al. Nature 617 (2023); Yin et al. PRL 110 (2013); Planck 2018 results I and VI; EHT Sgr A* paper I (2022); GRAVITY Collab. A&amp;A 657 (2022); LIGO/Virgo GW170817 + GRB 170817A (2017); DESI DR2 (2025) with DES; Greene, Kabat, Levin, Porrati PRD 107 (2023).</p>
+<div class="links"><a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">Big picture</a><a href="https://claude.ai/artifact/Tm7kgVaVB1H85eNWRRebc4">Competing theories</a><a href="https://claude.ai/artifact/K3KDMiTZxyiajwG9PCTYNF">Glossary</a><a href="https://github.com/tbirdpower3000/lorentz-vs.-einstein">Project repo</a></div>
+</div></footer>
+<!--f3-js-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/* ── Fig3: 3D figures in the style of the planetary atlas (dark space, starfield, glowing lit objects, damped orbit).
+   three.js r128 + OrbitControls draw the scene; if either is missing, or WebGL is off, the same scene is drawn
+   in Canvas 2D (a simple perspective projection you can still drag). Figures describe their objects once and
+   then move them, so both renderers stay in step. ── */
+const Fig3=(()=>{
+ const T=window.THREE,HAS=!!(T&&T.WebGLRenderer&&T.OrbitControls&&T.ShaderMaterial);
+ const still=matchMedia('(prefers-reduced-motion: reduce)'),TAU=2*Math.PI,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ const strip=h=>String(h).replace(/<sub>(.*?)<\/sub>/g,'$1').replace(/<sup>(.*?)<\/sup>/g,'^$1').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ');
+ const hex=c=>typeof c==='number'?'#'+c.toString(16).padStart(6,'0'):c;
+ const rgba=(c,a)=>{c=hex(c);const n=parseInt(c.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
+ const LABC={b:'#9cc4ff',d:'#ff8b97',w:'#ffffff',t:'#5ff0d6',a:'#ffd071',g:'#9be89b',m:'#d7b4ff',s:'#aab6cc'};
+ // fixed-seed starfield, the same on every load
+ const starPts=(()=>{const n=520,p=[];let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<n;i++){const u=2*r()-1,ph=TAU*r(),q=Math.sqrt(1-u*u);p.push([q*Math.cos(ph),u,q*Math.sin(ph),Math.pow(r(),3)])}return p})();
+
+ // ───────────── three.js renderer ─────────────
+ let gtex=null,sg=null;
+ const glowTex=()=>{if(gtex)return gtex;const s=document.createElement('canvas');s.width=s.height=64;const x=s.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba(255,255,255,.75)');g.addColorStop(.42,'rgba(255,255,255,.2)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return gtex=new T.CanvasTexture(s)};
+ const RIMV='varying vec3 vN,vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vV=-mv.xyz;vN=normalMatrix*normal;gl_Position=projectionMatrix*mv;}';
+ const RIMF='uniform vec3 uCol,uRim;uniform float uFill,uK;varying vec3 vN,vV;void main(){vec3 n=normalize(vN),v=normalize(vV);float d=abs(dot(n,v)),fr=pow(1.-d,uK);vec3 L=normalize(vec3(-.4,.7,.6));float dif=max(dot(n,L),0.);gl_FragColor=vec4(uCol*(.35+.75*dif)+uRim*fr*1.3,clamp(uFill*(.5+.6*dif)+fr*.9,0.,1.));}';
+ function glView(host,cv,o){
+  let gl=null,R=null;const at={antialias:true,alpha:false,depth:true,stencil:false};
+  try{gl=cv.getContext('webgl2',at)||cv.getContext('webgl',at)}catch(_){}
+  if(gl){try{R=new T.WebGLRenderer({canvas:cv,context:gl})}catch(_){R=null}}
+  if(!R)return null;
+  const pr=Math.min(window.devicePixelRatio||1,2);R.setPixelRatio(pr);R.setClearColor(0x04060c,1);
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(o.fov||34,1,.02,400);cam.position.fromArray(o.pos);
+  scene.add(new T.AmbientLight(0x8090b0,.55));const sun=new T.DirectionalLight(0xffffff,.95);sun.position.set(-4,7,5);scene.add(sun);const fill=new T.DirectionalLight(0x6b8cff,.35);fill.position.set(5,-2,-4);scene.add(fill);
+  // starfield
+  {const n=starPts.length,p=new Float32Array(n*3),a=new Float32Array(n),D=o.starR||90;starPts.forEach((s,i)=>{p[i*3]=s[0]*D;p[i*3+1]=s[1]*D;p[i*3+2]=s[2]*D;a[i]=s[3]});
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('aS',new T.BufferAttribute(a,1));
+   const m=new T.ShaderMaterial({uniforms:{uPR:{value:pr}},transparent:true,depthWrite:false,
+    vertexShader:'attribute float aS;uniform float uPR;varying float vS;void main(){vS=aS;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=(1.5+aS*2.4)*uPR;}',
+    fragmentShader:'varying float vS;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(.74,.82,1.,(1.-smoothstep(.25,1.,r))*(.42+.58*vS));}'});
+   const pts=new T.Points(g,m);pts.frustumCulled=false;pts.renderOrder=-2;scene.add(pts)}
+  const lab=document.createElement('div');lab.className='g3l';lab.setAttribute('aria-hidden','true');host.appendChild(lab);
+  // touch never reaches OrbitControls (it would block page scrolling); the wheel reaches it only after a click on the picture
+  let armed=false;const hush=e=>e.stopImmediatePropagation();for(const n of ['touchstart','touchmove','touchend'])cv.addEventListener(n,hush,{capture:true,passive:true});
+  cv.addEventListener('wheel',e=>{if(!armed)e.stopImmediatePropagation()},{capture:true,passive:true});
+  const ctl=new T.OrbitControls(cam,cv);ctl.target.fromArray(o.target||[0,0,0]);ctl.enableDamping=!still.matches;ctl.dampingFactor=.09;ctl.enablePan=false;ctl.zoomSpeed=.7;ctl.rotateSpeed=.75;
+  ctl.minPolarAngle=o.minPolar??.05;ctl.maxPolarAngle=o.maxPolar??Math.PI-.05;const d0=cam.position.distanceTo(ctl.target);ctl.minDistance=o.minD??d0*.4;ctl.maxDistance=o.maxD??d0*2.2;ctl.update();
+  const off=new T.Vector3(),sp=new T.Spherical(),tmp=new T.Vector3(),labels=[];
+  const rot=(da,dp)=>{off.copy(cam.position).sub(ctl.target);sp.setFromVector3(off);sp.theta+=da;sp.phi=clamp(sp.phi+dp,Math.max(.01,ctl.minPolarAngle),Math.min(Math.PI-.01,ctl.maxPolarAngle));off.setFromSpherical(sp);cam.position.copy(ctl.target).add(off);cam.lookAt(ctl.target)};
+  const zoom=k=>{off.copy(cam.position).sub(ctl.target);off.setLength(clamp(off.length()*k,ctl.minDistance,ctl.maxDistance));cam.position.copy(ctl.target).add(off)};
+  let busy=false,again=false,raf=0,last=0,auto=!still.matches&&o.sway!==0,vis=false,ph=0,W=0,H=0;const sway=o.sway??.22;
+  const v={gl:true,scene,cam,ctl,anim:null,w:0,h:0};
+  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(w<10||h<10)return false;if(w!==W||h!==H){W=w;H=h;v.w=w;v.h=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}return true};
+  const place=()=>{for(const L of labels){tmp.copy(L.p).project(cam);let on=L.on&&tmp.z<1&&tmp.z>-1;const x=(tmp.x*.5+.5)*W+L.dx,y=(.5-tmp.y*.5)*H+L.dy;if(on&&(x<-30||x>W+30||y<-20||y>H+20))on=false;
+    if(on!==L._on){L._on=on;L.el.style.display=on?'':'none'}
+    if(on){const cx=clamp(x,L.pad,W-L.pad),cy=clamp(y,9,H-9);if(!(Math.abs(cx-L._x)<=.2&&Math.abs(cy-L._y)<=.2)){L._x=cx;L._y=cy;L.el.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px)'}}}};
+  const tick=t=>{raf=0;const dt=clamp((t-last)/1000,0,.05);last=t;if(!fit())return;let go=false;busy=true;again=false;
+   if(auto&&vis&&!document.hidden){const a0=sway*Math.sin(ph*.42);ph+=dt;rot(sway*Math.sin(ph*.42)-a0,0);go=true}
+   if(v.anim&&vis&&!document.hidden&&v.anim(dt))go=true;
+   if(ctl.update())go=true;R.render(scene,cam);place();busy=false;if(go||again)raf=requestAnimationFrame(tick)};
+  const kick=()=>{if(busy)again=true;else if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+  const stop=()=>{auto=false};
+  ctl.addEventListener('start',stop);ctl.addEventListener('change',kick);
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')armed=true});cv.addEventListener('pointerleave',()=>{armed=false});cv.addEventListener('blur',()=>{armed=false});
+  const tid=[-1,-1],tx=[0,0],ty=[0,0];let pinch=0;const tdist=()=>Math.hypot(tx[0]-tx[1],ty[0]-ty[1]);
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;stop();const k=tid[0]<0?0:tid[1]<0?1:-1;if(k<0)return;tid[k]=e.pointerId;tx[k]=e.clientX;ty[k]=e.clientY;if(tid[0]>=0&&tid[1]>=0)pinch=tdist();try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')return;const k=e.pointerId===tid[0]?0:e.pointerId===tid[1]?1:-1;if(k<0)return;const dx=e.clientX-tx[k],dy=e.clientY-ty[k];tx[k]=e.clientX;ty[k]=e.clientY;
+   if(tid[0]>=0&&tid[1]>=0){const d=tdist();if(pinch>8&&d>8)zoom(pinch/d);pinch=d}else rot(-dx*.009,-dy*.009);kick()});
+  const tend=e=>{const k=e.pointerId===tid[0]?0:e.pointerId===tid[1]?1:-1;if(k>=0){tid[k]=-1;pinch=0}};cv.addEventListener('pointerup',tend);cv.addEventListener('pointercancel',tend);
+  cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key],z=e.key==='+'||e.key==='='?1/1.12:e.key==='-'||e.key==='_'?1.12:0;if(!k&&!z)return;e.preventDefault();stop();if(k)rot(k[0],k[1]);else zoom(z);kick()});
+  host.addEventListener('input',stop);host.addEventListener('click',stop);
+  cv.addEventListener('webglcontextrestored',kick);
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis)kick()},{threshold:.1}).observe(cv);else vis=true;
+  if('ResizeObserver' in window)new ResizeObserver(kick).observe(cv);else addEventListener('resize',kick);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+  // ── objects ──
+  const col=c=>new T.Color(hex(c));
+  v.line=(n,c,op={})=>{const rs=op.rs||6,radius=op.w??.012,pos=new Float32Array(n*rs*3),idx=[];
+   for(let i=0;i<n-1;i++)for(let j=0;j<rs;j++){const a=i*rs+j,b=i*rs+(j+1)%rs,cc=a+rs,d=b+rs;idx.push(a,cc,b,b,cc,d)}
+   const g=new T.BufferGeometry(),atr=new T.BufferAttribute(pos,3);g.setAttribute('position',atr);g.setIndex(idx);
+   const mat=new T.MeshBasicMaterial({color:col(c),transparent:(op.op??1)<1||!!op.add,opacity:op.op??1,blending:op.add?T.AdditiveBlending:T.NormalBlending,depthWrite:!(op.add||(op.op??1)<1)});
+   const m=new T.Mesh(g,mat);m.frustumCulled=false;scene.add(m);
+   const cs=new Float32Array(rs),sn=new Float32Array(rs);for(let j=0;j<rs;j++){cs[j]=Math.cos(TAU*j/rs);sn[j]=Math.sin(TAU*j/rs)}
+   return {set(p,k=n){let tx=1,ty=0,tz=0,nx=0,ny=0,nz=0,have=false;
+     for(let i=0;i<n;i++){const ii=Math.min(i,k-1),a=Math.max(ii-1,0),b=Math.min(ii+1,k-1);let dx=p[b*3]-p[a*3],dy=p[b*3+1]-p[a*3+1],dz=p[b*3+2]-p[a*3+2];const l=Math.hypot(dx,dy,dz);if(l>1e-9){tx=dx/l;ty=dy/l;tz=dz/l}
+      if(!have){if(Math.abs(ty)<.9){nx=0;ny=1;nz=0}else{nx=1;ny=0;nz=0}have=true}
+      let d=nx*tx+ny*ty+nz*tz;nx-=d*tx;ny-=d*ty;nz-=d*tz;let nl=Math.hypot(nx,ny,nz);if(nl<1e-5){nx=Math.abs(ty)<.9?-ty*tx:1-tx*tx;ny=Math.abs(ty)<.9?1-ty*ty:-tx*ty;nz=Math.abs(ty)<.9?-ty*tz:-tx*tz;nl=Math.hypot(nx,ny,nz)||1}nx/=nl;ny/=nl;nz/=nl;
+      const bx=ty*nz-tz*ny,by=tz*nx-tx*nz,bz=tx*ny-ty*nx,x=p[ii*3],y=p[ii*3+1],z=p[ii*3+2],r=i<k?radius:0;
+      for(let j=0;j<rs;j++){const o3=(i*rs+j)*3;pos[o3]=x+r*(cs[j]*nx+sn[j]*bx);pos[o3+1]=y+r*(cs[j]*ny+sn[j]*by);pos[o3+2]=z+r*(cs[j]*nz+sn[j]*bz)}}
+     atr.needsUpdate=true;return this},
+    show(b){m.visible=b;return this},color(c){mat.color.set(hex(c));return this},opacity(a){mat.opacity=a;return this}}};
+  v.dot=(c,r=.03,op={})=>{sg=sg||new T.SphereGeometry(1,20,14);const g=new T.Group(),mat=new T.MeshBasicMaterial({color:col(c)}),m=new T.Mesh(sg,mat);m.scale.setScalar(r);g.add(m);
+   let s=null;if(op.halo!==0){s=new T.Sprite(new T.SpriteMaterial({map:glowTex(),color:col(c),blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:op.glow??1}));s.scale.setScalar(r*(op.halo||6));s.renderOrder=6;g.add(s)}
+   scene.add(g);return {at(x,y,z){g.position.set(x,y,z);return this},show(b){g.visible=b;return this},size(k){m.scale.setScalar(k);if(s)s.scale.setScalar(k*(op.halo||6));return this},color(c){mat.color.set(hex(c));if(s)s.material.color.set(hex(c));return this}}};
+  v.ball=(r,c,op={})=>{const m=new T.Mesh(new T.SphereGeometry(1,48,32),new T.ShaderMaterial({uniforms:{uCol:{value:col(c)},uRim:{value:col(op.rim||c)},uFill:{value:op.fill??.18},uK:{value:op.k??2.5}},vertexShader:RIMV,fragmentShader:RIMF,transparent:true,depthWrite:false,side:op.back?T.DoubleSide:T.FrontSide}));
+   m.scale.setScalar(r);m.renderOrder=op.order??1;scene.add(m);return {at(x,y,z){m.position.set(x,y,z);return this},scale(a,b=a,c2=a){m.scale.set(a,b,c2);return this},show(b){m.visible=b;return this},fill(f){m.material.uniforms.uFill.value=f;return this},color(c2){m.material.uniforms.uCol.value.set(hex(c2));m.material.uniforms.uRim.value.set(hex(c2));return this}}};
+  v.solid=(r,c,op={})=>{const m=new T.Mesh(new T.SphereGeometry(1,40,28),new T.MeshPhongMaterial({color:col(c),emissive:col(op.emis||c),emissiveIntensity:op.ei??.25,shininess:70}));m.scale.setScalar(r);scene.add(m);
+   return {at(x,y,z){m.position.set(x,y,z);return this},scale(a,b=a,c2=a){m.scale.set(a,b,c2);return this},show(b){m.visible=b;return this},color(c2){m.material.color.set(hex(c2));m.material.emissive.set(hex(c2));return this}}};
+  v.surf=(nu,nv,c,op={})=>{const n=nu*nv,pos=new Float32Array(n*3),cols=new Float32Array(n*3),idx=[];
+   for(let i=0;i<nu-1;i++)for(let j=0;j<nv-1;j++){const a=i*nv+j,b=a+1,cc=a+nv,d=cc+1;idx.push(a,cc,b,b,cc,d)}
+   const g=new T.BufferGeometry(),pa=new T.BufferAttribute(pos,3),ca=new T.BufferAttribute(cols,3);g.setAttribute('position',pa);g.setAttribute('color',ca);g.setIndex(idx);
+   const mat=new T.MeshPhongMaterial({color:op.vc?0xffffff:col(c),vertexColors:!!op.vc,transparent:(op.op??1)<1,opacity:op.op??1,side:T.DoubleSide,shininess:op.shine??55,emissive:col(op.emis||'#000000'),depthWrite:(op.op??1)>=.99});
+   const m=new T.Mesh(g,mat);m.frustumCulled=false;scene.add(m);let w=null;
+   if(op.wire){w=new T.Mesh(g,new T.MeshBasicMaterial({color:col(op.wire),wireframe:true,transparent:true,opacity:op.wireOp??.25,depthWrite:false}));w.frustumCulled=false;scene.add(w)}
+   const tc=new T.Color();
+   return {set(f,fc){let k=0;for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const p=f(i/(nu-1),j/(nv-1));pos[k*3]=p[0];pos[k*3+1]=p[1];pos[k*3+2]=p[2];if(fc){tc.set(hex(fc(i/(nu-1),j/(nv-1),p)));cols[k*3]=tc.r;cols[k*3+1]=tc.g;cols[k*3+2]=tc.b}k++}
+     pa.needsUpdate=true;if(fc)ca.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();return this},show(b){m.visible=b;if(w)w.visible=b;return this},opacity(a){mat.opacity=a;return this}}};
+  v.label=(html,cls,pad=30)=>{const el=document.createElement('i');if(cls)el.className=cls;const s=document.createElement('span');s.innerHTML=html;el.appendChild(s);lab.appendChild(el);
+   const L={el,p:new T.Vector3(),dx:0,dy:0,on:true,pad,_x:NaN,_y:NaN,_on:true,txt:html};labels.push(L);
+   return {at(x,y,z){L.p.set(x,y,z);return this},set(t){if(t!==L.txt){L.txt=t;s.innerHTML=t}return this},show(b){L.on=b;return this},off(dx,dy){L.dx=dx;L.dy=dy;return this}}};
+  v.note=(html,cls='n')=>{const el=document.createElement('b');el.className=cls;el.innerHTML=html;lab.appendChild(el);return {set(t){el.innerHTML=t}}};
+  v.kick=kick;v.stop=stop;return v}
+
+ // ───────────── Canvas 2D fallback: same objects, painted back to front ─────────────
+ function flatView(host,cv,o){
+  const c=cv.getContext('2d');if(!c)return null;
+  const tg=o.target||[0,0,0],p0=o.pos,dx=p0[0]-tg[0],dy=p0[1]-tg[1],dz=p0[2]-tg[2];
+  const st={dist:Math.hypot(dx,dy,dz),yaw:Math.atan2(dx,dz),pitch:Math.asin(clamp(dy/Math.hypot(dx,dy,dz),-1,1))},yaw0=st.yaw;
+  const minD=o.minD??st.dist*.4,maxD=o.maxD??st.dist*2.2,fov=(o.fov||34)*Math.PI/180,objs=[],labels=[],notes=[];
+  let W=0,H=0,raf=0,last=0,vis=false,auto=!still.matches&&o.sway!==0,ph=0,vy=0,vp=0,drag=null;const sway=o.sway??.22;
+  const v={gl:false,anim:null,w:0,h:0};
+  // camera basis
+  let cy,sy,cp,sp,ex,ey,ez,F;
+  const setCam=()=>{cy=Math.cos(st.yaw);sy=Math.sin(st.yaw);cp=Math.cos(st.pitch);sp=Math.sin(st.pitch);ex=tg[0]+st.dist*cp*sy;ey=tg[1]+st.dist*sp;ez=tg[2]+st.dist*cp*cy;F=H/2/Math.tan(fov/2)};
+  // world → screen: returns [sx,sy,depth] or null behind the eye
+  const P=(x,y,z)=>{const rx=x-ex,ry=y-ey,rz=z-ez;const X=rx*cy-rz*sy,Z0=rx*sy+rz*cy,Y=ry*cp-Z0*sp,Z=-(ry*sp+Z0*cp);if(Z<.02)return null;return [W/2+F*X/Z,H/2-F*Y/Z,Z]};
+  const draw=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(w<10||h<10)return;const d=Math.min(window.devicePixelRatio||1,2);
+   if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}W=w;H=h;v.w=w;v.h=h;c.setTransform(d,0,0,d,0,0);
+   c.fillStyle='#04060c';c.fillRect(0,0,w,h);setCam();
+   // stars: direction only (rotate with the view, never translate)
+   for(const s of starPts){const X=s[0]*cy-s[2]*sy,Z0=s[0]*sy+s[2]*cy,Y=s[1]*cp-Z0*sp,Z=-(s[1]*sp+Z0*cp);if(Z<.05)continue;const sx=W/2+F*X/Z,sY=H/2-F*Y/Z;if(sx<0||sx>W||sY<0||sY>H)continue;c.fillStyle=`rgba(190,210,255,${.35+.55*s[3]})`;c.fillRect(sx,sY,1+s[3]*1.6,1+s[3]*1.6)}
+   const items=[];for(const ob of objs)if(ob.vis)ob.paint(items);
+   items.sort((a,b)=>b.z-a.z);c.lineCap='round';c.lineJoin='round';for(const it of items)it.f();
+   c.textBaseline='middle';c.font='500 12.5px Inter,system-ui,sans-serif';
+   for(const L of labels){if(!L.on)continue;const q=P(L.p[0],L.p[1],L.p[2]);if(!q)continue;let x=q[0]+L.dx,y=q[1]+L.dy;const t=strip(L.txt),tw=c.measureText(t).width;
+    let al=L.cls&&L.cls.includes('l')?0:L.cls&&L.cls.includes('r')?1:.5;x=clamp(x-al*tw,2,W-tw-2);y=clamp(y,9,H-9);
+    c.lineWidth=3.5;c.strokeStyle='#03050a';c.strokeText(t,x,y);const k=(L.cls||'').split(' ').find(s=>LABC[s]);c.fillStyle=k?LABC[k]:'#e9eef8';c.fillText(t,x,y)}
+   for(const N of notes){const t=strip(N.txt);c.font='500 12px Inter,system-ui,sans-serif';const tw=c.measureText(t).width;c.fillStyle='#aab6cc';c.lineWidth=3;c.strokeStyle='#03050a';
+    const x=N.cls.includes('tr')?W-tw-10:N.cls.includes('tl')?10:(W-tw)/2,y=N.cls.includes('tr')||N.cls.includes('tl')?16:H-14;c.strokeText(t,x,y);c.fillText(t,x,y)}};
+  const tick=t=>{raf=0;const dt=clamp((t-last)/1000,0,.05);last=t;let go=false;
+   if(!drag&&(vy||vp)){st.yaw-=vy*dt;st.pitch=clamp(st.pitch+vp*dt,-1.45,1.45);const k=Math.exp(-dt*4.5);vy*=k;vp*=k;if(Math.hypot(vy,vp)<.03)vy=vp=0;else go=true}
+   if(auto&&vis&&!document.hidden){ph+=dt;st.yaw=yaw0+sway*Math.sin(ph*.42);go=true}
+   if(v.anim&&vis&&!document.hidden&&v.anim(dt))go=true;
+   draw();if(go)raf=requestAnimationFrame(tick)};
+  const kick=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+  const stop=()=>{auto=false};
+  cv.addEventListener('pointerdown',e=>{if(e.button)return;stop();vy=vp=0;drag={x:e.clientX,y:e.clientY,t:e.timeStamp};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const ddx=(e.clientX-drag.x)*.009,ddy=(e.clientY-drag.y)*.009,dt=Math.max(.004,(e.timeStamp-drag.t)/1000);
+   st.yaw-=ddx;st.pitch=clamp(st.pitch+ddy,-1.45,1.45);vy=.6*vy+.4*ddx/dt;vp=.6*vp+.4*ddy/dt;drag.x=e.clientX;drag.y=e.clientY;drag.t=e.timeStamp;kick()});
+  const end=e=>{if(!drag)return;if(still.matches||e.type==='pointercancel'||e.timeStamp-drag.t>90)vy=vp=0;vy=clamp(vy,-6,6);vp=clamp(vp,-6,6);drag=null;kick()};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  let armed=false;cv.addEventListener('pointerdown',()=>{armed=true});cv.addEventListener('pointerleave',()=>{armed=false});
+  cv.addEventListener('wheel',e=>{if(!armed)return;e.preventDefault();st.dist=clamp(st.dist*(e.deltaY>0?1.07:1/1.07),minD,maxD);kick()},{passive:false});
+  cv.addEventListener('keydown',e=>{const k={ArrowLeft:[.1,0],ArrowRight:[-.1,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key],z=e.key==='+'||e.key==='='?1/1.12:e.key==='-'||e.key==='_'?1.12:0;if(!k&&!z)return;e.preventDefault();stop();
+   if(k){st.yaw+=k[0];st.pitch=clamp(st.pitch+k[1],-1.45,1.45)}else st.dist=clamp(st.dist*z,minD,maxD);kick()});
+  host.addEventListener('input',stop);host.addEventListener('click',stop);
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis)kick()},{threshold:.1}).observe(cv);else vis=true;
+  if('ResizeObserver' in window)new ResizeObserver(kick).observe(cv);else addEventListener('resize',kick);
+  // ── objects ──
+  v.line=(n,col,op={})=>{const pts=new Float32Array(n*3);let k=n;const ob={vis:true,col:hex(col),a:op.op??1,
+   paint(items){const lw=Math.max(1.2,(op.w??.012)*F/st.dist*1.6);let seg=[];const flush=()=>{if(seg.length<2){seg=[];return}const s=seg;let zz=0;for(const q of s)zz+=q[2];zz/=s.length;
+     items.push({z:zz,f:()=>{c.globalAlpha=ob.a;if(op.add){c.strokeStyle=rgba(ob.col,.25);c.lineWidth=lw*3;c.beginPath();s.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}
+      c.strokeStyle=ob.col;c.lineWidth=lw;c.beginPath();s.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke();c.globalAlpha=1}});seg=[]};
+     // split long polylines so depth sorting stays sensible
+     for(let i=0;i<k;i++){const q=P(pts[i*3],pts[i*3+1],pts[i*3+2]);if(!q){flush();continue}seg.push(q);if(seg.length>=12){const lastq=seg[seg.length-1];flush();seg=[lastq]}}flush()}};
+   objs.push(ob);return {set(p,kk=n){k=Math.min(kk,n);for(let i=0;i<k*3;i++)pts[i]=p[i];return this},show(b){ob.vis=b;return this},color(cc){ob.col=hex(cc);return this},opacity(a){ob.a=a;return this}}};
+  v.dot=(col,r=.03,op={})=>{const ob={vis:true,p:[0,0,0],col:hex(col),r,
+   paint(items){const q=P(ob.p[0],ob.p[1],ob.p[2]);if(!q)return;const R=Math.max(1.5,ob.r*F/q[2]);items.push({z:q[2]-1e-3,f:()=>{if(op.halo!==0){const hR=R*(op.halo||6)/2,g=c.createRadialGradient(q[0],q[1],0,q[0],q[1],hR);g.addColorStop(0,rgba(ob.col,.6*(op.glow??1)));g.addColorStop(1,rgba(ob.col,0));c.fillStyle=g;c.beginPath();c.arc(q[0],q[1],hR,0,TAU);c.fill()}
+    c.fillStyle=ob.col;c.beginPath();c.arc(q[0],q[1],R,0,TAU);c.fill()}})}};
+   objs.push(ob);return {at(x,y,z){ob.p=[x,y,z];return this},show(b){ob.vis=b;return this},size(k){ob.r=k;return this},color(cc){ob.col=hex(cc);return this}}};
+  const ballOb=(r,col,op,solid)=>{const ob={vis:true,p:[0,0,0],s:[r,r,r],col:hex(col),
+   paint(items){const q=P(ob.p[0],ob.p[1],ob.p[2]);if(!q)return;const rx=ob.s[0]*F/q[2],ry=ob.s[1]*F/q[2],R=Math.max(rx,ry);items.push({z:q[2]+(solid?0:R*0),f:()=>{
+     const g=c.createRadialGradient(q[0]-R*.3,q[1]-R*.35,R*.1,q[0],q[1],R);
+     if(solid){g.addColorStop(0,'#ffffff');g.addColorStop(.25,ob.col);g.addColorStop(1,rgba(ob.col,.55))}else{g.addColorStop(0,rgba(ob.col,(op.fill??.18)*.6));g.addColorStop(.8,rgba(ob.col,(op.fill??.18)*.8));g.addColorStop(1,rgba(ob.col,.7))}
+     c.fillStyle=g;c.beginPath();c.ellipse(q[0],q[1],Math.max(.5,(ob.s[0]+ob.s[2])/2*F/q[2]),Math.max(.5,ry),0,0,TAU);c.fill()}})}};
+   objs.push(ob);return {at(x,y,z){ob.p=[x,y,z];return this},scale(a,b=a,cc=a){ob.s=[a,b,cc];return this},show(b){ob.vis=b;return this},fill(f){op.fill=f;return this},color(cc){ob.col=hex(cc);return this}}};
+  v.ball=(r,col,op={})=>ballOb(r,col,op,false);
+  v.solid=(r,col,op={})=>ballOb(r,col,op,true);
+  v.surf=(nu,nv,col,op={})=>{const pts=new Float32Array(nu*nv*3),cols=new Array(nu*nv).fill(hex(col));const ob={vis:true,a:op.op??1,
+   paint(items){const Q=new Array(nu*nv);for(let k=0;k<nu*nv;k++)Q[k]=P(pts[k*3],pts[k*3+1],pts[k*3+2]);const wc=op.wire?hex(op.wire):null;
+    for(let i=0;i<nu-1;i++)for(let j=0;j<nv-1;j++){const a=i*nv+j,b=a+1,cc=a+nv,d=cc+1,qa=Q[a],qb=Q[b],qc=Q[cc],qd=Q[d];if(!qa||!qb||!qc||!qd)continue;
+     // simple light: the face normal against a fixed sun
+     const ax=pts[cc*3]-pts[a*3],ay=pts[cc*3+1]-pts[a*3+1],az=pts[cc*3+2]-pts[a*3+2],bx=pts[b*3]-pts[a*3],by=pts[b*3+1]-pts[a*3+1],bz=pts[b*3+2]-pts[a*3+2];
+     let nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;const nl=Math.hypot(nx,ny,nz)||1;const sh=.45+.55*Math.abs((-.4*nx+.7*ny+.6*nz)/nl/1.02);
+     items.push({z:(qa[2]+qb[2]+qc[2]+qd[2])/4,f:()=>{c.globalAlpha=ob.a*.92;c.fillStyle=shade(cols[a],sh);c.beginPath();c.moveTo(qa[0],qa[1]);c.lineTo(qb[0],qb[1]);c.lineTo(qd[0],qd[1]);c.lineTo(qc[0],qc[1]);c.closePath();c.fill();
+      if(wc){c.globalAlpha=(op.wireOp??.25)*1.2;c.strokeStyle=wc;c.lineWidth=.7;c.stroke()}c.globalAlpha=1}})}}};
+   objs.push(ob);return {set(f,fc){let k=0;for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const p=f(i/(nu-1),j/(nv-1));pts[k*3]=p[0];pts[k*3+1]=p[1];pts[k*3+2]=p[2];if(fc)cols[k]=hex(fc(i/(nu-1),j/(nv-1),p));k++}return this},show(b){ob.vis=b;return this},opacity(a){ob.a=a;return this}}};
+  const shade=(h,k)=>{const n=parseInt(hex(h).slice(1),16);return `rgb(${Math.min(255,(n>>16&255)*k)|0},${Math.min(255,(n>>8&255)*k)|0},${Math.min(255,(n&255)*k)|0})`};
+  v.label=(html,cls)=>{const L={p:[0,0,0],txt:html,cls:cls||'',on:true,dx:0,dy:0};labels.push(L);return {at(x,y,z){L.p=[x,y,z];return this},set(t){L.txt=t;return this},show(b){L.on=b;return this},off(a,b){L.dx=a;L.dy=b;return this}}};
+  v.note=(html,cls='n')=>{const N={txt:html,cls};notes.push(N);return {set(t){N.txt=t}}};
+  v.kick=kick;v.stop=stop;return v}
+
+ // make(host, opts, setup): host is an empty element; opts: pos, target, ar (width/height), fov, minD, maxD, sway, minPolar, maxPolar, label
+ function make(host,o,setup){
+  if(typeof host==='string')host=document.getElementById(host);
+  host.classList.add('g3d');
+  const cv=document.createElement('canvas');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label',o.label||'3D figure: drag to turn');cv.style.aspectRatio=String(o.ar||16/9);
+  host.appendChild(cv);
+  let v=null;if(HAS&&!o.force2d){try{v=glView(host,cv,o)}catch(e){console.warn('Fig3: WebGL view failed, drawing in 2D',e);v=null}}
+  if(!v){const n=cv.cloneNode(false);cv.replaceWith(n);host.querySelector('.g3l')?.remove();v=flatView(host,n,o)}
+  const help=document.createElement('div');help.className='g3h';
+  help.textContent=v.gl?'Drag to turn · click then scroll (or pinch) to zoom · arrow keys work too':'Flat 2D drawing of the same scene (three.js or WebGL could not load) · drag to turn';
+  host.after(help);
+  try{setup(v)}catch(e){console.error('Fig3 setup failed',e)}
+  v.kick();return v}
+ return {make,gl:HAS,TAU};
+})();
+
+</script>
+<script>
+/* The universe as a stack of six layers of one medium. Tap a chip to pull a layer out of the stack.
+   1 grain (dots) · 2 hidden "now" (two entangled dots that always match) · 3 fields (ripples with a travelling knot)
+   4 matter in motion (balls shortened by 1/γ) · 5 gravity (index well, bent light) · 6 cosmos (Hubble flow, Hubble radius) */
+(()=>{
+ const host=document.getElementById('u3');if(!host)return;
+ const chips=[...document.querySelectorAll('#uchips button')],pan=document.getElementById('upanel');
+ const INFO=[
+  ['1 The grain','x','open','Is space smooth or made of tiny pixels? A grain would make high-energy light arrive late. None seen: a grain matter could feel is under 1.8×10⁻³⁶ m, so a Planck-size lattice felt by matter is ruled out.','l1'],
+  ['2 The hidden "now"','m','model','Entangled pairs always match, but each end alone looks random, so no message gets through. The medium picture says one hidden "now" links them. Bell scores reach 2.73, above the local limit of 2.','l2'],
+  ['3 Quantum fields','o','observed','The medium is made of the fields of physics. Particles are ripples and knots in them. 99% of a proton\'s mass is field energy. The vacuum-energy leftover is still unexplained.','l3'],
+  ['4 Matter in motion','o','observed','Matter is held together by signals at c, so moving matter shrinks and its clocks slow. LHC protons reach 0.99999999c and only get heavier after that.','l4'],
+  ['5 Gravity','m','model','Mass makes the medium denser and pulls it into an inward flow. Light bends, clocks slow (GPS gains 38.5 µs/day net). The open test is how big a black hole\'s shadow is.','l5'],
+  ['6 The cosmos','o','observed + open','We move at 370 km/s through the CMB, the best candidate for the medium\'s rest frame. The medium stretches, so galaxies beyond 14.5 billion light-years recede faster than c.','l6']];
+ const wide=host.clientWidth>620;
+ const V=Fig3.make(host,{pos:wide?[7.2,5.6,10.2]:[6.6,7,14],target:wide?[0,2.4,0]:[1.1,2.4,0],ar:wide?16/10:4/5,fov:34,minD:6,maxD:24,sway:.18,
+  label:'The universe as six stacked layers of one medium, from the grain at the bottom to the cosmos at the top, in 3D. Drag to turn.'},V=>{
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,H=1.0,X=3,Z=1.2,TAU=2*Math.PI;
+  const COL=['#ff9384','#cdb0ff','#8cc8ff','#8cc8ff','#cdb0ff','#8cc8ff'],LC=['d','m','b','b','m','b'];
+  const NAME=['1 grain','2 hidden "now"','3 fields','4 motion','5 gravity','6 cosmos'];
+  const off=[0,0,0,0,0,0];let sel=-1,t=0;
+  const Y=i=>i*H,DZ=i=>off[i]*2.1;
+  const outl=COL.map(c=>V.line(5,c,{w:.009,op:.55})),labs=NAME.map((n,i)=>V.label(n,LC[i]+' l'));
+  const plate=i=>{const y=Y(i),z=DZ(i);outl[i].set([-X,y,-Z+z, X,y,-Z+z, X,y,Z+z, -X,y,Z+z, -X,y,-Z+z]);labs[i].at(X+.18,y,z)};
+  // 1 grain
+  const g0=[];for(let a=0;a<13;a++)for(let b=0;b<5;b++)g0.push([-X+.3+a*(2*X-.6)/12,-Z+.25+b*(2*Z-.5)/4,V.dot('#ffb3a8',.026,{halo:4})]);
+  // 2 hidden now: medium lattice + entangled pair
+  const lat=[];for(let a=0;a<=6;a++)lat.push([0,-X+a*X/3,V.line(2,'#6d74c4',{w:.006,op:.9})]);for(let b=0;b<=2;b++)lat.push([1,-Z+b*Z,V.line(2,'#6d74c4',{w:.006,op:.9})]);
+  const e1=V.dot('#5ff0d6',.075,{halo:7}),e2=V.dot('#5ff0d6',.075,{halo:7}),el=V.line(2,'#d7b4ff',{w:.006,op:.4});
+  const eL1=V.label('','s'),eL2=V.label('','s');let ec=0,ecol='#5ff0d6',flash=0;
+  // 3 fields
+  const f2=V.surf(56,14,'#3d7bd6',{op:.6,wire:'#9cc4ff',wireOp:.3});const k2=V.dot('#ffffff',.055,{halo:6});let xk=-2.6;
+  // 4 matter in motion
+  const mb=[0,.6,.9].map((b,j)=>({b,g:1/Math.sqrt(1-b*b),z:-.75+j*.75,x:-2.3+j*.4,s:V.solid(.21,'#b9d8ff',{ei:.3}),l:V.label('','s')}));
+  // 5 gravity: index well, mass, bent light ray
+  const well=r=>-.24*(1/Math.sqrt(r*r+.1)-1/Math.sqrt(10));
+  const f4=V.surf(44,20,'#6c4fb0',{op:.55,wire:'#cdb0ff',wireOp:.28});const m4=V.solid(.24,'#ffd071',{ei:.8}),mL=V.label('mass','a l');
+  const RP=[];{let x=-X,z=.85,vx=1,vz=0;const k=.11,dt=.02;for(let i=0;i<400&&x<X;i++){const r2=x*x+z*z,r=Math.sqrt(r2);vx-=k*x/(r2*r)*dt;vz-=k*z/(r2*r)*dt;const s=Math.hypot(vx,vz);vx/=s;vz/=s;x+=vx*dt*1.5;z+=vz*dt*1.5;if(i%2===0)RP.push([x,z])}}
+  const ray=V.line(RP.length,'#ffe9a8',{w:.012,op:.9}),ph=V.dot('#fff2c4',.05,{halo:6});
+  // 6 cosmos: Hubble flow (v ∝ r), Hubble-radius ring, us at the centre
+  let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  const gal=[];for(let i=0;i<34;i++){const a=rnd()*TAU,r=.08+.92*Math.sqrt(rnd());gal.push({a,r,d:V.dot(rnd()<.5?'#d8e6ff':'#ffe2c2',.03,{halo:5})})}
+  const ring=V.line(65,'#5ff0d6',{w:.006,op:.6}),us=V.dot('#9be89b',.06,{halo:7}),arr=V.line(2,'#9be89b',{w:.012});
+  const rl=V.label('Hubble radius','t l'),ul=V.label('us, 370 km/s vs CMB','g l');
+  const RX=2.7,RZ=1.05,RH=.72;
+  const draw=()=>{
+   for(let i=0;i<6;i++)plate(i);
+   // 1
+   for(const p of g0)p[2].at(p[0],Y(0),p[1]+DZ(0));
+   // 2
+   const y1=Y(1),z1=DZ(1);for(const [k,v,L] of lat)k===0?L.set([v,y1,-Z+z1,v,y1,Z+z1]):L.set([-X,y1,v+z1,X,y1,v+z1]);
+   const pulse=1+.8*flash;e1.at(-2.2,y1+.12,z1).size(.075*pulse).color(ecol);e2.at(2.2,y1+.12,z1).size(.075*pulse).color(ecol);el.set([-2.2,y1+.12,z1,2.2,y1+.12,z1]);
+   const word=ecol==='#5ff0d6'?'up':'down';eL1.at(-2.2,y1+.42,z1).set(word);eL2.at(2.2,y1+.42,z1).set(word+' · always match');
+   // 3
+   const y2=Y(2),z2=DZ(2);f2.set((u,v)=>{const x=-X+2*X*u,z=-Z+2*Z*v;return [x,y2+.07*Math.sin(3.2*x-2.2*t)*Math.cos(1.4*z)+.2*Math.exp(-((x-xk)**2+z*z)/.09),z+z2]});
+   k2.at(xk,y2+.27+.07*Math.sin(3.2*xk-2.2*t),z2);
+   // 4
+   const y3=Y(3),z3=DZ(3);for(const m of mb){m.s.scale(.21/m.g,.21,.21).at(m.x,y3+.22,m.z+z3);m.l.at(m.x+.3,y3+.52,m.z+z3).set(m.b?`${m.b}c · length ×${(1/m.g).toFixed(2)}`:'at rest')}
+   // 5
+   const y4=Y(4),z4=DZ(4);f4.set((u,v)=>{const x=-X+2*X*u,z=-Z+2*Z*v;return [x,y4+well(Math.hypot(x,z)),z+z4]});m4.at(0,y4+well(0)+.22,z4);mL.at(.3,y4+.15,z4);
+   ray.set(RP.flatMap(([x,z])=>[x,y4+well(Math.hypot(x,z))+.05,z+z4]));
+   {const k=Math.floor(((t*.25)%1)*RP.length),[x,z]=RP[k];ph.at(x,y4+well(Math.hypot(x,z))+.06,z+z4)}
+   // 6
+   const y5=Y(5),z5=DZ(5);for(const g of gal)g.d.at(Math.cos(g.a)*g.r*RX,y5+.03,Math.sin(g.a)*g.r*RZ+z5);
+   ring.set(Array.from({length:65},(_,j)=>{const a=j/64*TAU;return [Math.cos(a)*RH*RX,y5+.02,Math.sin(a)*RH*RZ+z5]}).flat());
+   us.at(0,y5+.05,z5);arr.set([0,y5+.05,z5,.55,y5+.05,z5+.12]);rl.at(RH*RX*.55,y5+.1,RH*RZ*.85+z5);ul.at(.15,y5+.3,z5-.2);
+   for(let i=0;i<6;i++){outl[i].opacity(sel<0||i===sel?.75:.2);labs[i].show(sel<0||i===sel)}f2.opacity(sel<0||sel===2?.6:.15);f4.opacity(sel<0||sel===4?.55:.15);ray.opacity(sel<0||sel===4?.9:.2);for(const [,,L] of lat)L.opacity(sel<0||sel===1?.9:.2);el.opacity(sel<0||sel===1?.4:.1);ring.opacity(sel<0||sel===5?.6:.15);
+  };
+  V.anim=dt=>{dt=Math.min(dt,.05);let moving=false;
+   for(let i=0;i<6;i++){const g=i===sel?1:0,d=g-off[i];if(Math.abs(d)>.002){off[i]+=d*(still?1:Math.min(1,dt*6));moving=true}else off[i]=g}
+   if(!still){t+=dt;xk+=dt*.9;if(xk>2.6)xk=-2.6;
+    ec+=dt;if(ec>1.3){ec=0;ecol=Math.random()<.5?'#5ff0d6':'#ff8b97';flash=1}flash=Math.max(0,flash-dt*2.5);
+    for(const m of mb){m.x+=m.b*dt*1.2;if(m.x>2.6)m.x=-2.6}
+    for(const g of gal){g.r*=Math.exp(.12*dt);if(g.r>1)g.r*=.35}}
+   draw();return !still||moving};
+  window.U3={pick(i){sel=i;V.kick()}};
+  draw();
+ });
+ const show=i=>{for(const b of chips)b.setAttribute('aria-pressed',String(+b.dataset.i===i));if(window.U3)U3.pick(i);
+  if(i<0||!pan)return;const [n,c,st,txt,id]=INFO[i];pan.innerHTML='';const h=document.createElement('h3');h.textContent=n;const tg=document.createElement('p');tg.innerHTML=`<span class="tag ${c}">${st}</span>`;
+  const p=document.createElement('p');p.textContent=txt;const a=document.createElement('a');a.href='#'+id;a.textContent='Full layer with numbers ↓';pan.append(h,tg,p,a)};
+ const keep=pan?pan.innerHTML:'';
+ for(const b of chips)b.addEventListener('click',()=>{const i=+b.dataset.i;if(i<0&&pan)pan.innerHTML=keep;show(i)});
+})();
+
+</script>
+<!--/f3-js-->
+</body></html>
