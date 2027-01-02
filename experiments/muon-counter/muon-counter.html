@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pi muon counter</title>
+<meta name="claude:search" content="A build plan for a cosmic-ray muon counter run by a Raspberry Pi: two detectors stacked so only particles passing through both count, a barometer, and logging code. Compares a pair of Geiger tubes with a pair of plastic scintillator CosmicWatch detectors, shows the wiring to the Pi header, and works out how many days of counting each measurement needs: the air-pressure effect, solar storms and daily waves in the rate. Dark lab-notebook look with a log-scale bar chart and a small calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0e13;--bg2:#121922;--panel:#0f151c;--ink:#e8eef4;--mut:#9fb0c0;--ac:#7fe3ff;--gm:#ffb454;--cw:#7fe3ff;--bad:#ff6b6b;--line:#25313d}
+:root[data-theme=light]{color-scheme:light;--bg:#f7fafc;--bg2:#e9f0f5;--panel:#fff;--ink:#0d1620;--mut:#4a5a69;--ac:#006d8f;--gm:#b05f00;--cw:#007ea6;--line:#c9d5df}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(24px,3.2vw,34px);font-weight:700}
+h3{font-size:19px;font-weight:700;margin-top:1.2em}
+p,li{max-width:72ch}
+a{color:var(--ac)}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.mut{color:var(--mut)}.small{font-size:14px;color:var(--mut)}
+.nav{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);border-block:1px solid var(--line)}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lede{font-size:19px}
+.figs{display:flex;flex-wrap:wrap;gap:10px 26px;margin:18px 0}
+.fig b{display:block;font:800 clamp(30px,4vw,42px)/1 Archivo,sans-serif}
+.fig span{font-size:14px;color:var(--mut)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.alt .panel{background:var(--bg)}
+.chart .row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 12px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.chart .row:first-of-type{border-top:0}
+.chart .lab{font-size:15px;line-height:1.25}
+.bars{display:grid;gap:3px}
+.bar{height:16px;border-radius:3px;position:relative;display:flex;align-items:center}
+.bar i{display:block;height:100%;border-radius:3px}
+.bar em{font-style:normal;font-size:13px;margin-left:6px;white-space:nowrap;color:var(--ink)}
+.cw i{background:var(--cw)}.gm i{background:var(--gm)}
+.axis{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;font-size:13px;color:var(--mut)}
+.axis div:last-child{display:flex;justify-content:space-between}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:8px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Archivo,sans-serif;font-weight:700}
+.eq{font:600 18px "Source Sans 3",sans-serif;background:var(--panel);border-left:3px solid var(--ac);padding:10px 14px;margin:10px 0;overflow-x:auto}
+pre{background:#05080b;color:#d7e6f2;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:14px;overflow-x:auto;margin:6px 0 14px}
+.cp{display:flex;justify-content:space-between;align-items:center;gap:10px}
+button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:6px 14px;border-radius:8px;border:1px solid #3a4a59;background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--mut)}
+input{font:16px "Source Sans 3",sans-serif;width:100%;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.calc{grid-template-columns:minmax(0,1fr)}}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px}
+.out div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.out b{display:block;font:800 24px Archivo,sans-serif}
+.warn{border-left:3px solid var(--gm);padding:8px 14px;background:color-mix(in srgb,var(--gm) 10%,transparent);border-radius:0 8px 8px 0}
+svg text{font-family:"Source Sans 3",sans-serif}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.chart .row,.axis{grid-template-columns:minmax(0,1fr)}.axis div:first-child{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<header class="band"><div class="wrap hero">
+<div>
+<h1>A Raspberry Pi muon counter: the pressure effect in three weeks, a daily wave in fifteen months</h1>
+<p class="lede">Two detectors stacked one over the other count only the particles that pass through both, which near the ground are almost all muons from cosmic rays. The Pi stamps each one with the time and logs the air pressure beside it. Then the counts can show how the air above you shields you, when the Sun's storms sweep cosmic rays away, and whether the rate rises and falls with the day or with the stars.</p>
+<div class="figs">
+<div class="fig"><b>18.9/min</b><span>two stacked CosmicWatch detectors (measured)</span></div>
+<div class="fig"><b>2.7/min</b><span>two touching Geiger tubes (my estimate)</span></div>
+<div class="fig"><b>−0.15%/hPa</b><span>rate change per hPa of pressure</span></div>
+</div>
+<p class="small">Plan only. Nothing has been run on real hardware yet; the logger and analysis were tested here on simulated data.</p>
+</div>
+<div class="panel chart" aria-label="Days of logging needed for each measurement">
+<h3 style="margin-top:0">How long each measurement takes</h3>
+<p class="small" style="margin-top:-6px">Days of counting, log scale. Longer bar = longer wait.</p>
+<div id="bars"></div>
+<div class="axis"><div></div><div><span>1 day</span><span>10</span><span>100</span><span>1,000</span><span>10,000</span><span>100,000</span></div></div>
+<div class="key"><span style="--c:var(--cw)">CosmicWatch pair, 18.9/min</span><span style="--c:var(--gm)">Geiger pair, 2.7/min</span></div>
+</div>
+</div></header>
+
+<nav class="nav"><a href="#idea">The idea</a><a href="#builds">Two builds</a><a href="#wiring">Wiring</a><a href="#code">Code</a><a href="#analyses">Analyses</a><a href="#calc">Calculator</a><a href="#medium">What it tests</a><a href="#plan">Plan</a><a href="#sources">Sources</a></nav>
+
+<section class="band" id="idea"><div class="wrap grid2">
+<div>
+<h2>The idea in plain words</h2>
+<p>Cosmic rays (mostly protons from outside the solar system) hit the top of the air about 15 km up and make showers of short-lived particles. Muons are the ones that reach the ground. Each one lives only 2.2 microseconds when at rest, yet most arrive after a 15 km trip. Observed: they get here; relativity predicts it as time dilation, and Lorentz ether theory predicts the same number as moving clocks running slow in the medium.</p>
+<p><b>Coincidence</b> is the trick. A single detector also clicks for natural radioactivity in the room. A muon goes straight through both detectors in a few nanoseconds; two radioactive clicks almost never land within the same 100 microseconds by chance. It is like two doorbells on different floors ringing together: that only happens when someone runs up the stairs.</p>
+<p><b>Air is a blanket.</b> When pressure rises, more air sits above you, so more muons stop or decay on the way down. The rate drops by about 0.15% for each hectopascal (hPa) of extra pressure. A big storm swing of 30 hPa moves the rate by 4.5%.</p>
+</div>
+<div>
+<h3 style="margin-top:0">Symbols used on this page</h3>
+<table class="stack"><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>N</td><td>number of muons counted</td></tr>
+<tr><td>1/√N</td><td>counting noise as a fraction: 10,000 counts are uncertain by 1%</td></tr>
+<tr><td>P, hPa</td><td>air pressure in hectopascals (sea level about 1013 hPa)</td></tr>
+<tr><td>β</td><td>pressure coefficient: fractional rate change per hPa (about −0.0015)</td></tr>
+<tr><td>A</td><td>size of a daily wave in the rate, as a fraction (0.002 = 0.2%)</td></tr>
+<tr><td>σ</td><td>one standard deviation (the error bar). A result is called solid at 5σ.</td></tr>
+<tr><td>sidereal day</td><td>23.934 h, one turn of Earth against the stars, 4 minutes shorter than the solar day</td></tr>
+</tbody></table>
+</div>
+</div></section>
+
+<section class="band alt" id="builds"><div class="wrap">
+<h2>Two builds: Geiger tubes to start, scintillators to go fast</h2>
+<p>Both builds give the Pi the same kind of data. The scintillator pair counts seven times faster, so every measurement on this page takes a seventh of the time. The Geiger pair is cheaper, plugs straight into the Pi's pins, and is enough for the pressure effect.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>Geiger pair</th><th>CosmicWatch v3X pair</th></tr></thead><tbody>
+<tr><td>Detector</td><td>2 Geiger boards with J305 tubes (10 mm × ~10.7 cm), tubes taped touching, one above the other</td><td>2 detectors, each a 5 × 5 × 1 cm plastic scintillator on a 6 × 6 mm silicon light sensor (SiPM), Raspberry Pi Pico inside</td></tr>
+<tr><td>Price checked Dec 2026</td><td>Adafruit kit 483: $99.95 each, in stock (so about $200 for two). Cheaper RadiationD v1.1 boards with J305 are widely sold; I did not confirm a current price.</td><td>Paper says under $100 in parts each, but the SiPM alone was $100.29 at Digi-Key (qty 1) and from $40.36 at LCSC (Nov 2026 listing). Plan on about $150 to $250 each, plus scintillator from a specialist supplier.</td></tr>
+<tr><td>Coincidence rate</td><td>2.7/min touching, 1.6 at 2 cm, 0.5 at 5 cm (Monte Carlo, assumes 90% tube efficiency)</td><td>18.9/min (0.315 Hz) measured for two stacked units, 26.9 h run</td></tr>
+<tr><td>Chance coincidences</td><td>about 2 a day against 3,851 real ones, measured live by the delayed window</td><td>about 2 a day against 27,216</td></tr>
+<tr><td>Connects to the Pi by</td><td>GPIO pins (two pulse lines), software coincidence</td><td>USB; the two units do the coincidence over a network cable</td></tr>
+<tr><td>Barometer</td><td>add a BMP280 breakout (Adafruit 2651, $9.95, out of stock at check)</td><td>built in (BMP280), plus a motion sensor</td></tr>
+<tr><td>Build time</td><td>an afternoon</td><td>a weekend or more (surface-mount soldering, light-tight wrapping)</td></tr>
+</tbody></table></div>
+<p class="small">The Geiger rate is my Monte Carlo estimate from the tube size and the standard sea-level flux (70 muons/m²/s/sr, cos²θ). Your first week of data replaces it. The tube's sensitive length (taken as 9 cm) and its muon efficiency (taken as 90%) are assumptions.</p>
+</div></section>
+
+<section class="band" id="wiring"><div class="wrap grid2">
+<div>
+<h2>Wiring to the Pi</h2>
+<svg viewBox="0 0 420 300" role="img" aria-label="Wiring diagram from Geiger boards and BMP280 to the Raspberry Pi header" style="width:100%;height:auto">
+<rect x="150" y="20" width="120" height="260" rx="10" fill="none" stroke="var(--mut)"/>
+<text x="210" y="14" text-anchor="middle" fill="var(--ink)" font-size="14">Pi 4 header (pin numbers)</text>
+<g font-size="13" fill="var(--ink)">
+<text x="160" y="52">1 3.3V</text><text x="215" y="52">2 5V</text>
+<text x="160" y="82">3 SDA</text><text x="215" y="82">6 GND</text>
+<text x="160" y="112">5 SCL</text><text x="215" y="112">9 GND</text>
+<text x="160" y="142">11 GPIO17</text>
+<text x="160" y="172">13 GPIO27</text>
+</g>
+<rect x="8" y="34" width="100" height="94" rx="8" fill="none" stroke="var(--cw)"/>
+<text x="58" y="56" text-anchor="middle" fill="var(--cw)" font-size="14">BMP280</text>
+<text x="58" y="76" text-anchor="middle" fill="var(--ink)" font-size="12">VIN→1  GND→9</text>
+<text x="58" y="94" text-anchor="middle" fill="var(--ink)" font-size="12">SDA→3  SCL→5</text>
+<text x="58" y="112" text-anchor="middle" fill="var(--mut)" font-size="12">I2C 0x76/0x77</text>
+<path d="M108 60 H150 M108 90 H150" stroke="var(--cw)"/>
+<rect x="8" y="150" width="100" height="56" rx="8" fill="none" stroke="var(--gm)"/>
+<text x="58" y="172" text-anchor="middle" fill="var(--gm)" font-size="14">Level shifter</text>
+<text x="58" y="192" text-anchor="middle" fill="var(--ink)" font-size="12">5 V in, 3.3 V out</text>
+<path d="M108 168 H150 M108 186 H130 V168" stroke="var(--gm)"/>
+<rect x="300" y="150" width="112" height="120" rx="8" fill="none" stroke="var(--gm)"/>
+<text x="356" y="172" text-anchor="middle" fill="var(--gm)" font-size="14">Geiger A over B</text>
+<text x="356" y="192" text-anchor="middle" fill="var(--ink)" font-size="12">+5V → pin 2</text>
+<text x="356" y="210" text-anchor="middle" fill="var(--ink)" font-size="12">GND → pin 6</text>
+<text x="356" y="228" text-anchor="middle" fill="var(--ink)" font-size="12">"VIN" = pulse out</text>
+<text x="356" y="246" text-anchor="middle" fill="var(--mut)" font-size="12">→ shifter → 11, 13</text>
+<path d="M300 236 H280 V250 H40 V206" stroke="var(--gm)" fill="none" stroke-dasharray="4 3"/>
+</svg>
+</div>
+<div>
+<div class="warn"><p style="margin:.3em 0"><b>Three checks before power-on.</b></p>
+<ol style="margin:.3em 0;padding-left:1.2em">
+<li><b>Free pins.</b> If other hardware already uses GPIO pins, GPIO 17 and 27 are only defaults: pick two free pins and pass <code>--pin-a</code> and <code>--pin-b</code>.</li>
+<li><b>5 V pulse line.</b> On the RadiationD board the pin printed "VIN" is really the pulse output. It idles high and drops low for each count, and it may be pulled up to 5 V. Pi pins take 3.3 V at most. Measure it idle with a meter; if it reads above 3.3 V, go through a level shifter (BSS138 type) or a 10 kΩ / 20 kΩ divider.</li>
+<li><b>400 V on the tube.</b> The current is tiny, but keep fingers off the tube ends and the HV section while it is powered.</li>
+</ol></div>
+<h3>Mounting</h3>
+<p>Tape the two tubes parallel, one directly above the other, touching. Separation is the strongest knob: touching gives 2.7/min, 2 cm gives 1.6/min, 5 cm gives 0.5/min. That spread is itself a first test: the ratio between two spacings checks the cos²θ sky that the cloud chamber page uses.</p>
+<p>The CosmicWatch pair needs none of this: plug the master into a USB port and join the two units with their network cable.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="code"><div class="wrap">
+<h2>The code: one logger, one analysis, one test</h2>
+<p>Three small Python files, filed in the project repo under <code>experiments/muon-counter/</code>. <b>muon_logger.py</b> runs on the Pi: it counts edges on two GPIO pins (or reads CosmicWatch rows over USB), pairs them into coincidences, and every minute reads the BMP280. <b>analyze_muons.py</b> bins the counts by hour and fits pressure and daily waves. <b>test_analysis.py</b> feeds it fake data with known answers.</p>
+<div class="grid2">
+<div>
+<div class="cp"><h3>Install on the Pi</h3><button data-copy="c1">Copy</button></div>
+<pre id="c1">sudo apt install python3-lgpio python3-smbus2 python3-serial python3-numpy
+sudo raspi-config nonint do_i2c 0     # turn on I2C
+i2cdetect -y 1                        # BMP280 shows as 76 or 77
+mkdir -p ~/muon &amp;&amp; cd ~/muon          # copy the three .py files here
+python3 muon_logger.py simulate --minutes 600 --data ~/muon-test
+python3 analyze_muons.py ~/muon-test --no-pressure</pre>
+<div class="cp"><h3>Run it</h3><button data-copy="c2">Copy</button></div>
+<pre id="c2"># Geiger pair on two free pins
+python3 muon_logger.py geiger --pin-a 17 --pin-b 27
+# or the CosmicWatch master on USB (it logs its own pressure)
+python3 muon_logger.py cosmicwatch --port /dev/ttyACM0 --no-bmp
+# any time later
+python3 analyze_muons.py ~/muon-data            # Geiger
+python3 analyze_muons.py ~/muon-data --kind M   # CosmicWatch</pre>
+</div>
+<div>
+<div class="cp"><h3>Keep it running (systemd)</h3><button data-copy="c3">Copy</button></div>
+<pre id="c3"># /etc/systemd/system/muon.service
+[Unit]
+Description=Muon counter logger
+After=time-sync.target
+[Service]
+User=pi
+WorkingDirectory=/home/pi/muon
+ExecStart=/usr/bin/python3 muon_logger.py geiger --pin-a 17 --pin-b 27
+Restart=always
+[Install]
+WantedBy=multi-user.target
+
+# then:
+sudo systemctl enable --now muon
+timedatectl    # "System clock synchronized: yes"</pre>
+<h3>What gets written</h3>
+<p><code>events-YYYYMMDD.csv</code>: one row per count, UTC time in nanoseconds and a letter: C coincidence, A or B single, D delayed coincidence, M CosmicWatch row. <code>env-YYYYMMDD.csv</code>: pressure and temperature once a minute.</p>
+<p class="small">CosmicWatch rows are stored raw. Check the v3X manual for which column marks a coincidence before trusting <code>--kind M</code> counts.</p>
+</div>
+</div>
+<h3>What was tested here</h3>
+<ul>
+<li>The BMP280 conversion gives the datasheet's worked example exactly: 25.08 °C and 100,653.27 Pa.</li>
+<li>A simulated 10-day Geiger run at 2.7/min gave 38,809 coincidences (expected 38,880) and 18 delayed-window counts (about 10 expected by chance). The delayed count is the live measure of false coincidences.</li>
+<li>Twenty fake 20-day runs with β = −0.150%/hPa returned −0.153 ± 0.021 on average, so the fit is unbiased and its error bar is right.</li>
+<li>A fake 400-day run with a 0.20% solar-day wave returned 0.18 ± 0.04% (4.3σ), and no false sidereal or anti-sidereal wave.</li>
+</ul>
+<p class="small">Not tested: the GPIO edge callbacks and the serial reader need the real hardware. That first run needs the hardware.</p>
+</div></section>
+
+<section class="band" id="analyses"><div class="wrap">
+<h2>Four measurements, worked out</h2>
+<div class="grid2">
+<div>
+<h3>1. The air-pressure effect</h3>
+<div class="eq">n = n₀ · e<sup>β (P − P̄)</sup>, &nbsp; σ<sub>β</sub> = 1 / (σ<sub>P</sub> √N)</div>
+<p>The error on β shrinks with total counts N and with how much the weather moves (σ<sub>P</sub>, taken as 7 hPa for a New York winter; your barometer replaces it). To pin β to ±0.02%/hPa needs 510,000 counts: <b>19 days</b> for the CosmicWatch pair, <b>133 days</b> for the Geiger pair. Published muon networks find −0.10 to −0.16%/hPa, so a clean −0.15 is a real check of the setup.</p>
+<h3>2. Solar storms (Forbush decreases)</h3>
+<p>After a large solar eruption, the cloud of magnetized plasma sweeps cosmic rays away from Earth for a few days and the ground rate can drop by a few percent. One day of CosmicWatch counts is good to 0.61%, so a 3% drop shows at <b>3.5σ in a single day</b>. The Geiger pair is good to 1.6% a day; it needs 7-day bins to see the same drop as clearly. The Sun is just past the peak of its cycle, so such events still happen.</p>
+</div>
+<div>
+<h3>3. Daily waves: solar and sidereal</h3>
+<div class="eq">n(t) = n₀ (1 + A cos(2πt/T − φ)), &nbsp; σ<sub>A</sub> = √(2/N)</div>
+<p>The fit looks for three waves at once: the solar day (24 h), the sidereal day (23.934 h) and the anti-sidereal day (24.066 h). Nothing in the sky has an anti-sidereal period, so a wave there means a season-times-day artifact, and the sidereal result is not to be trusted. The solar and sidereal waves slide apart by only one cycle a year, so a sidereal result needs <b>at least ten months</b> of data; the script refuses to fit it sooner.</p>
+<table class="stack"><thead><tr><th>Wave (5σ)</th><th>Size A</th><th>Counts</th><th>CosmicWatch</th><th>Geiger</th></tr></thead><tbody>
+<tr><td>Solar day (heliosphere, assumed size)</td><td>0.2%</td><td>12.5 M</td><td>459 days</td><td>8.9 years</td></tr>
+<tr><td>Sidereal, galactic (assumed size)</td><td>0.05%</td><td>200 M</td><td>20 years</td><td>142 years</td></tr>
+<tr><td>If cosmic rays sat still in the CMB frame</td><td>0.58%</td><td>1.5 M</td><td>55 days</td><td>1.1 years</td></tr>
+</tbody></table>
+<p class="small">The two "assumed size" rows are order-of-magnitude values for ground muon detectors, not measurements of yours. One year of CosmicWatch data sets a 1σ floor of 0.045% on any daily wave.</p>
+<h3>4. Weather also has temperature</h3>
+<p>Warm summer air sits higher, so muons are born higher and decay more before reaching you: a seasonal swing of a few percent. It does not spoil the pressure fit over weeks, but it is the main reason the anti-sidereal check matters for a year-long run.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="calc"><div class="wrap">
+<h2>Calculator: your rate, your weather</h2>
+<p>Put in the coincidence rate your counter actually gives. Every number on this page updates from the same formulas.</p>
+<div class="calc">
+<div><label for="rate">Coincidences per minute</label><input id="rate" type="number" step="0.1" min="0.05" value="2.7"></div>
+<div><label for="sp">Pressure spread σ<sub>P</sub> (hPa)</label><input id="sp" type="number" step="0.5" min="1" value="7"></div>
+<div><label for="tb">Wanted error on β (%/hPa)</label><input id="tb" type="number" step="0.005" min="0.005" value="0.02"></div>
+</div>
+<div class="out" id="out"></div>
+</div></section>
+
+<section class="band" id="medium"><div class="wrap grid2">
+<div>
+<h2>What it tests, and what it can't</h2>
+<p><b>It tests the medium we live in, the air, and the Sun's wind.</b> The pressure coefficient, Forbush decreases and the solar-day wave are real, publishable-class measurements that a single Pi can make.</p>
+<p><b>It does not test the ether.</b> The muons arrive at the rate time dilation predicts, and Lorentz ether theory predicts exactly the same rate, so a counter cannot tell them apart. A sidereal wave in cosmic rays comes from the galaxy (big arrays see about 0.1% at TeV energies, pointing nowhere near the CMB direction), because galactic magnetic fields stir the cosmic rays. If cosmic rays sat at rest in the CMB frame, Earth's 370 km/s motion would make a 0.58% wave. The big arrays see far less, so cosmic rays are not at rest in that frame. That says nothing about a frame for clocks and rulers.</p>
+</div>
+<div>
+<h3>The gap in numbers</h3>
+<p>The project's locked hypothesis lists a sidereal signal below about 10<sup>−30</sup> as the size modern clock and cavity tests reach. One year of CosmicWatch counting reaches 4.5 × 10<sup>−4</sup>. That is short by more than 25 powers of ten (they are different quantities, so read this only as a rough scale). The counter's value for the ether work is as a practice run: the same pipeline (timestamps, pressure correction, the sidereal and anti-sidereal fit) is what a real preferred-frame search uses, and it is built and checked here on data you can collect.</p>
+<h3>Ties to other pages</h3>
+<ul>
+<li><a href="https://claude.ai/artifact/NwjPx6nEzG5hLiziP89WsV">Experiments page</a>, home card 12 (muons vs pressure): it asked for 4,400 counts per bin, 4.6 h at 16/min. The CosmicWatch pair here does that in 3.9 h, the Geiger pair in 27 h.</li>
+<li><a href="https://claude.ai/artifact/DZbeoEPRrkvrKB98RAF1WZ">Cloud chamber logger</a> uses the same pressure fit and −0.15%/hPa reference. Paste daily totals from <code>hourly.csv</code> there as runs to put both detectors on one chart.</li>
+<li><a href="https://claude.ai/artifact/Sg48myVX1iA1VsqNRXHRBC">Home cloud chamber</a>: watch the tracks, then count them with this.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band alt" id="plan"><div class="wrap">
+<h2>Plan</h2>
+<ol>
+<li><b>Order:</b> two Geiger boards, a BMP280, a 4-channel level shifter, jumper wires. Optional later: two CosmicWatch v3X.</li>
+<li><b>Day 1:</b> run the simulate mode on the Pi to check the install. Then wire one board, measure its pulse pin voltage, and confirm roughly 10 to 30 singles a minute.</li>
+<li><b>Week 1:</b> both tubes touching. Expect about 2.7 coincidences a minute and about 2 delayed counts a day. Then 2 days at 5 cm apart: expect the rate to fall about 5×.</li>
+<li><b>Months 1 to 4:</b> leave it running. Fit β monthly; the error bar should shrink like 1/√days.</li>
+<li><b>Year 1:</b> watch for Forbush drops after big solar storms; at ten months, the first sidereal and anti-sidereal fit.</li>
+</ol>
+</div></section>
+
+<section class="band" id="sources"><div class="wrap">
+<h2>Sources (checked 18 Dec 2026)</h2>
+<ul>
+<li>CosmicWatch v3X paper, Axani et al., <a href="https://arxiv.org/abs/2508.12111">arXiv 2508.12111</a>: 5×5×1 cm scintillator, MicroFC-60035 SiPM, Pi Pico, BMP280, 0.315 ± 0.002 Hz stacked coincidence, 400 µs dead time, parts under $100. Build files: <a href="https://github.com/spenceraxani/CosmicWatch-Desktop-Muon-Detector-v3X">GitHub</a>.</li>
+<li><a href="https://www.electronicsforu.com/news/raspberry-pi-pico-detector-catches-cosmic-ray-muons-for-under-100">Electronics For You, Sept 2026</a>: v3X summary; notes the SiPM and scintillator need specialist sourcing.</li>
+<li>SiPM prices: <a href="https://www.digikey.com/en/products/detail/onsemi/MICROFJ-60035-TSV-TR1/9744773">Digi-Key</a> ($100.29, qty 1), <a href="https://www.lcsc.com/product-detail/C603295.html">LCSC</a> (from $40.36, Nov 2026 listing).</li>
+<li><a href="https://www.adafruit.com/products/483">Adafruit Geiger kit 483</a> ($99.95), <a href="https://www.adafruit.com/products/2651">Adafruit BMP280 2651</a> ($9.95).</li>
+<li><a href="https://esphome-devices.pages.dev/devices/geiger-counter-radiationd-v1-1-cajoe">RadiationD v1.1 (CAJOE) notes</a>: "VIN" is the pulse output, counts on the falling edge, about 12 CPM background.</li>
+<li>Pressure coefficient range −0.10 to −0.16%/hPa: Mendonça et al. 2019, <a href="https://arxiv.org/abs/1910.06187">arXiv 1910.06187</a>.</li>
+<li>Sea-level muon flux 70 /m²/s/sr, cos²θ: Particle Data Group review, Cosmic rays.</li>
+<li>Bosch BMP280 datasheet: compensation formulas and worked example.</li>
+</ul>
+<p class="small">Numbers on this page come from muon_numbers.py; tests from test_analysis.py. Rates and prices change: recheck before buying.</p>
+</div></section>
+
+<script>
+{
+const rows=[
+ ["See a 30 hPa storm swing (5σ)",21.8/24,153.9/24],
+ ["Pin β to ±0.02%/hPa",18.7,132.5],
+ ["See a 3% solar-storm drop (3.5σ)",1,7.1],
+ ["Solar-day wave 0.2% (5σ)",459.3,3250],
+ ["Sidereal galactic wave 0.05% (5σ)",7348.6,51940]
+];
+const W=d=>Math.max(2,Math.min(100,Math.log10(Math.max(d,1))/5*100));
+const f=d=>d<2?(d*24).toFixed(0)+" h":d<730?Math.round(d)+" days":(d/365.25).toFixed(d<3650?1:0)+" years";
+document.getElementById("bars").innerHTML=rows.map(([l,c,g])=>`<div class="row"><div class="lab">${l}</div><div class="bars"><div class="bar cw"><i style="width:${W(c)}%"></i><em>${f(c)}</em></div><div class="bar gm"><i style="width:${W(g)}%"></i><em>${f(g)}</em></div></div></div>`).join("");
+const $=i=>document.getElementById(i);
+function calc(){
+ const r=Math.max(+$("rate").value||0.05,0.05),sp=Math.max(+$("sp").value||1,1),tb=Math.max(+$("tb").value||0.005,0.005)/100;
+ const day=r*1440,Nb=(1/(sp*tb))**2;
+ const out=[
+  ["Counts a day",Math.round(day).toLocaleString()],
+  ["One day is good to",(100/Math.sqrt(day)).toFixed(2)+"%"],
+  ["Days for β to ±"+(tb*100).toFixed(3)+"%",(Nb/day).toFixed(1)],
+  ["Days for a 0.2% daily wave (5σ)",Math.round(2*(5/0.002)**2/day).toLocaleString()],
+  ["1-year floor on any wave (1σ)",(100*Math.sqrt(2/(day*365.25))).toFixed(3)+"%"]
+ ];
+ $("out").innerHTML=out.map(([k,v])=>`<div><span class="small">${k}</span><b>${v}</b></div>`).join("");
+}
+["rate","sp","tb"].forEach(i=>$(i).addEventListener("input",calc));calc();
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);b.textContent="Copied"}catch(e){b.textContent="Select and copy"}setTimeout(()=>b.textContent="Copy",1500)}));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
