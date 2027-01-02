@@ -24,15 +24,15 @@ This project is written with an AI assistant (Claude, by Anthropic). It follows 
 
 **Research question.** How do material objects interact with space, especially at speeds approaching the speed of light (c) and near large masses? Is space better described as a physical medium (a Lorentz-type aether) or as a geometry with no preferred frame (Einstein)?
 
-**Working hypothesis (sentence locked December 13, 2026; six parts now at v3, January 1, 2027).**
+**Working hypothesis (sentence locked December 13, 2026; six parts now at v3.1, January 2, 2027).**
 
 > Space is a physical medium, described by Lorentz ether theory extended with modern quantum-field and gravitational additions.
 
 Motion effects (shorter rulers, slower clocks) and gravity effects (clocks running at different rates at different heights, light bending) are read as physical responses of matter and clocks to that medium. The medium has measurable properties: an energy density, a tension (about −5×10⁻¹⁰ Pa) and an effective refractive index near mass.
 
-### The model's six parts (v3, locked January 1, 2027)
+### The model's six parts (v3.1, locked January 2, 2027)
 
-Version 3 changes parts 1 and 2 to remove three contradictions inside v2: see **Where the ether theories contradict** ([open](https://claude.ai/artifact/5eFWvARZqNgNCHEyKbcYBq)). Earlier reasons, costs and numbers are on **Upgrading the medium from research** ([open](https://claude.ai/artifact/N2raY6gq99tkHYM9goA4vb)). Dark energy was left open on purpose.
+Version 3.1 tightens part 6 to match neutron tests. Version 3 changed parts 1 and 2 to remove three contradictions inside v2: see **Where the ether theories contradict** ([open](https://claude.ai/artifact/5eFWvARZqNgNCHEyKbcYBq)). Earlier reasons, costs and numbers are on **Upgrading the medium from research** ([open](https://claude.ai/artifact/N2raY6gq99tkHYM9goA4vb)). Dark energy was left open on purpose.
 
 | # | Part | In plain words | Status |
 |---|------|----------------|--------|
@@ -41,7 +41,7 @@ Version 3 changes parts 1 and 2 to remove three contradictions inside v2: see **
 | 3 | Vacuum energy cancels; dark energy open | A self-sustained medium at rest has zero vacuum energy (Volovik). Whether the leftover is a constant Λ or evolves (DESI + DES hint at about 3σ) is left open. | *open* |
 | 4 | One field sets "now" and the rest frame | A time field (khronon): its level surfaces are the preferred "now" for quantum mechanics, its normal is the ether frame; causal-order structure lives here. Bounds: c₁₄ ≤ 1.8×10⁻⁵, \|β′\| ≲ 10⁻¹⁵, α₂ ≲ 10⁻⁷. | *testable* |
 | 5 | The CMB frame as candidate rest frame | The Sun moves at 369.82 km/s relative to the cosmic microwave background, the natural candidate for the khronon frame. The CMB alone does not prove a medium exists. | CMB motion *measured* |
-| 6 | Matter sees only the metric | The grain lives in the gravity sector below about 10¹¹ GeV, or has no rest frame, so particles keep Lorentz symmetry to better than 10⁻²⁰. Without this rule particle speeds would differ by 0.04–0.6 %. | *required rule* |
+| 6 | Matter sees only the metric | Any effect of the medium on the speed of ordinary matter must be below about 3×10⁻²³ ([our neutron fit](https://claude.ai/artifact/BX5scyzVpSqNbDJUpW9Zxw)). So the grain has no rest frame, or a symmetry protects matter, or the frame shows up only in gravity, at about 3×10⁹ GeV or below, and never touches matter directly. The older 10¹¹ to 10¹⁵ GeV shielding window is dropped. Without this rule particle speeds would differ by 0.04–0.6 %. | *required rule* |
 
 Version 2 (December 18) had the fields produce G and the medium literally flow into mass. Previous parts (December 13): quantum fields as medium; gravity as index n(r); a frame with effects (Einstein-aether/SME); a preferred "now" for QM; CMB frame candidate; set and geometry structure.
 

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The neutron as a medium probe</title>
+<meta name="claude:search" content="Study page on what the neutron's built-in magnetism and neutron experiments say about space as a physical medium. An animated neutron with quark arrows precesses in an adjustable magnetic field. Covers why a neutral particle is magnetic, a slider testing how well matter must be shielded from a preferred frame, a part-by-part results table, two open neutron puzzles, neutron stars, and next steps including NIST beam time and a water-bottle magnetometer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#08182b);--ink:light-dark(#0b1b30,#e9f1fb);--soft:light-dark(#4b5d75,#a9bdd6);--rule:light-dark(#cbd8e8,#274362);--card:light-dark(#e6f1ff,#0e2744);--blue:#0b5fd0;--link:light-dark(#0b4fb0,#8cc2ff);--hot:#ff6a3d;--sun:#ffe04a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0 0 .45em;text-wrap:balance;font-weight:800}
+h1{font-size:clamp(32px,4.2vw,50px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:20px}
+p,li{max-width:70ch}p{margin:.6em 0}li{margin:.4em 0}a{color:var(--link);text-underline-offset:2px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding-block:clamp(32px,4.5vw,62px)}.alt{background:var(--card)}
+header,footer{background:var(--blue);color:#fff}header{padding-block:clamp(26px,4vw,48px)}footer{padding:22px 0;font-size:14.5px}
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);gap:clamp(22px,3.4vw,50px);align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.stage{background:#06336f;border-radius:16px;padding:12px clamp(12px,2vw,22px) 18px}
+.stage svg{display:block;width:100%;height:auto}.stage text{font:700 15px "Red Hat Text",sans-serif;fill:#fff}
+label{display:block;font-weight:700}input[type=range]{width:100%;height:44px;accent-color:var(--sun)}
+.read{display:flex;flex-wrap:wrap;gap:2px 28px}.read b{font-size:22px;font-weight:700}
+nav{display:flex;gap:22px;overflow-x:auto;white-space:nowrap}nav a{flex:none;min-height:44px;line-height:44px;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(22px,3.4vw,48px);margin-top:20px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px 30px;margin:24px 0}.nums b{display:block;font:800 34px/1.05 "Red Hat Display",sans-serif}.nums span{font-size:15px;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:14px 0}th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--rule)}th{color:var(--soft);font-weight:700}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:block;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:700}.stack td[data-l]:before{content:attr(data-l) ": ";color:var(--soft)}}
+.tool{background:#06336f;color:#fff;border-radius:16px;padding:20px clamp(14px,2.4vw,28px);margin-top:20px}
+.lad{position:relative;height:172px;margin:6px 0 0}.lad .line{position:absolute;left:0;right:0;top:84px;height:10px;border-radius:5px;background:linear-gradient(90deg,#3fae7c 0 var(--ok),#a84a33 var(--ok) 100%)}
+.lad i{position:absolute;top:70px;width:3px;height:38px;background:#fff;transform:translateX(-1px)}.lad span{position:absolute;font-size:14px;line-height:1.25;width:11.5em}
+#dot{position:absolute;top:75px;width:28px;height:28px;border-radius:50%;background:var(--sun);border:3px solid #06336f;transform:translateX(-14px)}
+#verdict{min-height:5em;margin-bottom:0}
+.two h3:not(:first-child){margin-top:26px}sup{font-size:.68em;line-height:0;vertical-align:.5em}.small{font-size:14.5px;color:var(--soft)}.tool .small{color:#c7dcf7}
+</style></head><body>
+<header><div class="wrap hero"><div>
+<h1>A particle with no charge carries a compass, and it has already searched for our medium</h1>
+<p>A neutron is electrically neutral, yet it behaves like a tiny bar magnet. That makes it a good scout: electric forces mostly leave it alone, so gravity, magnetism or a flowing medium can show up clearly.</p>
+<p><b>What it does for our model:</b> neutrons found no sign of a special direction or speed in space. That doesn't rule out the medium. It does mean the medium must hide from ordinary matter about 350 times better than the limit we had been using.</p>
+</div><div class="stage">
+<svg viewBox="0 0 560 390" role="img" aria-label="A neutron with one up quark and two down quarks. Its magnetic axis circles around a vertical magnetic field.">
+<defs><radialGradient id="ng" cx=".36" cy=".3"><stop offset="0" stop-color="#8fd0ff"/><stop offset="1" stop-color="#1b78d8"/></radialGradient></defs>
+<g id="field" stroke="#8fc4ff" stroke-width="3" fill="none"></g>
+<ellipse cx="280" cy="52" rx="92" ry="20" fill="none" stroke="#ffe04a" stroke-width="2" stroke-dasharray="5 7"/>
+<g id="back"></g><circle cx="280" cy="215" r="112" fill="url(#ng)"/><g id="qs"></g><g id="front"></g>
+<text x="24" y="376">Magnetic field</text><text x="400" y="376">The neutron</text></svg>
+<label for="B">Magnetic field strength</label><input id="B" type="range" min="0" max="100" value="0">
+<div class="read" aria-live="polite"><span>Field<br><b id="bv"></b></span><span>Wobbles per second<br><b id="fv"></b></span></div>
+<p class="small" style="color:#c7dcf7;margin-bottom:0">The yellow arrow is the neutron's north pole. It circles the field like a leaning top. The white arrows are the quarks' own magnets. Shown hugely slowed down.</p>
+</div></div></header>
+<div class="wrap"><nav aria-label="Sections"><a href="#why">Why it is magnetic</a><a href="#shield">The best result for us</a><a href="#table">Each part of the model</a><a href="#odd">Two open puzzles</a><a href="#next">What we can do</a><a href="#sources">Sources</a></nav></div>
+
+<section class="band alt" id="why"><div class="wrap"><h2>Why something neutral is magnetic</h2>
+<div class="two"><div><p>A neutron holds one up quark (charge +2/3) and two down quarks (charge −1/3 each). The charges add to zero, like a bank account with equal deposits and debts. The magnetism does not add to zero.</p>
+<p>Each quark has <em>spin</em>, a built-in turning quantity that makes it a small magnet. In the simplest quark picture, the two downs spin one way and the up spins the other. Because their charges are opposite too, all three little magnets end up pointing the same way.</p>
+<p><b>A common mix-up</b> is to credit the magnetism to charges moving around inside. In this simple picture, it comes from the quarks' spins, not their travel.</p></div>
+<div><p><b>The check.</b> That spin picture predicts the neutron's magnet should be −2/3 as strong as the proton's. The measured ratio is -0.685, only 2.7% away.</p>
+<p><b>The fuller story.</b> The simple picture works better than it should. Computer calculations of the strong force find that quark spin supplies only about 30% of a proton's total spin. The rest comes from quarks orbiting and from gluons, the strong force's carriers. So motion does matter in the full picture.</p>
+<p><b>"Feels photons a bit"</b> means this: photons are the carriers of electric and magnetic effects. With no net charge, the neutron mostly responds through its magnet.</p></div></div>
+<div class="nums"><div><b>1,458 per second</b><span>wobble rate in Earth's field (50 microtesla)</span></div>
+<div><b>1.7 tesla per meter</b><span>magnetic slope that holds a neutron up against gravity</span></div>
+<div><b>3.4 m/s</b><span>fastest neutron a 1 tesla wall can turn back, if its magnet points the right way</span></div>
+<div><b>(−2 ± 8) × 10<sup>−22</sup></b><span>measured charge, counted in electron charges. That is zero within the error</span></div></div>
+<p>Neutron beams use this magnet to map magnetism inside materials, because the beam reflects off atoms that act as magnets as well as off nuclei.</p>
+</div></section>
+
+<section class="band" id="shield"><div class="wrap"><h2>The best result for us: how well the medium must hide</h2>
+<p>If a medium sits still somewhere, Earth flies through it. The usual candidate is the frame where the Big Bang's leftover glow looks even, and we move at 370 km/s through that. If neutrons felt the medium, their top speed would differ slightly from light's, and nuclei would change their wobble as Earth turns.</p>
+<p>A 2011 Princeton experiment watched for that using neon-21, whose magnetism comes mostly from one unpaired neutron. It could notice a shift of half a billionth of a wobble per second. It saw nothing beyond its own noise.</p>
+<div class="tool"><label for="M">Slide the scale where the medium shows its frame to gravity</label>
+<input id="M" type="range" min="80" max="150" value="110">
+<div class="read"><span>Scale<br><b id="mv"></b></span><span>Leak into neutrons<br><b id="lv"></b></span></div>
+<div class="lad" id="lad"><div class="line"></div><i id="l1"></i><i id="l2"></i><span id="t1" style="top:4px">Neutron limit<br>2.9 × 10<sup>−23</sup></span><span id="t2" style="top:116px">Limit we had been using<br>1 × 10<sup>−20</sup></span><div id="dot"></div></div>
+<p id="verdict" aria-live="polite"></p>
+<p class="small">Left is a smaller leak. A GeV is about the mass-energy of one proton.</p></div>
+<div class="two"><div><h3>What the numbers say</h3>
+<p>The <em>leak</em> is how much a neutron's top speed differs from light's, as a fraction. We fitted the experiment's four published numbers to one medium at rest in the Big Bang frame.</p>
+<p>Result: (1.1 ± 1.1) × 10<sup>−23</sup>, which is consistent with zero. The 95% limit is 2.9 × 10<sup>−23</sup>.</p>
+<p><b>The math.</b> Signal = 2 × leak × (speed ÷ c)<sup>2</sup> × direction factors. The speed squared is (1.23 × 10<sup>−3</sup>)<sup>2</sup> = 1.5 × 10<sup>−6</sup>, so a wobble test at 10<sup>−29</sup> reaches a leak near 10<sup>−23</sup>.</p></div>
+<div><h3>What this changes</h3>
+<p>Part 6 of our model says matter sees only the metric, the shared ruler-and-clock rule. Our favorite way to arrange that, from Hořava gravity, wanted a scale between 10<sup>11</sup> and 10<sup>15</sup> GeV.</p>
+<p>At 10<sup>11</sup> GeV, our own leak estimate is 2.6 × 10<sup>−20</sup>. That is about 900 times too big. To pass, the scale must fall below about 3 × 10<sup>9</sup> GeV.</p>
+<p>The 10<sup>11</sup> floor came from light arriving on time from distant bursts. It assumes matter and gravity share one scale. <b>So that simple version fails.</b> What survives is a medium whose frame touches gravity at a low scale and never touches matter directly, or an extra protecting rule such as supersymmetry.</p>
+<p><b>Adopted:</b> part 6 was tightened to this limit on January 2, 2027, as version 3.1 of the model.</p></div></div>
+<p class="small"><b>How far to trust it:</b> the leak estimate is good to a factor of ten or so, and a second published formula gives a stricter answer, about 4 × 10<sup>7</sup> GeV. The neutron limit uses a simple model of the neon nucleus and assumes the Big Bang frame. A tenfold error in either would not rescue 10<sup>11</sup> GeV.</p>
+</div></section>
+
+<section class="band alt" id="table"><div class="wrap"><h2>What neutrons say about each part of the model</h2>
+<table class="stack"><thead><tr><th>Part of the model</th><th>Neutron evidence</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>1. Quantum fields make the medium</td><td data-l="Evidence">Neutron waves split, travel two paths and recombine. One neutron's spin and path are linked more strongly than ordinary bookkeeping allows (2.051 ± 0.019, where the limit is 2).</td><td data-l="Verdict">Fits. Standard quantum theory predicts the same.</td></tr>
+<tr><td>2. Gravity is a spin-2 field that becomes Einstein's</td><td data-l="Evidence">Gravity shifts the neutron's wave by the predicted amount, to about 1%. Neutrons bouncing on a mirror sit on steps of height set by gravity and Planck's constant.</td><td data-l="Verdict">Fits ordinary gravity. One measurement is off, see below.</td></tr>
+<tr><td>3. The vacuum's weight cancels; dark energy is open</td><td data-l="Evidence">Neutron interferometers limit some proposed dark energy fields (dilatons and symmetrons) far more tightly than before.</td><td data-l="Verdict">Trims the options. Doesn't pick one.</td></tr>
+<tr><td>4. A "now" field sets the ether's frame</td><td data-l="Evidence">Neutron <em>stars</em>. A pulsar and its white dwarf companion keep the ether number c14 at or below 1.8 × 10<sup>−5</sup>. Two merging neutron stars showed that gravity waves and light travel at the same speed to about 1 part in 10<sup>15</sup>.</td><td data-l="Verdict">The strongest limits we have on this part. Zero is still allowed, and zero (with c2 also zero) is Einstein's theory.</td></tr>
+<tr><td>5. Its rest frame may be the Big Bang's</td><td data-l="Evidence">A helium and potassium compass ran for 143 days looking for a preferred direction. Any pull on the neutron's spin is below 3.7 × 10<sup>−33</sup> GeV.</td><td data-l="Verdict">No direction found.</td></tr>
+<tr><td>6. Matter sees only the metric</td><td data-l="Evidence">The neon-21 result above.</td><td data-l="Verdict">Tightened to this limit in version 3.1. It needs about 350 times better hiding.</td></tr>
+</tbody></table>
+<p><b>Bottom line:</b> no neutron experiment proves the medium. All of them match Einstein plus standard quantum theory. Their value to us is that they show which versions of the medium are still alive.</p>
+</div></section>
+
+<section class="band" id="odd"><div class="wrap"><h2>Two neutron puzzles that are still open</h2>
+<div class="two"><div><h3>The bouncing neutron reads gravity slightly high</h3>
+<p>The qBounce experiment in France drops very slow neutrons onto a mirror. They can only hover at certain heights, like rungs on a ladder. Jumping from rung 1 to rung 6 should take 972.34 vibrations per second. They measured 972.81 ± 0.12.</p>
+<p>Read as gravity, that is 9.8120 instead of the local 9.8049 m/s<sup>2</sup>, a 3.9 sigma gap. A later analysis of the data makes the gap larger.</p>
+<p><b>Most likely cause:</b> how the neutron's wave meets the mirror's surface. Our model doesn't predict the gap, because in it a neutron falls like everything else. We should not claim it.</p></div>
+<div><h3>Two clocks for one lifetime</h3>
+<p>A free neutron decays in about 15 minutes. Counting neutrons left in a bottle gives 878.4 ± 0.5 seconds. Counting protons made in a beam gives 888.0 ± 2.0. They differ by 9.6 seconds, or 4.7 sigma.</p>
+<p>A Japanese beam experiment that counts electrons got 877.2, with an error of about 4 seconds. That agrees with the bottles, so the proton count is the one under suspicion.</p>
+<p><b>For us:</b> both measurements happen in the same medium, so a medium alone doesn't explain it.</p></div></div>
+</div></section>
+
+<section class="band alt" id="next"><div class="wrap"><h2>What we can do with this</h2>
+<div class="two"><div><h3>1. Use data that already exists</h3>
+<p>This is the best value. The neon-21 team published its four numbers, and our script already turned them into a limit. Next, drop the Big Bang frame assumption and scan every direction the medium could be flowing. That needs a laptop, not a reactor.</p>
+<h3>2. Work out the surviving version of part 6</h3>
+<p>Write down a medium that shows its frame to gravity at or below about 3 × 10<sup>9</sup> GeV and never to matter. If none holds together, the model loses its ether frame and becomes an interpretation of Einstein's theory. That is a real way to fail.</p></div>
+<div><h3>3. Neutron beam time</h3>
+<p>The nearest working choice is the NIST Center for Neutron Research in Maryland. Its reactor is back at 20 megawatts and users returned in October 2026. It takes outside proposals, reviewed by experts. The last call closed September 15, 2026, and calls have run about twice a year.</p>
+<p>Its neutron interferometer, the tool most like our question, was not on that call's list, so that route means working with NIST staff. Brookhaven's own neutron reactor closed in 1999.</p>
+<h3>4. A safe home version</h3>
+<p>Protons in a water bottle wobble too, at about 2,129 per second in Earth's field. That is a sound you can hear through a coil and amplifier. It teaches the same spin physics with no radiation.</p>
+<p><b>Honest limit:</b> reading it to 0.1 wobbles per second is about 10,000 times too coarse even for the free-neutron limit, and Earth's field drifts more than that daily. Don't build a neutron source at home.</p></div></div>
+<h3 style="margin-top:28px">And propulsion?</h3>
+<p>Magnets can hold, steer and bounce neutrons, but the push always lands back on the magnet. That is ordinary action and reaction, not a push against space. The neutron results also make a grip on the medium less likely: whatever it is, matter hardly feels it, if at all.</p>
+</div></section>
+
+<section class="band" id="sources"><div class="wrap"><h2>Sources and checks</h2>
+<p>Checked January 2, 2027. Calculated numbers come from <code>neutron_numbers.py</code>. Neutron properties are from the Particle Data Group's 2026 tables. The leak limit is our own fit to published values, and nobody outside this project has reviewed it.</p>
+<ul>
+<li>Medium searches: <a href="https://arxiv.org/abs/1106.0738">neon-21 test</a> (Smiciklas and others, 2011), <a href="https://arxiv.org/abs/1006.5425">143-day spin compass</a> (Brown and others, 2010), <a href="https://arxiv.org/abs/0905.3221">free neutron limit</a> (Altarev and others, 2009)</li>
+<li>Shielding: <a href="https://arxiv.org/abs/2307.13039">Hořava gravity review</a> with the 10<sup>11</sup> to 10<sup>15</sup> GeV window, <a href="https://arxiv.org/abs/1010.5249">how the leak scales</a> (Pospelov and Shang)</li>
+<li>Spin: <a href="https://arxiv.org/abs/1806.10604">quark share of the proton's spin</a></li>
+<li>Neutron waves and gravity: <a href="https://arxiv.org/abs/1407.2526">review of interferometer tests</a>, <a href="https://arxiv.org/abs/2301.08583">qBounce measurement</a>, <a href="https://arxiv.org/abs/2510.15341">later analysis of the gap</a></li>
+<li>Dark energy fields: <a href="https://arxiv.org/abs/2310.18109">interferometer limits</a></li>
+<li>Lifetime: <a href="https://arxiv.org/abs/2412.19519">electron-counting beam result</a></li>
+<li>Neutron stars: <a href="https://arxiv.org/abs/2605.01436">pulsar limits on the ether</a>, <a href="https://arxiv.org/abs/1710.05834">gravity waves and light arriving together</a></li>
+<li>Beam time: <a href="https://www.nist.gov/ncnr/call-proposals">NIST call for proposals</a></li>
+</ul></div></section>
+<footer><div class="wrap">Part of a study of space as a physical medium. Observations and model claims are kept apart on purpose.</div></footer>
+<script>{
+const $=i=>document.getElementById(i);
+const sci=(v,p=1)=>{let [a,b]=v.toExponential(p).split('e');return a+' × 10<sup>'+String(+b).replace('-','−')+'</sup>'};
+$('field').innerHTML=[40,110,450,520].map(x=>`<path d="M${x} 345V60m-9 15 9-15 9 15"/>`).join('');
+const arrow=(x1,y1,x2,y2,w,c)=>{const a=Math.atan2(y2-y1,x2-x1),k=w*2.1,p=(d,s)=>`${x2-d*Math.cos(a)+s*Math.sin(a)},${y2-d*Math.sin(a)-s*Math.cos(a)}`;return `<path d="M${x1} ${y1}L${p(k,0)}" stroke="${c}" stroke-width="${w}" fill="none"/><polygon points="${x2},${y2} ${p(k*1.3,k*.75)} ${p(k*1.3,-k*.75)}" fill="${c}"/>`};
+let T=()=>50e-6*Math.pow(20000,$('B').value/100),ph=.6,last=0;
+const draw=()=>{const X=92*Math.cos(ph),Z=20*Math.sin(ph),tx=280+X,ty=52+Z;
+$('back').innerHTML=arrow(280-X*.75,215+122,280-X*.1,215+20,13,'#d9b91e');
+$('qs').innerHTML=[['up',280,168,'#ff6a3d'],['down',228,250,'#08305f'],['down',332,250,'#08305f']].map(([n,x,y,c])=>{const l=Math.hypot(X,163),u=X/l*40,v=-163/l*40;return `<circle cx="${x}" cy="${y}" r="36" fill="${c}"/>`+arrow(x-u*.6,y-v*.6+4,x+u*.7,y+v*.7+4,5,'#fff')+`<text x="${x}" y="${y+56}" text-anchor="middle">${n}</text>`}).join('');
+$('front').innerHTML=arrow(280+X*.66,215-108,tx,ty,13,'#ffe04a')};
+const lab=()=>{const b=T(),f=b*29.16469e6;$('bv').textContent=b<1e-3?Math.round(b*1e6)+' microtesla'+($('B').value==0?' (Earth)':''):b<.9995?(b*1e3).toPrecision(3)*1+' millitesla':'1 tesla (strong magnet)';$('fv').textContent=f<1e4?Math.round(f).toLocaleString('en-US'):f<1e6?(f/1e3).toFixed(0)+' thousand':(f/1e6).toFixed(1)+' million'};
+$('B').addEventListener('input',lab);lab();draw();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const go=t=>{const d=Math.min(60,t-last)/1000;last=t;ph-=d*(.8+$('B').value*.05);draw();requestAnimationFrame(go)};requestAnimationFrame(go)}
+const LIM=2.8803e-23,L0=3.871366e-04,MP=1.22089e19,lo=-27,hi=-10,px=v=>(Math.log10(v)-lo)/(hi-lo)*100;
+$('lad').style.setProperty('--ok',px(LIM)+'%');[['l1','t1',LIM],['l2','t2',1e-20]].forEach(([a,b,v])=>{$(a).style.left=px(v)+'%';$(b).style.left=px(v)+'%'});
+const leak=()=>{const m=Math.pow(10,$('M').value/10),l=L0*(m/MP)**2,r=l/LIM;$('mv').innerHTML=sci(m,0)+' GeV';$('lv').innerHTML=sci(l);$('dot').style.left=px(l)+'%';
+$('verdict').innerHTML=r<=1?`Passes. The leak is ${1/r<1.5?'just under':'about '+Number((1/r).toPrecision(2)).toLocaleString('en-US')+' times below'} what neutrons would have noticed.`:`Fails. The leak is about ${Number(r.toPrecision(2)).toLocaleString('en-US')} times bigger than neutrons allow.`+(m>=.99e11?' This is inside the 10<sup>11</sup> to 10<sup>15</sup> GeV window the model wanted.':'')};
+$('M').addEventListener('input',leak);leak();
+}</script></body></html>
