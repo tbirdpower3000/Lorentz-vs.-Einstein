@@ -1,0 +1,349 @@
+{
+ "sand": {
+  "area_ratio": 9999.999999999998,
+  "grains": 1000000000000.0
+ },
+ "pairs": {
+  "10": 45,
+  "1000": 499500,
+  "10000": 49995000,
+  "1000000": 499999500000
+ },
+ "area_1d": [
+  {
+   "block": 1,
+   "cluster": 1.0,
+   "ghz": 1.0,
+   "random": 1.0
+  },
+  {
+   "block": 2,
+   "cluster": 2.0,
+   "ghz": 1.0,
+   "random": 1.999
+  },
+  {
+   "block": 3,
+   "cluster": 2.0,
+   "ghz": 1.0,
+   "random": 2.988
+  },
+  {
+   "block": 4,
+   "cluster": 2.0,
+   "ghz": 1.0,
+   "random": 3.956
+  },
+  {
+   "block": 5,
+   "cluster": 2.0,
+   "ghz": 1.0,
+   "random": 4.831
+  },
+  {
+   "block": 6,
+   "cluster": 2.0,
+   "ghz": 1.0,
+   "random": 5.28
+  }
+ ],
+ "area_2d": [
+  {
+   "region": "1x1 corner",
+   "size": 1,
+   "boundary_bonds": 2,
+   "cluster": 1.0,
+   "random": 1.0,
+   "volume_max": 1
+  },
+  {
+   "region": "2x2 corner",
+   "size": 4,
+   "boundary_bonds": 4,
+   "cluster": 3.0,
+   "random": 3.997,
+   "volume_max": 4
+  },
+  {
+   "region": "1x1 centre",
+   "size": 1,
+   "boundary_bonds": 4,
+   "cluster": 1.0,
+   "random": 1.0,
+   "volume_max": 1
+  },
+  {
+   "region": "2x2 centre",
+   "size": 4,
+   "boundary_bonds": 8,
+   "cluster": 4.0,
+   "random": 3.997,
+   "volume_max": 4
+  },
+  {
+   "region": "2x4 half",
+   "size": 8,
+   "boundary_bonds": 4,
+   "cluster": 4.0,
+   "random": 7.281,
+   "volume_max": 8
+  },
+  {
+   "region": "3x3 corner",
+   "size": 9,
+   "boundary_bonds": 6,
+   "cluster": 5.0,
+   "random": 6.819,
+   "volume_max": 7
+  }
+ ],
+ "qfi": [
+  {
+   "N": 4,
+   "product": 4.0,
+   "ghz": 16.0,
+   "cluster_1d": 4.0,
+   "random": 3.605
+  },
+  {
+   "N": 8,
+   "product": 8.0,
+   "ghz": 64.0,
+   "cluster_1d": 8.0,
+   "random": 8.883
+  },
+  {
+   "N": 12,
+   "product": 12.0,
+   "ghz": 144.0,
+   "cluster_1d": 12.0,
+   "random": 12.183
+  }
+ ],
+ "ghz_pairs": {
+  "N": 12,
+  "diag": 12.000000000000002,
+  "offdiag": 132.00000000000003,
+  "ordered_pairs": 132
+ },
+ "no_signal": {
+  "N": 8,
+  "alice_qubits": 4,
+  "settings": 200,
+  "max_trace_distance": {
+   "GHZ": 6.93889390390723e-16,
+   "cluster": 6.684172656078641e-16,
+   "random": 6.89366148328682e-16
+  },
+  "ghz_conditional_trace_distance": 1.0
+ },
+ "dephasing": {
+  "rows": [
+   {
+    "N": 1,
+    "ghz_F": 0.18393972058162708,
+    "prod_F": 0.18393972058162708,
+    "ratio": 1.0,
+    "ghz_tbest": 0.500003336,
+    "prod_tbest": 0.500003336
+   },
+   {
+    "N": 2,
+    "ghz_F": 0.3678794411632378,
+    "prod_F": 0.36787944116325416,
+    "ratio": 0.9999999999999555,
+    "ghz_tbest": 0.25000166966666665,
+    "prod_tbest": 0.500003336
+   },
+   {
+    "N": 4,
+    "ghz_F": 0.7357588819347743,
+    "prod_F": 0.7357588823265083,
+    "ratio": 0.9999999994675783,
+    "ghz_tbest": 0.12499583666666667,
+    "prod_tbest": 0.500003336
+   },
+   {
+    "N": 9,
+    "ghz_F": 1.6554574834645057,
+    "prod_F": 1.6554574852346435,
+    "ratio": 0.9999999989307259,
+    "ghz_tbest": 0.05555815133333333,
+    "prod_tbest": 0.500003336
+   },
+   {
+    "N": 20,
+    "ghz_F": 3.678794409686921,
+    "prod_F": 3.6787944116325413,
+    "ratio": 0.9999999994711256,
+    "ghz_tbest": 0.02499917,
+    "prod_tbest": 0.500003336
+   },
+   {
+    "N": 100,
+    "ghz_F": 18.393972048757696,
+    "prod_F": 18.39397205816271,
+    "ratio": 0.9999999994886904,
+    "ghz_tbest": 0.004999836666666667,
+    "prod_tbest": 0.500003336
+   }
+  ],
+  "analytic": "both = N/(2 e gamma)",
+  "optimal_state_gain_max": 1.6487212707001282
+ },
+ "sizing": {
+  "T_fit_robinson": 0.003217455928205175,
+  "G_best": 8.413951416451951,
+  "G_clock": 1.2589254117941673,
+  "f0": 429228004229873.0,
+  "tau_s": 31557600.0,
+  "rows": [
+   {
+    "scenario": "today (Robinson-like: T fitted, Tc 1 s)",
+    "target": "Ca+ entangled pair (2015)",
+    "delta": 2.2e-19,
+    "N_sql": 8695.401162811408,
+    "N_best_squeeze": 122.82580608027466,
+    "N_heisenberg": 93.24913491722809
+   },
+   {
+    "scenario": "today (Robinson-like: T fitted, Tc 1 s)",
+    "target": "Yb+ best (2022)",
+    "delta": 3.9e-21,
+    "N_sql": 27669784.10782854,
+    "N_best_squeeze": 390846.0890391383,
+    "N_heisenberg": 5260.20761071543
+   },
+   {
+    "scenario": "today (Robinson-like: T fitted, Tc 1 s)",
+    "target": "midway",
+    "delta": 1e-25,
+    "N_sql": 4.208574162800719e+16,
+    "N_best_squeeze": 594476901428529.4,
+    "N_heisenberg": 205148096.8179018
+   },
+   {
+    "scenario": "today (Robinson-like: T fitted, Tc 1 s)",
+    "target": "project benchmark eps",
+    "delta": 1e-30,
+    "N_sql": 4.20857416280072e+26,
+    "N_best_squeeze": 5.944769014285294e+24,
+    "N_heisenberg": 20514809681790.176
+   },
+   {
+    "scenario": "good laser (T 1 s, Tc 1.5 s)",
+    "target": "Ca+ entangled pair (2015)",
+    "delta": 2.2e-19,
+    "N_sql": 0.13502248468164169,
+    "N_best_squeeze": 0.0019072432898106957,
+    "N_heisenberg": 0.3674540579196829
+   },
+   {
+    "scenario": "good laser (T 1 s, Tc 1.5 s)",
+    "target": "Yb+ best (2022)",
+    "delta": 3.9e-21,
+    "N_sql": 429.65734770489524,
+    "N_best_squeeze": 6.069071349561979,
+    "N_heisenberg": 20.728177626238523
+   },
+   {
+    "scenario": "good laser (T 1 s, Tc 1.5 s)",
+    "target": "midway",
+    "delta": 1e-25,
+    "N_sql": 653508825859.1458,
+    "N_best_squeeze": 9231057522.683767,
+    "N_heisenberg": 808398.9274233023
+   },
+   {
+    "scenario": "good laser (T 1 s, Tc 1.5 s)",
+    "target": "project benchmark eps",
+    "delta": 1e-30,
+    "N_sql": 6.535088258591456e+21,
+    "N_best_squeeze": 9.231057522683766e+19,
+    "N_heisenberg": 80839892742.33023
+   },
+   {
+    "scenario": "future (T 30 s, Tc 31 s)",
+    "target": "Ca+ entangled pair (2015)",
+    "delta": 2.2e-19,
+    "N_sql": 0.0031005163149117718,
+    "N_best_squeeze": 4.3795957025282634e-05,
+    "N_heisenberg": 0.055682280080037776
+   },
+   {
+    "scenario": "future (T 30 s, Tc 31 s)",
+    "target": "Yb+ best (2022)",
+    "delta": 3.9e-21,
+    "N_sql": 9.86620576211241,
+    "N_best_squeeze": 0.13936386061957132,
+    "N_heisenberg": 3.1410516968226436
+   },
+   {
+    "scenario": "future (T 30 s, Tc 31 s)",
+    "target": "midway",
+    "delta": 1e-25,
+    "N_sql": 15006498964.17297,
+    "N_best_squeeze": 211972432.00236785,
+    "N_heisenberg": 122501.01617608308
+   },
+   {
+    "scenario": "future (T 30 s, Tc 31 s)",
+    "target": "project benchmark eps",
+    "delta": 1e-30,
+    "N_sql": 1.500649896417297e+20,
+    "N_best_squeeze": 2.1197243200236795e+18,
+    "N_heisenberg": 12250101617.60831
+   }
+  ],
+  "check_robinson_model": 1.25e-15,
+  "sql_1e5_goodlaser": 2.556381868694788e-22,
+  "hl_1e5_goodlaser": 8.083989274233024e-25
+ },
+ "decades": {
+  "gap_to_eps": 9.5910646070265,
+  "best_squeeze": 0.925,
+  "clock_squeeze": 0.10000000000000002
+ },
+ "grain": {
+  "rows": [
+   {
+    "sens": "Yb+ today 3.9e-21",
+    "electron_l": 1.1447853406306728e-20,
+    "nucleon_l": 1.7075341100752262e-25
+   },
+   {
+    "sens": "benchmark 1e-30",
+    "electron_l": 1.8331236309831743e-25,
+    "nucleon_l": 2.7342428460555838e-30
+   }
+  ],
+  "k_e": 18897261246.2577,
+  "k_n": 1266932679419849.0,
+  "lP": 1.616255e-35,
+  "matter_bound_uhecr": 1.8e-36,
+  "light_bound_lhaaso": 9.3e-28,
+  "electron_at_lP": 7.773851689571191e-51,
+  "uhecr_k": 5.0677307176793955e+26
+ },
+ "valentini": {
+  "rows": [
+   {
+    "source": "photon-pair source 1e6/s",
+    "day": 8.505172717997147e-06,
+    "year": 4.4502870563333434e-07
+   },
+   {
+    "source": "time-domain cluster 1.2e7 modes/s",
+    "day": 2.4552318791199567e-06,
+    "year": 1.2846872149725816e-07
+   },
+   {
+    "source": "1000 parallel cluster lines",
+    "day": 7.764124921874269e-08,
+    "year": 4.062537680211727e-09
+   }
+  ],
+  "M_for_1e6": 6250000000000.0,
+  "relax_time_electron_1nm": 3.8e-15
+ }
+}
