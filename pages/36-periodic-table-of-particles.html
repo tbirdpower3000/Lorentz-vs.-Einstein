@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Periodic table of particles</title>
+<meta name="claude:search" content="Periodic-table-style wall chart of the 17 Standard Model particles, with two striped boxes for the graviton and the time-field ripple that a space-as-a-medium model would add. Tap a box for mass, charge, spin, lifetime and discovery; highlight by force or by what you can see at home; mix three quarks into a proton or neutron; read a mass ladder and how the medium idea fits. Quantum particle chart, Standard Model table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170b1c);--ink:light-dark(#241329,#f3eaf6);--soft:light-dark(#66536d,#bfaac7);--rule:light-dark(#e0d5e4,#402a49);--alt:light-dark(#f7f1f9,#211128);--link:light-dark(#8a1c6a,#ff9fd8);--field:#2b1233;
+--quark:#ff8f70;--lepton:#7ed3e2;--force:#ffd550;--higgs:#d5b0ff;--dark:#241329}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.12;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(31px,4vw,48px)}h2{font-size:clamp(25px,3vw,35px)}h3{font-size:20px}
+p{max-width:68ch;margin:.55em 0}a{color:var(--link);text-underline-offset:2px}li{margin:.35em 0;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}.band{padding-block:clamp(30px,4vw,60px)}.alt{background:var(--alt)}
+button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #ff5fb8;outline-offset:2px}
+header{background:var(--field);color:#fbf3fd;padding:clamp(22px,3vw,42px) 0}header p{color:#e5d3ea}header a{color:#ffc1e6}
+.hero{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:14px clamp(20px,3vw,40px);align-items:start}
+.top{grid-column:1/-1}.top p{margin-bottom:0}
+@media(max-width:940px){.hero{grid-template-columns:minmax(0,1fr)}.hero>.left{display:contents}#say{order:1;min-height:0}#views{order:2;margin:0}#vsay{order:3}}
+#pt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#pt .h{font-size:14px;line-height:1.2;color:#e5d3ea;align-self:end;padding:2px}
+#pt button{border:0;border-radius:6px;text-align:left;padding:7px 9px 8px;color:var(--dark);min-height:108px;display:flex;flex-direction:column;line-height:1.2;font-size:13.5px}
+#pt button b{font:700 clamp(25px,3vw,36px)/1.1 Literata,serif}#pt button b sub{font-size:.55em;line-height:0;vertical-align:-.12em}
+#pt .m{margin-top:auto;font-size:13px}
+.quark{background:var(--quark)}.lepton{background:var(--lepton)}.force{background:var(--force)}.higgs{background:var(--higgs)}
+#pt .medium{background:transparent;color:#fbf3fd;box-shadow:inset 0 0 0 2px #ff9fd8;border-radius:6px;background:repeating-linear-gradient(135deg,#43214e 0 8px,#381a42 8px 16px)}
+#pt button.off{opacity:.2}#pt button[aria-pressed=true]{outline:4px solid #fff;outline-offset:0}
+@media(max-width:600px){#pt{gap:4px}#pt button{padding:5px;min-height:84px;font-size:13px;hyphens:manual}#pt .m{display:none}#pt .h{font-size:13px}#pt button b{font-size:24px}#pt button span{font-size:13px;letter-spacing:-.02em;overflow-wrap:normal}}
+@media(max-width:600px){#pt{margin-inline:-8px}}
+#views{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 8px}#views button{min-height:44px;border:1px solid #80588d;border-radius:22px;background:transparent;color:#fbf3fd;padding:0 15px;font-size:15px}#views button[aria-pressed=true]{background:#fbf3fd;color:var(--dark)}
+#vsay{min-height:3.2em;font-size:15.5px;margin:0}
+#say{border-radius:10px;padding:18px 20px;color:var(--dark);min-height:420px}#say.medium{background:#43214e;color:#fbf3fd;box-shadow:inset 0 0 0 2px #ff9fd8}
+#say p{color:inherit;font-size:15.5px}#say h2{font-size:30px;margin:0}#say dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;margin:12px 0;font-size:15px}#say dt{opacity:.78}#say dd{margin:0;font-weight:600}
+nav{display:flex;gap:20px;overflow-x:auto;white-space:nowrap;padding-block:13px;font-size:15px}nav a{flex:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:clamp(20px,4vw,56px)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 7.6em;gap:12px;align-items:center;font-size:15px;min-height:30px}
+.tr{position:relative;height:16px;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px calc(100%/14))}
+.tr i{position:absolute;top:0;width:16px;height:16px;border-radius:8px;margin-left:-8px;border:1.5px solid var(--dark)}.row>:last-child{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.row{grid-template-columns:5.2em minmax(0,1fr) 6.6em;gap:8px;font-size:13.5px}}
+.pick{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.pick button{width:84px;height:84px;border-radius:50%;border:2px solid var(--dark);background:var(--quark);color:var(--dark);font:700 36px/1 Literata,serif}.pick button small{display:block;font:500 13px Inter,sans-serif;margin-top:4px}
+.ans{border-top:3px solid var(--ink);padding-top:12px}.ans b{font:700 30px/1.1 Literata,serif;display:block}
+.fit{display:grid;gap:26px}.fit article{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:8px clamp(16px,3vw,44px);border-top:2px solid var(--ink);padding-top:14px}
+@media(max-width:760px){.fit article{grid-template-columns:minmax(0,1fr)}}
+.tag{font-size:14.5px;color:var(--soft)}
+.eq{font:17px/1.7 "Cambria Math","STIX Two Math",Georgia,serif;border:1px solid var(--rule);background:var(--bg);border-radius:8px;padding:10px 14px;overflow-x:auto;white-space:nowrap;margin:.7em 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule)}th{color:var(--soft);font-weight:600}
+@media(max-width:600px){table{font-size:14px}}
+footer{background:var(--field);color:#e5d3ea;padding:26px 0;font-size:14.5px}footer a{color:#ffc1e6}
+</style></head><body>
+<header><div class="wrap hero">
+<div class="top"><h1>17 known particles, and the one new box the medium adds</h1>
+<p>Everything ever seen in a lab is built from these 17. The striped boxes are not found yet. Most physicists expect the graviton; only an ether-type theory adds the "now" ripple. Tap any box.</p></div>
+<div class="left"><div id="pt" role="group" aria-label="Table of particles"></div>
+<div id="views" role="group" aria-label="Highlight"></div><p id="vsay" aria-live="polite"></p></div>
+<div id="say" aria-live="polite"></div>
+</div></header>
+<div class="wrap"><nav aria-label="Sections"><a href="#read">How to read it</a><a href="#medium">Where the medium fits</a><a href="#mix">Build a proton</a><a href="#mass">The mass ladder</a><a href="#gaps">Empty seats</a><a href="#sources">Sources</a></nav></div>
+
+<section class="band alt" id="read"><div class="wrap"><h2>It works like the chemistry table, with one big difference</h2>
+<div class="two"><div><h3>What is the same</h3><ul>
+<li><b>A row is a job.</b> The electron, muon and tau have the same charge and the same spin, and feel the same forces.</li>
+<li><b>A column is a weight class.</b> Column 1 makes the everyday world. Columns 2 and 3 are heavier copies. The heavier quarks and charged leptons fall apart within a few millionths of a second.</li>
+<li><b>Gaps led to discoveries.</b> Charm, bottom, top, W, Z and Higgs were all predicted before they were found.</li></ul></div>
+<div><h3>What is different</h3><ul>
+<li><b>Chemistry's table has an explanation.</b> Its columns repeat because electrons fill shells.</li>
+<li><b>This one doesn't.</b> Nobody knows why there are three columns. We only know that it stops there: decays of the Z particle count 2.996 ± 0.007 kinds of light neutrino.</li>
+<li><b>Each matter box hides a twin.</b> Every quark and lepton has an antiparticle with opposite charge. Whether a neutrino is its own antiparticle is unknown. Counting twins and the strong force's "colors", the 17 become 61.</li></ul></div></div>
+<p><b>Spin</b> is built-in rotation that comes only in fixed steps. Matter has spin ½, and no two identical matter particles can share one state, which is why solid things take up room. Force carriers have spin 1 and can pile up, which is how lasers work.</p></div></section>
+
+<section class="band" id="medium"><div class="wrap"><h2>Where the medium idea fits</h2>
+<p>In this project's model (version 3), space is a physical medium and particles are ripples in its fields. That picture uses the same math as standard quantum theory, so it changes none of the 17 numbers. It matters in four places.</p>
+<div class="fit">
+<article><div><h3>All 17 boxes: ripples</h3><p class="tag">Same predictions as standard physics</p></div><div><p>Think of one pond with many kinds of wave. Each box is one kind. A massless particle is a wave that can have any pitch, however low. A particle with mass has a lowest pitch, set by its mass:</p><div class="eq">f = mc² / h &nbsp;&nbsp; (m = mass, c = light speed, h = Planck's constant)</div><p>For an electron that is 1.24 × 10²⁰ beats a second. The box details give this pitch for each particle that has a measured mass. Quark pitches are nominal, because no quark has been seen alone.</p></div></article>
+<article><div><h3>Every box: one top speed</h3><p class="tag">Required rule, can be broken by experiment</p></div><div><p>If space had a grain that particles could feel, each box would get a slightly different top speed, off by 0.04 to 0.6%. Tests hold the mismatch below about 1 part in 10²⁰. So the model needs a rule that matter never feels the grain. One confirmed mismatch would break that rule.</p></div></article>
+<article><div><h3>Graviton: gravity's ripple</h3><p class="tag">Expected by most physicists, not unique to the medium</p></div><div><p>In version 3, gravity is a stretch-and-squeeze field. Its waves have been measured since 2015. In 2017, gravitational waves and light from the same collision matched in speed to a few parts in 10¹⁵. A single graviton has never been caught, and may be impossible to catch in practice. Its mass, if any, is below 1.76 × 10⁻²³ eV.</p></div></article>
+<article><div><h3>"Now" ripple: the new box</h3><p class="tag">Only in ether-type theories, never seen</p></div><div><p>The model has a field that sets one true "now". If that field is springy, it can ripple, and the ripple would be a new spin-0 box (physicists call the field the khronon). Two stiffness numbers control it: c₁₄, held to about 1.8 × 10⁻⁵ by pulsar orbits, and c₂, held to about 0.095 by Big Bang helium. Its speed would be</p><div class="eq">v/c = √[ c₂(2 − c₁₄) / ( c₁₄(2 + 3c₂) ) ]</div><p>With both numbers at their limits, that is about 68 times light speed. It can't be slower than light, or fast cosmic rays would lose their energy to it. If both numbers are zero, the box disappears and the model becomes Einstein's general relativity.</p></div></article>
+</div>
+<p style="margin-top:26px"><b>What the medium does not explain.</b> It gives no reason for three columns, for any particle's mass, or for the charges. A medium theory that predicted even one of these numbers would be a real step forward.</p></div></section>
+
+<section class="band alt" id="mix"><div class="wrap"><h2>Build a proton from three quarks</h2>
+<div class="two"><div><p>Quarks are never found alone. Tap each one to change it, and see what the trio makes. The number of protons in an atom is its place in the chemistry table, so this is where the two tables meet.</p><div class="pick" id="pick"></div></div><div class="ans" id="ans" aria-live="polite"></div></div>
+<p>The quarks' own masses add up to only 1% of a proton. The rest is the energy of the quarks' motion and the gluon field holding them in. Most of your weight is trapped energy, E = mc².</p></div></section>
+
+<section class="band" id="mass"><div class="wrap"><h2>The masses span more than a trillion to one, and nobody knows why</h2>
+<p>Each step to the right is ten times heavier. The unit is the electronvolt (eV): one electron's energy from a one-volt push. Mass is quoted as energy, using E = mc².</p>
+<div id="ladder" style="margin:18px 0"></div>
+<p class="tag">The photon and gluon have no mass in the theory, so they can't sit on this scale. The photon's measured limit is below 10⁻¹⁸ eV. For neutrinos, only the heaviest is shown: oscillations put it at 0.05 eV or more, and the direct lab limit is 0.45 eV. Quark masses depend on the definition used, because quarks can't be weighed alone.</p>
+<div class="two" style="margin-top:26px"><div><h3>The Higgs sets mass, but not how much</h3><p>A particle's mass comes from how strongly it grips the Higgs field. The top quark's grip is 0.99, almost exactly 1. The electron's is 0.0000029. These are measured, not predicted.</p></div>
+<div><h3>A curious pattern</h3><p>Take the electron, muon and tau masses. Divide their sum by the square of the sum of their square roots. The result is 0.666665 ± 0.000005, which fits 2/3. Yoshio Koide noticed this in the early 1980s. The same sum gives 0.85 and 0.73 for the two quark rows, so it may be chance.</p></div></div></div></section>
+
+<section class="band alt" id="gaps"><div class="wrap"><h2>Empty seats</h2>
+<div class="two"><div><h3>Predicted, then found</h3><table><thead><tr><th>Box</th><th>Predicted</th><th>Found</th></tr></thead><tbody>
+<tr><td>Neutrino</td><td>1930</td><td>1956</td></tr><tr><td>Charm</td><td>1970</td><td>1974</td></tr><tr><td>Bottom and top</td><td>1973</td><td>1977 and 1995</td></tr><tr><td>W and Z</td><td>1960s</td><td>1983</td></tr><tr><td>Higgs</td><td>1964</td><td>2012</td></tr><tr><td>Graviton</td><td>1930s</td><td>not found</td></tr><tr><td>"Now" ripple</td><td>2000s</td><td>not found</td></tr></tbody></table></div>
+<div><h3>What the table still misses</h3><ul>
+<li><b>Dark matter.</b> Galaxies act as if they hold about five times more matter than we can see. None of the 17 fits. It may be a new box, or gravity may work differently.</li>
+<li><b>Neutrino mass.</b> The original table gave neutrinos no mass, but they have some. That probably needs an extra box, such as a neutrino that feels only gravity. In results from the MicroBooNE experiment, a simple light version didn't show up.</li>
+<li><b>Gravity.</b> There is no tested quantum theory of it, so the graviton stays striped.</li>
+<li><b>Missing antimatter.</b> The table treats matter and antimatter almost equally, yet the universe is nearly all matter.</li></ul></div></div></div></section>
+
+<section class="band" id="sources"><div class="wrap"><h2>Sources and checks</h2><ul>
+<li>Masses, widths, lifetimes and limits: <a href="https://pdg.lbl.gov">Particle Data Group, Review of Particle Physics 2026</a>, read from its database by a script. Pitches, lifetimes from widths, the mass pattern and the ripple speed are calculated by the same script.</li>
+<li>Top, W, Z and Higgs lifetimes are ħ divided by the measured width. The Higgs width (3.0 MeV, +1.5 −0.7) is measured indirectly, so its lifetime is rough.</li>
+<li>Gravitational-wave speed: <a href="https://arxiv.org/abs/1710.05834">GW170817 and GRB 170817A, 2017</a>.</li>
+<li>Light sterile neutrino result: <a href="https://news.fnal.gov/2025/12/microboone-finds-no-evidence-for-a-sterile-neutrino/">MicroBooNE, December 2025</a>.</li>
+<li>Limits on c₁₄, c₂ and the top-speed rule, from this project: <a href="https://claude.ai/artifact/N2raY6gq99tkHYM9goA4vb">Upgrading the medium</a> and <a href="https://claude.ai/artifact/5eFWvARZqNgNCHEyKbcYBq">Where the ether theories contradict</a>.</li>
+<li>Particles as moving clocks: <a href="https://claude.ai/artifact/9BEifQAU9crTRAkbzvMbJu">Waves and particles in the medium</a>.</li></ul></div></section>
+<footer><div class="wrap">See three of the 17 yourself with the <a href="https://claude.ai/artifact/Sg48myVX1iA1VsqNRXHRBC">home cloud chamber</a> and the <a href="https://claude.ai/artifact/9VUSaAKq12AfcPV56ne8Sb">Pi muon counter</a>. Everything else is on <a href="https://claude.ai/artifact/P7JpRmnM8y89mYBwqaKAZS">the big picture</a>.</div></footer>
+<script>{
+const $=i=>document.getElementById(i), NO='not measurable alone';
+// id, symbol, name, kind, charge, spin, mass text, short mass, eV, lifetime, pitch, found, feels, text
+const P=[
+['u','u','up','quark','+2/3','½','2.16 ± 0.07 MeV','2.16 MeV',2.16e6,'never alone','5.2 × 10²⁰ per second','1968','strong, electric, weak','Two ups and a down make a proton. With the down quark and the electron, it builds every atom.'],
+['c','c','charm','quark','+2/3','½','1.273 ± 0.005 GeV','1.27 GeV',1.2729e9,'about 10⁻¹² s, inside other particles','3.1 × 10²³ per second','1974','strong, electric, weak','A heavy copy of the up quark. It was predicted four years before it was found.'],
+['t','t','top','quark','+2/3','½','172.6 ± 0.3 GeV','172.6 GeV',172.6e9,'4.6 × 10⁻²⁵ s','4.2 × 10²⁵ per second','1995','strong, electric, weak','The heaviest known particle, about as heavy as a whole tungsten atom. It dies before it can join with other quarks.'],
+['g','g','gluon','force','0','1','0 in theory','0',0,'never alone','none (no mass)','1979','strong','The glue. It carries the strong force and also feels it, which is why quarks can\'t get out.'],
+['H','H','Higgs','higgs','0','0','125.13 ± 0.11 GeV','125.1 GeV',125.13e9,'about 2 × 10⁻²² s','3.0 × 10²⁵ per second','2012','weak, and its own field','A ripple in the field that gives other particles their mass. Of the 17, it is the only one with no spin.'],
+['d','d','down','quark','−1/3','½','4.70 ± 0.07 MeV','4.70 MeV',4.70e6,'never alone','1.1 × 10²¹ per second','1968','strong, electric, weak','Two downs and an up make a neutron. It is slightly heavier than the up, which is why a free neutron decays (in about 15 minutes) and a proton doesn\'t.'],
+['s','s','strange','quark','−1/3','½','92.9 ± 0.7 MeV','92.9 MeV',92.9e6,'10⁻¹⁰ to 10⁻⁸ s, inside other particles','2.2 × 10²² per second','1947, in cosmic rays','strong, electric, weak','Named because particles that hold it lived strangely long. Cosmic rays make them high in the air.'],
+['b','b','bottom','quark','−1/3','½','4.186 ± 0.006 GeV','4.19 GeV',4.186e9,'about 1.5 × 10⁻¹² s, inside other particles','1.0 × 10²⁴ per second','1977','strong, electric, weak','Used to study why matter and antimatter behave slightly differently.'],
+['ph','γ','photon','force','0','1','0 in theory; below 10⁻¹⁸ eV','0',0,'no decay seen','none (no mass)','1905 to 1923','carries the electric force','Light, radio and X-rays. In the medium picture it is the medium\'s plain wave, and its speed c sets everyone\'s limit.'],
+['G','G','graviton','medium','0','2','below 1.76 × 10⁻²³ eV','not found',0,'unknown','none expected','not found','gravity','A single ripple of gravity. The waves are measured, but one graviton alone has never been seen. Standard physics expects it too.'],
+['e','e','electron','lepton','−1','½','0.510999 MeV','0.511 MeV',510998.95,'over 6.6 × 10²⁸ years','1.24 × 10²⁰ per second','1897','electric, weak','It makes chemistry, electricity and touch. You can see its thin, wandering tracks in a home cloud chamber.'],
+['m','μ','muon','lepton','−1','½','105.658 MeV','105.7 MeV',105.658e6,'2.197 millionths of a second','2.6 × 10²² per second','1937','electric, weak','A heavy electron made by cosmic rays. Those that reach you show time dilation: without it, few would survive the trip down.'],
+['ta','τ','tau','lepton','−1','½','1776.93 ± 0.09 MeV','1.777 GeV',1776.93e6,'2.9 × 10⁻¹³ s','4.3 × 10²³ per second','1975','electric, weak','Heavier than a proton, and the only lepton heavy enough to decay into particles made of quarks.'],
+['Z','Z','Z','force','0','1','91.188 ± 0.002 GeV','91.19 GeV',91.188e9,'2.6 × 10⁻²⁵ s','2.2 × 10²⁵ per second','1983','weak','A carrier of the weak force. Its decays count the kinds of light neutrino: 2.996 ± 0.007, which is why the table has three columns.'],
+['N','T','"now" ripple','medium','0','0','none expected','not found',0,'unknown','none expected','not found','gravity only','The medium model\'s own new box: a ripple in the field that sets one shared "now". If its two stiffness numbers are zero, this box does not exist.'],
+['ne','ν<sub>e</sub>','electron neutrino','lepton','0','½','below 0.45 eV (lab)','< 0.45 eV',0,'no decay seen','too small to measure yet','1956','weak','About 65 billion from the Sun cross each square centimeter of you every second. Almost none stop.'],
+['nm','ν<sub>μ</sub>','muon neutrino','lepton','0','½','not separate: a mix of the three neutrino masses','tiny',0,'no decay seen','too small to measure yet','1962','weak','Neutrinos change type as they fly. That only works if they have mass, which the original theory said they didn\'t.'],
+['nt','ν<sub>τ</sub>','tau neutrino','lepton','0','½','not separate: a mix of the three neutrino masses','tiny',0,'no decay seen','too small to measure yet','2000','weak','The last matter particle found. It took a beam experiment at Fermilab to catch the first four.'],
+['W','W','W','force','±1','1','80.363 ± 0.008 GeV','80.36 GeV',80.3625e9,'3.1 × 10⁻²⁵ s','1.9 × 10²⁵ per second','1983','weak, electric','It turns one quark into another, which starts the fusion that powers the Sun. It is so heavy that its force reaches only about 2.5 × 10⁻¹⁸ m, far less than a proton\'s width.']
+].map(a=>Object.fromEntries('id sym name kind q spin mass sm eV life pitch found feels txt'.split(' ').map((k,i)=>[k,a[i]])));
+const by=Object.fromEntries(P.map(p=>[p.id,p]));
+const KIND={quark:'Quark: matter',lepton:'Lepton: matter',force:'Force carrier',higgs:'Mass giver',medium:'Not found yet'};
+const col=['1','2','3','Forces','Mass','Medium'];
+const at=[['u','c','t','g','H',null],['d','s','b','ph',null,'G'],['e','m','ta','Z',null,'N'],['ne','nm','nt','W',null,null]];
+let h='';
+col.forEach((c,i)=>h+=`<div class="h" style="grid-column:${i+1};grid-row:1">${i<3?'Matter '+c:c}</div>`);
+at.forEach((r,y)=>r.forEach((id,x)=>{if(!id)return;const p=by[id];h+=`<button id="p-${id}" class="${p.kind}" aria-pressed="false" style="grid-column:${x+1};grid-row:${y+2}"><b>${p.sym}</b><span>${p.name}</span><span class="m">${p.q==='0'?'charge 0':'charge '+p.q}<br>${p.sm}</span></button>`}));
+$('pt').innerHTML=h;
+const show=id=>{const p=by[id];P.forEach(q=>$('p-'+q.id).setAttribute('aria-pressed',q.id===id));$('say').className=p.kind;
+$('say').innerHTML=`<h2>${p.name[0].toUpperCase()+p.name.slice(1)}</h2><div>${KIND[p.kind]}</div><p>${p.txt}</p><dl><dt>Mass</dt><dd>${p.mass}</dd><dt>Charge</dt><dd>${p.q}</dd><dt>Spin</dt><dd>${p.spin}</dd><dt>Lifetime</dt><dd>${p.life}</dd><dt>Forces</dt><dd>${p.feels}</dd><dt>Lowest pitch</dt><dd>${p.pitch}</dd><dt>Found</dt><dd>${p.found}</dd></dl>`};
+$('pt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.id.slice(2))});
+const Q='u d s c b t',V=[
+['Everything',null,'Orange is quarks, blue is leptons, yellow carries forces, violet gives mass. Striped boxes are not found yet.'],
+['Makes you','u d e g ph','Up, down and electron build every atom. Gluons hold the nucleus together, and photons hold the electrons on.'],
+['Strong force',Q+' g','Only quarks and gluons feel the strong force. It never lets them out alone.'],
+['Electric force',Q+' e m ta W','Anything with charge. The photon carries this force but has no charge itself.'],
+['Weak force',Q+' e m ta ne nm nt W Z H','All matter feels the weak force. For neutrinos it is the only one, apart from gravity.'],
+['Doesn\'t decay','e ne nm nt ph','None of these has been seen to fall apart. Up quarks, down quarks and gluons last too, but only inside protons and nuclei.'],
+['See it at home','e m ph','Your eyes detect photons. A cloud chamber shows electron and muon tracks, and two Geiger tubes can count muons.']];
+$('views').innerHTML=V.map((v,i)=>`<button id="v-${i}" aria-pressed="false">${v[0]}</button>`).join('');
+const view=i=>{const s=V[i][1]&&V[i][1].split(' ');P.forEach(p=>$('p-'+p.id).classList.toggle('off',!!s&&!s.includes(p.id)));V.forEach((v,j)=>$('v-'+j).setAttribute('aria-pressed',i===j));$('vsay').textContent=V[i][2]};
+$('views').addEventListener('click',e=>{const b=e.target.closest('button');if(b)view(+b.id.slice(2))});
+// quark mixer
+const M={u:2.16,d:4.70,s:92.9},NM={u:'up',d:'down',s:'strange'},C={u:2,d:-1,s:-1};
+const B={duu:['Proton',938.27,'The nucleus of hydrogen. No proton has ever been seen to decay.'],ddu:['Neutron',939.57,'Alone it lasts about 15 minutes. Inside most nuclei it is stable.'],uuu:['Delta++',1232,'Lasts about 10⁻²³ s. Three identical quarks sharing one state was the clue that quarks carry a hidden "color".'],ddd:['Delta−',1232,'Lasts about 10⁻²³ s.'],dsu:['Lambda',1115.68,'Lives about 10⁻¹⁰ s. The same trio also makes the heavier Sigma⁰.'],suu:['Sigma+',1189.37,'Lives about 10⁻¹⁰ s.'],dds:['Sigma−',1197.45,'Lives about 10⁻¹⁰ s.'],ssu:['Xi⁰',1314.86,'Lives about 10⁻¹⁰ s.'],dss:['Xi−',1321.71,'Lives about 10⁻¹⁰ s.'],sss:['Omega−',1672.45,'Predicted from a gap in a table of particles, then found in 1964.']};
+let trio=['u','u','d'];
+const mix=()=>{$('pick').innerHTML=trio.map((q,i)=>`<button id="q-${i}" aria-label="Quark ${i+1}: ${NM[q]}. Tap to change">${q}<small>${NM[q]}</small></button>`).join('');
+const b=B[[...trio].sort().join('')],ch=trio.reduce((a,q)=>a+C[q],0)/3,sm=trio.reduce((a,q)=>a+M[q],0);
+$('ans').innerHTML=`<b>${b[0]}</b><p>Charge ${ch>0?'+'+ch:ch<0?'−'+-ch:'0'}. Mass ${b[1]===1232?'about 1232':b[1].toFixed(2)} MeV. The quarks' own masses add to ${sm.toFixed(2)} MeV, or ${(100*sm/b[1]).toFixed(1)}% of it.</p><p>${b[2]}</p>`};
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.id.slice(2);trio[i]='uds'['uds'.indexOf(trio[i])+1]||'u';mix();$('q-'+i).focus()});
+// ladder: 0.01 eV to 1 TeV = 14 decades
+const X=v=>(Math.log10(v)+2)/14*100;
+const L=P.filter(p=>p.eV).sort((a,b)=>b.eV-a.eV);
+$('ladder').innerHTML=L.map(p=>`<div class="row"><span>${p.name}</span><div class="tr"><i class="${p.kind}" style="left:${X(p.eV)}%"></i></div><span>${p.sm}</span></div>`).join('')+`<div class="row"><span>heaviest neutrino</span><div class="tr"><i class="lepton" style="left:${X(.05)}%;width:${X(.45)-X(.05)}%;margin:0"></i></div><span>0.05 to 0.45 eV</span></div>`;
+show('N');view(0);mix();
+}</script></body></html>
