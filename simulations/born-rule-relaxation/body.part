@@ -1,0 +1,220 @@
+<body>
+<header>
+<div class="wrap hero">
+<div>
+<div class="kicker">Free-thinker direction 2 · Quantum nonlocality needs a "now"</div>
+<h1>Out-of-balance quantum particles settle in a few wave periods, and before they do, they can signal instantly</h1>
+<p>In pilot-wave theory, quantum randomness is a balance state, like cream fully stirred into coffee. We started particles out of balance in a box and watched them settle. The coarse-grained gap from quantum balance fell by half every <b>__HALF16__</b> time units with 16 modes mixed. More modes meant faster settling: time ∝ M<sup>__SLOPE__</sup> over 4 to 25 modes. The published result is M<sup>−1</sup>. In a second simulation, lab A's local choice shifted lab B's results <b>__SIGX__×</b> above the noise for unsettled particles, and by zero for settled ones.</p>
+<div class="figs">
+<div class="fig hot"><b>τ ∝ M<sup>__SLOPE__</sup></b><span>settling time against number of modes M (published: M⁻¹)</span></div>
+<div class="fig"><b>__TAU16__</b><span>settling time τ for 16 modes, in box units (average of 4 waves)</span></div>
+<div class="fig hot"><b>__SIGX__×</b><span>signal above noise at lab B from lab A's choice, unsettled particles</span></div>
+<div class="fig"><b>10⁻¹⁵</b><span>B's shift for settled (Born-rule) particles: the no-signalling theorem holds</span></div>
+</div>
+</div>
+<div class="panel">
+<h2>Settling toward the Born rule</h2>
+<p class="sub">Coarse-grained gap from quantum balance, H̄(t), log scale, for 4 to 25 modes. Dotted: particles started in balance, which stay at the noise floor.</p>
+<svg id="hchart" role="img" aria-label="H function decaying over time for four mode numbers"></svg>
+<div class="key" id="hkey"></div>
+</div>
+</div>
+</header>
+
+<div class="wrap"><nav class="scroll" aria-label="Sections">
+<a href="#plain">Plain idea</a><a href="#model">The model</a><a href="#results">Settling times</a><a href="#signal">Instant signal</a><a href="#unify">For unification</a><a href="#cosmo">The sky test</a><a href="#propulsion">For propulsion</a><a href="#run">Run it yourself</a><a href="#sources">Sources</a>
+</nav></div>
+
+<section class="band" id="plain">
+<div class="wrap cols">
+<div>
+<h2>The plain idea</h2>
+<p>Bohm's version of quantum theory says every particle has a real position at all times, steered by its wave. The famous randomness of quantum results (the Born rule: probability = |ψ|²) is then not a law. It is a balance state, like a gas that has spread evenly through a room, or cream fully stirred into coffee.</p>
+<p>Antony Valentini asked the obvious next question: what if some particles were never stirred? Then they would break quantum rules. They could be measured more sharply than the uncertainty principle allows, and an entangled pair could carry a real instant signal. That signal would reveal the hidden "now" that your ether picture needs.</p>
+<p>So two numbers matter. How fast does an unstirred system stir itself? And how big is the signal before it does? This page computes both.</p>
+</div>
+<div class="plain">
+<h3>Symbols on this page</h3>
+<p><b>ψ</b> (psi): the wave. <b>|ψ|²</b>: the Born-rule density. <b>ρ</b> (rho): where the particles actually are. <b>M</b>: number of wave modes mixed together. <b>H̄</b> (H-bar): the gap between ρ and |ψ|², averaged over small cells. H̄ = 0 means quantum balance. <b>τ</b> (tau): settling time, the time for H̄ to fall by a factor e ≈ 2.72. <b>ħ, m</b>: Planck's constant and the particle mass, both set to 1.</p>
+<p><span class="lbl m">Measured</span> an experiment found it. <span class="lbl o">Model</span> a theory predicts it. <span class="lbl f">Open</span> nobody knows yet. <span class="lbl m">Simulated</span> this page's code computed it.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="model">
+<div class="wrap cols">
+<div>
+<h2>The model</h2>
+<p>One particle in a square box of side π (ħ = m = 1), the standard test case of Valentini &amp; Westman (2005) and Towler, Russell &amp; Valentini (2012). The wave mixes M = K² box modes with equal weights and random phases:</p>
+<div class="eq">ψ = Σ c<sub>mn</sub> (2/π) sin(mx) sin(ny) e<sup>−iE<sub>mn</sub>t</sup>,  E<sub>mn</sub> = (m² + n²)/2</div>
+<p>Each particle moves with the guidance law (velocity = how fast the wave's phase changes in space):</p>
+<div class="eq">v = Im(∇ψ / ψ)</div>
+<p>Start: particles drawn from sin²x sin²y, the shape of the lowest mode, which is not |ψ(0)|². That is the same start the 2012 paper used. Gap measure, over a 16 × 16 grid of cells:</p>
+<div class="eq">H̄(t) = Σ<sub>cells</sub> ρ̄ ln(ρ̄ / |ψ|²‾)</div>
+</div>
+<div class="plain">
+<h3>Built-in checks</h3>
+<p><span class="lbl m">Pass</span> <b>Balance is kept.</b> Particles started from |ψ(0)|² stay at H̄ ≤ __CTRLMAX__, close to the sampling-noise floor of __FLOOR__ for __NPART__ particles (theory: (cells − 1)/2N). The small excess grows with M and comes from integration error near the wave's nodes; it is under 0.3% of the starting gap.</p>
+<p><span class="lbl m">Pass</span> <b>Step size.</b> Cutting the time step from 0.005 to 0.0025 changes H̄ by under 1% at all times (16 modes, t ≤ 6).</p>
+<p><span class="lbl m">Pass</span> <b>Walls.</b> ψ vanishes on the walls, so no particle can leave the box.</p>
+<p><span class="lbl f">Limit</span> 16 × 16 cells and __NPART__ particles. The 2012 paper used 1024 cells and a backward-tracking method that is free of sampling noise. Our τ values are for this cell size. The paper found τ depends on cell size in no simple way.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="results">
+<div class="wrap cols">
+<div>
+<h2>Settling times</h2>
+<p>H̄ falls roughly exponentially, with wiggles as the wave's pattern beats. Settling time τ is fitted from the start until the gap reaches 3× the noise floor. Each size was run with 4 different random sets of wave phases, because a single wave can settle unusually fast or slow. Bars: average (geometric mean); grey text: slowest and fastest of the four.</p>
+<div class="bars" id="taubars"></div>
+<p>Fit across the four sizes: <b>τ ∝ M<sup>__SLOPE__</sup></b>. With 4 modes the gap is still large at the end of the run (H̄ about 0.25), so its τ is an extrapolation past the run's end. Towler, Russell &amp; Valentini (2012) report "τ ∝ M<sup>−1</sup> … fairly robust for all coarse-graining lengths", for M = 4 to 64. __SLOPENOTE__</p>
+</div>
+<div class="plain">
+<h3>What a box unit is in real life</h3>
+<p>The time unit is m ℓ²/ħ, where ℓ is the box side divided by π. For an electron in a 1 nm box that is __TUNIT__ s, so τ for 16 modes is about <b>__TREAL__ s</b>. For an atom-sized box it is shorter still.</p>
+<p><span class="lbl o">Model</span> So any lab system made of ordinary matter, which has been bumped and mixed for billions of years, should be in quantum balance to astonishing precision. That is why the search looks at the early universe (below), not at a lab bench.</p>
+<p><span class="lbl f">Open</span> Not every state settles. Abraham, Colin &amp; Valentini (2014) found 4-mode oscillator states whose gap levels off above 10% of its start, depending on the phases. Which systems keep a residue is an open question.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="signal">
+<div class="wrap cols">
+<div>
+<h2>The instant signal, simulated</h2>
+<p>Two particles in separate traps share one entangled wave: ψ<sub>0</sub> = [φ<sub>0</sub>(x<sub>1</sub>)φ<sub>0</sub>(x<sub>2</sub>) + φ<sub>1</sub>(x<sub>1</sub>)φ<sub>1</sub>(x<sub>2</sub>)]/√2. At t = 0, lab A either leaves trap 1 alone or tightens it to twice the frequency. Nothing touches particle 2. Lab B records the spread ⟨x<sub>2</sub>²⟩ of its particles.</p>
+<svg id="schart" role="img" aria-label="Lab B spread over time for A's two choices, settled and unsettled particles"></svg>
+<div class="key" id="skey" style="color:var(--soft)"></div>
+</div>
+<div>
+<h3>Result</h3>
+<p><span class="lbl m">Simulated</span> <b>Settled particles</b> (ρ = |ψ|²): B's spread is the same whatever A does. The exact quantum prediction differs by __QDIFF__ (rounding), and the particle ensemble by at most __EQMAX__, its finite-sample noise.</p>
+<p><span class="lbl m">Simulated</span> <b>Unsettled particles</b> (|ψ|² squeezed by 0.6): B's spread changes by up to __NEQMAX__ (out of __NEQBASE__) at t = __NEQT__, which is <b>__SIGX__×</b> the settled case's noise. Nothing travels from A to B in the model. The change is instant along the model's "now", whatever the distance.</p>
+<p><span class="lbl o">Model</span> This is Valentini's 1991 result made concrete: the no-signalling rule of quantum theory holds only in balance. Out of balance, the hidden preferred frame becomes a measurable fact.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="unify">
+<div class="wrap cols">
+<div>
+<h2>For a researcher: what this says about unification</h2>
+<p><span class="lbl o">Model</span> Pilot-wave theory with a preferred "now" reproduces all of standard quantum mechanics in balance, including Bell violations (see <a href="https://claude.ai/artifact/27hwK9c6sE9hQPJu7trBn9">Bell tests and a preferred now</a>). In balance the "now" is invisible, so it is interpretation, not physics.</p>
+<p><span class="lbl m">Simulated</span> Out of balance, the "now" is visible: lab B can read lab A's choice instantly. This is the one route by which an ether's preferred frame could show up in quantum experiments. It turns the Bell page's K5 question ("can the frame be detected?") into a concrete one: find unsettled matter.</p>
+<p><span class="lbl f">Open</span> This conflicts head-on with relativity's equal footing of all frames. A unified theory built on a medium would have to say what sets the "now" (the CMB frame is the natural candidate) and why we see balance everywhere today. The settling times above answer the second half: mixing is very fast.</p>
+</div>
+<div class="plain">
+<h3>Concrete next problems</h3>
+<p>1. Run the box with 36 and 64 modes and finer cells on the RTX 3060, to check the M<sup>−1</sup> law past where this cloud run stops.</p>
+<p>2. Look for residue: scan the random phases for 4-mode states that never settle (Abraham et al. 2014) and measure what fraction do.</p>
+<p>3. Put the signal test in the simulator as a tab: slider for the squeeze factor, readout of B's shift against the noise.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="cosmo">
+<div class="wrap cols">
+<div>
+<h2>The sky test: leftover imbalance from the Big Bang</h2>
+<p><span class="lbl o">Model</span> Valentini (2010) argued that if the universe started out of balance, inflation could freeze the imbalance into very long wavelengths. Waves stretched beyond the horizon stop evolving, so they never get the chance to settle. Short wavelengths settle; the longest ones may not.</p>
+<p><span class="lbl o">Model</span> The prediction is a shortfall of power in the cosmic microwave background at the largest angles. Colin &amp; Valentini (2015) give its shape as a function of wavenumber, with power suppressed at long wavelengths and approaching a constant at short ones.</p>
+<p><span class="lbl m">Measured</span> Planck does see less power than expected at the largest angles (the low-multipole deficit), and a two-point correlation that is smaller than expected at large separations. Cosmic variance makes these features only weakly significant, and other explanations exist.</p>
+<p><span class="lbl f">Open</span> Whether that deficit is relic quantum imbalance. A clean test would need the predicted shape matched across several data sets.</p>
+</div>
+<div class="plain">
+<h3>Why settling time is the key number</h3>
+<p>A mode settles if it gets several τ of evolution before it is stretched past the horizon. Our runs show τ falls as more modes mix in, which is why short wavelengths, with many interacting modes, settle first. That is the whole logic of the sky test in one line.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="propulsion">
+<div class="wrap">
+<h2>For a researcher: what this says about propulsion</h2>
+<p><span class="lbl o">Model</span> Nothing here gives thrust. Unsettled matter would allow instant signalling and measurements finer than the uncertainty principle, but forces still act through the same wave, and no mechanism for net push appears. If a relic of unsettled matter were ever found, its first use would be communication and precision measurement, not a drive.</p>
+<p><span class="lbl f">Limit</span> No unsettled matter has ever been found, and the settling times above suggest none survives in ordinary matter.</p>
+</div>
+</section>
+
+<section class="band alt" id="run">
+<div class="wrap">
+<h2>Run it yourself</h2>
+<p>Scripts are in the repo under <code>simulations/born-rule-relaxation/</code>. The box simulation uses your NVIDIA card if CuPy is installed.</p>
+<pre id="cmd">pip install numpy scipy
+pip install cupy-cuda12x                    # optional, RTX 3060
+python relax_sim.py --K 2 3 4 5 --control   # settling times, 4 to 25 modes
+python relax_sim.py --K 6 8 --N 1000000     # 36 and 64 modes (GPU)
+python signal_sim.py                        # the instant-signal test</pre>
+<button class="copy" id="cp" type="button">Copy commands</button>
+<p>Each box run took about __MIN__ minutes on one cloud CPU core (with its control run).</p>
+</div>
+</section>
+
+<section class="band" id="sources">
+<div class="wrap">
+<h2>Sources</h2>
+<ul>
+<li>D. Bohm, "A suggested interpretation of the quantum theory in terms of hidden variables I", Phys. Rev. 85, 166 (1952).</li>
+<li>A. Valentini, "Signal-locality, uncertainty, and the subquantum H-theorem. I", Phys. Lett. A 156, 5 (1991).</li>
+<li>A. Valentini &amp; H. Westman, "Dynamical origin of quantum probabilities", Proc. R. Soc. A 461, 253 (2005). <a href="https://arxiv.org/abs/quant-ph/0403034">arXiv:quant-ph/0403034</a></li>
+<li>M. D. Towler, N. J. Russell &amp; A. Valentini, "Time scales for dynamical relaxation to the Born rule", Proc. R. Soc. A 468, 990 (2012). <a href="https://arxiv.org/abs/1103.1589">arXiv:1103.1589</a></li>
+<li>E. Abraham, S. Colin &amp; A. Valentini, "Long-time relaxation in pilot-wave theory", J. Phys. A 47, 395306 (2014). <a href="https://arxiv.org/abs/1310.1899">arXiv:1310.1899</a></li>
+<li>A. Valentini, "Inflationary cosmology as a probe of primordial quantum mechanics", Phys. Rev. D 82, 063513 (2010). <a href="https://arxiv.org/abs/0805.0163">arXiv:0805.0163</a></li>
+<li>S. Colin &amp; A. Valentini, "Robust predictions for the large-scale cosmological power deficit from primordial quantum nonequilibrium" (2015). <a href="https://arxiv.org/abs/1510.03508">arXiv:1510.03508</a></li>
+<li>S. Colin &amp; A. Valentini, "Primordial quantum nonequilibrium and large-scale cosmic anomalies", Phys. Rev. D 92, 043520 (2015). <a href="https://arxiv.org/abs/1407.8262">arXiv:1407.8262</a></li>
+</ul>
+<p>Back to the <a href="https://claude.ai/artifact/W6Q57A57Limkd2ywTayci6">Free-thinker research path</a> · <a href="https://claude.ai/artifact/27hwK9c6sE9hQPJu7trBn9">Bell tests and a preferred now</a> · <a href="https://claude.ai/artifact/1RVrbSfdqdmAgD1gwggEc4">A sonic black hole, simulated</a></p>
+</div>
+</section>
+<footer><div class="wrap">Every simulated number on this page comes from relax_sim.py and signal_sim.py, run Dec 2026. Paper results checked against the arXiv texts, Dec 2026.</div></footer>
+
+<script>
+{
+const R = /*RELAX*/null, S = /*SIGNAL*/null;
+const NS='http://www.w3.org/2000/svg';
+const cols=['#ffd166','#7fd3ff','#ff9a6a','#c3a6ff'];
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function tx(p,x,y,s,a,fill){const e=el('text',Object.assign({x,y,fill:fill||'#f2dbe7','font-size':12},a||{}),p);e.textContent=s}
+
+const hc=document.getElementById('hchart');
+function drawH(){
+  hc.innerHTML='';const W=hc.clientWidth,H=hc.clientHeight,l=48,r=10,t=10,b=36;
+  const tmax=Math.max(...R[0].t), y0=-3, y1=0.2;
+  const X=v=>l+v/tmax*(W-l-r), Y=v=>t+(y1-Math.log10(Math.max(v,1e-3)))/(y1-y0)*(H-t-b);
+  for(let e=-3;e<=0;e++){el('line',{x1:l,x2:W-r,y1:Y(10**e),y2:Y(10**e),stroke:'#7a3a62'},hc);tx(hc,l-6,Y(10**e)+4,e===0?'1':'10'+['⁻³','⁻²','⁻¹'][e+3],{'text-anchor':'end'})}
+  for(let v=0;v<=tmax;v+=5)tx(hc,X(v),H-b+16,String(v),{'text-anchor':'middle'});
+  tx(hc,(l+W-r)/2,H-4,'time (box units)',{'text-anchor':'middle'});
+  R.forEach((r,i)=>{
+    el('path',{d:r.t.map((v,j)=>(j?'L':'M')+X(v).toFixed(1)+' '+Y(r.H[j]).toFixed(1)).join(''),fill:'none',stroke:cols[i],'stroke-width':2.4},hc);
+    if(r.H_control)el('path',{d:r.t.map((v,j)=>(j?'L':'M')+X(v).toFixed(1)+' '+Y(r.H_control[j]).toFixed(1)).join(''),fill:'none',stroke:cols[i],'stroke-width':1.2,'stroke-dasharray':'2 3',opacity:.8},hc);
+  });
+}
+document.getElementById('hkey').innerHTML=R.map((r,i)=>`<span><i style="background:${cols[i]}"></i>M = ${r.M} modes</span>`).join('')+'<span>dotted: started in balance</span>';
+const roH=new ResizeObserver(drawH);roH.observe(hc);
+
+const tmax=Math.max(...R.map(r=>r.tau));
+document.getElementById('taubars').innerHTML=R.map(r=>`<div class="bar"><span>M = ${r.M} modes <small style="color:var(--soft)">(${r.tmin.toFixed(1)}–${r.tmaxs.toFixed(1)})</small></span><div class="t"><i style="width:${(r.tau/tmax*100).toFixed(1)}%"></i></div><span class="v">τ = ${r.tau.toFixed(2)}</span></div>`).join('');
+
+const sc=document.getElementById('schart');
+function drawS(){
+  sc.innerHTML='';const W=sc.clientWidth,H=sc.clientHeight,l=48,r=10,t=10,b=36;
+  const ink=getComputedStyle(document.documentElement).getPropertyValue('--soft')||'#777';
+  const all=[...S['s1.0'].a,...S['s1.0'].b,...S['s0.6'].a,...S['s0.6'].b];
+  const lo=Math.min(...all)*0.95, hi=Math.max(...all)*1.03, tm=S.t[S.t.length-1];
+  const X=v=>l+v/tm*(W-l-r), Y=v=>t+(hi-v)/(hi-lo)*(H-t-b);
+  for(let v=Math.ceil(lo*10)/10;v<=hi;v+=0.2){el('line',{x1:l,x2:W-r,y1:Y(v),y2:Y(v),stroke:'var(--rule)'},sc);tx(sc,l-6,Y(v)+4,v.toFixed(1),{'text-anchor':'end'},ink)}
+  for(let v=0;v<=tm;v+=1)tx(sc,X(v),H-b+16,String(v),{'text-anchor':'middle'},ink);
+  tx(sc,(l+W-r)/2,H-4,'time after A acts (units of 1/ω; one trap period = 6.28)',{'text-anchor':'middle'},ink);
+  const line=(arr,c,w,dash)=>el('path',{d:arr.map((v,j)=>(j?'L':'M')+X(S.t[j]).toFixed(1)+' '+Y(v).toFixed(1)).join(''),fill:'none',stroke:c,'stroke-width':w,'stroke-dasharray':dash||''},sc);
+  line(S['s1.0'].a,'#2a7fa8',2.4);line(S['s1.0'].b,'#2a7fa8',2.4,'6 4');
+  line(S['s0.6'].a,'#c2410c',2.4);line(S['s0.6'].b,'#c2410c',2.4,'6 4');
+}
+document.getElementById('skey').innerHTML='<span><i style="background:#2a7fa8"></i>settled particles</span><span><i style="background:#c2410c"></i>unsettled particles</span><span>solid: A does nothing · dashed: A tightens its trap</span>';
+const roS=new ResizeObserver(drawS);roS.observe(sc);
+
+document.getElementById('cp').addEventListener('click',async()=>{const b=document.getElementById('cp');try{await navigator.clipboard.writeText(document.getElementById('cmd').textContent);b.textContent='Copied'}catch(e){b.textContent='Select the text above to copy'}});
+}
+</script>
+</body>
+</html>

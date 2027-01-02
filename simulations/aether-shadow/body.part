@@ -1,0 +1,250 @@
+</head>
+<body>
+<header>
+<div class="wrap hero">
+<div>
+<div class="kicker">Free-thinker direction 3 · One new number</div>
+<h1>The flowing ether that survives today's tests leaves the black hole shadow unchanged to 7 parts in 100 million</h1>
+<p>Einstein-aether theory is the modern, mathematically complete version of a flowing ether: a real "rest frame" field that fills space and moves. Four stiffness numbers set how it behaves. We applied every current limit and computed what is left for the Sgr A* black hole shadow. The answer is a change of at most <b>3 × 10⁻⁶ µas</b> on a 50.35 µas shadow. The Event Horizon Telescope's error is 2.3 µas, so that's <b>700,000 times too small to see</b>.</p>
+<div class="figs">
+<div class="fig hot"><b>≤ 7 × 10⁻⁸</b><span>largest allowed fractional change in shadow size (full solution, Zhang et al. 2020)</span></div>
+<div class="fig"><b>α₁ = −4 c₁₄</b><span>the one surviving ether-wind setting, checked exactly with sympy</span></div>
+<div class="fig hot"><b>≈ 3 × 10⁻¹² m/s²</b><span>largest ether-wind push on a low-orbit satellite, and it averages to zero</span></div>
+<div class="fig"><b>up to 640 c</b><span>allowed speed of the ether's extra gravity wave (spin-0)</span></div>
+</div>
+</div>
+<div class="panel">
+<h2>How big is each shadow change?</h2>
+<p class="sub">Change in Sgr A*'s shadow diameter in micro-arcseconds, log scale. Each step left is 10 times smaller.</p>
+<div class="ladder">
+<div class="rung"><span>EHT measurement error (±1σ)</span><div class="t"><i style="width:__W_EHT__%;background:#ffd36b"></i></div><span class="v">2.3</span></div>
+<div class="rung"><span>Static scalar medium (fails other tests)</span><div class="t"><i style="width:__W_SCAL__%;background:#ffb48a"></i></div><span class="v">+2.33</span></div>
+<div class="rung"><span>Einstein-aether, largest allowed by Solar System</span><div class="t"><i style="width:__W_AE__%;background:#7fd3ee"></i></div><span class="v">3.3 × 10⁻⁶</span></div>
+<div class="rung"><span>Einstein-aether, after pulsar limit (scaled)</span><div class="t"><i style="width:__W_AE2__%;background:#7fd3ee"></i></div><span class="v">≈ 1 × 10⁻⁶</span></div>
+</div>
+<div class="axis"><span>10⁻⁷</span><span>10⁻⁴</span><span>10⁻¹</span><span>10</span></div>
+</div>
+</div>
+</header>
+
+<div class="wrap"><nav class="scroll" aria-label="Sections">
+<a href="#plain">Plain idea</a><a href="#rules">The rule book</a><a href="#shadow">Shadow</a><a href="#dial">Try the dials</a><a href="#wind">Ether wind</a><a href="#fast">Faster gravity wave</a><a href="#unify">For unification</a><a href="#propulsion">For propulsion</a><a href="#run">Run it yourself</a><a href="#sources">Sources</a>
+</nav></div>
+
+<section class="band" id="plain">
+<div class="wrap cols">
+<div>
+<h2>The plain idea</h2>
+<p>Your locked hypothesis says space is a physical medium. If so, the medium should have a rest frame, and it should be able to flow, stretch and twist. Einstein-aether theory (Jacobson &amp; Mattingly, 2001) is the cleanest version of that idea that physicists take seriously. It adds one field to Einstein's gravity: an arrow at every point that marks the medium's "now" direction in time. That arrow is the ether.</p>
+<p>The ether has four stiffness numbers, c₁ to c₄. Think of them as how hard it is to bend, squeeze, twist or speed up the flow. If all four are zero, you get Einstein's theory exactly. The research path asked a sharp question: if any of them is allowed to be nonzero, does it change the black hole shadow enough to measure?</p>
+<p>The short answer: no. The 2017 neutron-star merger forced one combination to be essentially zero, and planets and pulsars squeezed the rest. What's left changes the shadow by less than a ten-millionth. The flowing ether is still alive, but it hides in other places: a faint "wind" effect on orbits, and an extra gravity wave that can travel faster than light.</p>
+</div>
+<div class="plain">
+<h3>Symbols on this page</h3>
+<p><b>c₁…c₄</b>: the four ether stiffness numbers (no units). <b>c₁₃</b> = c₁ + c₃, <b>c₁₄</b> = c₁ + c₄, and so on. <b>c<sub>T</sub></b>: speed of ordinary gravity waves, in units of light speed. <b>c<sub>S</sub></b>: speed of the ether's extra (spin-0) wave. <b>α₁, α₂</b> (alpha): "preferred-frame" numbers that measure how much the ether wind changes orbits. Both are zero in Einstein's theory. <b>w</b>: our speed through the ether's rest frame (we use 370 km/s, the Sun's speed against the cosmic microwave background). <b>G, M, r, v</b>: gravity's constant, the central mass, the distance and the orbiting speed. <b>µas</b>: micro-arcsecond, a millionth of 1/3600 of a degree. <b>EHT</b>: Event Horizon Telescope.</p>
+<p><span class="lbl m">Measured</span> a result from data. <span class="lbl m">Computed</span> worked out here, with the check shown. <span class="lbl o">Model</span> what a theory predicts. <span class="lbl f">Open</span> not settled.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="rules">
+<div class="wrap cols">
+<div>
+<h2>The rule book: what the data allow</h2>
+<table class="stack">
+<thead><tr><th>Test</th><th>What it says</th><th>Limit on the ether</th></tr></thead>
+<tbody>
+<tr><td>GW170817 + GRB 170817A (2017)</td><td><span class="lbl m">Measured</span> gravity waves and light from one merger arrived within 1.7 s after 130 million years: −3×10⁻¹⁵ &lt; c<sub>T</sub> − 1 &lt; 7×10⁻¹⁶</td><td>c<sub>T</sub>² = 1/(1 − c₁₃), so |c₁₃| &lt; 10⁻¹⁵. Set c₃ = −c₁.</td></tr>
+<tr><td>Lunar laser ranging, Sun's spin axis</td><td><span class="lbl m">Measured</span> |α₁| ≤ 10⁻⁴, |α₂| ≤ 10⁻⁷</td><td>With c₁₃ = 0, α₁ = −4c₁₄, so c₁₄ ≤ 2.5×10⁻⁵</td></tr>
+<tr><td>Binary pulsars + triple system J0337+1715 (Gupta et al. 2021)</td><td><span class="lbl m">Measured</span> α₁ = (−1.11 ± 0.67)×10⁻⁵</td><td>c₁₄ ≤ 6.2×10⁻⁶ (2σ, our conversion)</td></tr>
+<tr><td>No ghosts, no gravi-Cherenkov loss in cosmic rays</td><td><span class="lbl o">Model</span> every wave must carry positive energy and travel at least at light speed</td><td>0 &lt; c₁₄ ≲ c₂</td></tr>
+<tr><td>Helium made in the Big Bang</td><td><span class="lbl m">Measured</span> the cosmic G can't differ from the lab G by more than 1/8</td><td>c₂ ≲ 0.095</td></tr>
+<tr><td>α₂ bound with the others</td><td><span class="lbl o">Model</span> α₂ = c₁₄(c₁₄ + 2c₂c₁₄ − c₂) / [c₂(2 − c₁₄)]</td><td>c₁₄ ≤ 2×10⁻⁷ leaves c₂ free up to 0.095; larger c₁₄ forces c₂ ≈ c₁₄</td></tr>
+</tbody>
+</table>
+<p>So the ether is pinned to a thin sliver: c₁₃ ≈ 0, c₁₄ between 0 and a few millionths, c₂ between c₁₄ and 0.095, and c₁ (the twist stiffness) almost free.</p>
+</div>
+<div class="plain">
+<h3>Checks run on these formulas</h3>
+<ul class="checks">
+<li><b>PASS</b><span>Putting c₃ = −c₁ into the general α₁ formula (Foster &amp; Jacobson 2006) gives α₁ = −4c₁₄ exactly (sympy).</span></li>
+<li><b>PASS</b><span>The same substitution in the general α₂ formula reproduces Oost, Mukohyama &amp; Wang (2018) Eq. 3.21.</span></li>
+<li><b>PASS</b><span>c<sub>T</sub> = 1 exactly when c₁₃ = 0.</span></li>
+<li><b>PASS</b><span>Gupta et al. write α₁ with c<sub>σ</sub> = c₁₃ and c<sub>a</sub> = c₁₄. With c<sub>σ</sub> = 0 their Eq. 13 also gives −4c<sub>a</sub>, so the two papers agree.</span></li>
+</ul>
+<p><span class="lbl f">Open</span> Gupta et al. note the strong-field limits from solitary pulsars need neutron-star "sensitivities" that are only now being computed in this corner of the theory. Those could tighten c₁₄ further.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="shadow">
+<div class="wrap cols">
+<div>
+<h2>The shadow number</h2>
+<p>A black hole's shadow edge is set by the circular light orbit (the photon sphere). For a metric with time part F(r), the edge sits where the impact parameter b = r/√F(r) is smallest. In Einstein's theory that gives b = 3√3 GM/c², which for Sgr A* is the project's <b>50.35 µas</b> diameter.</p>
+<h3>Exact case: c₁₄ = 0</h3>
+<p><span class="lbl o">Model</span> Zhang et al. (2020) solved the static black hole exactly for c₁₃ = c₁₄ = 0. Requiring flat space far away, the metric "reduces precisely to the Schwarzschild BH solution with a non-trivially coupling aether field". The ether is present and flowing into the hole, yet light sees exactly Einstein's geometry. <b>Shadow change: zero, for any c₁ and c₂.</b></p>
+<h3>Small c₁₄: our estimate</h3>
+<p><span class="lbl m">Computed</span> Far from the hole, the same paper gives the time part of the metric as</p>
+<div class="eq">F = 1 − u − (c₁₄/48) u³ + …,  u = 2GM/(c² r)</div>
+<p>Pushing this to the photon sphere (u = 2/3) and finding the new edge numerically gives δb/b = c₁₄/108, matching the hand result exactly. That's a rough guide only, because u = 2/3 is not small and the dropped terms matter there.</p>
+<h3>Small c₁₄: the full solution</h3>
+<p><span class="lbl o">Model</span> Zhang et al. solved the full equations numerically to 10⁻¹⁷ accuracy. Their Table VI gives the change in b/r<sub>g</sub>. The largest is −1.7×10⁻⁷ at c₁₄ = 2×10⁻⁵, a fraction of <b>6.5×10⁻⁸</b>, which is c₁₄/300 with the opposite sign to our series. Our series gets the size (about c₁₄/100) but not the sign. That's the honest limit of the far-field shortcut.</p>
+<table class="stack">
+<thead><tr><th>c₁₄</th><th>c₂</th><th>δb/b (full)</th><th>Shadow change</th></tr></thead>
+<tbody>__ZROWS__</tbody>
+</table>
+<p>The bottom rows sit at the paper's numerical floor (about 10⁻⁹ in b/r<sub>g</sub>), so treat them as "smaller than 10⁻⁹", not as measured values.</p>
+</div>
+<div class="plain">
+<h3>Verdict</h3>
+<p><span class="lbl m">Computed</span> Largest allowed change: <b>3.3×10⁻⁶ µas</b>, using the Solar System limit c₁₄ = 2×10⁻⁵. With the tighter pulsar limit (c₁₄ ≤ 6×10⁻⁶) and the full solution scaled by c₁₄, it's about 1×10⁻⁶ µas.</p>
+<p><span class="lbl m">Measured</span> EHT 2022: Sgr A* ring diameter 51.8 ± 2.3 µas.</p>
+<p>Ratio: the EHT error is <b>700,000 times</b> bigger than the largest ether effect. Even a 1% shadow measurement (0.5 µas) would fall short by about 150,000 times.</p>
+<p>The mass and distance of Sgr A* are known to about 0.3% (GRAVITY), which already blurs the GR value by roughly 0.15 µas. That is 50,000 times bigger than the ether effect.</p>
+<h3>Contrast</h3>
+<p><span class="lbl o">Model</span> The static scalar medium from the <a href="https://claude.ai/artifact/WQyHzycXzAYnuDoAKF82zB">gravity-as-medium page</a> gives 52.68 µas (+4.63%), which is within reach of a 1.5% shadow measurement. But it already fails frame-dragging and gravity-wave polarization. The flowing ether passes those tests, and by the same token it no longer shows up in the shadow.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="dial">
+<div class="wrap tracer">
+<div>
+<h2>Try the dials</h2>
+<p>Move the two free stiffness numbers. The page checks each limit and shows what the ether would do. c₁₃ is held at 0, as GW170817 demands.</p>
+<div class="ctl">
+<label for="k14">c₁₄ (flow speed-up stiffness): <output id="o14"></output></label>
+<input type="range" id="k14" min="-9" max="-3" step="0.02" value="-7">
+<label for="k2">c₂ (squeeze stiffness): <output id="o2"></output></label>
+<input type="range" id="k2" min="-9" max="-0.5" step="0.02" value="-2">
+</div>
+<ul class="checks" id="dchecks" aria-live="polite"></ul>
+</div>
+<div>
+<div class="out" id="dout"></div>
+<p style="font-size:14px;color:var(--soft)">Shadow change uses the full-solution scaling δb/b ≈ −c₁₄/300 (fits Zhang et al. at c₁₄ = 2×10⁻⁵; a rough guide elsewhere). The push is the largest ether-wind acceleration on a satellite in a 400 km orbit, with w = 370 km/s.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="wind">
+<div class="wrap cols">
+<div>
+<h2>The ether wind on an orbit</h2>
+<p>Where the ether does show up is in orbits that move through its rest frame. The standard post-Newtonian toolkit has one term for this, set by α₁. We took that term from the PPN Lagrangian (Will 2018), with every velocity measured in the ether frame:</p>
+<div class="eq">L<sub>α₁</sub> = −(α₁/2) (G m₁ m₂ / r) (w + v₁)·(w + v₂) / c²</div>
+<p><span class="lbl m">Computed</span> Solving the Euler-Lagrange equations in sympy for a small body orbiting a large one gives the extra acceleration</p>
+<div class="eq">δa = −(α₁/2)(GM/r²)[ w (n·v) − (w² + w·v) n ] / c²</div>
+<p>where n points from the large body to the small one. The w² part only nudges the strength of gravity by a fixed amount. The w·v part swings back and forth around each orbit. Its largest size is (|α₁|/2)(GM/r²)(w v/c²).</p>
+<table class="stack">
+<thead><tr><th>Case</th><th>|α₁| used</th><th>Largest extra push</th></tr></thead>
+<tbody>
+<tr><td>Satellite at 400 km (v = 7.67 km/s)</td><td>10⁻⁴ (Solar System)</td><td class="n">__P_LEO_S__ m/s²</td></tr>
+<tr><td>Satellite at 400 km</td><td>2.5×10⁻⁵ (pulsars, 2σ)</td><td class="n">__P_LEO_P__ m/s²</td></tr>
+<tr><td>Earth around the Sun</td><td>2.5×10⁻⁵</td><td class="n">__P_EARTH__ m/s²</td></tr>
+<tr><td>1 kg test mass, 10 cm away, moving 1 m/s</td><td>2.5×10⁻⁵</td><td class="n">__P_LAB__ m/s²</td></tr>
+</tbody>
+</table>
+<p>For scale, sunlight pressure on a typical satellite is about 10⁻⁸ m/s², thousands of times larger than the ether push.</p>
+</div>
+<div class="plain">
+<h3>Checks</h3>
+<ul class="checks">
+<li><b>PASS</b><span>The sympy result at the point (r, 0) with velocity (0, v) is (α₁/2)(GM/r²)(w² + w<sub>y</sub>v)/c² along n and zero across, which matches the formula on the left.</span></li>
+<li><b>PASS</b><span>Adding the α₁ forces on both bodies gives exactly zero, so total momentum is conserved (the Lagrangian only depends on the bodies' separation).</span></li>
+</ul>
+<p><span class="lbl m">Measured</span> This kind of effect is how α₁ is measured: it would stretch orbits into a fixed direction set by w. Lunar laser ranging and pulsar orbits see no such stretch at the levels quoted above.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="fast">
+<div class="wrap cols">
+<div>
+<h2>A gravity wave faster than light, allowed</h2>
+<p>The ether carries two extra kinds of gravity wave beyond the usual one. The spin-0 ("breathing") wave moves at</p>
+<div class="eq">c<sub>S</sub>² = c₂(2 − c₁₄) / [c₁₄(2 + 3c₂)]   (with c₁₃ = 0)</div>
+<p><span class="lbl m">Computed</span> At the edge of the allowed region (c₁₄ = 2×10⁻⁷, c₂ = 0.095) this gives <b>c<sub>S</sub> ≈ 645 c</b>. As c₁₄ goes toward zero with c₂ fixed, c<sub>S</sub> grows without limit. Near c₂ ≈ c₁₄ it falls back to about c.</p>
+<p><span class="lbl o">Model</span> This is not a paradox in this theory. The ether defines one "now" for everyone, so a faster-than-light signal follows that now, and a cause still comes before its effect in that frame. Black holes in the theory have a "universal horizon" that traps even infinitely fast signals.</p>
+<p><span class="lbl f">Open</span> How much power ordinary matter puts into this wave is not worked out on this page. In binary pulsars, the extra waves would show up as extra energy loss, which is one source of the α₁ limit above.</p>
+</div>
+<div class="plain">
+<h3>Why this matters for your hypothesis</h3>
+<p>Your locked hypothesis has a "preferred now for quantum mechanics" (part 4). Einstein-aether supplies that now as a field with its own equations, and it allows a gravity signal faster than light along it. The <a href="https://claude.ai/artifact/J8NDmk5TGShwWNEp94X6TA">Born-rule page</a> showed that unsettled pilot-wave particles need exactly such a now to signal. The two ideas fit together, but neither has an observed signal yet.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="unify">
+<div class="wrap cols">
+<div>
+<h2>For a researcher working on unification</h2>
+<ul>
+<li><b>The preferred frame is not ruled out; it's hidden.</b> The data force the gravity sector to look like Einstein's in every strong-gravity number computed so far (shadow, innermost orbit and photon orbit all match Einstein to about 10⁻⁷). A theory of a physical vacuum medium should copy this: c₁₃ = 0 is the "light and gravity share one cone" condition.</li>
+<li><b>Hořava gravity link.</b> Einstein-aether with the ether's twist switched off is the low-energy limit of Hořava gravity, a candidate quantum gravity that is power-counting renormalizable because space and time scale differently at short distances. In that version only c₁₃, c₁₄ and c₂ matter, and the bounds on this page apply directly.</li>
+<li><b>Where to look instead of shadows.</b> (1) α₁ from pulsar timing. Gupta et al. project the gain if timing errors shrink 10 times, as the Square Kilometre Array aims to do. (2) Big Bang helium and the cosmic G/G<sub>N</sub> ratio, which still allows c₂ up to 0.095. (3) Monopole and dipole gravity radiation from neutron-star binaries. (4) Black-hole ringdowns, where the extra modes could change the "no outgoing waves" boundary, which Zhang et al. flag as likely different from GR.</li>
+<li><span class="lbl f">Open</span> Why would c₁₃ be zero to 15 decimal places? No known symmetry demands it. A medium theory that predicts it, rather than tunes it, would be a real result.</li>
+</ul>
+</div>
+<div class="plain" id="propulsion">
+<h3>For a researcher working on propulsion</h3>
+<p><span class="lbl m">Computed</span> <b>No thrust from the ether wind.</b> The α₁ forces between bodies cancel in pairs, so total momentum is conserved. A spacecraft can't push on the ether to move itself. The w·v term also swings back and forth around each orbit, so it gives no steady drift.</p>
+<p><span class="lbl m">Computed</span> <b>The coupling is tiny.</b> Any engineered mass makes gravity of about GM/r², then multiplied by |α₁|/2 ≈ 10⁻⁵ and by w v/c² ≈ 10⁻⁹ for lab speeds. A 1 kg mass gives about 10⁻²⁵ m/s².</p>
+<p><span class="lbl o">Model</span> <b>Useful as a sensor, not an engine.</b> The ether wind would show up as a direction-locked signal in precise orbits. That makes it a navigation or test target, like the sidereal signal on the big-picture page.</p>
+<p><span class="lbl f">Open</span> The faster-than-light spin-0 wave is the one ingredient here with no Einstein counterpart. Whether any device could emit or detect it usefully is open, and it would have to beat the same small couplings.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="run">
+<div class="wrap">
+<h2>Run it yourself</h2>
+<p>One Python script does every number on this page: the sympy checks, the c₁₄ limits, the shadow series, the ether-wind derivation and the spin-0 speed. It runs in about 5 seconds on any computer (needs numpy, scipy and sympy). It's in the project repo under <code>simulations/aether-shadow/</code>.</p>
+<pre id="cmd">pip install numpy scipy sympy
+python aether_numbers.py      # prints every check and writes aether_results.json</pre>
+<button class="copy" id="cp">Copy commands</button>
+</div>
+</section>
+
+<section class="band" id="sources">
+<div class="wrap">
+<h2>Sources</h2>
+<ul>
+<li>J. Oost, S. Mukohyama, A. Wang, "Constraints on Einstein-aether theory after GW170817", Phys. Rev. D 97, 124023 (2018), arXiv:1802.04303. Bounds and Eqs. 1.1, 3.12, 3.21, 3.23 used here.</li>
+<li>T. Gupta et al., "New binary pulsar constraints on Einstein-æther theory after GW170817", Class. Quantum Grav. (2021), arXiv:2104.04596. Table 2: α₁ = (−1.111 ± 0.674)×10⁻⁵.</li>
+<li>C. Zhang et al., "Spherically symmetric static black holes in Einstein-aether theory", Phys. Rev. D 102, 064043 (2020), arXiv:2004.06155. Eq. 5.1, Tables V and VI.</li>
+<li>T. Jacobson, D. Mattingly, "Gravity with a dynamical preferred frame", Phys. Rev. D 64, 024028 (2001).</li>
+<li>B. Z. Foster, T. Jacobson, "Post-Newtonian parameters and constraints on Einstein-aether theory", Phys. Rev. D 73, 064015 (2006).</li>
+<li>C. M. Will, <i>Theory and Experiment in Gravitational Physics</i>, 2nd ed. (2018), PPN N-body Lagrangian.</li>
+<li>Event Horizon Telescope Collaboration, "First Sagittarius A* EHT results. I", ApJL 930, L12 (2022).</li>
+</ul>
+<p>Related project pages: <a href="https://claude.ai/artifact/W6Q57A57Limkd2ywTayci6">Free-thinker research path</a> (direction 3) · <a href="https://claude.ai/artifact/WQyHzycXzAYnuDoAKF82zB">Gravity as a medium</a> · <a href="https://claude.ai/artifact/1RVrbSfdqdmAgD1gwggEc4">A sonic black hole, simulated</a> · <a href="https://claude.ai/artifact/J8NDmk5TGShwWNEp94X6TA">Settling to the Born rule</a></p>
+</div>
+</section>
+
+<footer><div class="wrap">The flowing-ether shadow number · free-thinker direction 3 · numbers from aether_numbers.py</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const sup=e=>String(e).replace(/-/g,'⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=x=>{if(!isFinite(x))return '∞';if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x)));if(e>=-2&&e<4)return x.toPrecision(3);return ((x/10**e).toFixed(1)+' × 10').replace('-','−')+sup(e)};
+function upd(){
+  const c14=10**+$('k14').value, c2=10**+$('k2').value;
+  $('o14').textContent=sci(c14);$('o2').textContent=sci(c2);
+  const a1=-4*c14, a2=c14*(c14+2*c2*c14-c2)/(c2*(2-c14));
+  const cS=Math.sqrt(c2*(2-c14)/(c14*(2+3*c2)));
+  const frac=c14/300, uas=50.35*frac, push=0.5*Math.abs(a1)*8.676*369.8e3*7.67e3/8.988e16;
+  const chk=[[Math.abs(a1)<=1e-4,'Solar System: |α₁| = '+sci(Math.abs(a1))+' ≤ 10⁻⁴'],
+   [Math.abs(a1)<=2.46e-5,'Pulsars (2σ): |α₁| ≤ 2.5 × 10⁻⁵'],
+   [Math.abs(a2)<=1e-7,'Sun spin axis: |α₂| = '+sci(Math.abs(a2))+' ≤ 10⁻⁷'],
+   [c2<=0.095,'Big Bang helium: c₂ ≤ 0.095'],
+   [cS>=1,'No gravi-Cherenkov loss: c<sub>S</sub> = '+sci(cS)+' c ≥ c']];
+  $('dchecks').innerHTML=chk.map(([ok,t])=>`<li><b style="${ok?'':'background:var(--no);color:var(--not)'}">${ok?'PASS':'FAIL'}</b><span>${t}</span></li>`).join('');
+  const all=chk.every(c=>c[0]);
+  $('dout').innerHTML=`<div>Allowed by all limits?<b class="${all?'ok':'bad'}">${all?'Yes':'No'}</b></div><div>α₁ = −4c₁₄<b>${sci(a1)}</b></div><div>Shadow change<b>${sci(uas)} µas</b></div><div>vs EHT error (2.3 µas)<b>${sci(2.3/uas)} × smaller</b></div><div>Ether-wind push, 400 km orbit<b>${sci(push)} m/s²</b></div><div>Spin-0 wave speed<b>${sci(cS)} c</b></div>`;
+}
+$('k14').addEventListener('input',upd);$('k2').addEventListener('input',upd);upd();
+$('cp').addEventListener('click',async()=>{const b=$('cp');try{await navigator.clipboard.writeText($('cmd').textContent);b.textContent='Copied'}catch(e){b.textContent='Select the text above to copy'}});
+</script>
+</body>
+</html>
