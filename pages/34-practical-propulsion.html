@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical propulsion builds</title>
+<meta name="claude:search" content="Practical propulsion builds scored on the project scorecard (F c/P, mN/kW, exhaust speed, jet efficiency): Pi load-cell thrust stand and torsion pendulum, ion-wind lifter, DBD plasma strip, electrospray, sunlight-pressure balance, Faraday disc null test, magnetorquer and reaction wheel; university tier PPT, Hall, CubeSat thrusters; fusion drives and sails. Parts, prices, HV safety, Pi code. Includes a 3D lifter in air versus vacuum.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1417);--ink:light-dark(#22101c,#f5e9f0);--soft:light-dark(#6a4f60,#c7aebd);
+--field:#0f2a3a;--fieldink:#fbeef5;--alt:light-dark(#ecf4f7,#22101c);--rule:light-dark(#d3e3ea,#2a3d4a);
+--acc:light-dark(#c2410c,#ff9a6a);--card:light-dark(#f6fafc,#0d181d);
+--ok:light-dark(#d7f0df,#16382a);--okt:light-dark(#11552e,#8fe0ae);
+--bd:light-dark(#fdf0c9,#3a2f10);--bdt:light-dark(#6b4d00,#f2cf6b);
+--no:light-dark(#fbdcd6,#45161a);--not:light-dark(#8a1c0e,#ff9c8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:20px}
+a{color:var(--acc);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.6vw,50px)}h2{font-size:clamp(25px,3.2vw,36px)}h3{font-size:20px;margin:1.2em 0 .3em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding-block:clamp(28px,4vw,60px)}
+.alt{background:var(--alt)}
+p{max-width:72ch}
+header{background:var(--field);color:var(--fieldink);padding:clamp(26px,4vw,50px) 0 clamp(24px,3vw,40px)}
+header p{color:#dbeef2;margin:.35em 0}
+header a{color:#ffc29e}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kicker{font-size:15px;color:#b9dbe3;margin-bottom:10px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.fig{background:#17435a;border-radius:12px;padding:12px 14px}
+.fig b{display:block;font:700 clamp(22px,2.6vw,30px)/1.1 "Space Grotesk",sans-serif;color:#fff}
+.fig span{font-size:14px;color:#c8e3ec}
+.fig.hot b{color:#ffb48a}
+.panel{background:#17435a;border-radius:14px;padding:16px}
+.panel h2{font-size:20px;color:#fff;margin:0 0 4px}
+.panel .sub{font-size:14px;color:#c8e3ec;margin:0 0 8px}
+svg text{font-family:Inter,sans-serif}
+#hchart{width:100%;height:340px;display:block}#schart{width:100%;height:300px;display:block;background:var(--card);border:1px solid var(--rule);border-radius:12px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:#dbeef4;margin-top:6px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+nav.scroll{display:flex;gap:18px;padding-block:12px;border-bottom:1px solid var(--rule);white-space:nowrap;font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(16px,2.4vw,32px)}
+.plain{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.plain h3{margin-top:0}
+.eq{background:var(--card);border-radius:10px;padding:10px 14px;font:15.5px/1.7 "Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto;white-space:nowrap;margin:.6em 0}
+.lbl{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:10px;margin-right:6px}
+.lbl.m{background:var(--ok);color:var(--okt)}.lbl.o{background:var(--bd);color:var(--bdt)}.lbl.f{background:var(--no);color:var(--not)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:.6em 0}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--soft)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.checks{list-style:none;padding:0;margin:.4em 0;display:grid;gap:6px}
+.checks li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;align-items:baseline}
+.checks b{font:600 13px Inter,sans-serif;background:var(--ok);color:var(--okt);border-radius:8px;padding:1px 6px;text-align:center}
+.tracer{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:20px;align-items:start}
+@media(max-width:880px){.tracer{grid-template-columns:minmax(0,1fr)}}
+#ray{width:100%;height:380px;display:block;background:var(--card);border-radius:12px;border:1px solid var(--rule)}
+.ctl label{display:block;font-size:14.5px;margin-top:10px}
+.ctl output{font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.out div{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:8px 10px;font-size:13.5px;color:var(--soft)}
+.out b{display:block;font:600 18px "Space Grotesk",sans-serif;color:var(--ink)}
+.bars{display:grid;gap:8px;margin:.6em 0}
+.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14.5px}
+.bar .t{height:20px;background:var(--alt);border-radius:6px;overflow:hidden;border:1px solid var(--rule)}
+.bar .t i{display:block;height:100%;background:var(--acc)}
+.bar .v{font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 4.8em}.bar .t{grid-column:1/-1;grid-row:2}}
+pre{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;font-size:14px}
+.copy{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+footer{background:var(--field);color:#dbeef2;padding:24px 0;font-size:14px}
+footer a{color:#ffc29e}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script><style>
+.ladder{display:grid;gap:9px;margin-top:6px}
+.rung{display:grid;grid-template-columns:12.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px;color:#e6f3f7}
+.rung .t{height:18px;background:#0f2a3a;border-radius:5px;overflow:hidden}
+.rung .t i{display:block;height:100%;border-radius:5px}
+.rung .v{text-align:right;font-variant-numeric:tabular-nums;color:#fff;font-weight:600}
+@media(max-width:600px){.rung{grid-template-columns:minmax(0,1fr) 6em}.rung .t{grid-column:1/-1;grid-row:2}}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:#c8e3ec;margin-left:13.2em;margin-right:7.2em}
+@media(max-width:600px){.axis{margin:0}}
+.ok{color:var(--okt);font-weight:600}.bad{color:var(--not);font-weight:600}
+</style><style>
+#pchart{width:100%;height:auto;display:block;background:#0f2a3a;border-radius:12px}
+.tier{display:inline-block;font:600 12.5px Inter,sans-serif;border-radius:10px;padding:1px 9px;margin-right:6px;background:var(--alt);color:var(--soft);border:1px solid var(--rule)}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px;margin:16px 0}
+.card h3{margin-top:0}
+.warn{border-left:5px solid #d9480f;background:var(--no);color:var(--ink);border-radius:10px;padding:10px 14px;margin:.7em 0}
+.warn b{color:var(--not)}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:.6em 0}
+.score div{background:var(--alt);border-radius:10px;padding:8px 10px;font-size:13.5px;color:var(--soft)}
+.score b{display:block;font:600 18px "Space Grotesk",sans-serif;color:var(--ink)}
+</style>
+<style>.note{font-size:14.5px;color:var(--soft)}</style>
+<style>.ckey{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:2px 14px;font-size:13px;color:#dbeef4;margin:8px 0 0;padding-left:1.6em}.ckey i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}/*f3-css*/
+/* Fig3 3D figures: a dark "space" panel with HTML labels over the canvas (same look as the planetary atlas) */
+.f3{margin:18px 0 22px;padding:14px;border:1px solid var(--line,#2a3157);border-radius:14px;background:rgba(127,140,180,.06)}
+.f3>h3{margin:0 0 4px;font-size:1.06em}
+.f3>p{margin:4px 0 10px}
+.g3d{position:relative;border-radius:12px;overflow:hidden;background:#04060c;border:1px solid var(--line,#2a3157)}
+.g3d canvas{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab;background:#04060c;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.g3d canvas:active{cursor:grabbing}.g3d canvas:focus-visible{outline:3px solid #7fb0ff;outline-offset:-3px}
+.g3l{position:absolute;inset:0;pointer-events:none;overflow:hidden;font:500 12.5px/1.15 Inter,system-ui,sans-serif;color:#e9eef8;-webkit-user-select:none;user-select:none}
+.g3l>i{position:absolute;left:0;top:0;font-style:normal;white-space:nowrap}
+.g3l>i>span{position:absolute;transform:translate(-50%,-50%);padding:0 2px;text-shadow:0 0 2px #03050a,0 0 5px #03050a,0 0 9px #03050a,0 1px 2px #03050a}
+.g3l>i.l>span{transform:translate(0,-50%)}.g3l>i.r>span{transform:translate(-100%,-50%)}
+.g3l sub{font-size:.72em}
+.g3l .b>span{color:#9cc4ff;font-weight:600}.g3l .d>span{color:#ff8b97;font-weight:600}.g3l .w>span{color:#fff;font-weight:600}.g3l .t>span{color:#5ff0d6;font-weight:600}.g3l .a>span{color:#ffd071;font-weight:600}.g3l .g>span{color:#9be89b;font-weight:600}.g3l .m>span{color:#d7b4ff;font-weight:600}.g3l .s>span{color:#aab6cc}
+.g3l>b{position:absolute;font-weight:500;color:#aab6cc;white-space:nowrap;text-shadow:0 0 4px #03050a,0 0 8px #03050a}
+.g3l>b.n{left:50%;bottom:8px;transform:translateX(-50%)}.g3l>b.tr{right:10px;top:9px}.g3l>b.tl{left:10px;top:9px}
+.g3h{font-size:.8em;opacity:.72;margin:5px 2px 0}
+.f3c{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0 4px;font-size:.93em}
+.f3c label{display:flex;align-items:center;gap:6px}.f3c input[type=range]{width:min(220px,44vw)}
+.f3c button{font:inherit;padding:4px 10px;border-radius:8px;border:1px solid var(--line,#2a3157);background:transparent;color:inherit;cursor:pointer}
+.f3c button[aria-pressed=true]{background:rgba(127,176,255,.18);border-color:#7fb0ff}
+.f3o{font-variant-numeric:tabular-nums;font-size:.93em;margin:6px 0 0}
+.f3o b{font-weight:650}
+.f3n{font-size:.78em;opacity:.65;margin:8px 0 0}
+@media(max-width:600px){.g3l{font-size:11.5px}.f3{padding:10px}}
+/*/f3-css*/
+</style>
+</head>
+<body>
+<header>
+<div class="wrap hero">
+<div>
+<div class="kicker">Practical propulsion · builds you can measure · checked Dec 2026</div>
+<h1>Build the thrust stand first: one $20 load cell and one hair-thin wire can measure every device here</h1>
+<p>The best first build is not a thruster. It is a <b>Pi load-cell stand</b> that resolves about <b>0.1 mN</b> (a hundredth of a gram), plus a <b>torsion pendulum</b> that reaches about <b>5 × 10−¹¹ N</b>. With those two, a 30 kV lifter (about <b>100 mN</b> ideal for 15 W), sunlight pushing a mirror (<b>1.1 × 10−⁸ N</b>, a 104 mm laser-spot swing), a magnetorquer and a Faraday disc can all be measured at home and scored on the same scorecard as real space engines. The lifter's 6.7 N/kW looks huge, but it only pushes air: a plain propeller of the same size gives about <b>13×</b> more thrust for the same power, and in vacuum the lifter gives zero. Real space thrusters (pulsed plasma, Hall, electrospray) need a university vacuum chamber; the page shows the route.</p>
+<div class="figs">
+<div class="fig"><b>0.1 mN</b><span>practical load-cell resolution; parts $14.50 + $4.95 (SparkFun, Dec 2026)</span></div>
+<div class="fig hot"><b>1%</b><span>lifter efficiency against an ideal propeller disc of the same area</span></div>
+<div class="fig"><b>104 mm</b><span>laser-spot swing when sunlight hits a 4 cm mirror on a 25 µm tungsten wire</span></div>
+<div class="fig hot"><b>Π &lt; 30</b><span>best home limit on a 100 W sealed "reactionless" box (photon rocket = 1)</span></div>
+</div>
+</div>
+<div class="panel">
+<h2>Thrust per kilowatt against exhaust speed</h2>
+<p class="sub">Orange: home builds. Blue: university tier. Green: flying or studied engines. Every device sits on or under the yellow line, which is a perfect jet. Slow jets give lots of thrust per kW; fast jets save fuel.</p>
+<svg id="pchart" viewBox="0 0 760 380" role="img" aria-labelledby="pct pcd"><title id="pct">Thrust per kilowatt against exhaust speed</title><desc id="pcd">Log-log chart. Every device sits on or below the line F/P = 2/v, which is perfect conversion of power into a jet. Slow air jets like the lifter give the most thrust per kilowatt but cannot work in space. Space thrusters trade thrust for exhaust speed. The photon rocket sits at the end of the line.</desc>
+<line x1="66.0" y1="16" x2="66.0" y2="332" stroke="#2d5870" stroke-width="1"/>
+<text x="66.0" y="350" fill="#c8e3ec" font-size="12" text-anchor="middle">1 m/s</text>
+<line x1="141.3" y1="16" x2="141.3" y2="332" stroke="#2d5870" stroke-width="1"/>
+<text x="141.3" y="350" fill="#c8e3ec" font-size="12" text-anchor="middle">10¹</text>
+<line x1="216.7" y1="16" x2="216.7" y2="332" stroke="#2d5870" stroke-width="1"/>
+<text x="216.7" y="350" fill="#c8e3ec" font-size="12" text-anchor="middle">10²</text>
+<line x1="292.0" y1="16" x2="292.0" y2="332" stroke="#2d5870" stroke-width="1"/>
+<text x="292.0" y="350" fill="#c8e3ec" font-size="12" text-anchor="middle">1 km/s</text>
+<line x1="367.3" y1="16" x2="367.3" y2="332" stroke="#2d5870" stroke-width="1"/>
+<text x="367.3" y="350" fill="#c8e3ec" font-size="12" text-anchor="middle">10⁴</text>
+<line x1="442.7" y1="16" x2="442.7" y2="332" stroke="#2d5870" stroke-width="1"/>
+<text x="442.7" y="350" fill="#c8e3ec" font-size="12" text-anchor="middle">10⁵</text>
+<line x1="518.0" y1="16" x2="518.0" y2="332" stroke="#2d5870" stroke-width="1"/>
+<text x="518.0" y="350" fill="#c8e3ec" font-size="12" text-anchor="middle">1,000 km/s</text>
+<line x1="593.3" y1="16" x2="593.3" y2="332" stroke="#2d5870" stroke-width="1"/>
+<text x="593.3" y="350" fill="#c8e3ec" font-size="12" text-anchor="middle">10⁷</text>
+<line x1="668.7" y1="16" x2="668.7" y2="332" stroke="#2d5870" stroke-width="1"/>
+<line x1="744.0" y1="16" x2="744.0" y2="332" stroke="#2d5870" stroke-width="1"/>
+<text x="744.0" y="350" fill="#c8e3ec" font-size="12" text-anchor="middle">10⁹</text>
+<line x1="66" y1="332.0" x2="744" y2="332.0" stroke="#2d5870" stroke-width="1"/>
+<text x="60" y="336.0" fill="#c8e3ec" font-size="12" text-anchor="end">0.0001</text>
+<line x1="66" y1="274.5" x2="744" y2="274.5" stroke="#2d5870" stroke-width="1"/>
+<text x="60" y="278.5" fill="#c8e3ec" font-size="12" text-anchor="end">0.01</text>
+<line x1="66" y1="217.1" x2="744" y2="217.1" stroke="#2d5870" stroke-width="1"/>
+<text x="60" y="221.1" fill="#c8e3ec" font-size="12" text-anchor="end">1</text>
+<line x1="66" y1="159.6" x2="744" y2="159.6" stroke="#2d5870" stroke-width="1"/>
+<text x="60" y="163.6" fill="#c8e3ec" font-size="12" text-anchor="end">100</text>
+<line x1="66" y1="102.2" x2="744" y2="102.2" stroke="#2d5870" stroke-width="1"/>
+<text x="60" y="106.2" fill="#c8e3ec" font-size="12" text-anchor="end">10⁴</text>
+<line x1="66" y1="44.7" x2="744" y2="44.7" stroke="#2d5870" stroke-width="1"/>
+<text x="60" y="48.7" fill="#c8e3ec" font-size="12" text-anchor="end">10⁶</text>
+<line x1="66.0" y1="36.1" x2="704.6" y2="279.6" stroke="#fff36b" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="177.3" y="68.5" fill="#fff36b" font-size="12.5" transform="rotate(-21 177.3 68.5)">perfect jet: F/P = 2/v</text>
+<line x1="66" y1="288.2" x2="744" y2="288.2" stroke="#ff9c8a" stroke-width="1.5" stroke-dasharray="2 4"/>
+<text x="72" y="282.2" fill="#ff9c8a" font-size="12.5">photon rocket, Π = 1 (closed box with no exhaust can't beat this)</text>
+<circle cx="91.7" cy="107.2" r="6" fill="#ffb48a" stroke="#0f2a3a" stroke-width="1.5"/>
+<text x="101.7" y="111.2" fill="#fff" font-size="13" font-weight="600" text-anchor="middle">1</text>
+<circle cx="352.3" cy="145.3" r="6" fill="#ffb48a" stroke="#0f2a3a" stroke-width="1.5"/>
+<text x="348.3" y="135.3" fill="#fff" font-size="13" font-weight="600" text-anchor="middle">2</text>
+<circle cx="425.4" cy="173.1" r="6" fill="#ffb48a" stroke="#0f2a3a" stroke-width="1.5"/>
+<text x="429.4" y="163.1" fill="#fff" font-size="13" font-weight="600" text-anchor="middle">3</text>
+<circle cx="377.7" cy="185.8" r="6" fill="#7fd3ee" stroke="#0f2a3a" stroke-width="1.5"/>
+<text x="365.7" y="177.8" fill="#fff" font-size="13" font-weight="600" text-anchor="middle">4</text>
+<circle cx="377.5" cy="165.0" r="6" fill="#7fd3ee" stroke="#0f2a3a" stroke-width="1.5"/>
+<text x="373.5" y="155.0" fill="#fff" font-size="13" font-weight="600" text-anchor="middle">5</text>
+<circle cx="396.7" cy="191.5" r="6" fill="#7fd3ee" stroke="#0f2a3a" stroke-width="1.5"/>
+<text x="384.7" y="205.5" fill="#fff" font-size="13" font-weight="600" text-anchor="middle">6</text>
+<circle cx="385.9" cy="165.6" r="6" fill="#b9e6a8" stroke="#0f2a3a" stroke-width="1.5"/>
+<text x="393.9" y="157.6" fill="#fff" font-size="13" font-weight="600" text-anchor="middle">7</text>
+<circle cx="413.4" cy="173.0" r="6" fill="#b9e6a8" stroke="#0f2a3a" stroke-width="1.5"/>
+<text x="423.4" y="187.0" fill="#fff" font-size="13" font-weight="600" text-anchor="middle">8</text>
+<circle cx="442.0" cy="205.7" r="6" fill="#b9e6a8" stroke="#0f2a3a" stroke-width="1.5"/>
+<text x="452.0" y="209.7" fill="#fff" font-size="13" font-weight="600" text-anchor="middle">9</text>
+<circle cx="704.6" cy="288.2" r="6" fill="#e6e6e6" stroke="#0f2a3a" stroke-width="1.5"/>
+<text x="694.6" y="279.2" fill="#fff" font-size="13" font-weight="600" text-anchor="middle">10</text>
+<text x="405" y="372" fill="#c8e3ec" font-size="12.5" text-anchor="middle">exhaust or jet speed (log scale)</text>
+<text x="14" y="174" fill="#c8e3ec" font-size="12.5" text-anchor="middle" transform="rotate(-90 14 174)">thrust per power, mN/kW</text></svg><ol class="ckey"><li><i style="background:#ffb48a"></i>Lifter (ideal, 30 kV)</li><li><i style="background:#ffb48a"></i>Electrospray, droplets</li><li><i style="background:#ffb48a"></i>Electrospray, ions</li><li><i style="background:#7fd3ee"></i>PPT, EO-1</li><li><i style="background:#7fd3ee"></i>Hall BHT-200</li><li><i style="background:#7fd3ee"></i>NANO R3 (indium)</li><li><i style="background:#b9e6a8"></i>Hall SPT-140</li><li><i style="background:#b9e6a8"></i>Ion NEXT</li><li><i style="background:#b9e6a8"></i>Fusion DFD (study)</li><li><i style="background:#e6e6e6"></i>Photon rocket</li></ol>
+</div>
+</div>
+</header>
+
+<div class="wrap"><nav class="scroll" aria-label="Sections">
+<a href="#plain">Plain idea</a><a href="#score">Scorecard</a><a href="#stand">Thrust stands</a><a href="#home">Home builds</a><a href="#uni">University tier</a><a href="#near">Near-term real</a><a href="#safety">Safety</a><a href="#glider">Glider and Pi</a><a href="#plan">Build order</a><a href="#medium">The medium view</a><a href="#run">Run it</a><a href="#sources">Sources</a>
+</nav></div>
+
+<section class="band" id="plain">
+<div class="wrap cols">
+<div>
+<h2>The plain idea</h2>
+<p>Every engine pushes on <i>something</i>. A propeller and a lifter push on air. A rocket or an ion thruster pushes on its own exhaust, which it carries along. A sail pushes on light coming from the Sun or a laser. If you can't say what a device pushes on, it shouldn't move, and careful tests of such devices have always come out at zero.</p>
+<p>So a practical program has two halves. First, a way to <b>measure small pushes honestly</b>: switch the device on and off many times, compare, and watch for fake forces from wires, heat and air currents. Second, devices that span the real families: air-pushers (lifter, plasma strip), exhaust-throwers (electrospray, pulsed plasma, Hall), light-pushers (a sunlight mirror) and turners (magnetorquer, reaction wheel), which steer but do not move a craft.</p>
+</div>
+<div class="plain">
+<h3>Symbols on this page</h3>
+<ul>
+<li><b>F</b>: thrust, in newtons (N). 1 mN = one thousandth of a newton, about the weight of 0.1 g.</li>
+<li><b>P</b>: electrical power going in, in watts (W).</li>
+<li><b>v</b> or <b>v<sub>e</sub></b>: how fast the device throws its air or exhaust backward.</li>
+<li><b>Π = F c / P</b>: the "photon multiple". A flashlight shining backward is Π = 1. A perfect mirror sail is 2. Anything above 1 must be pushing on something outside itself.</li>
+<li><b>η = F v / (2P)</b>: the fraction of the input power that ends up as moving jet. 100% is the yellow line on the chart.</li>
+<li><b>FM</b> (figure of merit): for air-pushers, the ideal power a perfect propeller disc of the same size would need, divided by the real power.</li>
+<li><b>μ</b>: ion mobility, how fast an ion drifts per volt per metre of field (2 × 10⁻⁴ m²/(V·s) in air).</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="score">
+<div class="wrap">
+<h2>One scorecard for everything</h2>
+<p>These are the same units as the <a href="https://claude.ai/artifact/SKDwAPhJnxpR8LJs7641fH">warp drives and future propulsion</a> scorecard, so a bench device can be compared directly with a flying engine. Numbers come from <code>build_numbers.py</code>. Labels: <span class="lbl m">Verified</span> spec read from the maker or NASA in Dec 2026; <span class="lbl o">Assumed</span> a typical value that your stand will replace.</p>
+<table class="stack">
+<thead><tr><th>Device</th><th>Thrust</th><th>Power</th><th>mN per kW</th><th>Π = Fc/P</th><th>Jet speed</th><th>Efficiency</th><th>Where it works</th></tr></thead>
+<tbody>
+<tr><td>Ion-wind lifter, 20 cm, 30 kV, 0.5 mA <span class="lbl o">Assumed</span></td><td class="n">≤ 100 mN</td><td class="n">15 W</td><td class="n">≤ 6.7 N/kW</td><td class="n">2 × 10⁶</td><td class="n">2.2 m/s</td><td class="n">η 0.7%, FM 1%</td><td>Air only</td></tr>
+<tr><td>DBD plasma strip, 10 cm <span class="lbl o">Assumed</span></td><td class="n">~2 mN</td><td class="n">~10 W</td><td class="n">~0.2 N/kW</td><td class="n">6 × 10⁴</td><td class="n">a few m/s</td><td class="n">very low</td><td>Air only</td></tr>
+<tr><td>Electrospray needle, 2 kV, 200 nA, ions <span class="lbl o">Assumed</span></td><td class="n">14 nN</td><td class="n">0.4 mW</td><td class="n">34</td><td class="n">10,176</td><td class="n">59 km/s</td><td class="n">~100% (ideal)</td><td>Vacuum</td></tr>
+<tr><td>Same needle, droplets <span class="lbl o">Assumed</span></td><td class="n">126 nN</td><td class="n">0.4 mW</td><td class="n">316</td><td class="n">94,803</td><td class="n">6.3 km/s</td><td class="n">~100% (ideal)</td><td>Vacuum</td></tr>
+<tr><td>Sunlight on a mirror <span class="lbl m">Verified physics</span></td><td class="n">1.1 × 10−⁸ N</td><td class="n">1.6 W of sunlight</td><td class="n">0.0067</td><td class="n">2</td><td class="n">c</td><td class="n">n/a</td><td>Anywhere</td></tr>
+<tr><td>Pulsed plasma thruster, EO-1 <span class="lbl m">Verified</span></td><td class="n">90–860 µN</td><td class="n">12–70 W</td><td class="n">7.5–12.3</td><td class="n">2,248–3,683</td><td class="n">6.4–13.7 km/s</td><td class="n">2 to 8%</td><td>Vacuum</td></tr>
+<tr><td>Hall thruster, Busek BHT-200 <span class="lbl m">Verified</span></td><td class="n">13 mN</td><td class="n">200 W</td><td class="n">65</td><td class="n">19,487</td><td class="n">13.6 km/s</td><td class="n">44%</td><td>Vacuum</td></tr>
+<tr><td>ENPULSION NANO R3 (indium) <span class="lbl m">Verified</span></td><td class="n">350 µN</td><td class="n">45 W</td><td class="n">7.8</td><td class="n">2,332</td><td class="n">24.5 km/s</td><td class="n">9.5%</td><td>Vacuum</td></tr>
+</tbody></table>
+<p class="note">How to read it. Air-pushers score Π in the hundreds of thousands to millions because they push a lot of air slowly; that number means nothing in space, where they give zero. Space thrusters trade thrust for exhaust speed: the BHT-200 throws xenon at 13.6 km/s and turns 44% of its power into jet; the NANO R3 throws indium faster but turns less into jet. Efficiency here is the jet-power fraction η = Fv/(2P); for the electrospray it is 100% only because the model ignores losses.</p>
+</div>
+</section>
+
+<section class="band" id="stand">
+<div class="wrap">
+<h2>The thrust stands (build these first)</h2>
+<div class="cols">
+<div>
+<h3>Stand A: Pi load cell, for 0.1 mN to 1 N</h3>
+<p><b>Parts.</b> SparkFun TAL221 100 g straight-bar load cell ($14.50), SparkFun or Adafruit HX711 24-bit amplifier ($4.95 / $9.95), a 1 kg bar cell for bigger tests ($3.95, Adafruit), a 30 cm nylon or acrylic rod, a grounded steel box (a cookie tin works) for the electronics, the Pi you already have. Prices read Dec 2026.</p>
+<p><b>Resolution.</b> The HX711's electronic noise is about 1 mg on a 100 g cell (assuming a 1 mV/V cell, which SparkFun doesn't list). In practice drafts, vibration and temperature limit you to about 0.01 g = <b>0.1 mN</b>. Averaging 100 on/off cycles brings that to about 10 µN.</p>
+<p><b>Calibration.</b> Use coins: a US penny weighs 2.500 g (24.5 mN) and a nickel 5.000 g (49.0 mN). Run <code>stand_logger.py calibrate</code>.</p>
+<p><b>Method.</b> Mount the device on top of the rod, <i>upside down</i> if it blows air, so its jet goes up and away from the cell. Then run <code>stand_logger.py run</code>: it switches the device on and off in 15 s blocks (by hand or a relay) and logs at 10 samples per second. <code>analyze_stand.py</code> drops the first 6 s of every block, subtracts the average of the OFF blocks on each side, and gives thrust ± error. Testing on fake data found the rule: wait about 7 ringing time constants before reading, or the stand's settling biases the answer.</p>
+</div>
+<div>
+<h3>Stand B: torsion pendulum, for 10⁻¹⁰ to 10⁻⁶ N</h3>
+<p>A light horizontal arm hung from a 30 cm tungsten wire 25 µm thick (twist constant κ = πGr⁴/2L = <b>2.1 × 10−⁸ N·m/rad</b>). A small mirror on the wire bounces a laser pointer onto a ruler 2 m away; the Pi camera reads the spot. With a 0.5 mm spot reading and a 5 cm arm the smallest force is about <b>5 × 10−¹¹ N</b>. The arm swings slowly (period about 36 s), so damp it with a copper plate near a magnet.</p>
+<p><b>Calibrate from the period:</b> κ = I(2π/T)², where I is the arm's moment of inertia. You don't need to trust the wire's spec.</p>
+<p><b>Air is the enemy.</b> At this level, a 0.01 K temperature difference across the vane or a breath of draft beats the signal. Enclose it (a large glass jar), and for the sunlight test use a vacuum jar (next section).</p>
+<h3>Stand C (university): impulse pendulum</h3>
+<p>For a pulsed thruster: a 0.3 m arm with I = 0.05 kg·m² and κ = 0.05 N·m/rad swings with a 6.3 s period, and a single 90 µN·s pulse throws a laser spot about <b>2.2 mm</b> at 2 m. This is how EO-1's PPT was measured in a vacuum tank.</p>
+</div>
+</div>
+<div class="card">
+<h3>How not to fool yourself (each of these has faked thrust in a published test)</h3>
+<ul>
+<li><b>Wire forces.</b> 10 A in a 10 cm lead across Earth's 50 µT field pushes with I·L·B = <b>50 µN</b>, the size of many "anomalous thrust" claims. Twist supply leads together, run them along the rotation axis, and reverse the current: a real thrust doesn't care, a wire force flips.</li>
+<li><b>Heat.</b> Warm parts creep, bend and make air rise. Look for a slow drift that keeps going after switch-off; the ON/OFF differencing removes most of it.</li>
+<li><b>Air and ions.</b> High voltage makes ion wind from any sharp point. Round off every HV edge and test with the device pointing sideways (true thrust moves, stray wind doesn't).</li>
+<li><b>Turn it around.</b> Mount the device rotated 180°. A real thrust changes sign; most artifacts don't.</li>
+<li><b>Dummy load.</b> Run the same power into a resistor in the same spot. Any reading is your stand's own artifact.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="home">
+<div class="wrap">
+<h2>Home and bench builds</h2>
+
+<div class="card" id="lifter">
+<h3><span class="tier">Tier 1</span>Ion-wind lifter on the load cell</h3>
+<p><b>What it is.</b> A thin wire held 4 cm above a foil skirt on a balsa triangle about 20 cm on a side (173 cm² footprint, about 3 g). At 30 kV the air near the wire ionises; ions race to the foil, bump air molecules on the way and drag them into a downward wind.</p>
+<div class="eq">F ≤ I d / μ = (0.5 mA)(0.04 m)/(2 × 10⁻⁴) = 100 mN ≈ 10 g of lift &nbsp;·&nbsp; F/P = d/(μV) = 6.7 N/kW at 30 kV</div>
+<p><b>Why MIT quoted 110 N/kW.</b> F/P = d/(μV) grows as voltage drops: 100 N/kW at 2 kV, 20 at 10 kV, 5 at 40 kV. But thrust falls even faster, so low-voltage thrusters are big and weak. MIT's 2018 ion plane (5 m wingspan, about 5 lb, 40 kV) flew 60 m indoors, ten times.</p>
+<p><b>The fair yardstick.</b> A lifter is an air-pusher, so compare it with an ideal propeller disc of the same area. Momentum theory says 100 mN over 173 cm² needs at least 0.16 W. The lifter uses 15 W: <b>FM ≈ 1%</b>. A small propeller (FM about 0.5, assumed) on the same 15 W would make about 1.33 N, roughly <b>13×</b> more. The 1D formula is also an upper bound: real lifters reach only part of it, and your stand will measure how much.</p>
+<p><b>Measure it.</b> Mount it upside down on the nylon rod, wind blowing up. Log 20 on/off cycles. Expect a reading in grams, easy for the stand. Record voltage and current (the supply's meter or a 1 MΩ sense resistor in the ground return) for P.</p>
+<p><b>Parts, about $40–80.</b> A current-limited 30 kV DC module (hobby ones are flyback or Cockcroft-Walton based; prices vary by seller, so check), 0.1 mm wire, kitchen foil, balsa, a 20 MΩ series resistor. <span class="lbl m">In vacuum: zero</span> Talley (USAF, 1990) at 10⁻⁶ Torr and Tajmar (2024) found nothing beyond noise.</p>
+<p class="warn"><b>High voltage.</b> Use a module with a current limit, add the series resistor, keep one hand behind your back, discharge everything with a grounded stick before touching, and ventilate: corona makes ozone. No pacemaker users nearby. Never build your own supply from a microwave-oven transformer: those kill.</p>
+</div>
+
+<div class="card" id="dbd">
+<h3><span class="tier">Tier 1</span>DBD plasma strip: the lifter's grown-up cousin</h3>
+<p>Two foil electrodes on opposite sides of a thin Kapton or glass sheet, offset by a few mm, driven by about 10 kV AC at a few kHz. A purple glow on one side pushes a thin wall jet along the surface. Aerospace labs use these to control airflow over wings. Typical published thrust is tens of mN per metre at about 100 W per metre (assumed 2 mN for a 10 cm strip at 10 W, about 0.20 g on the stand).</p>
+<p><b>Why build it:</b> it is the one plasma device with a use on your glider: flow control on a wing at low speed. Nobody knows well how it behaves at 28 km, where the air is 50 times thinner; a strip in a payload bay could measure that. It needs about 10 W and its own battery, far over the 1.4 W bay budget.</p>
+<p class="warn"><b>AC high voltage</b> through a thin sheet: same rules as the lifter, plus the sheet can puncture and arc. Run it on a non-flammable base.</p>
+</div>
+
+<div class="card" id="espray">
+<h3><span class="tier">Tier 1 demo, Tier 2 thruster</span>Electrospray cone-jet</h3>
+<p>Real electrospray thrusters (Busek's, MIT's, the indium FEEP family) use a sharp emitter wetted with liquid at a few kV. The field pulls the liquid into a <b>Taylor cone</b> that sprays ions or droplets. At home you can <i>see</i> the cone with your Pi microscope: a blunt syringe needle, a drop of ethanol, 2 to 5 kV through a 100 MΩ resistor to a grounded ring 5 mm away.</p>
+<div class="eq">ion mode: v = √(2V q/m) = 59 km/s, F = I v/(q/m) = 14 nN &nbsp;·&nbsp; droplets (q/m 10⁴ C/kg): 6.3 km/s, 126 nN &nbsp;·&nbsp; P = IV = 0.4 mW</div>
+<p><b>What you can measure at home:</b> the current, through a 10 MΩ resistor (2 V for 200 nA), and the cone's shape. Thrust then follows from the formula. A direct thrust reading needs vacuum: in air the spray drags air along, which is ion wind again.</p>
+<p class="warn"><b>Ethanol plus high voltage is a fire risk.</b> Use under 1 mL in a closed syringe, no open dish, a current-limiting resistor, nothing flammable nearby. The real thruster liquid EMI-BF₄ is a lab chemical (it can release HF with water): leave it to a university lab.</p>
+</div>
+
+<div class="card" id="sun">
+<h3><span class="tier">Tier 1</span>Sunlight-pressure torsion balance: a solar sail on a wire</h3>
+<p>Sunlight carries momentum. On a perfect mirror it pushes with 2I/c; on a black surface half that. Clear-sky sunlight at the ground is about 1,000 W/m² (assumed).</p>
+<div class="eq">4 cm mirror vane: F = 2IA/c = 1.1 × 10−⁸ N &nbsp;·&nbsp; on a 5 cm arm and the 25 µm wire: twist 1.5°, spot moves 104 mm at 2 m</div>
+<p>That is a big, easy swing. The hard part is that warm gas pushes harder than light. Nichols and Hull (1901) beat this two ways, and you can copy both: (1) a <b>vacuum jar</b> (an HVAC two-stage pump reaches tens of microns), and (2) <b>read the throw in the first few seconds</b> after opening a shutter, because light pushes at once while the gas forces build up as the vane warms. Then swap a mirror vane for a black one: light pressure halves, while heating forces grow. That flip is your check.</p>
+<p><b>Same physics in space:</b> NASA's ACS3 sail (80 m², launched April 23, 2024, mission complete) gets at most 2 × 1,361 W/m² × 80 m²/c = <b>0.73 mN</b> at Earth's distance. Π = 2 for a perfect mirror is the most any sail can score.</p>
+</div>
+
+<div class="card" id="faraday">
+<h3><span class="tier">Tier 1</span>Faraday disc: a real motor, and your null test</h3>
+<p>From the <a href="https://claude.ai/artifact/At3kA4Hs7MfctrU2enNDKg">rotating mercury</a> page: a 10 cm copper disc in 0.3 T (assumed magnet field) gives 39 µV per rpm (118 mV at 3,000 rpm). As a motor at 10 A it makes τ = IBR²/2 = 3.75 mN·m, enough to lift about 76 g on a 1 cm spool.</p>
+<p><b>Its job on the stand:</b> it is a closed device that throws nothing out, so the stand must read zero. Put the whole motor, magnet and battery on the load cell and spin it up and down. Whatever you read is your stand's artifact level (wire forces, heat, vibration). Every "reactionless" claim must beat that number first.</p>
+<p class="warn"><b>10 A</b> heats thin wires and sparks at brushes; use thick leads and a fuse. Strong magnets pinch fingers and wipe cards.</p>
+</div>
+
+<div class="card" id="turn">
+<h3><span class="tier">Tier 1</span>Magnetorquer and reaction wheel: turning, not moving</h3>
+<p>These steer a craft without fuel but cannot move it anywhere. They are what real CubeSats use, and they fit your balloon gondola.</p>
+<p><b>Magnetorquer:</b> 200 turns of 30 AWG wire on an 8 cm square frame at 0.1 A makes a magnet of m = NIA = <b>0.13 A·m²</b> (22 Ω, 0.22 W). In a 52 µT field it twists with up to τ = mB = 6.7 × 10−⁶ N·m. <b>Measure it at home:</b> hang the coil box (50 g) on a thread. It swings like a compass needle; from its period, m = I(2π/T)²/B<sub>h</sub>. Expect a period of about <b>28 s</b> with a horizontal field of about 21 µT, typical of the northeastern US (approximate; look up yours on NOAA's field calculator).</p>
+<p><b>Reaction wheel:</b> a 100 g ring of radius 4 cm on a small brushless motor at 3,000 rpm stores h = 0.050 N·m·s. Spinning it up turns a 2 kg, 20 cm gondola the other way at up to 3.8 rad/s. The magnetorquer alone would take about 112 s to swing the same gondola 90°. So: wheel for pointing a camera, coil for slowly unloading the wheel. In low orbit (about 30 µT) the same coil makes 3.8 × 10−⁶ N·m, typical of a 1U CubeSat.</p>
+</div>
+<div class="f3anchor" id="lifter3d"></div>
+<div class="f3" data-f3="lf3" style="margin:16px 0;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px"><h3>See it in 3D: what a lifter pushes against</h3><p class="note" style="margin-top:0">A hobby lifter: a thin wire held above a foil skirt on a light frame. At 30 to 40 kV the air around the thin wire breaks down and makes ions, which race toward the foil. In <b>air</b> they bump into air molecules on the way and drag them along, so a wind blows down through the skirt and the lifter rises on it, the way a fan or a helicopter does. Switch to <b>vacuum</b>: with almost no air molecules, the ions reach the foil without hitting anything, there is nothing to push, and the measured thrust is zero. The sliders feed the page’s formula F = I d/μ.</p><div class="f3c"><span role="group" aria-label="Surroundings"><button type="button" data-lf="air" aria-pressed="true">In air</button> <button type="button" data-lf="vac" aria-pressed="false">In vacuum (10⁻⁶ Torr)</button></span><label for="lf3i">Ion current I (mA)</label><input type="range" id="lf3i" min="0.1" max="1" step="0.05" value="0.6"><label for="lf3d">Gap d (cm)</label><input type="range" id="lf3d" min="2" max="8" step="0.5" value="6"><label for="lf3v">Voltage (kV)</label><input type="range" id="lf3v" min="20" max="50" step="1" value="30"></div><p class="f3o" id="lf3o"></p><div id="lf3"></div><p class="f3n">3D view: three.js r128 loaded from cdnjs and jsDelivr. If those can't load, or WebGL is off, a flat 2D drawing of the same scene appears instead.</p></div>
+<!--/f3fig-->
+
+</div>
+</section>
+
+<section class="band" id="uni">
+<div class="wrap">
+<h2>University and club tier (needs a vacuum chamber)</h2>
+<div class="cols">
+<div class="card">
+<h3><span class="tier">Tier 2</span>Pulsed plasma thruster</h3>
+<p>A spark across a block of Teflon ablates a puff of plasma that the spark's own magnetic field throws out. EO-1 flew one in 2002: 90 to 860 µN·s per pulse, specific impulse 650 to 1,400 s, 12 to 70 W at 1 pulse per second (NASA TM-2000-210340). Scorecard: 7.5 to 12.3 mN/kW, η 2 to 8%. Simple and student-built many times, but it needs vacuum below about 10⁻⁴ Torr and is measured on an impulse pendulum (Stand C).</p>
+<p class="warn"><b>Lethal capacitor:</b> 40 µF at 2 kV holds ½CV² = 80 J. That can stop a heart. University lab only, with bleed resistors and a shorting stick.</p>
+</div>
+<div class="card">
+<h3><span class="tier">Tier 2</span>Small Hall thruster</h3>
+<p>Busek's BHT-200: 13 mN at 200 W discharge, 250 V, Isp 1,390 s, over 74 kN·s demonstrated (busek.com). Scorecard: 65 mN/kW, η 44%, the best ratio in this tier. Student Hall thrusters exist, but they need a large chamber pumped to about 10⁻⁵ Torr while gas flows, plus xenon or krypton. Facility pressure changes the reading, so results must state chamber pressure.</p>
+</div>
+<div class="card">
+<h3><span class="tier">Tier 2</span>CubeSat thrusters and a free ride</h3>
+<p>ENPULSION NANO R3 (datasheet 2026): indium, 150–350 µN, 2,500 s, 45 W, 5,300 N·s total, under 1.28 kg dry. On a 4 kg 3U CubeSat its 215 g of indium gives Δv = v<sub>e</sub> ln(m₀/m₁) = <b>1,355 m/s</b>, but it takes about 175 days of firing.</p>
+<p><b>Getting to orbit:</b> NASA's CubeSat Launch Initiative gives launches to US educational institutions, some non-profits, museums and science centres; teams pay for the satellite. The last call (Aug 2024) closed Nov 15, 2024, for 2026–2029 flights. An individual can't apply; join a college club or a museum partner.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="near">
+<div class="wrap">
+<h2>Near-term real engines to study</h2>
+<p>These are covered with full numbers on the <a href="https://claude.ai/artifact/SKDwAPhJnxpR8LJs7641fH">warp and future propulsion</a> page. Status as read Dec 2026:</p>
+<ul>
+<li><b>Solar sails.</b> ACS3 (80 m²) launched April 23, 2024; NASA lists it as complete. Solar Cruiser (1,653 m²) was not approved to enter Phase C and did not fly; its sail quadrant was deployed on the ground.</li>
+<li><b>Fusion drives.</b> Pulsar Fusion says Sunbird static tests were to begin in 2025, with an in-orbit demo of core parts in 2027; no test data is published on its site. The Direct Fusion Drive study gives 2.5–5 N per MW (NASA NIAC). Neither has made thrust from fusion yet.</li>
+<li><b>Fusion-electric</b> (reactor makes electricity, electric thruster makes thrust) depends on specific power, W per kg. Kilopower's design is about 6.7 W/kg; a 1,000 W/kg fusion plant is a goal, not a measurement.</li>
+</ul>
+<p>What a home builder can do here: put the real engines' numbers into the same scorecard as your stand results, so the gap is measured, not guessed.</p>
+</div>
+</section>
+
+<section class="band" id="safety">
+<div class="wrap">
+<h2>Safety summary</h2>
+<table class="stack"><thead><tr><th>Build</th><th>Main hazard</th><th>Rule</th></tr></thead><tbody>
+<tr><td>Lifter, DBD, electrospray</td><td>20–40 kV, ozone, sparks</td><td>Commercial current-limited module, series resistor, one hand, ground stick, ventilation, no flammables, no microwave transformers</td></tr>
+<tr><td>Electrospray</td><td>Ethanol fire</td><td>Under 1 mL, closed syringe, nothing flammable within 1 m</td></tr>
+<tr><td>Sunlight balance</td><td>Implosion of a vacuum jar; eye damage from focused sun</td><td>Rated vacuum vessel behind a shield; never focus sunlight; low-power (Class 2) laser pointer only</td></tr>
+<tr><td>Faraday disc, wheel</td><td>10 A heat, spinning parts, magnets</td><td>Fuse, guard around the rotor, keep magnets apart</td></tr>
+<tr><td>Pulsed plasma, Hall</td><td>Lethal capacitor energy, vacuum + HV X-rays</td><td>University lab and supervisor only</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section class="band alt" id="glider">
+<div class="wrap cols">
+<div>
+<h2>Ties to the balloon glider and the Pi</h2>
+<ul>
+<li>The same Pi runs the stand (HX711 on GPIO5/6, camera for the torsion spot) and the <a href="https://claude.ai/artifact/9VUSaAKq12AfcPV56ne8Sb">muon counter</a>. Pick other pins if those are taken.</li>
+<li>Swap in the 1 kg cell and measure the <a href="https://claude.ai/artifact/UX2uEX5mowCxHf1MSuvybe">glider's</a> motor static thrust per watt: that replaces the assumed motor numbers in the glide-home budget.</li>
+<li>A reaction wheel plus magnetorquer can point the balloon gondola's camera before release: wheel for pointing, coil for dumping the wheel's spin.</li>
+<li>A DBD strip at altitude is a real unknown worth a flight, but it needs its own 10 W supply and high-voltage insulation rated for thin air (arcs start more easily at low pressure).</li>
+</ul>
+</div>
+<div class="plain" id="plan">
+<h3>Suggested build order</h3>
+<ol>
+<li><b>Week 1:</b> Stand A, calibrated with coins, plus the dummy-resistor and Faraday-disc null runs. Gives your artifact floor.</li>
+<li><b>Week 2:</b> magnetorquer on a thread (no high voltage, quick win, checks the period formula).</li>
+<li><b>Weeks 3–4:</b> lifter on Stand A: measured thrust vs the I d/μ ceiling, and FM vs a propeller.</li>
+<li><b>Weeks 5–8:</b> Stand B and the sunlight balance, first in a jar, then under vacuum.</li>
+<li><b>Later:</b> electrospray cone under the Pi microscope; then approach a university club for vacuum-tier work.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band" id="medium">
+<div class="wrap">
+<h2>What this says about pushing on the medium</h2>
+<p>Observed: every device that gives thrust here pushes on air, on its exhaust or on light. In vacuum, the lifter gives zero. Lorentz ether theory and relativity predict the same for all of them, so none of these builds can tell the two apart.</p>
+<p>The useful number is a <b>limit</b>. If space is a medium you could push on, a sealed box with no exhaust would show Π above 1. A home Stand A resolves 0.1 mN, so a 100 W sealed box can be tested to Π &lt; 300 in one run and about Π &lt; 30 with 100 cycles. That is just enough to test the 2016 EmDrive claim (1.2 mN/kW, Π ≈ 360) at home; Dresden (2021) already put it at least 1,000 times lower. A real medium-coupling test must reach Π near 1, which takes a vacuum torsion balance. Light-speed tests already say any push from a preferred frame is tiny (anisotropy below about 10⁻¹⁷).</p>
+</div>
+</section>
+
+<section class="band alt" id="run">
+<div class="wrap">
+<h2>Run it</h2>
+<p>All files are in the project folder <code>practical-propulsion/</code> and in the repo.</p>
+<ul>
+<li><code>build_numbers.py</code> → <code>build_results.json</code>: every number on this page.</li>
+<li><code>stand_logger.py</code>: Pi HX711 logger with calibrate and on/off run modes (needs <code>python3-lgpio</code>). <b>Not yet tested on hardware.</b></li>
+<li><code>analyze_stand.py</code>: on/off differencing, thrust ± error, Π and mN/kW.</li>
+<li><code>test_stand.py</code>: fake runs with drift, ringing and noise. Zero, 0.05 g and 2 g thrusts come back inside 2 standard errors in 43–44 of 50 runs (about 95% expected); Π matches to 1%. PASS.</li>
+</ul>
+<pre>python3 stand_logger.py calibrate --grams 2.5
+python3 stand_logger.py run --label lifter30kV --cycles 20
+python3 analyze_stand.py stand_lifter30kV_*.csv --power 15</pre>
+</div>
+</section>
+
+<section class="band" id="sources">
+<div class="wrap">
+<h2>Sources (read Dec 2026)</h2>
+<ul>
+<li>MIT News, Apr 3, 2013: ionic thrusters, 110 N/kW vs 2 N/kW for a jet engine. <a href="https://news.mit.edu/2013/ionic-thrusters-0403">news.mit.edu</a></li>
+<li>MIT News, Nov 21, 2018: first ionic-wind plane, 5 m span, about 5 lb, 40 kV, 60 m flights. <a href="https://news.mit.edu/2018/first-ionic-wind-plane-no-moving-parts-1121">news.mit.edu</a></li>
+<li>Busek BHT-200 product page. <a href="https://www.busek.com/bht200">busek.com</a></li>
+<li>ENPULSION NANO R3 datasheet (2026). <a href="https://www.enpulsion.com/wp-content/uploads/DataSheet_Nano_20260319.pdf">enpulsion.com</a></li>
+<li>NASA TM-2000-210340, EO-1 pulsed plasma thruster. <a href="https://ntrs.nasa.gov/api/citations/20000121223/downloads/20000121223.pdf">ntrs.nasa.gov</a></li>
+<li>NASA CubeSat Launch Initiative call, Aug 2024. <a href="https://www.nasa.gov/news-release/nasa-seeks-student-missions-to-send-to-space-in-2026-beyond/">nasa.gov</a></li>
+<li>NASA ACS3 mission page. <a href="https://www.nasa.gov/mission/acs3/">nasa.gov</a> · Solar Cruiser. <a href="https://science.nasa.gov/heliophysics/programs/technology/solar-cruiser/">science.nasa.gov</a></li>
+<li>Pulsar Fusion Sunbird page. <a href="https://pulsarfusion.com/sunbird-fusion-propulsion/">pulsarfusion.com</a></li>
+<li>SparkFun HX711 <a href="https://www.sparkfun.com/sparkfun-load-cell-amplifier-hx711.html">($4.95)</a>, TAL221 100 g cell <a href="https://www.sparkfun.com/mini-load-cell-100g-straight-bar-tal221.html">($14.50)</a>; Adafruit HX711 <a href="https://www.adafruit.com/product/5974">($9.95)</a>, 1 kg cell <a href="https://www.adafruit.com/product/4540">($3.95)</a>.</li>
+<li>Project pages: <a href="https://claude.ai/artifact/DzCQPR3QpkJMBEXkSCtmLc">high-voltage experiments</a> (Talley 1990, Tajmar nulls), <a href="https://claude.ai/artifact/SKDwAPhJnxpR8LJs7641fH">warp and propulsion scorecard</a>, <a href="https://claude.ai/artifact/At3kA4Hs7MfctrU2enNDKg">rotating mercury</a>.</li>
+</ul>
+<p class="note">Assumed values (replace with your own measurements): lifter current and gap, DBD thrust per metre, electrospray current and droplet charge, ground sunlight 1,000 W/m², load-cell output 1 mV/V, propeller FM 0.5, magnet 0.3 T, local field values.</p>
+</div>
+</section>
+<footer><div class="wrap">Practical propulsion builds · part of the space project · numbers from build_numbers.py · Dec 2026</div></footer>
+<!--f3-js-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/* ── Fig3: 3D figures in the style of the planetary atlas (dark space, starfield, glowing lit objects, damped orbit).
+   three.js r128 + OrbitControls draw the scene; if either is missing, or WebGL is off, the same scene is drawn
+   in Canvas 2D (a simple perspective projection you can still drag). Figures describe their objects once and
+   then move them, so both renderers stay in step. ── */
+const Fig3=(()=>{
+ const T=window.THREE,HAS=!!(T&&T.WebGLRenderer&&T.OrbitControls&&T.ShaderMaterial);
+ const still=matchMedia('(prefers-reduced-motion: reduce)'),TAU=2*Math.PI,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ const strip=h=>String(h).replace(/<sub>(.*?)<\/sub>/g,'$1').replace(/<sup>(.*?)<\/sup>/g,'^$1').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ');
+ const hex=c=>typeof c==='number'?'#'+c.toString(16).padStart(6,'0'):c;
+ const rgba=(c,a)=>{c=hex(c);const n=parseInt(c.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
+ const LABC={b:'#9cc4ff',d:'#ff8b97',w:'#ffffff',t:'#5ff0d6',a:'#ffd071',g:'#9be89b',m:'#d7b4ff',s:'#aab6cc'};
+ // fixed-seed starfield, the same on every load
+ const starPts=(()=>{const n=520,p=[];let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  for(let i=0;i<n;i++){const u=2*r()-1,ph=TAU*r(),q=Math.sqrt(1-u*u);p.push([q*Math.cos(ph),u,q*Math.sin(ph),Math.pow(r(),3)])}return p})();
+
+ // ───────────── three.js renderer ─────────────
+ let gtex=null,sg=null;
+ const glowTex=()=>{if(gtex)return gtex;const s=document.createElement('canvas');s.width=s.height=64;const x=s.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba(255,255,255,.75)');g.addColorStop(.42,'rgba(255,255,255,.2)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return gtex=new T.CanvasTexture(s)};
+ const RIMV='varying vec3 vN,vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vV=-mv.xyz;vN=normalMatrix*normal;gl_Position=projectionMatrix*mv;}';
+ const RIMF='uniform vec3 uCol,uRim;uniform float uFill,uK;varying vec3 vN,vV;void main(){vec3 n=normalize(vN),v=normalize(vV);float d=abs(dot(n,v)),fr=pow(1.-d,uK);vec3 L=normalize(vec3(-.4,.7,.6));float dif=max(dot(n,L),0.);gl_FragColor=vec4(uCol*(.35+.75*dif)+uRim*fr*1.3,clamp(uFill*(.5+.6*dif)+fr*.9,0.,1.));}';
+ function glView(host,cv,o){
+  let gl=null,R=null;const at={antialias:true,alpha:false,depth:true,stencil:false};
+  try{gl=cv.getContext('webgl2',at)||cv.getContext('webgl',at)}catch(_){}
+  if(gl){try{R=new T.WebGLRenderer({canvas:cv,context:gl})}catch(_){R=null}}
+  if(!R)return null;
+  const pr=Math.min(window.devicePixelRatio||1,2);R.setPixelRatio(pr);R.setClearColor(0x04060c,1);
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(o.fov||34,1,.02,400);cam.position.fromArray(o.pos);
+  scene.add(new T.AmbientLight(0x8090b0,.55));const sun=new T.DirectionalLight(0xffffff,.95);sun.position.set(-4,7,5);scene.add(sun);const fill=new T.DirectionalLight(0x6b8cff,.35);fill.position.set(5,-2,-4);scene.add(fill);
+  // starfield
+  {const n=starPts.length,p=new Float32Array(n*3),a=new Float32Array(n),D=o.starR||90;starPts.forEach((s,i)=>{p[i*3]=s[0]*D;p[i*3+1]=s[1]*D;p[i*3+2]=s[2]*D;a[i]=s[3]});
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('aS',new T.BufferAttribute(a,1));
+   const m=new T.ShaderMaterial({uniforms:{uPR:{value:pr}},transparent:true,depthWrite:false,
+    vertexShader:'attribute float aS;uniform float uPR;varying float vS;void main(){vS=aS;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=(1.5+aS*2.4)*uPR;}',
+    fragmentShader:'varying float vS;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(.74,.82,1.,(1.-smoothstep(.25,1.,r))*(.42+.58*vS));}'});
+   const pts=new T.Points(g,m);pts.frustumCulled=false;pts.renderOrder=-2;scene.add(pts)}
+  const lab=document.createElement('div');lab.className='g3l';lab.setAttribute('aria-hidden','true');host.appendChild(lab);
+  // touch never reaches OrbitControls (it would block page scrolling); the wheel reaches it only after a click on the picture
+  let armed=false;const hush=e=>e.stopImmediatePropagation();for(const n of ['touchstart','touchmove','touchend'])cv.addEventListener(n,hush,{capture:true,passive:true});
+  cv.addEventListener('wheel',e=>{if(!armed)e.stopImmediatePropagation()},{capture:true,passive:true});
+  const ctl=new T.OrbitControls(cam,cv);ctl.target.fromArray(o.target||[0,0,0]);ctl.enableDamping=!still.matches;ctl.dampingFactor=.09;ctl.enablePan=false;ctl.zoomSpeed=.7;ctl.rotateSpeed=.75;
+  ctl.minPolarAngle=o.minPolar??.05;ctl.maxPolarAngle=o.maxPolar??Math.PI-.05;const d0=cam.position.distanceTo(ctl.target);ctl.minDistance=o.minD??d0*.4;ctl.maxDistance=o.maxD??d0*2.2;ctl.update();
+  const off=new T.Vector3(),sp=new T.Spherical(),tmp=new T.Vector3(),labels=[];
+  const rot=(da,dp)=>{off.copy(cam.position).sub(ctl.target);sp.setFromVector3(off);sp.theta+=da;sp.phi=clamp(sp.phi+dp,Math.max(.01,ctl.minPolarAngle),Math.min(Math.PI-.01,ctl.maxPolarAngle));off.setFromSpherical(sp);cam.position.copy(ctl.target).add(off);cam.lookAt(ctl.target)};
+  const zoom=k=>{off.copy(cam.position).sub(ctl.target);off.setLength(clamp(off.length()*k,ctl.minDistance,ctl.maxDistance));cam.position.copy(ctl.target).add(off)};
+  let busy=false,again=false,raf=0,last=0,auto=!still.matches&&o.sway!==0,vis=false,ph=0,W=0,H=0;const sway=o.sway??.22;
+  const v={gl:true,scene,cam,ctl,anim:null,w:0,h:0};
+  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(w<10||h<10)return false;if(w!==W||h!==H){W=w;H=h;v.w=w;v.h=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}return true};
+  const place=()=>{for(const L of labels){tmp.copy(L.p).project(cam);let on=L.on&&tmp.z<1&&tmp.z>-1;const x=(tmp.x*.5+.5)*W+L.dx,y=(.5-tmp.y*.5)*H+L.dy;if(on&&(x<-30||x>W+30||y<-20||y>H+20))on=false;
+    if(on!==L._on){L._on=on;L.el.style.display=on?'':'none'}
+    if(on){const cx=clamp(x,L.pad,W-L.pad),cy=clamp(y,9,H-9);if(!(Math.abs(cx-L._x)<=.2&&Math.abs(cy-L._y)<=.2)){L._x=cx;L._y=cy;L.el.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px)'}}}};
+  const tick=t=>{raf=0;const dt=clamp((t-last)/1000,0,.05);last=t;if(!fit())return;let go=false;busy=true;again=false;
+   if(auto&&vis&&!document.hidden){const a0=sway*Math.sin(ph*.42);ph+=dt;rot(sway*Math.sin(ph*.42)-a0,0);go=true}
+   if(v.anim&&vis&&!document.hidden&&v.anim(dt))go=true;
+   if(ctl.update())go=true;R.render(scene,cam);place();busy=false;if(go||again)raf=requestAnimationFrame(tick)};
+  const kick=()=>{if(busy)again=true;else if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+  const stop=()=>{auto=false};
+  ctl.addEventListener('start',stop);ctl.addEventListener('change',kick);
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')armed=true});cv.addEventListener('pointerleave',()=>{armed=false});cv.addEventListener('blur',()=>{armed=false});
+  const tid=[-1,-1],tx=[0,0],ty=[0,0];let pinch=0;const tdist=()=>Math.hypot(tx[0]-tx[1],ty[0]-ty[1]);
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;stop();const k=tid[0]<0?0:tid[1]<0?1:-1;if(k<0)return;tid[k]=e.pointerId;tx[k]=e.clientX;ty[k]=e.clientY;if(tid[0]>=0&&tid[1]>=0)pinch=tdist();try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')return;const k=e.pointerId===tid[0]?0:e.pointerId===tid[1]?1:-1;if(k<0)return;const dx=e.clientX-tx[k],dy=e.clientY-ty[k];tx[k]=e.clientX;ty[k]=e.clientY;
+   if(tid[0]>=0&&tid[1]>=0){const d=tdist();if(pinch>8&&d>8)zoom(pinch/d);pinch=d}else rot(-dx*.009,-dy*.009);kick()});
+  const tend=e=>{const k=e.pointerId===tid[0]?0:e.pointerId===tid[1]?1:-1;if(k>=0){tid[k]=-1;pinch=0}};cv.addEventListener('pointerup',tend);cv.addEventListener('pointercancel',tend);
+  cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key],z=e.key==='+'||e.key==='='?1/1.12:e.key==='-'||e.key==='_'?1.12:0;if(!k&&!z)return;e.preventDefault();stop();if(k)rot(k[0],k[1]);else zoom(z);kick()});
+  host.addEventListener('input',stop);host.addEventListener('click',stop);
+  cv.addEventListener('webglcontextrestored',kick);
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis)kick()},{threshold:.1}).observe(cv);else vis=true;
+  if('ResizeObserver' in window)new ResizeObserver(kick).observe(cv);else addEventListener('resize',kick);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+  // ── objects ──
+  const col=c=>new T.Color(hex(c));
+  v.line=(n,c,op={})=>{const rs=op.rs||6,radius=op.w??.012,pos=new Float32Array(n*rs*3),idx=[];
+   for(let i=0;i<n-1;i++)for(let j=0;j<rs;j++){const a=i*rs+j,b=i*rs+(j+1)%rs,cc=a+rs,d=b+rs;idx.push(a,cc,b,b,cc,d)}
+   const g=new T.BufferGeometry(),atr=new T.BufferAttribute(pos,3);g.setAttribute('position',atr);g.setIndex(idx);
+   const mat=new T.MeshBasicMaterial({color:col(c),transparent:(op.op??1)<1||!!op.add,opacity:op.op??1,blending:op.add?T.AdditiveBlending:T.NormalBlending,depthWrite:!(op.add||(op.op??1)<1)});
+   const m=new T.Mesh(g,mat);m.frustumCulled=false;scene.add(m);
+   const cs=new Float32Array(rs),sn=new Float32Array(rs);for(let j=0;j<rs;j++){cs[j]=Math.cos(TAU*j/rs);sn[j]=Math.sin(TAU*j/rs)}
+   return {set(p,k=n){let tx=1,ty=0,tz=0,nx=0,ny=0,nz=0,have=false;
+     for(let i=0;i<n;i++){const ii=Math.min(i,k-1),a=Math.max(ii-1,0),b=Math.min(ii+1,k-1);let dx=p[b*3]-p[a*3],dy=p[b*3+1]-p[a*3+1],dz=p[b*3+2]-p[a*3+2];const l=Math.hypot(dx,dy,dz);if(l>1e-9){tx=dx/l;ty=dy/l;tz=dz/l}
+      if(!have){if(Math.abs(ty)<.9){nx=0;ny=1;nz=0}else{nx=1;ny=0;nz=0}have=true}
+      let d=nx*tx+ny*ty+nz*tz;nx-=d*tx;ny-=d*ty;nz-=d*tz;let nl=Math.hypot(nx,ny,nz);if(nl<1e-5){nx=Math.abs(ty)<.9?-ty*tx:1-tx*tx;ny=Math.abs(ty)<.9?1-ty*ty:-tx*ty;nz=Math.abs(ty)<.9?-ty*tz:-tx*tz;nl=Math.hypot(nx,ny,nz)||1}nx/=nl;ny/=nl;nz/=nl;
+      const bx=ty*nz-tz*ny,by=tz*nx-tx*nz,bz=tx*ny-ty*nx,x=p[ii*3],y=p[ii*3+1],z=p[ii*3+2],r=i<k?radius:0;
+      for(let j=0;j<rs;j++){const o3=(i*rs+j)*3;pos[o3]=x+r*(cs[j]*nx+sn[j]*bx);pos[o3+1]=y+r*(cs[j]*ny+sn[j]*by);pos[o3+2]=z+r*(cs[j]*nz+sn[j]*bz)}}
+     atr.needsUpdate=true;return this},
+    show(b){m.visible=b;return this},color(c){mat.color.set(hex(c));return this},opacity(a){mat.opacity=a;return this}}};
+  v.dot=(c,r=.03,op={})=>{sg=sg||new T.SphereGeometry(1,20,14);const g=new T.Group(),mat=new T.MeshBasicMaterial({color:col(c)}),m=new T.Mesh(sg,mat);m.scale.setScalar(r);g.add(m);
+   let s=null;if(op.halo!==0){s=new T.Sprite(new T.SpriteMaterial({map:glowTex(),color:col(c),blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:op.glow??1}));s.scale.setScalar(r*(op.halo||6));s.renderOrder=6;g.add(s)}
+   scene.add(g);return {at(x,y,z){g.position.set(x,y,z);return this},show(b){g.visible=b;return this},size(k){m.scale.setScalar(k);if(s)s.scale.setScalar(k*(op.halo||6));return this},color(c){mat.color.set(hex(c));if(s)s.material.color.set(hex(c));return this}}};
+  v.ball=(r,c,op={})=>{const m=new T.Mesh(new T.SphereGeometry(1,48,32),new T.ShaderMaterial({uniforms:{uCol:{value:col(c)},uRim:{value:col(op.rim||c)},uFill:{value:op.fill??.18},uK:{value:op.k??2.5}},vertexShader:RIMV,fragmentShader:RIMF,transparent:true,depthWrite:false,side:op.back?T.DoubleSide:T.FrontSide}));
+   m.scale.setScalar(r);m.renderOrder=op.order??1;scene.add(m);return {at(x,y,z){m.position.set(x,y,z);return this},scale(a,b=a,c2=a){m.scale.set(a,b,c2);return this},show(b){m.visible=b;return this},fill(f){m.material.uniforms.uFill.value=f;return this},color(c2){m.material.uniforms.uCol.value.set(hex(c2));m.material.uniforms.uRim.value.set(hex(c2));return this}}};
+  v.solid=(r,c,op={})=>{const m=new T.Mesh(new T.SphereGeometry(1,40,28),new T.MeshPhongMaterial({color:col(c),emissive:col(op.emis||c),emissiveIntensity:op.ei??.25,shininess:70}));m.scale.setScalar(r);scene.add(m);
+   return {at(x,y,z){m.position.set(x,y,z);return this},scale(a,b=a,c2=a){m.scale.set(a,b,c2);return this},show(b){m.visible=b;return this},color(c2){m.material.color.set(hex(c2));m.material.emissive.set(hex(c2));return this}}};
+  v.surf=(nu,nv,c,op={})=>{const n=nu*nv,pos=new Float32Array(n*3),cols=new Float32Array(n*3),idx=[];
+   for(let i=0;i<nu-1;i++)for(let j=0;j<nv-1;j++){const a=i*nv+j,b=a+1,cc=a+nv,d=cc+1;idx.push(a,cc,b,b,cc,d)}
+   const g=new T.BufferGeometry(),pa=new T.BufferAttribute(pos,3),ca=new T.BufferAttribute(cols,3);g.setAttribute('position',pa);g.setAttribute('color',ca);g.setIndex(idx);
+   const mat=new T.MeshPhongMaterial({color:op.vc?0xffffff:col(c),vertexColors:!!op.vc,transparent:(op.op??1)<1,opacity:op.op??1,side:T.DoubleSide,shininess:op.shine??55,emissive:col(op.emis||'#000000'),depthWrite:(op.op??1)>=.99});
+   const m=new T.Mesh(g,mat);m.frustumCulled=false;scene.add(m);let w=null;
+   if(op.wire){w=new T.Mesh(g,new T.MeshBasicMaterial({color:col(op.wire),wireframe:true,transparent:true,opacity:op.wireOp??.25,depthWrite:false}));w.frustumCulled=false;scene.add(w)}
+   const tc=new T.Color();
+   return {set(f,fc){let k=0;for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const p=f(i/(nu-1),j/(nv-1));pos[k*3]=p[0];pos[k*3+1]=p[1];pos[k*3+2]=p[2];if(fc){tc.set(hex(fc(i/(nu-1),j/(nv-1),p)));cols[k*3]=tc.r;cols[k*3+1]=tc.g;cols[k*3+2]=tc.b}k++}
+     pa.needsUpdate=true;if(fc)ca.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();return this},show(b){m.visible=b;if(w)w.visible=b;return this},opacity(a){mat.opacity=a;return this}}};
+  v.label=(html,cls,pad=30)=>{const el=document.createElement('i');if(cls)el.className=cls;const s=document.createElement('span');s.innerHTML=html;el.appendChild(s);lab.appendChild(el);
+   const L={el,p:new T.Vector3(),dx:0,dy:0,on:true,pad,_x:NaN,_y:NaN,_on:true,txt:html};labels.push(L);
+   return {at(x,y,z){L.p.set(x,y,z);return this},set(t){if(t!==L.txt){L.txt=t;s.innerHTML=t}return this},show(b){L.on=b;return this},off(dx,dy){L.dx=dx;L.dy=dy;return this}}};
+  v.note=(html,cls='n')=>{const el=document.createElement('b');el.className=cls;el.innerHTML=html;lab.appendChild(el);return {set(t){el.innerHTML=t}}};
+  v.kick=kick;v.stop=stop;return v}
+
+ // ───────────── Canvas 2D fallback: same objects, painted back to front ─────────────
+ function flatView(host,cv,o){
+  const c=cv.getContext('2d');if(!c)return null;
+  const tg=o.target||[0,0,0],p0=o.pos,dx=p0[0]-tg[0],dy=p0[1]-tg[1],dz=p0[2]-tg[2];
+  const st={dist:Math.hypot(dx,dy,dz),yaw:Math.atan2(dx,dz),pitch:Math.asin(clamp(dy/Math.hypot(dx,dy,dz),-1,1))},yaw0=st.yaw;
+  const minD=o.minD??st.dist*.4,maxD=o.maxD??st.dist*2.2,fov=(o.fov||34)*Math.PI/180,objs=[],labels=[],notes=[];
+  let W=0,H=0,raf=0,last=0,vis=false,auto=!still.matches&&o.sway!==0,ph=0,vy=0,vp=0,drag=null;const sway=o.sway??.22;
+  const v={gl:false,anim:null,w:0,h:0};
+  // camera basis
+  let cy,sy,cp,sp,ex,ey,ez,F;
+  const setCam=()=>{cy=Math.cos(st.yaw);sy=Math.sin(st.yaw);cp=Math.cos(st.pitch);sp=Math.sin(st.pitch);ex=tg[0]+st.dist*cp*sy;ey=tg[1]+st.dist*sp;ez=tg[2]+st.dist*cp*cy;F=H/2/Math.tan(fov/2)};
+  // world → screen: returns [sx,sy,depth] or null behind the eye
+  const P=(x,y,z)=>{const rx=x-ex,ry=y-ey,rz=z-ez;const X=rx*cy-rz*sy,Z0=rx*sy+rz*cy,Y=ry*cp-Z0*sp,Z=-(ry*sp+Z0*cp);if(Z<.02)return null;return [W/2+F*X/Z,H/2-F*Y/Z,Z]};
+  const draw=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(w<10||h<10)return;const d=Math.min(window.devicePixelRatio||1,2);
+   if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}W=w;H=h;v.w=w;v.h=h;c.setTransform(d,0,0,d,0,0);
+   c.fillStyle='#04060c';c.fillRect(0,0,w,h);setCam();
+   // stars: direction only (rotate with the view, never translate)
+   for(const s of starPts){const X=s[0]*cy-s[2]*sy,Z0=s[0]*sy+s[2]*cy,Y=s[1]*cp-Z0*sp,Z=-(s[1]*sp+Z0*cp);if(Z<.05)continue;const sx=W/2+F*X/Z,sY=H/2-F*Y/Z;if(sx<0||sx>W||sY<0||sY>H)continue;c.fillStyle=`rgba(190,210,255,${.35+.55*s[3]})`;c.fillRect(sx,sY,1+s[3]*1.6,1+s[3]*1.6)}
+   const items=[];for(const ob of objs)if(ob.vis)ob.paint(items);
+   items.sort((a,b)=>b.z-a.z);c.lineCap='round';c.lineJoin='round';for(const it of items)it.f();
+   c.textBaseline='middle';c.font='500 12.5px Inter,system-ui,sans-serif';
+   for(const L of labels){if(!L.on)continue;const q=P(L.p[0],L.p[1],L.p[2]);if(!q)continue;let x=q[0]+L.dx,y=q[1]+L.dy;const t=strip(L.txt),tw=c.measureText(t).width;
+    let al=L.cls&&L.cls.includes('l')?0:L.cls&&L.cls.includes('r')?1:.5;x=clamp(x-al*tw,2,W-tw-2);y=clamp(y,9,H-9);
+    c.lineWidth=3.5;c.strokeStyle='#03050a';c.strokeText(t,x,y);const k=(L.cls||'').split(' ').find(s=>LABC[s]);c.fillStyle=k?LABC[k]:'#e9eef8';c.fillText(t,x,y)}
+   for(const N of notes){const t=strip(N.txt);c.font='500 12px Inter,system-ui,sans-serif';const tw=c.measureText(t).width;c.fillStyle='#aab6cc';c.lineWidth=3;c.strokeStyle='#03050a';
+    const x=N.cls.includes('tr')?W-tw-10:N.cls.includes('tl')?10:(W-tw)/2,y=N.cls.includes('tr')||N.cls.includes('tl')?16:H-14;c.strokeText(t,x,y);c.fillText(t,x,y)}};
+  const tick=t=>{raf=0;const dt=clamp((t-last)/1000,0,.05);last=t;let go=false;
+   if(!drag&&(vy||vp)){st.yaw-=vy*dt;st.pitch=clamp(st.pitch+vp*dt,-1.45,1.45);const k=Math.exp(-dt*4.5);vy*=k;vp*=k;if(Math.hypot(vy,vp)<.03)vy=vp=0;else go=true}
+   if(auto&&vis&&!document.hidden){ph+=dt;st.yaw=yaw0+sway*Math.sin(ph*.42);go=true}
+   if(v.anim&&vis&&!document.hidden&&v.anim(dt))go=true;
+   draw();if(go)raf=requestAnimationFrame(tick)};
+  const kick=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+  const stop=()=>{auto=false};
+  cv.addEventListener('pointerdown',e=>{if(e.button)return;stop();vy=vp=0;drag={x:e.clientX,y:e.clientY,t:e.timeStamp};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const ddx=(e.clientX-drag.x)*.009,ddy=(e.clientY-drag.y)*.009,dt=Math.max(.004,(e.timeStamp-drag.t)/1000);
+   st.yaw-=ddx;st.pitch=clamp(st.pitch+ddy,-1.45,1.45);vy=.6*vy+.4*ddx/dt;vp=.6*vp+.4*ddy/dt;drag.x=e.clientX;drag.y=e.clientY;drag.t=e.timeStamp;kick()});
+  const end=e=>{if(!drag)return;if(still.matches||e.type==='pointercancel'||e.timeStamp-drag.t>90)vy=vp=0;vy=clamp(vy,-6,6);vp=clamp(vp,-6,6);drag=null;kick()};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  let armed=false;cv.addEventListener('pointerdown',()=>{armed=true});cv.addEventListener('pointerleave',()=>{armed=false});
+  cv.addEventListener('wheel',e=>{if(!armed)return;e.preventDefault();st.dist=clamp(st.dist*(e.deltaY>0?1.07:1/1.07),minD,maxD);kick()},{passive:false});
+  cv.addEventListener('keydown',e=>{const k={ArrowLeft:[.1,0],ArrowRight:[-.1,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key],z=e.key==='+'||e.key==='='?1/1.12:e.key==='-'||e.key==='_'?1.12:0;if(!k&&!z)return;e.preventDefault();stop();
+   if(k){st.yaw+=k[0];st.pitch=clamp(st.pitch+k[1],-1.45,1.45)}else st.dist=clamp(st.dist*z,minD,maxD);kick()});
+  host.addEventListener('input',stop);host.addEventListener('click',stop);
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis)kick()},{threshold:.1}).observe(cv);else vis=true;
+  if('ResizeObserver' in window)new ResizeObserver(kick).observe(cv);else addEventListener('resize',kick);
+  // ── objects ──
+  v.line=(n,col,op={})=>{const pts=new Float32Array(n*3);let k=n;const ob={vis:true,col:hex(col),a:op.op??1,
+   paint(items){const lw=Math.max(1.2,(op.w??.012)*F/st.dist*1.6);let seg=[];const flush=()=>{if(seg.length<2){seg=[];return}const s=seg;let zz=0;for(const q of s)zz+=q[2];zz/=s.length;
+     items.push({z:zz,f:()=>{c.globalAlpha=ob.a;if(op.add){c.strokeStyle=rgba(ob.col,.25);c.lineWidth=lw*3;c.beginPath();s.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}
+      c.strokeStyle=ob.col;c.lineWidth=lw;c.beginPath();s.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke();c.globalAlpha=1}});seg=[]};
+     // split long polylines so depth sorting stays sensible
+     for(let i=0;i<k;i++){const q=P(pts[i*3],pts[i*3+1],pts[i*3+2]);if(!q){flush();continue}seg.push(q);if(seg.length>=12){const lastq=seg[seg.length-1];flush();seg=[lastq]}}flush()}};
+   objs.push(ob);return {set(p,kk=n){k=Math.min(kk,n);for(let i=0;i<k*3;i++)pts[i]=p[i];return this},show(b){ob.vis=b;return this},color(cc){ob.col=hex(cc);return this},opacity(a){ob.a=a;return this}}};
+  v.dot=(col,r=.03,op={})=>{const ob={vis:true,p:[0,0,0],col:hex(col),r,
+   paint(items){const q=P(ob.p[0],ob.p[1],ob.p[2]);if(!q)return;const R=Math.max(1.5,ob.r*F/q[2]);items.push({z:q[2]-1e-3,f:()=>{if(op.halo!==0){const hR=R*(op.halo||6)/2,g=c.createRadialGradient(q[0],q[1],0,q[0],q[1],hR);g.addColorStop(0,rgba(ob.col,.6*(op.glow??1)));g.addColorStop(1,rgba(ob.col,0));c.fillStyle=g;c.beginPath();c.arc(q[0],q[1],hR,0,TAU);c.fill()}
+    c.fillStyle=ob.col;c.beginPath();c.arc(q[0],q[1],R,0,TAU);c.fill()}})}};
+   objs.push(ob);return {at(x,y,z){ob.p=[x,y,z];return this},show(b){ob.vis=b;return this},size(k){ob.r=k;return this},color(cc){ob.col=hex(cc);return this}}};
+  const ballOb=(r,col,op,solid)=>{const ob={vis:true,p:[0,0,0],s:[r,r,r],col:hex(col),
+   paint(items){const q=P(ob.p[0],ob.p[1],ob.p[2]);if(!q)return;const rx=ob.s[0]*F/q[2],ry=ob.s[1]*F/q[2],R=Math.max(rx,ry);items.push({z:q[2]+(solid?0:R*0),f:()=>{
+     const g=c.createRadialGradient(q[0]-R*.3,q[1]-R*.35,R*.1,q[0],q[1],R);
+     if(solid){g.addColorStop(0,'#ffffff');g.addColorStop(.25,ob.col);g.addColorStop(1,rgba(ob.col,.55))}else{g.addColorStop(0,rgba(ob.col,(op.fill??.18)*.6));g.addColorStop(.8,rgba(ob.col,(op.fill??.18)*.8));g.addColorStop(1,rgba(ob.col,.7))}
+     c.fillStyle=g;c.beginPath();c.ellipse(q[0],q[1],Math.max(.5,(ob.s[0]+ob.s[2])/2*F/q[2]),Math.max(.5,ry),0,0,TAU);c.fill()}})}};
+   objs.push(ob);return {at(x,y,z){ob.p=[x,y,z];return this},scale(a,b=a,cc=a){ob.s=[a,b,cc];return this},show(b){ob.vis=b;return this},fill(f){op.fill=f;return this},color(cc){ob.col=hex(cc);return this}}};
+  v.ball=(r,col,op={})=>ballOb(r,col,op,false);
+  v.solid=(r,col,op={})=>ballOb(r,col,op,true);
+  v.surf=(nu,nv,col,op={})=>{const pts=new Float32Array(nu*nv*3),cols=new Array(nu*nv).fill(hex(col));const ob={vis:true,a:op.op??1,
+   paint(items){const Q=new Array(nu*nv);for(let k=0;k<nu*nv;k++)Q[k]=P(pts[k*3],pts[k*3+1],pts[k*3+2]);const wc=op.wire?hex(op.wire):null;
+    for(let i=0;i<nu-1;i++)for(let j=0;j<nv-1;j++){const a=i*nv+j,b=a+1,cc=a+nv,d=cc+1,qa=Q[a],qb=Q[b],qc=Q[cc],qd=Q[d];if(!qa||!qb||!qc||!qd)continue;
+     // simple light: the face normal against a fixed sun
+     const ax=pts[cc*3]-pts[a*3],ay=pts[cc*3+1]-pts[a*3+1],az=pts[cc*3+2]-pts[a*3+2],bx=pts[b*3]-pts[a*3],by=pts[b*3+1]-pts[a*3+1],bz=pts[b*3+2]-pts[a*3+2];
+     let nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx;const nl=Math.hypot(nx,ny,nz)||1;const sh=.45+.55*Math.abs((-.4*nx+.7*ny+.6*nz)/nl/1.02);
+     items.push({z:(qa[2]+qb[2]+qc[2]+qd[2])/4,f:()=>{c.globalAlpha=ob.a*.92;c.fillStyle=shade(cols[a],sh);c.beginPath();c.moveTo(qa[0],qa[1]);c.lineTo(qb[0],qb[1]);c.lineTo(qd[0],qd[1]);c.lineTo(qc[0],qc[1]);c.closePath();c.fill();
+      if(wc){c.globalAlpha=(op.wireOp??.25)*1.2;c.strokeStyle=wc;c.lineWidth=.7;c.stroke()}c.globalAlpha=1}})}}};
+   objs.push(ob);return {set(f,fc){let k=0;for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const p=f(i/(nu-1),j/(nv-1));pts[k*3]=p[0];pts[k*3+1]=p[1];pts[k*3+2]=p[2];if(fc)cols[k]=hex(fc(i/(nu-1),j/(nv-1),p));k++}return this},show(b){ob.vis=b;return this},opacity(a){ob.a=a;return this}}};
+  const shade=(h,k)=>{const n=parseInt(hex(h).slice(1),16);return `rgb(${Math.min(255,(n>>16&255)*k)|0},${Math.min(255,(n>>8&255)*k)|0},${Math.min(255,(n&255)*k)|0})`};
+  v.label=(html,cls)=>{const L={p:[0,0,0],txt:html,cls:cls||'',on:true,dx:0,dy:0};labels.push(L);return {at(x,y,z){L.p=[x,y,z];return this},set(t){L.txt=t;return this},show(b){L.on=b;return this},off(a,b){L.dx=a;L.dy=b;return this}}};
+  v.note=(html,cls='n')=>{const N={txt:html,cls};notes.push(N);return {set(t){N.txt=t}}};
+  v.kick=kick;v.stop=stop;return v}
+
+ // make(host, opts, setup): host is an empty element; opts: pos, target, ar (width/height), fov, minD, maxD, sway, minPolar, maxPolar, label
+ function make(host,o,setup){
+  if(typeof host==='string')host=document.getElementById(host);
+  host.classList.add('g3d');
+  const cv=document.createElement('canvas');cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label',o.label||'3D figure: drag to turn');cv.style.aspectRatio=String(o.ar||16/9);
+  host.appendChild(cv);
+  let v=null;if(HAS&&!o.force2d){try{v=glView(host,cv,o)}catch(e){console.warn('Fig3: WebGL view failed, drawing in 2D',e);v=null}}
+  if(!v){const n=cv.cloneNode(false);cv.replaceWith(n);host.querySelector('.g3l')?.remove();v=flatView(host,n,o)}
+  const help=document.createElement('div');help.className='g3h';
+  help.textContent=v.gl?'Drag to turn · click then scroll (or pinch) to zoom · arrow keys work too':'Flat 2D drawing of the same scene (three.js or WebGL could not load) · drag to turn';
+  host.after(help);
+  try{setup(v)}catch(e){console.error('Fig3 setup failed',e)}
+  v.kick();return v}
+ return {make,gl:HAS,TAU};
+})();
+
+</script>
+<script>
+/* 3D lifter: a triangular wire-over-foil lifter. Ions (blue) drift from the thin wire to the foil skirt; in air they collide with
+   neutral molecules (grey) and drive a downward wind, which is the thrust. In a 10⁻⁶ Torr vacuum the mean free path is ~50 m,
+   so ions hit nothing in the gap and there is no wind and no thrust. Readouts use the page's formulas:
+   F = I d / μ and F/P = d / (μ V), μ = 2 × 10⁻⁴ m²/(V·s). Drawing is schematic, not to scale. */
+(()=>{
+ const host=document.getElementById('lf3');if(!host)return;
+ Fig3.make(host,{pos:[2.2,1.4,2.9],target:[0,.1,0],ar:16/9,fov:40,minD:1.6,maxD:8,label:'A high-voltage lifter in 3D: ions from the wire push air down in air, and push nothing in vacuum. Drag to turn.'},V=>{
+  const $=id=>document.getElementById(id),mu=2e-4,S=1.2,FH=.28,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const C=[0,1,2].map(k=>{const a=k/3*Fig3.TAU+Math.PI/2;return [S/Math.sqrt(3)*Math.cos(a),S/Math.sqrt(3)*Math.sin(a)]});
+  let air=true,lift=0,acc=0;
+  const skirt=V.surf(2,40,'#cfd6e3',{op:.55,shine:90}),frame=V.line(12,'#8a6a44',{w:.008}),wire=V.line(4,'#fff36b',{w:.01});
+  const IONS=Array.from({length:90},()=>({on:false,p:[0,0,0],v:0,d:V.dot('#5fb8ff',.012,{halo:4,glow:.9})}));
+  const AIR=Array.from({length:220},()=>({p:[(Math.random()-.5)*2.4,Math.random()*1.6-.9,(Math.random()-.5)*2.4],v:[0,0,0],d:V.dot('#9aa4b5',.009,{halo:2,glow:.2})}));
+  const lW=V.label('thin wire, +30 to 40 kV','a l').off(8,-6),lF=V.label('foil skirt, grounded','w l').off(8,6),hd=V.note('','tl'),nt=V.note('','n');
+  const edge=t=>{const k=Math.floor(t*3)%3,f=t*3-Math.floor(t*3),a=C[k],b=C[(k+1)%3];return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]};
+  const gap=()=>.12+.25*((+($('lf3d')?.value||6))-2)/6;
+  const geo=()=>{const y0=lift,g=gap();
+   skirt.set((u,v)=>{const e=edge(v*.9999);return [e[0],y0-FH*u,e[1]]});
+   const q=[];for(let i=0;i<=3;i++){const c=C[i%3];q.push(c[0],y0+g,c[1])}wire.set(q);
+   const fq=[];for(let i=0;i<3;i++){const c=C[i],n=C[(i+1)%3];fq.push(c[0],y0+g,c[1],c[0],y0-FH,c[1],n[0],y0-FH,n[1],n[0],y0+g,n[1])}frame.set(fq);
+   const c=C[0];lW.at(c[0],y0+g,c[1]);const m=edge(.5);lF.at(m[0],y0-FH/2,m[1])};
+  const read=()=>{const I=+($('lf3i')?.value||.6)*1e-3,d=+($('lf3d')?.value||6)/100,kV=+($('lf3v')?.value||30),F=I*d/mu,FP=d/(mu*kV*1e3)*1e3;
+   $('lf3o')&&($('lf3o').textContent=`I = ${(I*1e3).toFixed(2)} mA, gap d = ${(d*100).toFixed(1)} cm, V = ${kV} kV → in air F = I d/μ = ${(F*1e3).toFixed(0)} mN (${(F/9.81*1e3).toFixed(1)} g of lift), F/P = d/(μV) = ${FP.toFixed(2)} N/kW · in vacuum: 0`);
+   return {F,FP}};
+  const sync=()=>{host.parentNode.querySelectorAll('[data-lf]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.lf==='air')===air));V.kick()};
+  host.parentNode.querySelectorAll('[data-lf]').forEach(b=>b.onclick=()=>{air=b.dataset.lf==='air';sync()});
+  ['lf3i','lf3d','lf3v'].forEach(id=>$(id)?.addEventListener('input',()=>{read();V.kick()}));
+  V.anim=dt=>{const k=still?0:dt,{F}=read(),g=gap();
+   lift+=((air?Math.min(.35,F*.9):0)-lift)*Math.min(1,k*1.5);geo();
+   acc+=k*60*(+($('lf3i')?.value||.6));while(acc>=1){acc-=1;const o=IONS.find(i=>!i.on);if(o){const e=edge(Math.random());o.on=true;o.p=[e[0],lift+g,e[1]];o.v=0}}
+   for(const o of IONS){if(!o.on){o.d.show(false);continue}o.p[1]-=k*(air?.35:1.6);if(o.p[1]<lift-.02){o.on=false;o.d.show(false);continue}o.d.show(true).at(...o.p)}
+   for(const a of AIR){a.d.show(air);if(!air)continue;const r=Math.hypot(a.p[0],a.p[2]),under=r<S*.62&&a.p[1]<lift+g&&a.p[1]>lift-1.2;
+    a.v[1]+=k*((under?-2.4*Math.min(1,F*4):0)-a.v[1]*1.2);a.v[0]+=k*(-a.v[0]*1.2+(a.p[1]<lift-.4&&under?a.p[0]*.6:0));a.v[2]+=k*(-a.v[2]*1.2+(a.p[1]<lift-.4&&under?a.p[2]*.6:0));
+    for(const i of [0,1,2])a.p[i]+=k*(a.v[i]+(Math.random()-.5)*.25);
+    if(a.p[1]<-.95||Math.abs(a.p[0])>1.3||Math.abs(a.p[2])>1.3||a.p[1]>.75)a.p=[(Math.random()-.5)*2.4,.5+Math.random()*.2,(Math.random()-.5)*2.4],a.v=[0,0,0];a.d.at(...a.p)}
+   hd.set(air?'In air: ions collide with air molecules and drive a wind down through the skirt; the lifter rises on that wind':'In 10⁻⁶ Torr vacuum: mean free path ≈ 50 m, ions cross the gap without hitting anything; no wind, no thrust (Talley 1990)');
+   nt.set('blue: ions from the wire · grey: air molecules · drawing schematic, lift exaggerated · numbers above use F = I d/μ');
+   return true};
+  sync();read();
+ });
+})();
+
+</script>
+<!--/f3-js-->
+</body>
+</html>
