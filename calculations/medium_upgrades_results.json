@@ -1,0 +1,61 @@
+{
+ "lP_m": 1.61625502392855e-35,
+ "MP_GeV": 1.220890128209864e+19,
+ "sakharov": [
+  {
+   "name": "Standard Model (45 Weyl fermions)",
+   "bosons": -7.333333333333333,
+   "fermions": 7.5,
+   "str_k1": 0.16666666666666696,
+   "Lambda_over_MP": 6.139960247678926,
+   "cutoff_m": 2.632354215224014e-36,
+   "vacuum_J_m3": 6.46296077307365e+115,
+   "vacuum_over_observed": 1.2310401472521236e+125
+  },
+  {
+   "name": "Standard Model + 3 right-handed neutrinos",
+   "bosons": -7.333333333333333,
+   "fermions": 8.0,
+   "str_k1": 0.666666666666667,
+   "Lambda_over_MP": 3.0699801238394646,
+   "cutoff_m": 5.2647084304480244e-36,
+   "vacuum_J_m3": 4.0393504831710414e+114,
+   "vacuum_over_observed": 7.694000920325792e+123
+  }
+ ],
+ "grain_light_only_m": 9.3e-28,
+ "grain_matter_felt_m": 1.8e-36,
+ "strI": -62,
+ "observed_dark_energy_J_m3": 5.25e-10,
+ "ae": {
+  "c13_max": 1e-15,
+  "alpha1_90": 7.2e-05,
+  "c14_max_90": 1.8e-05,
+  "c14_max_68": 1.1e-05,
+  "GN_shift_max": 9.000081000687388e-06,
+  "alpha2_max": 1e-07
+ },
+ "collins_dc_over_c": {
+  "QED": 0.00038713657504085386,
+  "QCD": 0.006260094428281216
+ },
+ "horava": {
+  "100000000000.0": 6.708830750342088e-17,
+  "1000000000000000.0": 6.708830750342087e-09
+ },
+ "horava_times_qed": {
+  "100000000000.0": 2.5972337592161974e-20,
+  "1000000000000000.0": 2.597233759216197e-12
+ },
+ "khronon_lambda_max_bbn": 0.08333333333333333,
+ "river": {
+  "a_earth_m": 3.2730837204641174,
+  "rg_earth_m": 0.004434902912717667,
+  "beta_gpb": 3.5563552498055544e-05,
+  "zeta_gpb_rad": 1.1065400895718752e-11,
+  "zeta_far_rad": 1.1065400895789398e-11,
+  "far_field_check": 0.9999999999936156
+ },
+ "gpb_lt_mas_yr": 41.062890948443574,
+ "gpb_measured": "37.2 +/- 7.2 mas/yr"
+}

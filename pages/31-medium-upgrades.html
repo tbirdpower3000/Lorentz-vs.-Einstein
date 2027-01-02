@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upgrading the medium from research</title>
+<meta name="claude:search" content="A ranked list of upgrades to a Lorentz-ether 'space is a medium' hypothesis, taken from published research: the river model with twist (Kerr frame dragging), spin-2 self-coupling that gives unimodular gravity, the khronon preferred time, Sakharov induced gravity, Volovik's quantum-liquid vacuum and the Lorentz-leak problem. Each upgrade lists what it fixes, what it costs and what it predicts, with worked numbers and 2026 bounds, ending in the revised six-part hypothesis locked on December 18, 2026, with dark energy left open. Plain-language layer above the technical detail.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1417);--ink:light-dark(#22101c,#f5e9f0);--soft:light-dark(#6a4f60,#c7aebd);
+--field:#0f2a3a;--fieldink:#fbeef5;--alt:light-dark(#ecf4f7,#22101c);--rule:light-dark(#d3e3ea,#2a3d4a);
+--acc:light-dark(#c2410c,#ff9a6a);--card:light-dark(#f6fafc,#0d181d);
+--ok:light-dark(#d7f0df,#16382a);--okt:light-dark(#11552e,#8fe0ae);
+--bd:light-dark(#fdf0c9,#3a2f10);--bdt:light-dark(#6b4d00,#f2cf6b);
+--no:light-dark(#fbdcd6,#45161a);--not:light-dark(#8a1c0e,#ff9c8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:20px}
+a{color:var(--acc);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.6vw,50px)}h2{font-size:clamp(25px,3.2vw,36px)}h3{font-size:20px;margin:1.2em 0 .3em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{padding-block:clamp(28px,4vw,60px)}
+.alt{background:var(--alt)}
+p{max-width:72ch}
+header{background:var(--field);color:var(--fieldink);padding:clamp(26px,4vw,50px) 0 clamp(24px,3vw,40px)}
+header p{color:#dbeef2;margin:.35em 0}
+header a{color:#ffc29e}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kicker{font-size:15px;color:#b9dbe3;margin-bottom:10px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.fig{background:#17435a;border-radius:12px;padding:12px 14px}
+.fig b{display:block;font:700 clamp(22px,2.6vw,30px)/1.1 "Space Grotesk",sans-serif;color:#fff}
+.fig span{font-size:14px;color:#c8e3ec}
+.fig.hot b{color:#ffb48a}
+.panel{background:#17435a;border-radius:14px;padding:16px}
+.panel h2{font-size:20px;color:#fff;margin:0 0 4px}
+.panel .sub{font-size:14px;color:#c8e3ec;margin:0 0 8px}
+svg text{font-family:Inter,sans-serif}
+#hchart{width:100%;height:340px;display:block}#schart{width:100%;height:300px;display:block;background:var(--card);border:1px solid var(--rule);border-radius:12px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:#dbeef4;margin-top:6px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+nav.scroll{display:flex;gap:18px;padding-block:12px;border-bottom:1px solid var(--rule);white-space:nowrap;font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(16px,2.4vw,32px)}
+.plain{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 18px}
+.plain h3{margin-top:0}
+.eq{background:var(--card);border-radius:10px;padding:10px 14px;font:15.5px/1.7 "Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto;white-space:nowrap;margin:.6em 0}
+.lbl{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:10px;margin-right:6px}
+.lbl.m{background:var(--ok);color:var(--okt)}.lbl.o{background:var(--bd);color:var(--bdt)}.lbl.f{background:var(--no);color:var(--not)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:.6em 0}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--soft)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.checks{list-style:none;padding:0;margin:.4em 0;display:grid;gap:6px}
+.checks li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;align-items:baseline}
+.checks b{font:600 13px Inter,sans-serif;background:var(--ok);color:var(--okt);border-radius:8px;padding:1px 6px;text-align:center}
+.tracer{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:20px;align-items:start}
+@media(max-width:880px){.tracer{grid-template-columns:minmax(0,1fr)}}
+#ray{width:100%;height:380px;display:block;background:var(--card);border-radius:12px;border:1px solid var(--rule)}
+.ctl label{display:block;font-size:14.5px;margin-top:10px}
+.ctl output{font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.out div{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:8px 10px;font-size:13.5px;color:var(--soft)}
+.out b{display:block;font:600 18px "Space Grotesk",sans-serif;color:var(--ink)}
+.bars{display:grid;gap:8px;margin:.6em 0}
+.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14.5px}
+.bar .t{height:20px;background:var(--alt);border-radius:6px;overflow:hidden;border:1px solid var(--rule)}
+.bar .t i{display:block;height:100%;background:var(--acc)}
+.bar .v{font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 4.8em}.bar .t{grid-column:1/-1;grid-row:2}}
+pre{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;font-size:14px}
+.copy{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+footer{background:var(--field);color:#dbeef2;padding:24px 0;font-size:14px}
+footer a{color:#ffc29e}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script><style>
+.ladder{display:grid;gap:9px;margin-top:6px}
+.rung{display:grid;grid-template-columns:12.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px;color:#e6f3f7}
+.rung .t{height:18px;background:#0f2a3a;border-radius:5px;overflow:hidden}
+.rung .t i{display:block;height:100%;border-radius:5px}
+.rung .v{text-align:right;font-variant-numeric:tabular-nums;color:#fff;font-weight:600}
+@media(max-width:600px){.rung{grid-template-columns:minmax(0,1fr) 6em}.rung .t{grid-column:1/-1;grid-row:2}}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:#c8e3ec;margin-left:13.2em;margin-right:7.2em}
+@media(max-width:600px){.axis{margin:0}}
+.ok{color:var(--okt);font-weight:600}.bad{color:var(--not);font-weight:600}
+</style></head>
+<body>
+<header>
+<div class="wrap hero">
+<div>
+<p class="kicker">Space project · research upgrade survey · December 18, 2026</p>
+<h1>Seven upgrades from published research, and the one that hurts</h1>
+<p>We read the current literature on "space as a medium" (Einstein-aether, Hořava, Sakharov, Jacobson, Volovik, Barceló–Liberati–Visser, the river model, 2024–2026 papers) and checked each idea against your locked hypothesis. <b>Four upgrades fix real gaps</b> (frame dragging, spin-2 waves, vacuum energy, a dynamical "now"). <b>One rule must be added</b>: a grain that matter can feel leaks into all of particle physics unless it is hidden. The revised six parts at the bottom were locked on December 18, with dark energy left open.</p>
+<div class="figs">
+<div class="fig"><b>c₁₄ ≤ 1.8×10⁻⁵</b><span>2026 pulsar bound on how much the ether's "acceleration stiffness" can be (PSR J1738+0333, 90%)</span></div>
+<div class="fig hot"><b>0.04 – 0.6 %</b><span>speed-of-light mismatch between particles if a Planck grain with a frame leaks into matter (limit is below 10⁻²⁰)</span></div>
+<div class="fig"><b>ℓ ≈ ℓ<sub>P</sub>/6</b><span>grain size the medium needs to make Newton's G by itself (Sakharov, Standard Model content)</span></div>
+<div class="fig hot"><b>10¹²⁵ ×</b><span>too much vacuum energy from that same grain, unless the vacuum does not weigh (unimodular upgrade)</span></div>
+</div>
+</div>
+<div class="panel">
+<h2>Where the medium's grain is allowed to sit</h2>
+<p class="sub">Lengths on a log scale, 10⁻³⁷ m to 10⁻²⁶ m. If the grain makes G (Sakharov), it must be near the orange bars; if matter feels the grain, it must be below the red bar.</p>
+<div class="ladder">
+<div class="rung"><span>Light-only grain limit (GRB 221009A)</span><span class="t"><i style="width:90.6%;background:#8fd3ff"></i></span><span class="v">9.3×10⁻²⁸ m</span></div>
+<div class="rung"><span>Planck length ℓ<sub>P</sub></span><span class="t"><i style="width:20.1%;background:#c8e3ec"></i></span><span class="v">1.6×10⁻³⁵ m</span></div>
+<div class="rung"><span>Grain to make G (SM + 3 ν<sub>R</sub>)</span><span class="t"><i style="width:15.6%;background:#ffb48a"></i></span><span class="v">5.3×10⁻³⁶ m</span></div>
+<div class="rung"><span>Grain to make G (Standard Model)</span><span class="t"><i style="width:12.9%;background:#ffb48a"></i></span><span class="v">2.6×10⁻³⁶ m</span></div>
+<div class="rung"><span>Matter-felt grain limit</span><span class="t"><i style="width:11.4%;background:#ff7a6a"></i></span><span class="v">1.8×10⁻³⁶ m</span></div>
+</div>
+<p class="sub" style="margin-top:10px">Finding: a grain big enough to <i>make</i> gravity sits just above the limit for a grain that matter feels. So either matter must not feel the grain (Upgrade 4), or G is not made by the grain alone.</p>
+</div>
+</div>
+</header>
+<nav class="wrap scroll"><a href="#idea">Plain idea</a><a href="#now">Where it stands</a><a href="#ranked">Ranked upgrades</a><a href="#numbers">Worked numbers</a><a href="#lab">Lab evidence</a><a href="#use">For researchers</a><a href="#draft">Hypothesis v2</a><a href="#src">Sources</a></nav>
+
+<section class="band" id="idea"><div class="wrap cols">
+<div>
+<h2>The plain idea</h2>
+<p>Think of space as a river and also as a sheet of jelly. Your locked hypothesis already says light moves through space the way sound moves through a material, and that gravity is the material getting "thicker" (a higher index <i>n</i>) near mass. Published research shows three things a real material needs that a simple "thick-thin" picture lacks:</p>
+<p><b>It must swirl, not just flow.</b> A spinning planet drags space around (measured by Gravity Probe B). A river that only flows inward can't do that; the river must also <i>twist</i>, like a towel being wrung.</p>
+<p><b>It must shear.</b> Gravitational waves stretch one way and squeeze the other (two "plus" and "cross" shapes). A material that only compresses makes the wrong shape. Shear waves in jelly have the right shapes.</p>
+<p><b>Its graininess must stay hidden from matter.</b> If space has a smallest grain, quantum effects carry that grain into every particle unless something protects them.</p>
+</div>
+<div class="plain">
+<h3>Symbols used on this page</h3>
+<p><b>G</b> Newton's gravity constant. <b>c</b> light speed. <b>ℓ<sub>P</sub></b> Planck length, 1.6×10⁻³⁵ m, where quantum gravity is expected. <b>M<sub>P</sub></b> Planck energy, 1.22×10¹⁹ GeV. <b>c₁…c₄</b> four "stiffness" numbers of a dynamical ether (Einstein-aether): c₁₃ = c₁+c₃ sets the speed of gravity waves, c₁₄ = c₁+c₄ sets how the ether resists acceleration. <b>α₁, α₂</b> how much a moving lab would notice the ether's rest frame. <b>λ′</b> how strongly the "now" surfaces resist bending. <b>Λ</b> the shortest-wavelength cutoff (grain). <b>str k₁</b> a weighted count of particle types (bosons minus fermions) that sets how strong induced gravity is. <b>M*</b> the energy where the ether's grain shows up.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="now"><div class="wrap">
+<h2>Where the locked hypothesis stands today</h2>
+<p>Locked statement (Dec 13): <i>"Space is a physical medium, described by Lorentz ether theory extended with modern quantum-field and gravitational additions."</i> Six parts: quantum fields as the medium; gravity as index <i>n</i> = e<sup>2GM/rc²</sup> plus flow and shear; a dynamical frame (Einstein-aether/SME); a preferred "now" for quantum mechanics; the CMB frame as candidate; set/foliation structure.</p>
+<table class="stack"><thead><tr><th>Question</th><th>Status in the project so far</th><th>Gap</th></tr></thead><tbody>
+<tr><td>Light bending, clocks, Mercury</td><td><span class="lbl m">Passes</span>exponential index gives PPN γ = β = 1</td><td>none at first order</td></tr>
+<tr><td>Frame dragging (GP-B 37.2 ± 7.2 mas/yr)</td><td><span class="lbl o">Patched</span>flow + spin-2 shear = GR (Feynman–Deser)</td><td>no medium law for the rotating part yet</td></tr>
+<tr><td>Gravitational-wave shapes</td><td><span class="lbl o">Patched</span>spin-2 medium gives only + and ×</td><td>being tested in the GW-shapes thread</td></tr>
+<tr><td>Where G comes from</td><td><span class="lbl f">Missing</span>G is put in by hand</td><td>the medium does not produce G</td></tr>
+<tr><td>Vacuum energy</td><td><span class="lbl o">Half</span>Volovik cancellation works, leftover fails</td><td>proposed K7 still waiting</td></tr>
+<tr><td>Grain / Lorentz leak into matter</td><td><span class="lbl f">Missing</span>matter-felt grain limit 1.8×10⁻³⁶ m</td><td>no protection rule stated</td></tr>
+<tr><td>Preferred "now"</td><td><span class="lbl m">Bounded</span>Einstein-aether c₁₄ small, c₁₃ ≈ 0</td><td>parts 3, 4, 5 not yet one object</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="ranked"><div class="wrap">
+<h2>Ranked upgrades: what each fixes, costs and predicts</h2>
+<p>Ranked by how much each closes a gap above, discounted by its cost. "Status" says what is tested versus open.</p>
+<div class="cols">
+
+<div class="plain"><h3>1 · River with a twist</h3>
+<p><span class="lbl m">Exact math</span>Hamilton & Lisle (2008), Doran (2000)</p>
+<p><b>Idea.</b> Space flows inward at the escape speed √(2GM/r) through a flat background (already in your Lagrangian workbook, Step 7). For a spinning body the river does <i>not</i> spiral in; each point also carries a <b>twist</b>. The medium becomes a "Lorentz river": 6 numbers per point (3 velocity, 3 twist) instead of 3.</p>
+<p><b>Fixes.</b> Frame dragging and the Kerr black hole inside the flow picture, with no new physics. Objects swimming in the river get boosted by velocity changes and rotated by twist changes.</p>
+<p><b>Costs.</b> In GR the twist is fixed by Einstein's equations, so as stated it is a reading of GR, not a rival. It becomes testable only if the twist obeys a different law.</p>
+<p><b>Numbers.</b> At Gravity Probe B's orbit the river speed is 3.6×10⁻⁵ c (10.7 km/s) and the twist angle is 1.1×10⁻¹¹ rad. Orbit-averaged frame dragging 41.1 × cos 16.8° = 39.3 mas/yr vs measured 37.2 ± 7.2.</p></div>
+
+<div class="plain"><h3>2 · Shear waves that build themselves into gravity</h3>
+<p><span class="lbl m">Derived</span>Barceló, Carballo-Rubio & Garay (2014)</p>
+<p><b>Idea.</b> Start with a flat background and a spin-2 shear wave in the medium. Let the wave carry energy, so it pulls on itself, and sum every order. If the wave's gauge symmetry is kept, the only results are GR or <b>unimodular gravity</b>, both on a flat background (Rosen's picture).</p>
+<p><b>Fixes.</b> Two wave shapes (+, ×) only. In the unimodular case the vacuum's own energy <b>does not weigh</b>: only the traceless part of stress-energy pulls. That removes the 10¹²⁵ problem below.</p>
+<p><b>Costs.</b> The cosmological constant becomes a free integration constant; it is no longer predicted. Energy conservation must be assumed, not derived, in plain unimodular gravity (here it follows from the flat background).</p>
+<p><b>Predicts.</b> Same as GR + Λ in every weak-field test. Differences only in global or horizon cases.</p></div>
+
+<div class="plain"><h3>3 · The "now" is a field: the khronon</h3>
+<p><span class="lbl o">Bounded</span>Blas, Pujolàs, Sibiryakov; Hořava; review 2023</p>
+<p><b>Idea.</b> Make your parts 3, 4 and 5 one object: a scalar time field T whose level surfaces are the preferred "now" slices. Its unit normal is the ether's rest frame. This is the low-energy limit of Hořava gravity (khronometric theory).</p>
+<p><b>Fixes.</b> Gives quantum mechanics its preferred slicing (Bohm, Valentini) inside a real dynamical theory with known bounds. Forbids ether vortices, which simplifies the twist question.</p>
+<p><b>Costs.</b> A third gravity wave (spin-0) that is usually faster than light; black holes gain a "universal horizon"; strong-equivalence violation for neutron stars.</p>
+<p><b>Bounds.</b> |β′| ≲ 10⁻¹⁵ (GW170817), 4|α| ≲ 10⁻⁵, α₂ ≲ 10⁻⁷, 0 ≤ λ′ ≲ 0.1 from Big Bang element abundances (0.01 if α = β′ = 0).</p></div>
+
+<div class="plain"><h3>4 · Lorentz protection rule (required)</h3>
+<p><span class="lbl f">Mandatory</span>Collins et al. (2004); Hořava percolation</p>
+<p><b>Problem.</b> If space has a grain and a rest frame, quantum loops carry it into every particle. Different particles end up with different top speeds, mismatched by about the square of their coupling: 0.04 % for electromagnetism and 0.6 % for the strong force. Experiments put the mismatch below 10⁻²⁰.</p>
+<p><b>Fix options.</b> (a) the grain lives only in the gravity sector and shows up at an energy M* far below the Planck energy, so the leak is suppressed by (M*/M<sub>P</sub>)²; (b) a custodial symmetry such as supersymmetry; (c) a grain with no rest frame (random causal-set points).</p>
+<p><b>Numbers.</b> Hořava's window 10¹¹ &lt; M* &lt; 10¹⁵ GeV gives suppression 6.7×10⁻¹⁷ to 6.7×10⁻⁹; times the QED leak, 2.6×10⁻²⁰ to 2.6×10⁻¹². Only the very bottom of the window passes. Tight.</p></div>
+
+<div class="plain"><h3>5 · The medium makes G (induced gravity)</h3>
+<p><span class="lbl o">Open</span>Sakharov (1967); Visser (2002); Jacobson (1995, 2016)</p>
+<p><b>Idea.</b> Quantum fields living on the medium automatically produce the Einstein–Hilbert term. The strength depends on the grain and the particle list: 1/G = str(k₁) Λ² / 2π. Jacobson reaches the same place by treating Einstein's equation as the medium's equation of state (entropy per area = 1/4ℓ<sub>P</sub>²).</p>
+<p><b>Fixes.</b> G stops being an input: it is set by the medium's grain and its particle types. This is your "quantum fields are the medium" part doing real work.</p>
+<p><b>Costs.</b> For the Standard Model the boson and fermion parts nearly cancel (−7.33 + 7.50 = +0.17), so the sign and size hinge on unknown heavy particles. The same grain gives a vacuum energy 10¹²⁵ times too big unless Upgrade 2 holds.</p>
+<p><b>Predicts.</b> Grain ≈ 2.6×10⁻³⁶ m (5.3×10⁻³⁶ m with right-handed neutrinos), just above the matter-felt limit 1.8×10⁻³⁶ m. So Upgrade 4 is not optional.</p></div>
+
+<div class="plain"><h3>6 · Quantum-liquid vacuum (keep as is)</h3>
+<p><span class="lbl m">Tested here</span>Volovik (2003, 2008)</p>
+<p><b>Idea.</b> A self-sustained liquid at rest has zero vacuum energy in equilibrium (ε − μn = −P = 0). Your vacuum-energy page confirmed this in a 1D grain chain.</p>
+<p><b>Status.</b> Cancellation works; the small leftover that would explain dark energy fails (2.6×10⁻⁵ of the needed value). Unimodular gravity (Upgrade 2) gives the same "vacuum doesn't weigh" result by a different route, so the two support each other. K7 stays waiting for your decision.</p></div>
+
+<div class="plain"><h3>7 · Demote the scalar index to an optics shortcut</h3>
+<p><span class="lbl f">Retire as standalone</span>Puthoff-style polarizable vacuum</p>
+<p><b>Why.</b> A medium described only by one number <i>n</i> per point passes light-bending and clock tests but fails frame dragging, binary-pulsar radiation and wave shapes (your gravity-medium page). Keep <i>n</i> = e<sup>2GM/rc²</sup> as an exact shortcut for static light paths, not as the theory.</p>
+<p><b>Cost of dropping it.</b> None to the tests; some loss of the simple picture, which the river (Upgrade 1) replaces.</p></div>
+
+</div>
+</div></section>
+
+<section class="band alt" id="numbers"><div class="wrap">
+<h2>Worked numbers</h2>
+<div class="cols">
+<div>
+<h3>Induced G (Sakharov, Visser's Table 1)</h3>
+<div class="eq">1/(16πG) = str(k₁) Λ² / (32π²)  →  Λ = M<sub>P</sub> √(2π / str k₁)</div>
+<p>k₁ per field: real scalar +1/6, Weyl fermion −1/6 (counted with a minus sign), massless vector with ghosts −2/3.</p>
+<table class="stack"><thead><tr><th>Particle list</th><th>str k₁</th><th>Λ / M<sub>P</sub></th><th>Grain ħc/Λ</th></tr></thead><tbody>
+<tr><td>Standard Model (4 Higgs, 12 gauge, 45 Weyl)</td><td class="n">+0.167</td><td class="n">6.1</td><td class="n">2.6×10⁻³⁶ m</td></tr>
+<tr><td>SM + 3 right-handed neutrinos</td><td class="n">+0.667</td><td class="n">3.1</td><td class="n">5.3×10⁻³⁶ m</td></tr>
+</tbody></table>
+<p>Vacuum energy from the same cutoff, |str(1)| Λ⁴/64π² with str(1) = 28 − 90 = −62: 6.5×10¹¹⁵ J/m³ (SM), which is 1.2×10¹²⁵ times the observed 5.25×10⁻¹⁰ J/m³.</p>
+<p><b>Honest limit.</b> Mapping a momentum cutoff to a grain length is good to a factor of a few, and the sign of the gauge-boson term depends on how contact terms are counted. The order of magnitude is solid.</p>
+</div>
+<div>
+<h3>Ether stiffness bounds (2026)</h3>
+<table class="stack"><thead><tr><th>Quantity</th><th>Bound</th><th>Source</th></tr></thead><tbody>
+<tr><td>c₁₃ (gravity-wave speed)</td><td class="n">≤ 10⁻¹⁵</td><td>GW170817</td></tr>
+<tr><td>α₁ ≈ −4c₁₄</td><td class="n">&gt; −7.2×10⁻⁵ (90%)</td><td>PSR J1738+0333, 2026</td></tr>
+<tr><td>c₁₄</td><td class="n">≤ 1.8×10⁻⁵ (1.1×10⁻⁵ at 68%)</td><td>from α₁</td></tr>
+<tr><td>α₂</td><td class="n">≲ 10⁻⁷</td><td>Solar system</td></tr>
+<tr><td>G<sub>Newton</sub>/G<sub>bare</sub> − 1 = c₁₄/2</td><td class="n">≤ 9×10⁻⁶</td><td>derived</td></tr>
+</tbody></table>
+<p>So the ether's own stiffness can shift G by at most nine parts per million: it renormalizes G, it does not make it. That is why Upgrade 5 is needed if the medium is to produce G.</p>
+<h3>Lorentz leak (Collins et al.)</h3>
+<div class="eq">δc/c ≈ ξ/4,  ξ ≈ g²/6π² = 4πα/6π²</div>
+<div class="bars">
+<div class="bar"><span>QED, α = 1/137</span><span class="t"><i style="width:83.8%"></i></span><span class="v">3.9×10⁻⁴</span></div>
+<div class="bar"><span>QCD, α<sub>s</sub> = 0.118</span><span class="t"><i style="width:89.5%"></i></span><span class="v">6.3×10⁻³</span></div>
+<div class="bar"><span>QED leak, M* = 10¹⁵ GeV</span><span class="t"><i style="width:44.8%"></i></span><span class="v">2.6×10⁻¹²</span></div>
+<div class="bar"><span>QED leak, M* = 10¹¹ GeV</span><span class="t"><i style="width:6.7%"></i></span><span class="v">2.6×10⁻²⁰</span></div>
+</div>
+<p style="font-size:14px;color:var(--soft)">Bars on a log scale from 10⁻²¹ to 1. Experiments require below about 10⁻²⁰.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="lab"><div class="wrap cols">
+<div>
+<h2>What the lab says (2024)</h2>
+<p><b>A medium can carry a spin-2 "graviton".</b> Liang et al. (<i>Nature</i> 628, 2024) saw chiral spin-2 collective modes in a fractional quantum Hall liquid with polarized Raman scattering. Observed: a spin-2 wave in a real quantum medium. It is not gravity, but it shows the "shear-wave graviton" of Upgrade 2 is something matter actually does.</p>
+<p><b>A swirling medium makes rotating curved spacetime.</b> Švančara et al. (<i>Nature</i> 628, 2024) built a giant quantum vortex in superfluid helium and saw waves on its surface behave like fields around a spinning black hole (bound states, light-ring-like modes). Observed: a lab "river with twist" (Upgrade 1).</p>
+</div>
+<div class="plain">
+<h3>Read with care</h3>
+<p>Analogues show a medium <i>can</i> do these things; they cannot show space <i>is</i> a medium. A 2025 review (Tajik, Desrochers & Stamp) lays out both sides: analogues are good at suggesting new physics and testing quantum fields on curved backgrounds, and weak at proving anything about gravity itself, because a disagreement is usually blamed on the analogy. Keep the medium claims tied to space-based tests (pulsars, GW, EHT).</p>
+</div>
+</div></section>
+
+<section class="band alt" id="use"><div class="wrap cols">
+<div>
+<h2>For a unification researcher</h2>
+<p>The upgrades turn "quantum fields are the medium" into a calculable chain: <b>particle list → str k₁ → G</b>, <b>same grain → vacuum energy</b>, <b>flat background + self-coupled shear → GR or unimodular</b>. The open problems are concrete: why the gauge and fermion parts nearly cancel; what custodial rule keeps Lorentz symmetry in matter; whether the khronon's preferred slicing is the same one quantum measurement needs.</p>
+</div>
+<div>
+<h2>For a propulsion researcher</h2>
+<p>Every upgrade keeps momentum conserved, so none gives a reactionless push. What they do say: frame dragging needs large mass-energy currents (Earth's whole spin gives 39 mas/yr); the ether-wind push on a satellite is at most about 3×10⁻¹² m/s² with zero net thrust (flowing-ether page); and in the unimodular version vacuum energy does not gravitate, so there is no "vacuum to push against". The live lever left is the khronon's spin-0 wave and the twist field: if either couples to matter beyond GR, it shows up in pulsar timing first.</p>
+</div>
+</div></section>
+
+<section class="band" id="draft"><div class="wrap">
+<h2>Revised hypothesis v2 (locked December 18, 2026)</h2>
+<p>Approved on December 18 with one change to the draft: dark energy stays open (part 3). The one-sentence core is unchanged; the six parts are sharper.</p>
+<div class="cols">
+<div class="plain"><h3>Previous (Dec 13)</h3><p>"Space is a physical medium, described by Lorentz ether theory extended with modern quantum-field and gravitational additions."</p><p>Six parts: quantum fields as medium; gravity as index n = e<sup>2GM/rc²</sup> (+ flow and shear); dynamical frame (Einstein-aether/SME); preferred "now" for QM; CMB frame candidate; set/foliation structure.</p></div>
+<div class="plain"><h3>Locked v2 (Dec 18)</h3><p>"Space is a physical medium, described by Lorentz ether theory extended with modern quantum-field and gravitational additions."</p>
+<ol>
+<li><b>Fields make the medium and its G.</b> Quantum fields living on the medium induce gravity; G is set by the grain and the particle list (Sakharov/Jacobson).</li>
+<li><b>Gravity is a Lorentz river.</b> The medium flows (escape speed) and twists (frame dragging) through a flat background; its shear waves are the two-shape gravitational waves, self-coupled into GR or unimodular gravity.</li>
+<li><b>Vacuum energy cancels in equilibrium; dark energy stays open.</b> A medium at rest has zero vacuum energy (Volovik). Whether the leftover is a constant Λ (as unimodular gravity would make it) or evolves, as the DESI hint suggests, is left open.</li>
+<li><b>One field sets "now" and the rest frame.</b> A khronon foliation: the preferred slicing for quantum mechanics and the ether frame, with the CMB frame as candidate.</li>
+<li><b>Matter sees only the metric.</b> The grain lives in the gravity sector below M* ~ 10¹¹ GeV, or has no rest frame, so particle physics keeps Lorentz symmetry to below 10⁻²⁰.</li>
+<li><b>Index n is a shortcut.</b> n = e<sup>2GM/rc²</sup> stays as the exact static-light rule, not the whole theory.</li>
+</ol></div>
+</div>
+<h3>What v2 predicts, and what would break it</h3>
+<table class="stack"><thead><tr><th>Prediction</th><th>Today</th><th>Next test</th></tr></thead><tbody>
+<tr><td>Only + and × gravitational-wave shapes (no breathing or vector mode beyond khronon limits)</td><td>consistent: a pure scalar medium fails (log₁₀ B = −14.72, GWTC-4.0); with c₁₃ ≈ 0 the khronon scalar strain is at most 1.26×10⁻⁵ of the tensor (<a href="https://claude.ai/artifact/EFPFDEgGyeUNEMCMeF4E5U">GW shapes page</a>)</td><td>LIGO-Virgo-KAGRA O5 polarization fits</td></tr>
+<tr><td>Preferred-frame α₁ small but non-zero</td><td>α₁ &gt; −7.2×10⁻⁵</td><td>SKA pulsar timing, J0348+0432, J1141−6545</td></tr>
+<tr><td>Matter speeds equal to 10⁻²⁰</td><td>passes</td><td>any particle-speed mismatch kills part 5</td></tr>
+<tr><td>Grain-made G with grain ≈ 2.6–5.3×10⁻³⁶ m</td><td>open</td><td>new heavy particles change str k₁; a sign flip kills part 1</td></tr>
+<tr><td>Dark energy: open by choice</td><td>DESI DR2 + DES hint w ≠ −1 at ~3σ</td><td>a 5σ w(z) result picks between a constant Λ and an evolving medium term</td></tr>
+<tr><td>Kerr frame dragging exactly (twist follows Einstein)</td><td>GP-B 37.2 ± 7.2 vs 39.3</td><td>LAGEOS/LARES-2 at the 0.2 % level</td></tr>
+</tbody></table>
+<p style="font-size:14.5px;color:var(--soft)">Work being done elsewhere in the project: the GW-shapes thread tests the + / × prediction; the GPU thread derives the flow strength. This page does not repeat either.</p>
+</div></section>
+
+<section class="band alt" id="src"><div class="wrap">
+<h2>Sources</h2>
+<ul>
+<li>Vaglio et al., Constraints on Einstein-æther gravity from PSR J1738+0333 (2026): <a href="https://arxiv.org/abs/2605.01436">arXiv:2605.01436</a></li>
+<li>Herrero-Valea, The status of Hořava gravity (2023): <a href="https://arxiv.org/abs/2307.13039">arXiv:2307.13039</a></li>
+<li>Oost, Mukohyama & Wang, Constraints on Einstein-aether theory after GW170817 (2018): <a href="https://arxiv.org/abs/1802.04303">arXiv:1802.04303</a></li>
+<li>Hamilton & Lisle, The river model of black holes (2008): <a href="https://arxiv.org/abs/gr-qc/0411060">arXiv:gr-qc/0411060</a></li>
+<li>Barceló, Carballo-Rubio & Garay, Unimodular gravity and general relativity from graviton self-interactions (2014): <a href="https://arxiv.org/abs/1401.2941">arXiv:1401.2941</a></li>
+<li>Visser, Sakharov's induced gravity: a modern perspective (2002): <a href="https://arxiv.org/abs/gr-qc/0204062">arXiv:gr-qc/0204062</a></li>
+<li>Jacobson, Thermodynamics of spacetime (1995): <a href="https://arxiv.org/abs/gr-qc/9504004">arXiv:gr-qc/9504004</a>; Entanglement equilibrium (2016): <a href="https://arxiv.org/abs/1505.04753">arXiv:1505.04753</a></li>
+<li>Collins et al., Lorentz invariance and quantum gravity: an additional fine-tuning problem? (2004): <a href="https://arxiv.org/abs/gr-qc/0403053">arXiv:gr-qc/0403053</a></li>
+<li>Barceló, Liberati & Visser, Analogue gravity, Living Reviews (2005/2011): <a href="https://arxiv.org/abs/gr-qc/0505065">arXiv:gr-qc/0505065</a></li>
+<li>Tajik, Desrochers & Stamp, The infra-red road to quantum gravity (2025): <a href="https://arxiv.org/abs/2510.12977">arXiv:2510.12977</a></li>
+<li>Liang et al., Evidence for chiral graviton modes in fractional quantum Hall liquids, <i>Nature</i> 628 (2024): <a href="https://www.nature.com/articles/s41586-024-07201-w">doi:10.1038/s41586-024-07201-w</a></li>
+<li>Švančara et al., Rotating curved spacetime signatures from a giant quantum vortex, <i>Nature</i> 628 (2024): <a href="https://arxiv.org/abs/2308.10773">arXiv:2308.10773</a></li>
+<li>Volovik, <i>The Universe in a Helium Droplet</i> (Oxford, 2003).</li>
+</ul>
+<p style="font-size:14.5px;color:var(--soft)">All numbers come from upgrade_numbers.py (in the project files, folder medium-upgrades). Papers read December 18, 2026.</p>
+</div></section>
+<footer><div class="wrap">Space project · upgrades to the medium hypothesis · v2 parts locked December 18, 2026 (dark energy left open).</div></footer>
+</body>
+</html>
