@@ -1,0 +1,137 @@
+{
+ "river_metric_is_vacuum_solution": true,
+ "river_flow_acceleration": "[0, 0, 0, 0]",
+ "river_divergence": "-3*sqrt(r_s)/(2*r**(3/2))",
+ "river_flow_is_curl_free": true,
+ "ether_equation_residual_c13=0": "[9*c2*r_s/(4*r**3), 9*c2*sqrt(r_s)/(4*r**(5/2)), 0, 0]",
+ "khronon_equation_residual_c13=0": "9*c2*sqrt(r_s)/(8*r**(7/2))",
+ "divergence_of_1/r^2_flow": "0",
+ "river_speed_earth_km_s": 11.186135691389076,
+ "river_volume_into_earth_m3_s": 5.705650394139603e+18,
+ "seconds_to_swallow_earth_volume": 189.8481053024803,
+ "clock_rate_GPS_over_ground_if_conserved": 0.34273921946612224,
+ "clock_rate_measured_shift": 4.4560185185185185e-10,
+ "density_ratio_ground_over_GPS": 8.512799276660056,
+ "spacing_growth_since_z": {
+  "CMB": 1090,
+  "helium(1 MeV)": 4257750871.3997436
+ },
+ "sakharov": {
+  "cutoff_GeV": 7.49621606678873e+19,
+  "grain_m": 2.6323544916565943e-36,
+  "qed_leak": 0.0003871365778659259,
+  "over_limit": 3.871365778659259e+16
+ },
+ "horava_bottom": {
+  "M_GeV": 100000000000.0,
+  "length_m": 1.9732698033839643e-27,
+  "ratio_to_sakharov": 749621606.6788731
+ },
+ "light_grain": {
+  "ratio_to_sakharov": 189944022.199434,
+  "lag_s_if_sakharov_grain": 4.1575741018467875e-17,
+  "superfluid_limits_m": [
+   2.197342455249522e-31,
+   1.262726207315336e-32
+  ],
+  "times_over_superfluid_limit": 2275.4759905789097
+ },
+ "sun_bending_arcsec": {
+  "index_alone": 1.7511903257975012,
+  "river_alone": 1.7511903257975012,
+  "both_added": 3.5023806515950024
+ },
+ "shadow": {
+  "index/GR": 1.0462671635960652,
+  "GR_uas": 50.35,
+  "index_uas": 52.67955168706188
+ },
+ "fresnel_drag_river_n=1": 0.0,
+ "bell": {
+  "cS_at_2e-7_0.095": 644.7905720759837,
+  "shortfall": 21.402298044726642,
+  "c14_needed": 4.366256284536513e-10
+ },
+ "medium": {
+  "dark_energy_mass_density": 5.841412794281498e-27,
+  "shear_modulus_needed_over_rho": 8.987551787368176e+16,
+  "liquid_shear_speed": 0.0
+ },
+ "alpha2": {
+  "c14_max_if_1e-7": 2e-07,
+  "c14_max_if_2e-9": 4e-09,
+  "factor": 50
+ },
+ "pair_counts": {
+  "clash": 12,
+  "strain": 10,
+  "gr": 3,
+  "fit": 20
+ },
+ "largest_no_clash_size": 5,
+ "largest_no_clash_sets": [
+  [
+   "L",
+   "I",
+   "P",
+   "V",
+   "M"
+  ],
+  [
+   "L",
+   "R",
+   "W",
+   "P",
+   "M"
+  ],
+  [
+   "L",
+   "W",
+   "P",
+   "V",
+   "M"
+  ],
+  [
+   "I",
+   "K",
+   "P",
+   "V",
+   "M"
+  ],
+  [
+   "W",
+   "K",
+   "P",
+   "G",
+   "V"
+  ],
+  [
+   "W",
+   "K",
+   "P",
+   "V",
+   "M"
+  ]
+ ],
+ "clashes_inside_v2": [
+  "R-K",
+  "R-V",
+  "G-M"
+ ],
+ "largest_inside_v2": [
+  [
+   "W",
+   "K",
+   "P",
+   "G",
+   "V"
+  ],
+  [
+   "W",
+   "K",
+   "P",
+   "V",
+   "M"
+  ]
+ ]
+}
